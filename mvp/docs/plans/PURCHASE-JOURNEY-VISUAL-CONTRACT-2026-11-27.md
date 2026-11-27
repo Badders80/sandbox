@@ -1,6 +1,6 @@
 # Purchase journey — visual and state contract
 
-Status: active contract
+Status: visual shell complete; engine wiring pending
 
 ## Goal
 
@@ -189,6 +189,38 @@ sale outcome. The client state machine is presentation only.
 - Browser back does not erase a completed legal acceptance.
 - Quote, inventory, identity and sale state agree with the engine and DB.
 - The seven-step commercial walk and four refusals in `DOD.md` remain intact.
+
+## Implementation checkpoint — 2026-11-27
+
+The fixture-backed visual shell is implemented on branch
+`purchase-journey-visual` at commit `bcbdae1`.
+
+- Route: `/marketplace/mulan-the-brave/invest`.
+- Source: `website/src/components/purchase/PurchaseJourney.tsx`.
+- Fixture data: `website/src/lib/purchasePreview.ts`.
+- Visual proof: `website/tests/purchase-journey-visual.test.ts`.
+- Product context: `website/PRODUCT.md`.
+
+The shell implements terms, legal review and declarations, identity states,
+payment and declined/cancelled states, confirming, complete and exception
+returns. A `preview=1` query renders the state selector;
+`?view=terms|verify|kyc-pending|kyc-failed|pay|payment-declined|payment-cancelled|confirming|complete|exception`
+opens a specific state without the selector.
+
+Verified:
+
+- `pnpm verify` passes with 434 engine tests / 1 skipped and 78 website tests.
+- Both production builds compile.
+- Desktop 1440×900 and mobile 390×844 renders have no horizontal overflow.
+- Mobile hides the full summary rail and keeps the persistent bottom action.
+- All purchase controls remain inside 44px touch targets.
+- The Impeccable detector returns no findings.
+
+Not yet wired:
+
+- No engine quote, document, identity or checkout request is made from this route.
+- The fixture stake amounts are preview data and must be replaced by the engine
+  quote adapter before any purchase action is exposed.
 
 ## Reference review — rebuild and audit
 

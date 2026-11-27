@@ -2,11 +2,23 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** lock the redesigned purchase-journey state machine, information
-contract and screen structure before implementing or rewiring the flow.
+**Next action:** review the fixture-backed purchase journey at
+`/marketplace/mulan-the-brave/invest`, then replace its fixture quote and legal
+state with the engine adapter one vertical slice at a time.
 
 ## State — 2026-11-27
 
+- **Purchase-journey visual shell is implemented on `purchase-journey-visual`.**
+  Commit `bcbdae1` adds a dedicated route with three investor stages, persistent
+  summary, legal declarations, identity states, payment states and return states.
+  It is fixture-backed only: no quote, identity or checkout call is wired yet.
+- **Visual shell gate:** `pnpm verify` passes with 434 engine tests / 1 skipped
+  and 78 website tests; both production builds pass. Desktop 1440×900 and mobile
+  390×844 have no horizontal overflow, mobile keeps the bottom action, purchase
+  controls meet the 44px floor and the Impeccable detector is clean.
+- **Purchase contract:** active at
+  `docs/plans/PURCHASE-JOURNEY-VISUAL-CONTRACT-2026-11-27.md`; it carries the
+  implementation checkpoint and the fixture-versus-wired boundary.
 - **The visual-polish branch is merged into the main V2 line.** Merge commit
   `4eef935` promotes the marketplace and horse-page components, complete
   `website/DESIGN.md` Rules 26–27, aperture styling and 73 website tests onto
@@ -277,6 +289,7 @@ KYC evidence and the full checkout/sale chain remain open.
 
 | date | what | state |
 |---|---|---|
+| 2026-11-27 | Fixture-backed three-stage purchase journey implemented | `purchase-journey-visual@bcbdae1`; route, all major states, 78 website tests, both builds, responsive checks and design detector pass; engine wiring pending |
 | 2026-11-27 | Purchase-journey visual and state contract created | active in `docs/plans/PURCHASE-JOURNEY-VISUAL-CONTRACT-2026-11-27.md`; three investor stages, dedicated route, carry-forward state inventory |
 | 2026-11-27 | Documentation authority reset: retire V2, create launch DoD and preserve the live rulebook/R2 references | done; MVP is the single active planning authority |
 | 2026-11-27 | Visual-polish promoted to `dsl-sidequest` | done; merge `4eef935`; 73 website tests, full verify and DB gate passed |
