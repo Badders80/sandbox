@@ -1,3 +1,10 @@
+# ARCHIVED — superseded 2026-11-27
+
+Historical checkout planning from before the dedicated three-stage purchase journey.
+Active contract: [`../../docs/plans/PURCHASE-JOURNEY-VISUAL-CONTRACT-2026-11-27.md`](../../docs/plans/PURCHASE-JOURNEY-VISUAL-CONTRACT-2026-11-27.md).
+
+---
+
 # Next Session Plan — Marketplace → Horse → Checkout → MyStable
 
 **Status:** ACTIVE

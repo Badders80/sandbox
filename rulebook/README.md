@@ -91,9 +91,10 @@ terminal from any state.
 
 ## Canonical location
 
-This folder is the working canonical until the sidequest merges. At merge, move
-the rulebook into `engine_v2/website/docs/rulebook/` and leave a pointer here.
-Do not maintain two live copies.
+This folder remains the canonical cross-cutting rulebook outside the phase
+folders. The active programme lives in `sandbox/mvp`; the retired V2 planning
+tree lives under `sandbox/archive/v2-retired-2026-11-27`. Do not maintain a
+second live copy.
 
 ## Files
 

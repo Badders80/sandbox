@@ -3,6 +3,10 @@
 Session-specific DoDs and wrap notes live here, outside the durable project
 entry documents.
 
+There are currently no active session documents. The checkout and marketplace
+sessions were archived on 2026-11-27 when the purchase journey moved to the
+dedicated contract in `../docs/plans/PURCHASE-JOURNEY-VISUAL-CONTRACT-2026-11-27.md`.
+
 - Create active records as `active/YYYY-MM-DD-topic.md`.
 - Move completed records to `archive/YYYY-MM-DD-topic.md`.
 - Keep `CONTINUE.md` as the live handoff and link to the relevant archived

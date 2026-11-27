@@ -1,4 +1,9 @@
-# DoD — the one walk
+# DoD — the commercial trust floor
+
+This is the one-sale trust floor. It deliberately stays narrow. Persistent
+website plumbing, deployment, production KYC/payment configuration, archive
+recovery and security cutover are governed by
+[`LAUNCH-DOD.md`](LAUNCH-DOD.md).
 
 The MVP closes when a person who is not the founder can buy a stake on the public
 site, and the record agrees with the money.

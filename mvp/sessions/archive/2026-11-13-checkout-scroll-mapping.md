@@ -1,6 +1,13 @@
+# ARCHIVED — superseded 2026-11-27
+
+Historical checkout planning from before the dedicated three-stage purchase journey.
+Active contract: [`../../docs/plans/PURCHASE-JOURNEY-VISUAL-CONTRACT-2026-11-27.md`](../../docs/plans/PURCHASE-JOURNEY-VISUAL-CONTRACT-2026-11-27.md).
+
+---
+
 # Next Session Plan — Checkout Workflow and Scroll Gating
 
-**Status:** READY
+**Status:** IN PROGRESS — Step 0 locked; Step 1 decision pending
 **Created:** 2026-11-13
 **Owning code repo:** `/home/evo/evolution/engine_v2/website`
 **Owning planning repo:** `/home/evo/sandbox` (`mvp/` is inside this repo)
@@ -36,6 +43,46 @@ contradiction is found.
   passed; both builds. `just verify-db` PASS at schema `00031`.
 - Proof of address is manual and remains `pending` until an operator records
   the external evidence.
+
+## Step Model — Working Decisions
+
+### Step 0 — Offer rail: LOCKED
+
+- Step 0 is the horse-page offer rail, not a checkout transaction state.
+- It answers whether there is a real, available offer and whether the visitor
+  should enter the purchase flow.
+- **Available:** enter Step 1.
+- **Coming soon:** open the shared **Stay informed** modal.
+- **Fully allocated:** open **Stay informed** for future or similar
+  opportunities; no waitlist priority is implied.
+- **Closed:** return to Marketplace without email capture.
+- **Offer data failed:** show retry/support; do not capture a lead.
+- Logged-out visitors enter an email. Logged-in visitors use their account
+  email.
+- Consent is ticked, then an explicit submit action creates the record. Ticking
+  alone does not write it.
+- The record links account when present, email, horse, listing, status at
+  capture, interest scope, consent time and `step0_stay_informed`; repeat
+  submissions deduplicate.
+
+### Step 1 — Offer terms: DECISION PENDING
+
+- Step 1 is the first popup and answers: “What exactly am I buying?”
+- It presents the engine-derived selected stake, initial payment, recurring or
+  upfront payment, term start/end, investor return and refund position.
+- It is not legal acceptance, KYC, payment, inventory reservation or ownership.
+- The CTA is **Review Investor Pack**. If login is required, authentication
+  happens before signed documents are compiled and preserves the selected
+  stake.
+- Quote failure, offer closure or a listing change must block stale pricing and
+  provide a recoverable state.
+- Proposed internal name: **Offer terms**, not **Terms**, to distinguish it from
+  PDS/SA acceptance.
+
+### Steps 2–5 — OPEN
+
+Continue the same is / isn’t / proposed-lock review from Step 2 after Step 1 is
+confirmed or edited.
 
 ## Read First
 

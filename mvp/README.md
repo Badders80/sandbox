@@ -40,20 +40,25 @@ the sale a prototype:
 
 ## Where the rules live
 
-`../v2/rulebook/` — it stays there. Rules outlive the MVP; putting them inside a
-folder named for a phase is how they get treated as temporary. Cite rule IDs;
-do not restate them here.
+`../rulebook/` — it remains a cross-cutting authority outside the phase folders.
+Rules outlive the MVP; putting them inside a folder named for a phase is how
+they get treated as temporary. Cite rule IDs; do not restate them here.
 
 ## Reading order
 
 1. `CONTINUE.md` — current state, work queue and blockers.
-2. `MODEL.md` — the locked commercial and legal model.
-3. `SCOPE.md` — the three buckets and remaining scope decisions.
-4. `DOD.md` — the one walk that closes it.
-5. `appendix/` — the full-phase design, kept but explicitly not on the path.
+2. `LAUNCH-DOD.md` — the production handoff and nine-step launch plan.
+3. `DOD.md` — the commercial trust floor and one-sale walk.
+4. `MODEL.md` — the locked commercial and legal model.
+5. `SCOPE.md` — the three buckets and remaining scope decisions.
+6. `appendix/` — the full-phase design, kept but explicitly not on the path.
+
+Active focused plans live in `docs/plans/`; superseded plans live in
+`docs/archive/` and are not active input.
 
 ## Rules for this folder
 
 - If a line does not block the first sale, it moves to the appendix or dies.
 - One item in progress at a time.
 - Closes on evidence, not on a merge.
+- Superseded planning records move to `../archive/`; they are not active input.

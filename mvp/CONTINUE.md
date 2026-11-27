@@ -2,8 +2,48 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** open the engine-v2 Chunk 6 result, then rerun the fixed
-`scripts/run-chunk.sh 6` durability proof; cloud Chunks 4 and 5 are already accepted.
+**Next action:** lock the redesigned purchase-journey state machine, information
+contract and screen structure before implementing or rewiring the flow.
+
+## State — 2026-11-27
+
+- **The visual-polish branch is merged into the main V2 line.** Merge commit
+  `4eef935` promotes the marketplace and horse-page components, complete
+  `website/DESIGN.md` Rules 26–27, aperture styling and 73 website tests onto
+  `dsl-sidequest`.
+- **The verified clean merge passed every gate.** `pnpm verify` passed with 434
+  engine tests / 1 skipped, 73 website tests and both production builds;
+  `just verify-db` passed; home, marketplace and the Mulan page returned 200.
+- **Active checkout surface is now singular.** All project worktrees and the
+  stale dispatch worktrees are retired. Historical branches are preserved as
+  `archive/*` tags, while only `dsl-sidequest` and `main` remain as local branch
+  names.
+- **`sandbox/v2` is retired.** Its historical planning tree moved to
+  `sandbox/archive/v2-retired-2026-11-27`; the commercial rulebook moved to
+  `sandbox/rulebook` and the R2 reference moved under `mvp/reference/r2-config`.
+- **The MVP authority is split deliberately.** `DOD.md` remains the commercial
+  trust floor; the new `LAUNCH-DOD.md` owns the nine-step production handoff.
+- **Release is not pushed.** `dsl-sidequest` is four verified commits ahead of
+  origin. The SSR/middleware work remains uncommitted Track B work and is also
+  preserved in `stash@{0}`.
+
+## State — 2026-11-26
+
+- **V2 DSL Engine cloud handoff is complete with an accepted operational warning.**
+  The engine database and runtime connection are accepted as the cloud SSOT.
+  Verification, local database gate and cloud-to-local rollback pass; website
+  plumbing and hosted engine deployment remain deferred.
+- **Cloud V2 DSL Engine database is accepted as the engine SSOT.** Chunk 6
+  passes 89/89 durability checks on pilot `sjzhbssggonojtodcuzb`: isolated
+  restore, verified integrity, reset plus 33 migrations, two idempotent seed
+  runs, matching parity and RLS, and pilot recovery. Counts are 6 horses, 4
+  parties, 5 roles, 1 DSL, 1 Published DSL, 0 sales and 0 checkouts.
+- **Hosted engine deployment is separate from the SSOT move.** Chunk 7 accepts
+  the engine cloud runtime connection and database; remote engine hosting remains
+  deferred.
+- **Website connection is not accepted as part of this milestone.** Chunk 5's
+  website walk used temporary runtime variables. Permanent V2 Website plumbing
+  and deployment start only after the engine cloud handoff closes.
 
 ## State — 2026-11-25
 
@@ -237,8 +277,14 @@ KYC evidence and the full checkout/sale chain remain open.
 
 | date | what | state |
 |---|---|---|
+| 2026-11-27 | Purchase-journey visual and state contract created | active in `docs/plans/PURCHASE-JOURNEY-VISUAL-CONTRACT-2026-11-27.md`; three investor stages, dedicated route, carry-forward state inventory |
+| 2026-11-27 | Documentation authority reset: retire V2, create launch DoD and preserve the live rulebook/R2 references | done; MVP is the single active planning authority |
+| 2026-11-27 | Visual-polish promoted to `dsl-sidequest` | done; merge `4eef935`; 73 website tests, full verify and DB gate passed |
+| 2026-11-27 | Worktree and local-branch cleanup | done; historical refs preserved under `archive/*`; only `dsl-sidequest` and `main` remain |
+| 2026-11-26 | V2 DSL Engine cloud SSOT handoff accepted | Chunk 7 PASS with accepted warning; gates and rollback pass; website plumbing and engine hosting deferred |
+| 2026-11-26 | Cloud V2 DSL Engine DB accepted as engine SSOT | Chunk 6 PASS 89/89; durability restore/reset proven; pilot healthy; website plumbing deferred |
 | 2026-11-25 | Cloud pilot Chunks 4–5 accepted; Chunk 6 durability proof wrapped mid-run | Chunk 5 PASS 27/27; pilot healthy; Chunk 6 blocked pending rerun; engine-v2 handoff `bb242a5` |
-| 2026-11-24 | V2 Marketplace & horse-page production visual alignment, 4-gen pedigree tree, global `DESIGN.md` Rules 26–27 & `.listing-aperture` | done; `origin/website-visual-polish` (`63ff803`, `aeedb15`); `pnpm verify` exit 0 (73 website tests, both builds); awaiting merge to `dsl-sidequest` post cloud DB migration |
+| 2026-11-24 | V2 Marketplace & horse-page production visual alignment, 4-gen pedigree tree, global `DESIGN.md` Rules 26–27 & `.listing-aperture` | done; `origin/website-visual-polish` (`63ff803`, `aeedb15`); merged at `4eef935` |
 | 2026-11-24 | Hottathanafantasy soft content founder-approved and saved | done locally; 105 / 127 / 58 words; hosted replay pending |
 | 2026-11-24 | Wrap after interrupted Hottathanafantasy soft-content save | approved copy preserved; DB remains unfilled |
 | 2026-11-23 | I Stole A Manolo soft content approved and saved | done; 112 / 139 / 52 words |
@@ -279,13 +325,17 @@ KYC evidence and the full checkout/sale chain remain open.
 
 ## Blocked
 
-- **Cloud durability proof is incomplete.** Chunk 6 must rerun from the fixed
-  data-only restore path. Do not start Chunk 7 or claim the cloud pilot durable
-  until Chunk 6 passes and is accepted.
-- **V2 website merge & live Trainer tab:** merge `origin/website-visual-polish`
-  (`63ff803`) into `dsl-sidequest` once the founder accepts the cloud pilot gate;
-  Trainer tab uses a clean placeholder until an `anon` read policy is added on
-  public `parties` fields. Cloud migration replay and Chunk 5 are complete.
+- **Release push and Track B baseline are outstanding.** Review the four local
+  commits, push them, then decide how to commit the SSR/middleware slice without
+  mixing it into the accepted visual/engine baseline.
+- **The purchase-journey visual contract is next.** The old five-screen modal
+  is implementation evidence, not the target flow.
+- **V2 Website cloud plumbing is next, not in this milestone.** Permanent
+  Supabase configuration, SSR/middleware wiring, deployment and the live Trainer
+  tab require a separately scoped website integration plan. Chunk 5 proves the
+  temporary route only.
+- **Hosted engine deployment remains deferred.** The accepted endpoint proves the
+  engine runtime connection and cloud database, not a remote engine deployment.
 - **Commercial terms:** final Mulan values are saved: $60 wholesale / $65 retail
   per 1% per month, 75% investor return, 5% listed, 0.5% minimum, 0.5% steps,
   subscription float, 14-day break, quarterly distributions and Jun 2027 expiry.

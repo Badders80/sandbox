@@ -219,8 +219,7 @@ full.
 
 ### Subscription Float Model
 
-- Initial payment: three-month deposit reserve, one month in advance, and the
-  pro-rata balance of the purchase month.
+- Initial payment: three-month deposit reserve + 2 months prepaid (current calendar month and 1 month in advance).
 - Subsequent payments: the first day of each calendar month after join.
 - The four non-current months in the initial payment cover the final four
   months of the contract: three deposit months plus one advance month.
@@ -444,8 +443,8 @@ These are decisions, not implementation choices:
 - `sandbox/mvp/README.md`
 - `sandbox/mvp/SCOPE.md`
 - `sandbox/mvp/DOD.md`
-- `sandbox/v2/rulebook/RULES.md`
-- `sandbox/v2/rulebook/OPEN.md`
+- `sandbox/rulebook/RULES.md`
+- `sandbox/rulebook/OPEN.md`
 - `evolution/engine_v2/website/engine/src/templates/PDS.template.md`
 - `evolution/engine_v2/website/engine/src/templates/SA.template.md`
 - Prudentia Q2 and Q3 2026 quarterly investor reports

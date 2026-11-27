@@ -1,3 +1,13 @@
+# RETIRED — historical reference only
+
+This tree was retired on 2026-11-27. It is not an active instruction set.
+
+- Active programme: [`sandbox/mvp`](../../mvp/README.md)
+- Commercial rulebook: [`sandbox/rulebook`](../../rulebook/README.md)
+- Archive index: [`sandbox/archive`](../README.md)
+
+---
+
 # V2 working notes
 
 This folder is the plan. It is the canonical planning repository (Badders80/sandbox).
