@@ -139,13 +139,26 @@ have been rotated, and the launch walk and rollback evidence are recorded.
 - No second price authority.
 - No production cutover without rollback evidence.
 
-## Not in this launch
+## Parking lot (post-launch)
 
-- Multiple live horses or owners beyond the pilot.
-- Automated monthly billing, dunning, payouts or tax workflows.
-- Public self-service beyond buying and MyStable.
-- Media generation, studio integration or a second design system.
-- Broad operator features not required by the one-horse sale.
+These items are deliberately outside launch scope. They are tracked so the
+manual boundary is explicit, but none may enter an active sprint without a
+sprint-scope decision.
+
+| Item | Launch treatment | Promote when |
+|---|---|---|
+| Billing portal, cancel and lookup APIs | Manual in the Stripe Dashboard; record exceptions | Recurring collection or cancellation handling becomes operationally risky |
+| Automated Investor Pack email | Generate and store the PDF, send manually from Google Workspace, record delivery | Manual sending stops being reliable or volume grows |
+| Automated proof-of-address requests and reminders | Declaration at signing; manual request, receipt and verification follow-up | Manual follow-up volume or missed evidence becomes material |
+| Content archive write path / single-touch operator script | Horse, trainer and owner intake remain manual and headless | Operator onboarding volume or data re-entry becomes the constraint |
+| Notifications table and automated investor updates | No notifications surface; updates are sent manually | A regular investor-update cadence begins |
+| Design lab / component playground | No dedicated internal gallery | Multiple contributors need governed live component examples |
+| Video content / Racing Weekly | Deferred media and studio work | The content stream resumes as an approved workstream |
+| Event claim and terms disclosure | Not required by the current legal gates | Counsel or an approved legal gate requires them |
+| Richer MyStable, cap-table and data-room components | One minimal holding view and executed-pack access only | Investors need a broader portfolio or document-room experience |
+| Multi-horse and multi-owner support | One-horse pilot only | A second horse or owner is approved for launch |
+| Automated monthly billing, dunning, payouts and tax workflows | Manual processes outside the application | Manual recurring operations become a material control risk |
+| Owner-to-Evolution authority workflow | Assumed complete outside the MVP | Evolution becomes an operator for third-party owners |
 
 ## Next action
 
