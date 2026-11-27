@@ -2,13 +2,20 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** execute Sprint 1, **Purchase journey**, from
-[`sessions/sprints/01-purchase-journey/PLAN.md`](sessions/sprints/01-purchase-journey/PLAN.md):
-start with auth and legal-name entry, then wire real engine data in vertical
-slices.
+**Next action:** resolve the failed Sprint 1 worktree by preserving or discarding
+the uncommitted Gemma3 attempt, return to `purchase-journey-visual`, then
+execute only Slice A from
+[`sessions/sprints/01-purchase-journey/EXECUTION.md`](sessions/sprints/01-purchase-journey/EXECUTION.md).
 
 ## State — 2026-11-27
 
+- **Sprint 1 first execution attempt failed review.** The uncommitted Gemma3
+  changes do not compile and are rejected in the sprint `REVIEW.md`. No further
+  work should extend that diff; the worktree needs an explicit preserve/discard
+  decision before Slice A restarts from `bcbdae1`.
+- **Sprint execution is now gated by role-separated artifacts.** `EXECUTION.md`
+  defines the current slice, `REVIEW.md` holds independent findings and
+  `EVIDENCE.md` records only accepted proof.
 - **Sprint map is now authoritative.** Sprint 0, authority reset, is complete.
   Sprint 1 is Purchase journey. Sale/MyStable, persistent website, production
   money path, recovery assurance and security cutover follow in that order.
@@ -298,6 +305,7 @@ KYC evidence and the full checkout/sale chain remain open.
 
 | date | what | state |
 |---|---|---|
+| 2026-11-27 | Sprint 1 execution attempt failed independent review | Worktree is dirty and non-compiling; see sprint `REVIEW.md`; clean Slice A re-run required |
 | 2026-11-27 | Sprint folders created and Sprint 1 execution plan written | `sessions/sprints/01-purchase-journey/PLAN.md` is ready to execute |
 | 2026-11-27 | Post-launch parking lot added with manual treatment and promotion triggers | `LAUNCH-DOD.md` makes deferred scope explicit |
 | 2026-11-27 | Sprint map added; Sprint 0 complete and Sprint 1 Purchase journey active | `LAUNCH-DOD.md` is the sprint authority |

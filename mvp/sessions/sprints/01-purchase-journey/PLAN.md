@@ -1,6 +1,8 @@
 # Sprint 01 — Purchase journey execution plan
 
-Status: ready to execute
+Plan version: 1
+Plan status: approved
+Execution status: blocked — Slice A failed review; see `REVIEW.md` and `EXECUTION.md`
 
 Parent: `../../../LAUNCH-DOD.md`
 
