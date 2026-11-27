@@ -47,7 +47,7 @@ they get treated as temporary. Cite rule IDs; do not restate them here.
 ## Reading order
 
 1. `CONTINUE.md` — current state, work queue and blockers.
-2. `LAUNCH-DOD.md` — the production handoff and nine-step launch plan.
+2. `LAUNCH-DOD.md` — the production handoff, sprint map and launch acceptance.
 3. `DOD.md` — the commercial trust floor and one-sale walk.
 4. `MODEL.md` — the locked commercial and legal model.
 5. `SCOPE.md` — the three buckets and remaining scope decisions.

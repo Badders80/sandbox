@@ -2,12 +2,15 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** review the fixture-backed purchase journey at
-`/marketplace/mulan-the-brave/invest`, then replace its fixture quote and legal
-state with the engine adapter one vertical slice at a time.
+**Next action:** execute Sprint 1, **Purchase journey**, from
+`LAUNCH-DOD.md`: review the fixture-backed route, then replace its fixture data
+with the engine adapter in vertical slices.
 
 ## State — 2026-11-27
 
+- **Sprint map is now authoritative.** Sprint 0, authority reset, is complete.
+  Sprint 1 is Purchase journey. Sale/MyStable, persistent website, production
+  money path, recovery assurance and security cutover follow in that order.
 - **Purchase-journey visual shell is implemented on `purchase-journey-visual`.**
   Commit `bcbdae1` adds a dedicated route with three investor stages, persistent
   summary, legal declarations, identity states, payment states and return states.
@@ -289,6 +292,7 @@ KYC evidence and the full checkout/sale chain remain open.
 
 | date | what | state |
 |---|---|---|
+| 2026-11-27 | Sprint map added; Sprint 0 complete and Sprint 1 Purchase journey active | `LAUNCH-DOD.md` is the sprint authority |
 | 2026-11-27 | Fixture-backed three-stage purchase journey implemented | `purchase-journey-visual@bcbdae1`; route, all major states, 78 website tests, both builds, responsive checks and design detector pass; engine wiring pending |
 | 2026-11-27 | Purchase-journey visual and state contract created | active in `docs/plans/PURCHASE-JOURNEY-VISUAL-CONTRACT-2026-11-27.md`; three investor stages, dedicated route, carry-forward state inventory |
 | 2026-11-27 | Documentation authority reset: retire V2, create launch DoD and preserve the live rulebook/R2 references | done; MVP is the single active planning authority |

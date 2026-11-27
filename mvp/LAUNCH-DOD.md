@@ -22,12 +22,47 @@ controls have evidence.
 |---|---|
 | A. Engine and visual baseline | Complete locally; release push pending |
 | B. Persistent website plumbing | Started as uncommitted SSR/middleware work |
-| C. Purchase-journey redesign | Next visual contract |
+| C. Purchase-journey redesign | Visual shell complete; engine wiring active |
 | D. Production money path | Not started |
 | E. Post-sale legal and recovery | Partially built; production proof outstanding |
 | F. Security cutover | Not started |
 
+## Sprint map
+
+Sprints are delivery chunks, not fixed calendar lengths. Each sprint must leave
+an evidence-backed state that the next sprint can build on.
+
+| Sprint | Status | Primary outcome | Exit evidence |
+|---|---|---|---|
+| **0. Authority reset** | Complete | Retire V2 planning, preserve the live rulebook and R2 reference, establish MVP and Launch DoDs | MVP is the sole active planning authority; historical branches and worktrees are archived |
+| **1. Purchase journey** | Active | Turn the fixture-backed three-stage journey into the real local purchase flow | Authenticated investor reaches Stripe test checkout from real engine quote, documents and KYC |
+| **2. Sale and MyStable** | Planned | Complete the trust path from payment to recorded holding | One webhook writes one sale; executed pack is linked and served; manual email and proof-of-address follow-up are recorded |
+| **3. Persistent website** | Planned | Run the same journey against the accepted cloud pilot on a preview deployment | Auth cookies, RLS, cloud reads, rollback and deployment checks pass |
+| **4. Production money path** | Planned | Prove payment, identity and inventory under production-equivalent configuration | Purchase walk and all four commercial refusals pass without oversell or duplicate sale |
+| **5. Recovery and launch assurance** | Planned | Make the sale, documents and ledger recoverable | Executed pack archive, contract ID, backup restore and offsite copy are verified |
+| **6. Security cutover** | Planned | Move traffic safely to the protected production surface | Cloudflare Access, secret rotation, final launch walk and rollback evidence are recorded |
+
+### Sprint 0 — Authority reset
+
+Complete:
+
+- `sandbox/v2` archived at `sandbox/archive/v2-retired-2026-11-27`;
+- live commercial rulebook moved to `sandbox/rulebook`;
+- R2 reference moved to `mvp/reference/r2-config`;
+- `DOD.md` retained as the commercial trust floor;
+- `LAUNCH-DOD.md` made the production authority;
+- stale plans, sessions and local worktrees retired without deleting history.
+
+### Sprint 1 — Purchase journey
+
+This is the current sprint. It owns the three investor stages, auth entry,
+engine quote adapter, legal acceptance, Stripe Identity and checkout handoff.
+It does not own the completed sale or MyStable delivery; those begin in Sprint 2.
+
 ## Work plan
+
+The phase letters group related capabilities. The sprint map above is the
+authoritative delivery order.
 
 ### A. Release the accepted baseline
 
@@ -57,11 +92,12 @@ project.
    structure before wiring endpoints.
 8. Build the visual flow with real Mulan values, legal versions and all loading,
    error, identity, inventory and return states.
-9. Wire the flow in vertical slices: quote, legal acceptance, identity, checkout
-   and sale return.
+9. Wire the flow in vertical slices: auth entry, quote, legal acceptance,
+   identity and checkout handoff. The sale return belongs to Sprint 2.
 
-Exit gate: the local end-to-end purchase walk passes against the real engine
-contract and the four commercial refusals remain intact.
+Exit gate: an authenticated investor reaches Stripe test checkout from the real
+engine quote, legal acceptance and verified identity. No completed sale is
+required until Sprint 2.
 
 ### D. Production money path
 
@@ -113,6 +149,6 @@ have been rotated, and the launch walk and rollback evidence are recorded.
 
 ## Next action
 
-Finish the documentation authority reset, complete local branch hygiene, then
-write the purchase-journey visual contract with its state machine and data
-contract before implementing screens.
+Complete Sprint 1 by replacing the fixture purchase data with the real engine
+adapter in vertical slices: auth entry, quote, legal acceptance, identity and
+checkout handoff. Do not claim the one-sale DoD until Sprint 2.
