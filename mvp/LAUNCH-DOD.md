@@ -59,6 +59,9 @@ This is the current sprint. It owns the three investor stages, auth entry,
 engine quote adapter, legal acceptance, Stripe Identity and checkout handoff.
 It does not own the completed sale or MyStable delivery; those begin in Sprint 2.
 
+Execution contract: `sessions/sprints/01-purchase-journey/PLAN.md`.
+Current state: `sessions/sprints/01-purchase-journey/STATE.md`.
+
 ## Work plan
 
 The phase letters group related capabilities. The sprint map above is the

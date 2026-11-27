@@ -3,14 +3,18 @@
 > Shape: **Next action · State · Ledger · Blocked**.
 
 **Next action:** execute Sprint 1, **Purchase journey**, from
-`LAUNCH-DOD.md`: review the fixture-backed route, then replace its fixture data
-with the engine adapter in vertical slices.
+[`sessions/sprints/01-purchase-journey/PLAN.md`](sessions/sprints/01-purchase-journey/PLAN.md):
+start with auth and legal-name entry, then wire real engine data in vertical
+slices.
 
 ## State — 2026-11-27
 
 - **Sprint map is now authoritative.** Sprint 0, authority reset, is complete.
   Sprint 1 is Purchase journey. Sale/MyStable, persistent website, production
   money path, recovery assurance and security cutover follow in that order.
+- **Sprint memory is folder-based.** `sessions/sprints/` holds one durable
+  folder per sprint; Sprint 1 has `PLAN.md`, `STATE.md`, `IDEAS.md` and
+  `EVIDENCE.md`.
 - **Post-launch work has an explicit parking lot.** `LAUNCH-DOD.md` records
   each deferred item, its manual launch treatment and the trigger for promotion.
 - **Purchase-journey visual shell is implemented on `purchase-journey-visual`.**
@@ -294,6 +298,7 @@ KYC evidence and the full checkout/sale chain remain open.
 
 | date | what | state |
 |---|---|---|
+| 2026-11-27 | Sprint folders created and Sprint 1 execution plan written | `sessions/sprints/01-purchase-journey/PLAN.md` is ready to execute |
 | 2026-11-27 | Post-launch parking lot added with manual treatment and promotion triggers | `LAUNCH-DOD.md` makes deferred scope explicit |
 | 2026-11-27 | Sprint map added; Sprint 0 complete and Sprint 1 Purchase journey active | `LAUNCH-DOD.md` is the sprint authority |
 | 2026-11-27 | Fixture-backed three-stage purchase journey implemented | `purchase-journey-visual@bcbdae1`; route, all major states, 78 website tests, both builds, responsive checks and design detector pass; engine wiring pending |
