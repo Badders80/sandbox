@@ -2,21 +2,17 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Sprint 03 — Persistent website, plan re-audit only. The cast and
-five-slice plan v2 are locked in
-[`sessions/sprints/03-persistent-website/`](sessions/sprints/03-persistent-website/).
-Round 1 recorded FAIL on the disabled-purchase boundary. Version 2 adds a
-server-owned fail-closed page/API boundary and a repeatable no-request gate. The
-Owner runs the independent re-audit in a separate chat. Do not execute Slice A
-until `REVIEW.md` records PASS and the Owner accepts it.
+**Next action:** Sprint 03 — Persistent website, Slice A. The Owner accepted the
+Round 2 WARN conditions and plan v3 fixes the command-location contract. Execute
+only the environment and rollback documentation slice from `EXECUTION.md`, record
+gates in `EVIDENCE.md`, update `STATE.md`, then stop for independent slice audit.
 
 ## State — 2026-12-01
 
-- **Sprint 03 plan v2 is ready for re-audit.** Round 1 found that disabling Buy Now
-  did not stop direct `/invest` from calling the quote proxy. Version 2 makes the
-  page and every purchase API handler fail closed and adds a browser/network proof.
-  The linked cloud pilot is at `00033`; `00034`/`00035` are pending. Execution remains
-  gated on the independent plan review.
+- **Sprint 03 plan v3 is approved for Slice A.** Round 1's fail-closed purchase
+  boundary and Round 2's command-location conditions are resolved. The linked cloud
+  pilot is at `00033`; `00034`/`00035` are pending. Slice A is documentation only;
+  no cloud, deployment, auth or purchase work starts yet.
 
 - **Sprint 03 phase A is complete.** `purchase-journey-visual` (16 commits, Sprint 02 included) was fast-forwarded to `origin/dsl-sidequest`; remote and local HEAD both `632198d`.
 

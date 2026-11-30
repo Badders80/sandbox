@@ -1,7 +1,7 @@
 # Sprint 03 — Persistent website execution plan
 
-Plan version: 2 (2026-12-01 — Round 1 plan audit findings resolved)
-Plan status: IN REVIEW — re-audit pending
+Plan version: 3 (2026-12-01 — Round 2 command-location WARN resolved)
+Plan status: APPROVED — Owner accepted the Round 2 WARN conditions on 2026-12-01
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: independent Owner-operated chat, recorded in `REVIEW.md`
@@ -56,6 +56,19 @@ Out:
 - any destructive reset of local Supabase or the active cloud pilot;
 - changing the local-development environment as a side effect of preview wiring;
 - placing a service-role key, Stripe secret or other private key in the website.
+
+## Command locations
+
+- **Implementation root:** `/home/evo/evolution/engine_v2/website`. Run all code,
+  build, repository, secret-scan and `pnpm` commands there unless a command states
+  otherwise.
+- **Sprint root:** `/home/evo/sandbox/mvp`. Run sprint-governance, evidence and
+  `just -f sessions/sprints/justfile ...` commands there.
+- **Sprint evidence root:** `/home/evo/sandbox/mvp/sessions/sprints/03-persistent-website`.
+  Preview HTTP, HAR and browser commands are rooted here so their artifacts land in
+  this sprint's `evidence/` directory.
+- Relative paths in implementation commands (`website/src`, `website/.env.example`,
+  `pnpm -C website ...`) are relative to the implementation root only.
 
 ## Locked decisions
 
@@ -176,7 +189,7 @@ production launch
 - **Gates:** `pnpm -C website test` exit 0; `pnpm -C website build` exit 0;
   `pnpm verify` exit 0; `git diff --check` exit 0; both docs exist and are non-empty;
   `rg -n 'SUPABASE_SERVICE_ROLE_KEY|STRIPE_SECRET_KEY' website/src website/.env.example`
-  returns no matches from the MVP root;
+  returns no matches from the implementation root;
   `just -f sessions/sprints/justfile check-sprint 03-persistent-website` exits 0
   after `EVIDENCE.md` and `STATE.md` are updated.
 - **Evidence artifact:** `evidence/slice-a-env-contract.log` containing command
@@ -397,3 +410,13 @@ Round 1 plan audit (2026-12-01) returned FAIL against version 1 commit `202e4b9`
 
 Version 2 owns the boundary fix in Slice C and does not enable purchasing. A new
 independent plan review is required before any slice executes.
+
+Round 2 plan audit (2026-12-01) returned WARN against version 2 commit `77b1533`:
+
+4. **Important/Minor — engine-specific commands were anchored to the wrong root.**
+   Resolved in version 3 by adding one explicit command-location contract. Code and
+   secret scans run from `/home/evo/evolution/engine_v2/website`; sprint gates run
+   from `/home/evo/sandbox/mvp`; preview evidence runs from the Sprint root.
+
+The Owner accepted the Round 2 WARN conditions on 2026-12-01. Version 3 is approved
+for Slice A execution only.

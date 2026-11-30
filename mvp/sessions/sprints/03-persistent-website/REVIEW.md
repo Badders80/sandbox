@@ -1,6 +1,6 @@
 # Sprint audit — Sprint 03 plan audit
 
-Review status: FAIL
+Review status: Round 1 FAIL · Round 2 WARN
 
 Review type: plan
 
@@ -64,3 +64,66 @@ Not applicable: this is a plan audit, not a slice audit. Read-only baseline chec
 ## Auditor note
 
 This review modifies only `REVIEW.md`. The read-only migration-list check supported the plan entry fact but did not begin Slice B, apply a migration, create a backup, write cloud data, or execute any slice.
+
+---
+
+## Round 2 — Sprint 03 plan re-review
+
+Review type: plan
+
+Auditor harness/model: Codex desktop / GPT-5
+
+Cast (`CAST.md`): Manual independent review remains selected. See `CAST.md:12`, `CAST.md:17-20`, and `CAST.md:51-59`.
+
+Reviewed plan version/commit: `PLAN.md` version 2 (2026-12-01) at sandbox commit `77b153387f893ebbfd7555d8ad1a0e502315a6f7`; plan content is unchanged through current review commit `3afcd0fb2f29205fb0375a6ba16d650926fcdb44`.
+
+Reviewed implementation commit: `purchase-journey-visual` / `origin/dsl-sidequest` at `632198dd4f71a19e98c10d001215662cd71970e7`.
+
+Slice contract audited: Sprint 03 plan version 2 and all five slice contracts, with primary attention to Slice C’s fail-closed purchase boundary.
+
+Verdict: WARN — the substantive Round 1 fail-closed redesign is now owned by Slice C and is testable, but one engine-specific command is anchored to the wrong repository root. That command must be corrected before Slice A execution.
+
+### Gates re-run
+
+Not applicable: still a plan audit. Read-only checks were run; Slice A was not executed.
+
+### Findings
+
+| Severity | Finding | Evidence | Required action |
+|---|---|---|---|
+| Important | The explicit secret-boundary gate points at `website/src` and `website/.env.example` “from the MVP root,” but those paths do not exist there. The implementation paths are under `/home/evo/evolution/engine_v2/website/website/...`. Running the listed scan from `/home/evo/sandbox/mvp` fails with `No such file or directory`; the same scan from `/home/evo/evolution/engine_v2/website` returns no matches. | `PLAN.md:176-179`; `test -e` returned `missing` for both MVP-relative paths; `rg ...` from MVP root returned `No such file or directory`; the same scan from the implementation repo root returned no output. | Anchor engine-specific commands to `/home/evo/evolution/engine_v2/website` or use explicit absolute paths. Keep sprint-file `just` gates from the MVP root. |
+| Minor | The plan does not state the working directory for implementation-code gates generally. This makes the already-wrong secret scan easy to reproduce and leaves `pnpm -C website test/build` and `pnpm verify` implicitly dependent on engine-repo context. | `PLAN.md:176-181`, `205-208`, `246-256`. | State once that code/build/repo gates run from the implementation root and sprint governance gates run from the MVP root. |
+
+### Resolved Round 1 findings
+
+- The fail-closed page/API boundary is explicit and centrally enforced by plan (`PLAN.md:102-124`, `223-238`).
+- No purchase request from direct `/invest` is gated by a marker, empty filtered network/HAR log, and every endpoint returning the locked 503 JSON (`PLAN.md:242-272`).
+- Sprint governance commands are explicitly located from the MVP root (`PLAN.md:180-181`, `255-256`).
+
+### Scope and non-findings
+
+- Reviewed:
+  - All five slice contracts in `PLAN.md:160-340`.
+  - The Round 1 response appendix at `PLAN.md:383-398`.
+  - The current cast in `CAST.md`.
+- Checked and ruled out:
+  - Plan drift: `git diff --exit-code 77b1533..HEAD -- sessions/sprints/03-persistent-website/PLAN.md sessions/sprints/03-persistent-website/CAST.md sessions/sprints/03-persistent-website/STATE.md` exited 0.
+  - Implementation drift: `git status --short -- website/src website/tests supabase` at `632198d` returned no changes.
+  - Cloud entry fact: `supabase migration list --linked -o json` again showed remote through `00033`, with `00034` and `00035` local-only.
+  - Browser tool chain: `agent-browser` is installed and supports the named network/HAR commands.
+- Out of scope:
+  - Any application, migration, cloud, Vercel or evidence change.
+  - Slice A execution or implementation-source fixes.
+  - Slice-level verification of Vercel, Auth, RLS, rollback or cloud counts.
+
+### Decision
+
+- [ ] `PASS` — execution (or the next slice) may begin.
+- [x] `WARN` — may begin only with the named conditions.
+- [ ] `FAIL` — do not proceed on this implementation.
+
+### Conditions before execution
+
+1. Correct the engine-specific secret scan and state the implementation repo root for code/build gates.
+2. Keep sprint governance gates in the MVP root.
+3. Run the final entry-state recheck already reserved by `CAST.md:49`.

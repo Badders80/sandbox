@@ -46,7 +46,9 @@ Rules:
 - [x] The planned entry state records the current branch/commit and known external
   state.
 - [x] Every slice has an explicit out-of-bounds list.
-- [ ] Final entry-state recheck after plan approval.
+- [x] Final entry-state recheck after plan approval: implementation is
+  `purchase-journey-visual` at `632198d`; cloud remains at `00033`; the Owner accepted
+  the Round 2 WARN conditions on 2026-12-01.
 
 ## Auditor execution mode
 

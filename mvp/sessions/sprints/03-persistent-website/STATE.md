@@ -1,6 +1,6 @@
 # Sprint 03 — Persistent website
 
-Status: IN REVIEW — plan v2 ready for independent re-audit; Slice A blocked
+Status: EXECUTING — plan v3 approved; Slice A in progress
 
 ## Goal
 
@@ -11,18 +11,21 @@ boundaries until engine hosting is approved in a later sprint.
 
 ## Next action
 
-The Owner runs Round 2 of the independent plan audit in a separate chat against
-`PLAN.md` version 2 and `CAST.md`. Append the new verdict to `REVIEW.md`. Do not
-create `EXECUTION.md` or change application/cloud state until the plan passes.
+Execute Slice A only from `EXECUTION.md`: add the preview deployment and
+cloud/local rollback contracts, clarify `website/.env.example`, run every Slice A
+gate, update `EVIDENCE.md` and stop for independent slice audit.
 
 ## Current position
 
 - Cast is locked in `CAST.md`: Owner Evo; Planner/Executor Codex in this chat;
   Auditor in a separate Owner-operated chat.
 - Round 1 plan audit returned FAIL on the disabled-purchase boundary and evidence
-  gate. `PLAN.md` v2 resolves all three findings and assigns the boundary change to
+  gate. Version 2 resolved all three findings and assigned the boundary change to
   Slice C.
-- `PLAN.md` v2 defines five sequential slices and requires an audit between slices.
+- Round 2 returned WARN for one implementation-root command defect. Version 3 adds
+  an explicit command-location contract; the Owner accepted the WARN conditions.
+- `PLAN.md` v3 is approved for Slice A only. Five sequential slices still require an
+  audit between slices.
 - LAUNCH-DOD phase A is complete at `632198d`.
 - The linked cloud pilot is at schema `00033`; migrations `00034` and `00035` are
   pending remote application.
@@ -64,6 +67,6 @@ create `EXECUTION.md` or change application/cloud state until the plan passes.
 
 ## Blockers
 
-- Round 2 independent plan audit is pending after version 2 is committed.
+- Slice A must stop for independent audit after its gates and evidence are recorded.
 - Vercel project access, cloud Supabase migration access and two test identities
   must be available at their respective slice gates.
