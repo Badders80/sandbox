@@ -2,10 +2,53 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** resolve the failed Sprint 1 worktree by preserving or discarding
-the uncommitted Gemma3 attempt, return to `purchase-journey-visual`, then
-execute only Slice A from
-[`sessions/sprints/01-purchase-journey/EXECUTION.md`](sessions/sprints/01-purchase-journey/EXECUTION.md).
+**Next action:** Sprint 02 — Sale and MyStable is executing. Slices A–C
+are complete (Slice B audit PASS, Round 5). Slice C's single real test payment
+produced checkout ES-DSL-2026-900020 and one sale; the live delivery exposed a
+bytea serialisation defect (Buffer sent as JSON), fixed at source and replayed
+signed to write the sale idempotently. MyStable pending → holding observed.
+The MOCK-banner follow-up is implemented (Option A: draft vs executed renderer; historical sale remains MOCK by design, per `engine/OPERATIONS.md`). Next is Slice D — delivery outbox plus website session auth, MyStable pack download and follow-up statuses (PLAN v5). Follow
+[`sessions/sprints/02-sale-and-mystable/STATE.md`](sessions/sprints/02-sale-and-mystable/STATE.md).
+Post-launch items (origin pinning, webhook secret, Google provider config) stay
+in the DoD parking lots until their triggers.
+
+## State — 2026-12-01
+
+- **Sprint 02 Slice C is audited PASS (Round 6).** Commit `90d8888` holds the
+  sale walk: one real test-mode payment → sale `ES-DSL-2026-900020`, executed
+  pack hash `d8c69bb7…`, idempotent replays, MyStable holding.
+- **The MOCK-banner defect is resolved by Option A** (draft vs executed
+  renderer); the historical pilot sale keeps its MOCK pack because `sales` is
+  append-only.
+- **The Round 6 governance note is closed.** `just check-sprint <sprint>` now
+  exists in `sessions/sprints/justfile` (commit `644694a`) and passes.
+- **Slice D scope is locked at PLAN v5** (owner-approved 2026-12-01): website
+  session auth at source, one buying surface (`/invest`), MyStable contract id /
+  executed hash / follow-up statuses and `/api/mystable/pack`, the guarded
+  operator pack-delivery procedure, and the corrected bytea hash gate.
+
+## State — 2026-11-30
+
+- **Sprint 02 plan and cast are locked.** `PLAN.md` v4 is owner-accepted; the
+  2026-11-30 run cast is Owner Evo, Planner/Executor Codex, and Auditor Codex +
+  Kimi 2.7 in a separate chat. Slices run A → E under the one-sale trust floor.
+- **Slice A is complete and re-verified.** The MyStable pending read-model
+  remains the Sprint 01 accepted surface and is re-verified without post-sale
+  claims.
+- **Slice B is complete and independently audited PASS.** Migration `00035`
+  adds contract id plus executed pack bytes/hash to checkout rows and sales,
+  creates the `sale_followups` outbox, and re-parameterises
+  `record_sale_atomically` with an in-transaction sha256 re-check. Commits
+  `99c10b7` + `bec7a3d` on `purchase-journey-visual`.
+- **Slice B gates are green.** `pnpm verify` passes with 434 engine tests /
+  1 skipped, 89 website tests and both builds; `just verify-db` passes at
+  schema `00035` with 31/31 probes. Sales count remains 0.
+- **Slice C is next.** It requires exactly one hosted Stripe test-mode
+  checkout, webhook → one sale, replay evidence, and MyStable observation;
+  `stripe listen` webhook secret handling stays in gitignored engine env.
+- **Evidence law is explicit.** Nothing is assumed: every claim in `EVIDENCE.md`
+  or `REVIEW.md` carries a command and output, a commit plus path, or a file
+  from this run.
 
 ## State — 2026-11-27
 
