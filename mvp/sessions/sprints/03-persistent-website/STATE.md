@@ -1,6 +1,6 @@
 # Sprint 03 — Persistent website
 
-Status: planned
+Status: ready — Sprint 01 and Sprint 02 complete (Round 5 / Round 8)
 
 ## Goal
 
@@ -9,7 +9,9 @@ accepted cloud Supabase pilot, secure auth cookies, RLS and rollback.
 
 ## Next action
 
-Not started.
+Phase A.1: review and release the accepted baseline. The branch is ahead of
+`origin/dsl-sidequest`; after the push, move to B: point the persistent website
+at the accepted cloud pilot with rollback evidence.
 
 ## Entry condition
 

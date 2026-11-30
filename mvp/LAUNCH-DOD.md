@@ -21,8 +21,8 @@ controls have evidence.
 | Phase | State |
 |---|---|
 | A. Engine and visual baseline | Complete locally; release push pending |
-| B. Persistent website plumbing | Started as uncommitted SSR/middleware work |
-| C. Purchase-journey redesign | Blocked after failed implementation review; clean Slice A re-run required |
+| B. Persistent website plumbing | SSR auth merged locally in Sprint 02; preview/cloud wiring pending |
+| C. Purchase-journey redesign | Complete — Sprint 01 Round 5 audit PASS |
 | D. Production money path | Not started |
 | E. Post-sale legal and recovery | Partially built; production proof outstanding |
 | F. Security cutover | Not started |
@@ -35,8 +35,8 @@ an evidence-backed state that the next sprint can build on.
 | Sprint | Status | Primary outcome | Exit evidence |
 |---|---|---|---|
 | **0. Authority reset** | Complete | Retire V2 planning, preserve the live rulebook and R2 reference, establish MVP and Launch DoDs | MVP is the sole active planning authority; historical branches and worktrees are archived |
-| **1. Purchase journey** | Blocked — clean re-run required | Turn the fixture-backed three-stage journey into the real local purchase flow | Authenticated investor reaches Stripe test checkout from real engine quote, documents and KYC |
-| **2. Sale and MyStable** | Planned | Complete the trust path from payment to recorded holding | One webhook writes one sale; executed pack is linked and served; manual email and proof-of-address follow-up are recorded |
+| **1. Purchase journey** | Complete | Turn the fixture-backed three-stage journey into the real local purchase flow | Authenticated investor reaches Stripe test checkout from real engine quote, documents and KYC |
+| **2. Sale and MyStable** | Complete | Complete the trust path from payment to recorded holding | One webhook writes one sale; executed pack is linked and served; manual email and proof-of-address follow-up are recorded |
 | **3. Persistent website** | Planned | Run the same journey against the accepted cloud pilot on a preview deployment | Auth cookies, RLS, cloud reads, rollback and deployment checks pass |
 | **4. Production money path** | Planned | Prove payment, identity and inventory under production-equivalent configuration | Purchase walk and all four commercial refusals pass without oversell or duplicate sale |
 | **5. Recovery and launch assurance** | Planned | Make the sale, documents and ledger recoverable | Executed pack archive, contract ID, backup restore and offsite copy are verified |
