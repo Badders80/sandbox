@@ -2,17 +2,25 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Sprint 03 — Persistent website, phase B. The accepted
-baseline is released: `origin/dsl-sidequest` = local HEAD `632198d`. Next, point
-the persistent website at the accepted cloud pilot without changing local
-development, add deployment/env docs and a cloud/local rollback procedure. Follow
-[`sessions/sprints/03-persistent-website/STATE.md`](sessions/sprints/03-persistent-website/STATE.md).
+**Next action:** Sprint 03 — Persistent website, plan audit only. The cast and
+five-slice plan are locked in
+[`sessions/sprints/03-persistent-website/`](sessions/sprints/03-persistent-website/).
+The Owner runs the independent plan audit in a separate chat. Do not execute
+Slice A until `REVIEW.md` records PASS and the Owner accepts it.
 
 ## State — 2026-12-01
 
+- **Sprint 03 planning is locked for review.** Cast, five-slice contracts, gates,
+  evidence requirements and audit boundaries are recorded. The linked cloud pilot
+  is at `00033`; `00034`/`00035` are pending. Execution is gated on the independent
+  plan review.
+
 - **Sprint 03 phase A is complete.** `purchase-journey-visual` (16 commits, Sprint 02 included) was fast-forwarded to `origin/dsl-sidequest`; remote and local HEAD both `632198d`.
 
-- **Sprint 02 is COMPLETE — Round 8 audit PASS.** Four refusals + ledger agreement; pilot ledger 5.00 = 0.50 sold + 4.50 remaining; launch inventory starts at full 5.00 via a clean reset. Sprint 03 is next.
+- **Sprint 02 is COMPLETE — Round 8 audit PASS.** Four refusals + ledger agreement;
+  pilot ledger 5.00 = 0.50 sold + 4.50 remaining. Launch inventory remains a clean
+  full-5.00 seed at the launch cutover; Sprint 03 verifies the zero-sale cloud
+  baseline and performs no destructive reset.
 
 - **Sprint 02 Slice C is audited PASS (Round 6).** Commit `90d8888` holds the
   sale walk: one real test-mode payment → sale `ES-DSL-2026-900020`, executed

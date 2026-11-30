@@ -37,7 +37,7 @@ an evidence-backed state that the next sprint can build on.
 | **0. Authority reset** | Complete | Retire V2 planning, preserve the live rulebook and R2 reference, establish MVP and Launch DoDs | MVP is the sole active planning authority; historical branches and worktrees are archived |
 | **1. Purchase journey** | Complete | Turn the fixture-backed three-stage journey into the real local purchase flow | Authenticated investor reaches Stripe test checkout from real engine quote, documents and KYC |
 | **2. Sale and MyStable** | Complete | Complete the trust path from payment to recorded holding | One webhook writes one sale; executed pack is linked and served; manual email and proof-of-address follow-up are recorded |
-| **3. Persistent website** | Executing | Run the same journey against the accepted cloud pilot on a preview deployment | Auth cookies, RLS, cloud reads, rollback and deployment checks pass |
+| **3. Persistent website** | In review | Run a persistent preview against the accepted cloud pilot with public reads, auth, RLS and rollback; engine-dependent buying stays disabled | Auth cookies, RLS, cloud reads, rollback and deployment checks pass |
 | **4. Production money path** | Planned | Prove payment, identity and inventory under production-equivalent configuration | Purchase walk and all four commercial refusals pass without oversell or duplicate sale |
 | **5. Recovery and launch assurance** | Planned | Make the sale, documents and ledger recoverable | Executed pack archive, contract ID, backup restore and offsite copy are verified |
 | **6. Security cutover** | Planned | Move traffic safely to the protected production surface | Cloudflare Access, secret rotation, final launch walk and rollback evidence are recorded |
@@ -53,14 +53,15 @@ Complete:
 - `LAUNCH-DOD.md` made the production authority;
 - stale plans, sessions and local worktrees retired without deleting history.
 
-### Sprint 1 — Purchase journey
+### Sprint 3 — Persistent website
 
-This is the current sprint. It owns the three investor stages, auth entry,
-engine quote adapter, legal acceptance, Stripe Identity and checkout handoff.
-It does not own the completed sale or MyStable delivery; those begin in Sprint 2.
+This is the current sprint. It owns the Vercel preview environment, cloud schema
+alignment, public cloud reads, real Supabase sessions, RLS proof and rollback.
+Preview buying remains disabled while hosted engine deployment is deferred.
 
-Execution contract: `sessions/sprints/01-purchase-journey/PLAN.md`.
-Current state: `sessions/sprints/01-purchase-journey/STATE.md`.
+Planning contract: `sessions/sprints/03-persistent-website/PLAN.md`.
+Cast: `sessions/sprints/03-persistent-website/CAST.md`.
+Current state: `sessions/sprints/03-persistent-website/STATE.md`.
 
 ## Work plan
 
@@ -69,8 +70,9 @@ authoritative delivery order.
 
 ### A. Release the accepted baseline
 
-1. Review and push the four verified commits ahead of `origin/dsl-sidequest`.
-2. Preserve the current SSR/middleware work separately from the release commits.
+1. Review and release the verified baseline ahead of `origin/dsl-sidequest`.
+2. Preserve the release history; no stale SSR/middleware stash is re-applied in
+   Sprint 3.
 3. Record the reviewed commit and gate evidence in `CONTINUE.md`.
 
 Exit gate: the accepted engine/cloud/website baseline exists on the remote,
@@ -78,8 +80,8 @@ and the remaining work is represented by a clean local work state.
 
 ### B. Promote persistent website integration
 
-4. Promote `@supabase/ssr`, middleware, server/client helpers and cookie
-   handling behind the existing website behaviour.
+4. Verify the accepted `@supabase/ssr`, middleware, server/client helpers and
+   cookie handling under the persistent preview configuration.
 5. Point the persistent website configuration at the accepted cloud pilot,
    without changing the local-development path.
 6. Add deployment configuration, environment documentation and a cloud/local
@@ -165,6 +167,7 @@ sprint-scope decision.
 
 ## Next action
 
-Complete Sprint 1 by replacing the fixture purchase data with the real engine
-adapter in vertical slices: auth entry, quote, legal acceptance, identity and
-checkout handoff. Do not claim the one-sale DoD until Sprint 2.
+Run the independent plan audit for Sprint 3. After PASS and Owner acceptance,
+execute one approved slice at a time against the persistent preview. Keep preview
+buying disabled until the hosted-engine and production-money-path gates are owned
+by a later sprint.
