@@ -1,0 +1,13 @@
+--- evidence/deliveries/2026-11-30T22-19-05-655Z-002.response
+{
+  "action": "sale_written",
+  "id": "b5a2d3b3-5fff-4ccb-a2f3-b19e2a60d193",
+  "idempotentReplay": true
+}
+--- evidence/deliveries/2026-11-30T22-19-05-541Z-001.response
+{
+  "action": "sale_written",
+  "id": "b5a2d3b3-5fff-4ccb-a2f3-b19e2a60d193",
+  "idempotentReplay": true
+}
+1|ES-DSL-2026-900020

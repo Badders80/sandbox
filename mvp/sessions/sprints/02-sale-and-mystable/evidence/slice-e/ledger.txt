@@ -1,0 +1,5 @@
+ sold | remaining | revenue | term_end_matches | ledger_balances | listed_stake 
+------+-----------+---------+------------------+-----------------+--------------
+ 0.50 |      4.50 |  162.50 | t                | t               |         5.00
+(1 row)
+

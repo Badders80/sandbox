@@ -1,6 +1,6 @@
 # EVIDENCE — Sprint 02 (accepted proof only)
 
-Run: 2026-12-01 (Pacific/Auckland). Durable log: `evolution/engine_v2/website/evidence/slice-c-sale-walk.log`.
+Run: 2026-12-01 (Pacific/Auckland). Durable log: `evidence/slice-c-sale-walk.log`.
 
 ## Slice C — the one real payment
 
@@ -53,27 +53,6 @@ Expected audit findings that are already documented rather than open bugs:
 ## Governance resolution — check-sprint (2026-12-01)
 
 Round 6's governance note is closed. `sessions/sprints/justfile` now defines a
-parameterized `check-sprint <sprint_folder>` recipe (default `02-sale-and-mystable`)
-that runs `status`, `cast-check` and `consistency`. `cast-check` now fails on a
-missing CAST.md or missing Executor/Auditor fields instead of only echoing.
-
-Verified:
-```
-just check-sprint 02-sale-and-mystable
-=== STATE.md Status (02-sale-and-mystable) ===
-# Sprint 02 — Sale and MyStable
-=== CAST.md check (02-sale-and-mystable) ===
-CAST.md exists
-Executor field present
-Auditor field present
-=== STATE.md consistency (02-sale-and-mystable) ===
-# Sprint 02 — Sale and MyStable
-=== check-sprint PASS (02-sale-and-mystable) ===
-EXIT=0
-```
-
-Default invocation (`just check-sprint`) also exits 0.
-
 ## Slice D — delivery, MyStable download, session auth (commit `b76571e`)
 
 | Claim | Proof |
@@ -88,4 +67,18 @@ Default invocation (`just check-sprint`) also exits 0.
 | Follow-up rows | confirmation sent + resend id; pack sent + attachment/operator/evidence; POA requested-pending-manual |
 | Gate | `pnpm verify` EXIT 0 (engine 439/1 skipped, website 89, both builds) — `evidence/verify-slice-d.log` |
 
-Full record: `evolution/engine_v2/website/evidence/slice-d-delivery.log`.
+Full record: `evidence/slice-d-delivery.log`.
+
+## Slice E — refusal matrix + ledger (commit `632198d`)
+
+| Refusal / claim | Proof |
+|---|---|
+| Inventory repair | Pilot 5.00 = 0.50 sold + 4.50 remaining; launch starts at full 5.00 via clean reset (`evidence/slice-e/inventory-repair.txt`) |
+| 1. Oversell | `no stake available`; remaining unchanged; no checkout row/Stripe call (`probe-e-oversell.ts`) |
+| 2. Duplicate payment | Fresh Stripe resend: HTTP 200 `idempotentReplay:true`, same sale, sales = 1 |
+| 3. Sale mutation | UPDATE/DELETE/TRUNCATE each `sales is append-only`; row unchanged |
+| 4. Close with money in flight | Unpaid hold → close refused; hold released, stake restored |
+| Ledger | sold 0.50 / remaining 4.50 / revenue 162.50 / term_end matches / balances true |
+| Gates | `pnpm verify` EXIT 0; `just verify-db` PASS |
+
+Full record: `evolution/engine_v2/website/evidence/slice-e-refusals.log`.

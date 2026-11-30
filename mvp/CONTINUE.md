@@ -7,7 +7,7 @@ are complete (Slice B audit PASS, Round 5). Slice C's single real test payment
 produced checkout ES-DSL-2026-900020 and one sale; the live delivery exposed a
 bytea serialisation defect (Buffer sent as JSON), fixed at source and replayed
 signed to write the sale idempotently. MyStable pending → holding observed.
-The MOCK-banner follow-up is implemented (Option A: draft vs executed renderer; historical sale remains MOCK by design, per `engine/OPERATIONS.md`). Slice D is complete at commit `b76571e` (session auth, MyStable download, operator delivery record; audit pending). Next is Slice E — refusal matrix + ledger agreement. Follow
+The MOCK-banner follow-up is implemented (Option A: draft vs executed renderer; historical sale remains MOCK by design, per `engine/OPERATIONS.md`). Slice E is complete at commit `632198d` (four refusals + ledger agreement; audit pending). Sprint 02 exit gates are met. Next is the independent audit, then Sprint 3. Follow
 [`sessions/sprints/02-sale-and-mystable/STATE.md`](sessions/sprints/02-sale-and-mystable/STATE.md).
 Post-launch items (origin pinning, webhook secret, Google provider config) stay
 in the DoD parking lots until their triggers.

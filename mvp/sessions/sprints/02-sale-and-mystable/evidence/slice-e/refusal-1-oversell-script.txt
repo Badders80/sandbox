@@ -1,0 +1,9 @@
+{
+  "attemptedStake": 5,
+  "remainingBefore": 4.5,
+  "remainingAfter": 4.5,
+  "checkoutsBefore": 4,
+  "checkoutsAfter": 4,
+  "refused": true,
+  "reason": "no stake available on dsl ff316bf4-dce2-4160-b502-c89b58adf632"
+}

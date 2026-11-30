@@ -1,0 +1,9 @@
+ before 
+--------
+   4.50
+(1 row)
+
+ERROR:  no stake available on dsl ff316bf4-dce2-4160-b502-c89b58adf632
+CONTEXT:  PL/pgSQL function public.reserve_checkout_stake(uuid,uuid,text,text,text,numeric,numeric,date,text,text,text,text,integer) line 20 at RAISE
+4.50
+3

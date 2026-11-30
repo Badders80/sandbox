@@ -1,0 +1,11 @@
+--- update
+ERROR:  sales is append-only: UPDATE is refused
+CONTEXT:  PL/pgSQL function public.refuse_sales_mutation() line 3 at RAISE
+--- delete
+ERROR:  sales is append-only: DELETE is refused
+CONTEXT:  PL/pgSQL function public.refuse_sales_mutation() line 3 at RAISE
+--- truncate
+ERROR:  sales is append-only: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function public.refuse_sales_mutation() line 3 at RAISE
+--- unchanged
+1|ES-DSL-2026-900020|162.50

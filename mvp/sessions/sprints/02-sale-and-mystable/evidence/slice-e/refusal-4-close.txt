@@ -1,0 +1,7 @@
+hold=e94751ea-8b4f-492c-a0ac-8c833982e4e0
+4.00
+ERROR:  dsl ff316bf4-dce2-4160-b502-c89b58adf632 cannot be closed: 1 held and 0 returned unresolved checkout(s) exist
+CONTEXT:  PL/pgSQL function public.close_dsl(uuid,text,text) line 58 at RAISE
+t
+4.50
+expired|t
