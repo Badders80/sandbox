@@ -88,4 +88,4 @@ Default invocation (`just check-sprint`) also exits 0.
 | Follow-up rows | confirmation sent + resend id; pack sent + attachment/operator/evidence; POA requested-pending-manual |
 | Gate | `pnpm verify` EXIT 0 (engine 439/1 skipped, website 89, both builds) — `evidence/verify-slice-d.log` |
 
-Full record: `engine_v2/website/evidence/slice-d-delivery.log`.
+Full record: `evolution/engine_v2/website/evidence/slice-d-delivery.log`.
