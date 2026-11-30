@@ -1,0 +1,27 @@
+# just check-sprint — gate before sprint execution or audit
+#
+# Usage: just -f sessions/sprints/justfile check-sprint 02-sale-and-mystable
+# or from sessions/sprints: just check-sprint 02-sale-and-mystable
+
+default_sprint := "02-sale-and-mystable"
+
+status sprint=default_sprint:
+	@echo "=== STATE.md Status ({{sprint}}) ==="
+	@head -1 /home/evo/sandbox/mvp/sessions/sprints/{{sprint}}/STATE.md
+
+cast-check sprint=default_sprint:
+	@echo "=== CAST.md check ({{sprint}}) ==="
+	@test -f /home/evo/sandbox/mvp/sessions/sprints/{{sprint}}/CAST.md && echo "CAST.md exists" || (echo "CAST.md missing" && exit 1)
+	@grep -q "Executor" /home/evo/sandbox/mvp/sessions/sprints/{{sprint}}/CAST.md && echo "Executor field present" || (echo "Executor field missing" && exit 1)
+	@grep -q "Auditor" /home/evo/sandbox/mvp/sessions/sprints/{{sprint}}/CAST.md && echo "Auditor field present" || (echo "Auditor field missing" && exit 1)
+
+consistency sprint=default_sprint:
+	@echo "=== STATE.md consistency ({{sprint}}) ==="
+	@test -f /home/evo/sandbox/mvp/sessions/sprints/{{sprint}}/STATE.md || (echo "STATE.md missing" && exit 1)
+	@head -1 /home/evo/sandbox/mvp/sessions/sprints/{{sprint}}/STATE.md
+
+check-sprint sprint=default_sprint:
+	@just --justfile {{justfile()}} status {{sprint}}
+	@just --justfile {{justfile()}} cast-check {{sprint}}
+	@just --justfile {{justfile()}} consistency {{sprint}}
+	@echo "=== check-sprint PASS ({{sprint}}) ==="
