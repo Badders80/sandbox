@@ -7,7 +7,7 @@ are complete (Slice B audit PASS, Round 5). Slice C's single real test payment
 produced checkout ES-DSL-2026-900020 and one sale; the live delivery exposed a
 bytea serialisation defect (Buffer sent as JSON), fixed at source and replayed
 signed to write the sale idempotently. MyStable pending → holding observed.
-The MOCK-banner follow-up is implemented (Option A: draft vs executed renderer; historical sale remains MOCK by design, per `engine/OPERATIONS.md`). Next is Slice D — delivery outbox plus website session auth, MyStable pack download and follow-up statuses (PLAN v5). Follow
+The MOCK-banner follow-up is implemented (Option A: draft vs executed renderer; historical sale remains MOCK by design, per `engine/OPERATIONS.md`). Slice D is complete at commit `b76571e` (session auth, MyStable download, operator delivery record; audit pending). Next is Slice E — refusal matrix + ledger agreement. Follow
 [`sessions/sprints/02-sale-and-mystable/STATE.md`](sessions/sprints/02-sale-and-mystable/STATE.md).
 Post-launch items (origin pinning, webhook secret, Google provider config) stay
 in the DoD parking lots until their triggers.
@@ -22,10 +22,10 @@ in the DoD parking lots until their triggers.
   append-only.
 - **The Round 6 governance note is closed.** `just check-sprint <sprint>` now
   exists in `sessions/sprints/justfile` (commit `644694a`) and passes.
-- **Slice D scope is locked at PLAN v5** (owner-approved 2026-12-01): website
-  session auth at source, one buying surface (`/invest`), MyStable contract id /
-  executed hash / follow-up statuses and `/api/mystable/pack`, the guarded
-  operator pack-delivery procedure, and the corrected bytea hash gate.
+- **Slice D is complete at `b76571e`** (audit pending): website session auth at
+  source, one buying surface (`/invest`), MyStable contract id / executed hash /
+  follow-up statuses and `/api/mystable/pack` (owner 200, non-owner 404), and the
+  guarded operator pack-delivery procedure. Gates green.
 
 ## State — 2026-11-30
 

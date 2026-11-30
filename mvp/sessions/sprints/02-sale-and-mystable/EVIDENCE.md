@@ -1,6 +1,6 @@
 # EVIDENCE — Sprint 02 (accepted proof only)
 
-Run: 2026-12-01 (Pacific/Auckland). Durable log: `engine_v2/website/evidence/slice-c-sale-walk.log`.
+Run: 2026-12-01 (Pacific/Auckland). Durable log: `evolution/engine_v2/website/evidence/slice-c-sale-walk.log`.
 
 ## Slice C — the one real payment
 
@@ -73,3 +73,19 @@ EXIT=0
 ```
 
 Default invocation (`just check-sprint`) also exits 0.
+
+## Slice D — delivery, MyStable download, session auth (commit `b76571e`)
+
+| Claim | Proof |
+|---|---|
+| Real session auth | Playwright UI login, no cookie shim; `rg evo_access_token website/src` empty; SSR client in marketplace/MyStable |
+| One buying surface | Horse page links to `/invest`; BuyFlowModal no longer a purchase control or engine call |
+| MyStable surface | `evidence/slice-d/mystable.txt`: contract `ES-DSL-2026-900020`, executed hash `d8c69bb7…`, 3 follow-up statuses, download link |
+| Owner download | HTTP 200, 106,475 bytes, sha256 `d8c69bb7…` = `X-PDF-SHA256` (`evidence/slice-d/mystable-pack.pdf`) |
+| Non-owner | HTTP 404 for `outsider-audit@example.co.nz` |
+| DB/curl/email hash trio | DB hex export, curl download and `.eml` attachment all `d8c69bb7…` |
+| Operator guard | `record-pack-delivery.ts` marked investor_pack_delivery sent; tampered .eml refused on hash mismatch, row unchanged |
+| Follow-up rows | confirmation sent + resend id; pack sent + attachment/operator/evidence; POA requested-pending-manual |
+| Gate | `pnpm verify` EXIT 0 (engine 439/1 skipped, website 89, both builds) — `evidence/verify-slice-d.log` |
+
+Full record: `engine_v2/website/evidence/slice-d-delivery.log`.

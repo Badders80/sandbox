@@ -1,6 +1,6 @@
 # Sprint 02 — Sale and MyStable
 
-Status: executing — Slice C audited PASS (Round 6); Slice D scope locked at PLAN v5 (includes website session auth); Slice D next
+Status: APPROVED — Slice D complete (b76571e, audit pending); next action is Slice E refusal matrix + ledger agreement
 
 ## Goal
 
@@ -11,29 +11,36 @@ Complete the trust path from Stripe payment to a recorded holding:
 - MyStable serves the exact executable pack bytes;
 - manual Investor Pack email and proof-of-address follow-up are recorded.
 
-## Next action
+## Current position
 
-Current position: PLAN v5 (Slice D scope approved by owner 2026-12-01); [CAST.md](CAST.md) written (Owner Evo; Planner/Executor Codex; auditor Codex + Kimi 2.7 in a separate chat after the run).
-
-- Slice A — complete: MyStable pending read-model unchanged from Sprint 01 and re-verified.
-- Slice B — complete: migration `00035` (contract id + executed pack bytes/hash on checkout rows and sales, `sale_followups` outbox, `record_sale_atomically` re-parameterised with in-transaction sha256 re-check), checkout-open pack compile (MODEL contract-id pipeline), email delivery receipts, replay re-runs pending outbox rows. Commits `99c10b7` + `bec7a3d` on `purchase-journey-visual`.
-- Gates: `pnpm verify` PASS; `just verify-db` PASS at schema `00035` with the new executed-pack probes (byte equality, outbox no-duplicates, FK/append-only truncate refusal). Sales count still 0.
-- Slice D — scope locked (PLAN v5, owner-approved 2026-12-01): website session auth at source (SSR; remove `evo_access_token`), one buying surface (`/invest`), MyStable contract id/executed hash/follow-up statuses + `/api/mystable/pack` download, guarded operator pack-delivery procedure, corrected bytea hash gate. Start after this plan review.
-- Slice C — complete 2026-12-01: one hosted test-mode completion (cs_test_a08U…, founder-paid after hCaptcha blocked automation) → checkout ES-DSL-2026-900020. The first live delivery was correctly refused (`executed_pack_pdf digest mismatch`): the store had serialised a Node Buffer as JSON. Fixed at source (`toPostgrestBytea` + regression test), recovered the exact 106,475-byte PDF from the stored JSON (sha256 `d8c69bb7…`), repaired that row, then replayed the live-delivered signed event: HTTP 200 `idempotentReplay:false`, sales=1; second replay `true`, sales still 1. Sale hash = checkout hash = sha256(bytes); stake 4.00 → 3.50; MyStable pending → holding observed. Gates: `pnpm verify` EXIT 0 (437 engine/1 skipped, 89 website), `just verify-db` PASS. Full proof: `engine_v2/website/evidence/slice-c-sale-walk.log`.
-- MOCK-banner follow-up — Option A implemented 2026-12-01: mode-aware renderer (`document_status=draft|executed`). Draft keeps `MOCK — NOT EXECUTED`; executed prints `EXECUTED — <date>` + contract id in the footer and never `MOCK`. Tests `engine/tests/pack-banner.test.ts` 2/2; `pnpm verify` EXIT 0 (439 engine / 1 skipped, 89 website). Historical sale `ES-DSL-2026-900020` keeps its MOCK pack by design (`sales` append-only, `00024`); audit via `engine/OPERATIONS.md` § Draft vs executed pack PDFs and `evidence/banner/executed.txt`.
-- Governance resolution 2026-12-01: Round 6 noted `just check-sprint` was missing. The parameterized recipe now exists in `sessions/sprints/justfile` (runs `status`, strict `cast-check`, `consistency`) and passes with and without the sprint argument; recorded in EVIDENCE.md.
-- Carry-forward defects: the MOCK-banner defect is RESOLVED (Option A); the historical pilot sale keeps its MOCK pack by design (append-only). Website auth (`evo_access_token`) and the CORS horse-page BuyFlowModal are now IN SCOPE for Slice D under PLAN v5, with `/invest` as the only buying surface.
-- Review Round 6 (2026-12-01): **Slice C PASS** — verify + verify-db green at 90d8888, one sale/hash/bytes matched, replays idempotent, banner tests 2/2; governance note (missing `just check-sprint`) resolved with commit `644694a`.
-- Review Round 5 (2026-11-30 18:01): **Slice B PASS** — verify-db at schema 00035 with 31/31 probes, both suites + builds green, source checks confirm session-resolved identity and engine-only pricing, sales count 0.
-- D — delivery outbox walk (manual pack send, MyStable download, follow-up rows). E — refusal matrix + ledger agreement.
-- Carried: Google OAuth config and origin pinning stay parked (Sprints 3/6); engine env points at the LOCAL Supabase stack until Sprint 3. Owner then confirms
-the cast for Run 1 (Slice A — MyStable holding view) in `CAST.md`, which must
-be written from the templates before any code. The webhook walk depends on
-`stripe listen` (owner-approved secret handling) and stays within the local
-pilot. Sprint 3 restores the engine env to the cloud pilot.
+- PLAN v5 accepted (Slice D scope approved 2026-12-01) and cast recorded in `CAST.md`.
+- Slice A — PASS: MyStable pending read-model re-verified.
+- Slice B — PASS: schema `00035` + atomic writer + probes approved (Round 5).
+- Slice C — PASS (commit `90d8888`, Round 6 in `REVIEW.md`):
+  - one hosted Stripe test-mode completion → checkout `cs_test_a08UDvTBgMxITztRElUfZ22Acfj9bU0POWAPMYIbPzLTkib9PZmABv3fwQ`;
+  - one sale row `ES-DSL-2026-900020` (`b5a2d3b3-5fff-4ccb-a2f3-b19e2a60d193`), stake 0.50, amount 162.50, contract id on sale and checkout;
+  - executed pack bytes 106,475, hash `d8c69bb7ba15d313b2d0b354f09a25293917a4fd5999825ad863d90d0d116390`, sale hash = checkout hash;
+  - `dsls.stake_remaining` drawn 4.00 → 3.50;
+  - signed replay idempotent: HTTP 200 `idempotentReplay:false` then `true`, sales stayed 1;
+  - bytea serialisation defect fixed at source and regression-tested;
+  - Option A mode-aware renderer implemented: drafts `MOCK`, executed packs `EXECUTED` with contract id/date;
+  - historical sale retains its original MOCK pack by design (`sales` append-only).
+- Slice D — PASS (commit `b76571e`, audit pending):
+  - website session auth at source: SSR session in marketplace/MyStable, legacy `evo_access_token` removed, horse page links only to `/invest`;
+  - MyStable shows contract id, executed hash, follow-up statuses and the pack download;
+  - `/api/mystable/pack` owner 200 / non-owner 404, bytes hash `d8c69bb7…` matching DB and `.eml` attachment;
+  - operator `record-pack-delivery.ts` marked `investor_pack_delivery` sent and refused a tampered attachment;
+  - follow-ups: confirmation sent + resend id, pack sent + attachment/operator/evidence, POA requested-pending-manual;
+  - gates: `pnpm verify` EXIT 0 (engine 439/1 skipped, website 89, both builds).
+- Slice E — **NEXT**: refusal matrix + ledger agreement.
 
 ## Required prerequisites
 
-- Sprint 01 checkout handoff;
-- contract ID and executed PDF persistence;
-- one-row-per-sale manual follow-up record.
+- Slice C accepted (this STATE.md);
+- the sole sale `ES-DSL-2026-900020` remains unchanged through D–E;
+- `sale_followups` outbox seeded with `confirmation_email` (sent), `investor_pack_delivery` (pending), `proof_of_address` (requested-pending-manual).
+
+## Open follow-ups (out of scope for this sprint)
+
+- Engine env restoration to cloud pilot — first act of Sprint 03.
+- Website auth was resolved in Slice D; Sprint 03 must prove it does not regress under preview/cloud wiring.
