@@ -1,6 +1,6 @@
 # Sprint 03 — Persistent website
 
-Status: ready — Sprint 01 and Sprint 02 complete (Round 5 / Round 8)
+Status: executing — phase A released; cloud preview wiring next
 
 ## Goal
 
@@ -9,9 +9,10 @@ accepted cloud Supabase pilot, secure auth cookies, RLS and rollback.
 
 ## Next action
 
-Phase A.1: review and release the accepted baseline. The branch is ahead of
-`origin/dsl-sidequest`; after the push, move to B: point the persistent website
-at the accepted cloud pilot with rollback evidence.
+Phase A is complete: `origin/dsl-sidequest` is at `632198d` (local HEAD).
+Next is B: point the persistent website configuration at the accepted cloud
+pilot without changing the local-development path, add deployment config/env
+documentation and a cloud/local rollback procedure.
 
 ## Entry condition
 

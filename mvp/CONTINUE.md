@@ -2,14 +2,15 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Sprint 03 — Persistent website. Sprint 01 (Round 5) and
-Sprint 02 (Round 8) are both complete. Begin with LAUNCH-DOD phase A: release
-the accepted baseline (the branch is ahead of `origin/dsl-sidequest`), then phase
-B: wire the persistent website to the accepted cloud pilot with rollback
-evidence. Follow
+**Next action:** Sprint 03 — Persistent website, phase B. The accepted
+baseline is released: `origin/dsl-sidequest` = local HEAD `632198d`. Next, point
+the persistent website at the accepted cloud pilot without changing local
+development, add deployment/env docs and a cloud/local rollback procedure. Follow
 [`sessions/sprints/03-persistent-website/STATE.md`](sessions/sprints/03-persistent-website/STATE.md).
 
 ## State — 2026-12-01
+
+- **Sprint 03 phase A is complete.** `purchase-journey-visual` (16 commits, Sprint 02 included) was fast-forwarded to `origin/dsl-sidequest`; remote and local HEAD both `632198d`.
 
 - **Sprint 02 is COMPLETE — Round 8 audit PASS.** Four refusals + ledger agreement; pilot ledger 5.00 = 0.50 sold + 4.50 remaining; launch inventory starts at full 5.00 via a clean reset. Sprint 03 is next.
 

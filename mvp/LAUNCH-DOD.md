@@ -20,7 +20,7 @@ controls have evidence.
 
 | Phase | State |
 |---|---|
-| A. Engine and visual baseline | Complete locally; release push pending |
+| A. Engine and visual baseline | Complete — push done: origin/dsl-sidequest @ 632198d |
 | B. Persistent website plumbing | SSR auth merged locally in Sprint 02; preview/cloud wiring pending |
 | C. Purchase-journey redesign | Complete — Sprint 01 Round 5 audit PASS |
 | D. Production money path | Not started |
@@ -37,7 +37,7 @@ an evidence-backed state that the next sprint can build on.
 | **0. Authority reset** | Complete | Retire V2 planning, preserve the live rulebook and R2 reference, establish MVP and Launch DoDs | MVP is the sole active planning authority; historical branches and worktrees are archived |
 | **1. Purchase journey** | Complete | Turn the fixture-backed three-stage journey into the real local purchase flow | Authenticated investor reaches Stripe test checkout from real engine quote, documents and KYC |
 | **2. Sale and MyStable** | Complete | Complete the trust path from payment to recorded holding | One webhook writes one sale; executed pack is linked and served; manual email and proof-of-address follow-up are recorded |
-| **3. Persistent website** | Planned | Run the same journey against the accepted cloud pilot on a preview deployment | Auth cookies, RLS, cloud reads, rollback and deployment checks pass |
+| **3. Persistent website** | Executing | Run the same journey against the accepted cloud pilot on a preview deployment | Auth cookies, RLS, cloud reads, rollback and deployment checks pass |
 | **4. Production money path** | Planned | Prove payment, identity and inventory under production-equivalent configuration | Purchase walk and all four commercial refusals pass without oversell or duplicate sale |
 | **5. Recovery and launch assurance** | Planned | Make the sale, documents and ledger recoverable | Executed pack archive, contract ID, backup restore and offsite copy are verified |
 | **6. Security cutover** | Planned | Move traffic safely to the protected production surface | Cloudflare Access, secret rotation, final launch walk and rollback evidence are recorded |
