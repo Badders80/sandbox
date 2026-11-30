@@ -1,7 +1,7 @@
 # Sprint 03 — Persistent website execution plan
 
-Plan version: 1 (2026-12-01)
-Plan status: IN REVIEW — independent plan audit pending
+Plan version: 2 (2026-12-01 — Round 1 plan audit findings resolved)
+Plan status: IN REVIEW — re-audit pending
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: independent Owner-operated chat, recorded in `REVIEW.md`
@@ -13,8 +13,9 @@ Sprint 3 exit gate. The commercial trust floor remains `/home/evo/sandbox/mvp/DO
 
 A persistent Vercel preview runs against the accepted cloud Supabase pilot with
 its schema aligned to `00035`, public reads and real Supabase sessions working,
-RLS visibility and denial proven, buying safely disabled while engine hosting is
-deferred, and the preview plus local-development rollback exercised and recorded.
+RLS visibility and denial proven, every purchase entry point failing closed while
+engine hosting is deferred, and the preview plus local-development rollback
+exercised and recorded.
 
 ## Entry facts
 
@@ -39,7 +40,8 @@ In:
 
 - preview environment configuration using the cloud pilot URL and publishable key;
 - cloud migration from the accepted `00033` baseline to `00035`, after a backup;
-- a Vercel preview deployment with `WEBSITE_BUY_ENABLED=false`;
+- a Vercel preview deployment with `WEBSITE_BUY_ENABLED=false` and fail-closed
+  purchase page/API boundaries;
 - public cloud reads and parity checks for the published Mulan offer;
 - real cloud Auth sessions, cookie refresh, own-row visibility and private-row denial;
 - exact preview deployment rollback and local-development rollback procedures;
@@ -65,8 +67,11 @@ Out:
 3. The website receives only the cloud URL and publishable/anon key. The service
    role remains engine-only and is prohibited from the website and browser bundle.
 4. Preview starts with `WEBSITE_BUY_ENABLED=false` and `WEBSITE_ENGINE_URL` absent.
-   Direct `/invest` navigation may render the accepted preview shell, but no purchase
-   API call, Stripe redirect or engine dependency may be exercised in Sprint 03.
+   The flag is a server-owned fail-closed switch, not only a Buy Now visibility
+   switch. Direct `/invest` returns a non-interactive disabled surface and does not
+   mount the live purchase journey. Every `/api/purchase/*` handler rejects before
+   parsing a request body, resolving auth or calling the engine. `?preview=1` remains
+   a display-only fixture mode and can never authorize purchasing.
 5. Local development remains on local Supabase and its existing `website/.env.local`.
    Sprint 03 does not overwrite that file.
 6. Cloud migration is forward-only and backed up first. There is no in-place reset,
@@ -88,11 +93,35 @@ Out:
 | `WEBSITE_SUPABASE_ANON_KEY` | local anon/publishable key | cloud publishable key | Publishable only; no service role |
 | `WEBSITE_R2_PUBLIC_URL` | optional existing value | public R2 origin | Never a credential |
 | `WEBSITE_ENGINE_URL` | existing local engine URL | unset | No remote engine in Sprint 03 |
-| `WEBSITE_BUY_ENABLED` | existing local value | `false` | Buying disabled on preview |
+| `WEBSITE_BUY_ENABLED` | existing local value | `false` | Exact `true` enables; otherwise page and APIs fail closed |
 | `WEBSITE_PREVIEW_STACK` | unset | unset | Fixture stack is not preview evidence |
 
 The preview and local values are separate configuration scopes. Documentation records
 variable names, sources and expected values by class; it never records secret values.
+
+## Fail-closed purchase boundary
+
+`WEBSITE_BUY_ENABLED` has two independent enforcement layers:
+
+1. **Page boundary.** `/marketplace/[slug]/invest` resolves purchase availability on
+   the server. When the flag is not exactly `true`, it returns HTTP 200 with a
+   server-rendered disabled notice carrying `data-purchase-state="disabled"` and a
+   link back to the horse page. It does not mount `PurchaseJourney`, request a quote,
+   redirect into identity or render a payment control. This check runs before the
+   deep-link auth flow, so `?view=verify`, `?view=pay` and `?preview=1` cannot bypass it.
+2. **API boundary.** Every exported handler under `/api/purchase/*` checks the same
+   server-owned flag before reading the body, resolving a session or calling the
+   engine. When disabled, `quote`, `documents`, `identity` and `checkout` return HTTP
+   503 with JSON exactly shaped as:
+
+   ```json
+   { "ok": false, "reason": "purchase is disabled in this environment" }
+   ```
+
+The implementation must centralise the flag check so the page and all four routes
+cannot drift. A missing or malformed value is disabled. Only the exact string `true`
+enables purchasing. Tests must prove both the disabled and enabled branches without
+requiring a live engine.
 
 ## Inventory and cloud-data guard
 
@@ -147,8 +176,9 @@ production launch
 - **Gates:** `pnpm -C website test` exit 0; `pnpm -C website build` exit 0;
   `pnpm verify` exit 0; `git diff --check` exit 0; both docs exist and are non-empty;
   `rg -n 'SUPABASE_SERVICE_ROLE_KEY|STRIPE_SECRET_KEY' website/src website/.env.example`
-  returns no matches; `just check-sprint 03-persistent-website` exits 0 after
-  `EVIDENCE.md` and `STATE.md` are updated.
+  returns no matches from the MVP root;
+  `just -f sessions/sprints/justfile check-sprint 03-persistent-website` exits 0
+  after `EVIDENCE.md` and `STATE.md` are updated.
 - **Evidence artifact:** `evidence/slice-a-env-contract.log` containing command
   output, changed paths, env-name checks and a redacted environment matrix.
 - **Out of bounds:** application code and tests; `.env.local` values; cloud
@@ -174,7 +204,8 @@ production launch
   stops the sprint for Owner disposition.
 - **Gates:** pre/post `supabase migration list --linked`; backup SHA check; read-only
   `psql "$CLOUD_DB_URL"` count/inventory queries; `pnpm verify`; any new verifier's
-  targeted test; `just check-sprint 03-persistent-website`.
+  targeted test; `just -f sessions/sprints/justfile check-sprint
+  03-persistent-website` from the MVP root.
 - **Evidence artifact:** `evidence/slice-b-cloud-schema.log` with the backup location,
   hash, migration IDs, counts before/after and expected/result rows. Credentials and
   connection strings are redacted.
@@ -185,30 +216,69 @@ production launch
 
 ### Slice C — Persistent preview and public reads
 
-- **Serves:** LAUNCH-DOD B steps 4–5 and the public-read portion of the Sprint 3 exit.
+- **Serves:** LAUNCH-DOD B steps 4–6, the public-read portion of the Sprint 3 exit,
+  and the Round 1 audit's fail-closed purchase-boundary finding.
 - **Entry state:** Slice B audited PASS; cloud at `00035`; environment contract
   approved; Vercel preview project not yet accepted.
-- **Build:** link the repository's `website/` root to a Vercel project and configure
-  Preview-scope environment variables. Deploy the accepted baseline plus the Slice A
-  docs/config. Add deployment configuration only if Vercel's monorepo detection cannot
-  build the existing Next.js app; any such change must be minimal and covered by the
-  build gate. Record project ID, deployment ID, deployed commit and preview URL.
+- **Build:** add one central server-side purchase-availability helper and use it in
+  `/marketplace/[slug]/invest` and every exported handler under `/api/purchase/*`.
+  When disabled, the invest page returns the server-rendered disabled surface before
+  auth resolution and does not mount `PurchaseJourney`; every purchase handler returns
+  the locked 503 response before reading input, resolving a session or touching the
+  engine. Add targeted tests for missing/false/true flag values, the disabled page
+  branch, all four route families and the enabled branch with the engine mocked. Then
+  link the repository's `website/` root to a Vercel project, configure Preview-scope
+  environment variables and deploy. Add deployment configuration only if Vercel's
+  monorepo detection cannot build the existing Next.js app. Record project ID,
+  deployment ID, deployed commit and preview URL.
+  Allowed implementation paths are the new central availability helper, the invest
+  page, an optional disabled-surface component, the four existing purchase route
+  handlers and focused website tests. `PurchaseJourney.tsx` may change only to accept
+  or enforce the explicit server-derived availability contract; its existing local
+  enabled behaviour must remain green.
 - **Pass condition:** preview home, marketplace and Mulan horse page return 200;
   Mulan content comes from the cloud pilot; no deployed response references
   `localhost`, `127.0.0.1`, the local Supabase project or a local engine; the buy
-  control is absent because `WEBSITE_BUY_ENABLED=false`; direct `/invest` navigation
-  cannot start a purchase request.
+  control is absent; direct `/invest` returns 200 with
+  `data-purchase-state="disabled"`, does not mount `PurchaseJourney`, and generates
+  no `/api/purchase/*` request. Direct calls to every purchase endpoint return 503
+  with the locked JSON response and no engine dependency.
 - **Gates:** `vercel inspect <preview-url>` shows the expected project/commit;
   `curl -sS -o /dev/null -w '%{http_code}'` returns 200 for `/`, `/marketplace` and
-  `/marketplace/mulan-the-brave`; saved page/API evidence contains no localhost;
-  `pnpm verify`; `just check-sprint 03-persistent-website`.
+  `/marketplace/mulan-the-brave`; `pnpm -C website test -- purchase-disabled` exits 0;
+  the direct invest response contains `data-purchase-state="disabled"`; direct POSTs
+  to `/api/purchase/quote`, `/documents`, `/identity` and `/checkout`, plus GET
+  `/api/purchase/identity`, return 503 with the locked JSON; a HAR and filtered request
+  log from `agent-browser network requests --filter '/api/purchase/'` show no purchase
+  request after opening direct `/invest`; saved page/API evidence contains no
+  localhost; `pnpm -C website build` and `pnpm verify` exit 0;
+  `just -f sessions/sprints/justfile check-sprint 03-persistent-website` exits 0 from
+  the MVP root.
+- **Purchase-disabled proof sequence:** from the Sprint root
+  `/home/evo/sandbox/mvp/sessions/sprints/03-persistent-website`, run the following
+  against the deployed preview and save every command/output in
+  `evidence/slice-c-purchase-disabled.log`:
+
+  ```bash
+  agent-browser network requests --clear
+  agent-browser network har start evidence/slice-c-invest-disabled.har
+  agent-browser open "<PREVIEW_URL>/marketplace/mulan-the-brave/invest"
+  agent-browser eval "document.querySelector('[data-purchase-state]')?.getAttribute('data-purchase-state')"
+  agent-browser network requests --filter '/api/purchase/'
+  agent-browser network har stop
+  ```
+
+  The attribute must return `disabled`, and the filtered request list must be empty.
+  A non-empty `/api/purchase/*` list fails the slice even when each proxy returns 503.
 - **Evidence artifact:** `evidence/slice-c-preview-public.log` plus saved HTML or
   screenshots for home, marketplace and Mulan, deployment metadata and the redacted
-  Preview env-name list.
-- **Out of bounds:** auth/session fixes, cloud writes, engine deployment, purchase
-  calls, production alias, DNS, new content or design changes.
+  Preview env-name list. `evidence/slice-c-purchase-disabled.log` records the unit
+  tests, 503 route responses, HTML marker, filtered network log and HAR. No auth token,
+  cookie value or engine secret is recorded.
+- **Out of bounds:** auth/session fixes, cloud writes, engine deployment, enabling
+  purchasing, production alias, DNS, new content or design changes.
 - **Hands to next slice:** a stable preview URL pinned to the cloud pilot and a known
-  deployment ID available for rollback.
+  deployment ID available for rollback, with all purchase entry points fail-closed.
 
 ### Slice D — Real sessions, cookies and RLS proof
 
@@ -231,7 +301,8 @@ production launch
   browser walk with saved cookie metadata (names/flags only, no values); REST or app
   queries for owner 200/visible, non-owner denied/empty and anonymous denied; `rg`
   proves no `evo_access_token` reads and no service-role usage in `website/src`;
-  `pnpm verify`; `just check-sprint 03-persistent-website`.
+  `pnpm verify`; `just -f sessions/sprints/justfile check-sprint
+  03-persistent-website` from the MVP root.
 - **Evidence artifact:** `evidence/slice-d-auth-rls.log` plus screenshots/logs for
   login, refreshed session, own-row, cross-user denial, anonymous denial and preserved
   public reads. Auth tokens and cookie values are redacted.
@@ -257,8 +328,8 @@ production launch
   values remain unchanged; no production alias, DNS or engine hosting is changed.
 - **Gates:** Vercel rollback and inspect output; HTTP/content checks before, during and
   after rollback; local `pnpm -C website test`, `pnpm -C website build`, local browser
-  page check; `git diff --check`; `pnpm verify`; `just check-sprint
-  03-persistent-website`.
+  page check; `git diff --check`; `pnpm verify`; `just -f
+  sessions/sprints/justfile check-sprint 03-persistent-website` from the MVP root.
 - **Evidence artifact:** `evidence/slice-e-rollback.log`, saved preview evidence,
   local-development evidence and final cloud guard queries.
 - **Out of bounds:** cloud reset, release migration reversal, data restore in place,
@@ -276,6 +347,8 @@ production launch
 - Preview HTTP gates use the deployed URL, not localhost.
 - Auth and RLS gates use real cloud identities and the publishable key; service-role
   results cannot satisfy them.
+- The purchase-disabled gate proves both layers: no client request from direct
+  `/invest` and a 503 fail-closed response from every purchase proxy.
 - Rollback is exercised, not merely documented.
 
 ## Dependencies and stop conditions
@@ -306,3 +379,21 @@ production launch
 9. Sprint 03 is COMPLETE only after Slice E is audited PASS and the Owner accepts the
    sprint exit. Preview purchase remains disabled until Sprint 04 enables it under a
    new reviewed plan.
+
+## Audit response appendix
+
+Round 1 plan audit (2026-12-01) returned FAIL against version 1 commit `202e4b9`:
+
+1. **Critical — direct `/invest` could call the engine while buying was disabled.**
+   Resolved in version 2 by making availability a server-owned fail-closed boundary,
+   rendering a non-interactive disabled page that does not mount `PurchaseJourney`,
+   and guarding every purchase proxy before auth or engine access.
+2. **Important — the plan lacked a repeatable no-purchase-call gate.** Resolved by
+   naming the targeted route tests, exact 503 responses, direct-page marker and an
+   `agent-browser` network-request/HAR proof that must be empty.
+3. **Minor — sprint-gate invocation was not command-location-complete.** Every sprint
+   gate now uses `just -f sessions/sprints/justfile check-sprint
+   03-persistent-website` from the MVP root.
+
+Version 2 owns the boundary fix in Slice C and does not enable purchasing. A new
+independent plan review is required before any slice executes.
