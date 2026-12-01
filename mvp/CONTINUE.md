@@ -2,17 +2,16 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Sprint 03 — Persistent website, Slice D. Configure cloud Auth for the
-preview origin, create exactly two approved test identities, and prove real browser
-sessions, cookie refresh, own-row visibility and anonymous/cross-user denial. Stop for
-audit after evidence is recorded.
+**Next action:** Sprint 03 — Persistent website, Slice D audit. Auth/RLS and hardened
+cookie gates pass on preview `dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj`. The Owner runs the
+independent audit in a separate chat. Do not begin Slice E until the verdict is accepted.
 
 ## State — 2026-12-01
 
-- **Sprint 03 Slice C passed audit.** Preview
-  `dpl_CLg6xKSyDbZ971KLmra6DPaskYaq` is READY on Node 22 with public reads 200, zero
-  purchase requests and exact 503 route probes. Slice D is now proving cloud Auth and
-  RLS with exactly two approved test identities.
+- **Sprint 03 Slice D is complete and awaiting audit.** Two test identities exist;
+  real browser login survives reload with a Secure, HttpOnly Supabase cookie; owner,
+  cross-user, anonymous and public RLS probes all behave correctly. Final preview is
+  `dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj`.
 
 - **Sprint 03 phase A is complete.** `purchase-journey-visual` (16 commits, Sprint 02 included) was fast-forwarded to `origin/dsl-sidequest`; remote and local HEAD both `632198d`.
 

@@ -1,6 +1,6 @@
 # Sprint 03 — Persistent website
 
-Status: EXECUTING — Slice D; cloud Auth and RLS proof in progress
+Status: EVIDENCE READY — Slice D complete; independent audit pending
 
 ## Goal
 
@@ -11,9 +11,9 @@ boundaries until engine hosting is approved in a later sprint.
 
 ## Next action
 
-Configure cloud Auth for the preview origin, create only the two approved test
-identities, prove real browser login/cookie refresh and run the own/cross-user/
-anonymous RLS probes. Then record evidence and stop for Slice D audit.
+The Owner runs the independent Slice D audit in a separate chat against preview
+`dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj`, implementation commit `1a34b78` and
+`evidence/slice-d-auth-rls.log`. Do not begin Slice E until the verdict is accepted.
 
 ## Current position
 
@@ -38,7 +38,11 @@ anonymous RLS probes. Then record evidence and stop for Slice D audit.
 - Slice C passed audit (Round 5); the Owner accepted the same-chat exception.
 - Public reads are 200; `/invest` is explicitly disabled; all five purchase probes
   return the locked 503; browser/HAR evidence shows zero purchase requests.
-- Slice D is executing against the same preview and cloud schema `00035`.
+- Slice D is complete against final preview
+  `dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj` and cloud schema `00035`.
+- Exactly two test identities exist. Browser login, hardened cookies, reload and
+  own/cross-user/anonymous/public RLS gates pass.
+- Slice E has not started.
 - LAUNCH-DOD phase A is complete at `632198d`.
 - The linked cloud pilot is at schema `00035`; migrations `00034` and `00035` are
   applied remotely.
@@ -80,13 +84,14 @@ anonymous RLS probes. Then record evidence and stop for Slice D audit.
 
 ## Blockers
 
-- Slices A–C are accepted. Slice D is executing under approved plan v7.
-- Vercel project access and cloud Supabase migration access are confirmed. Two test
-  identities are still required for Slice D.
+- Slices A–C are accepted. Slice D is complete and awaiting audit under plan v7.
+- Slice E rollback execution is blocked until Slice D is audited PASS.
 
 ## Security incident
 
 On 2026-12-01, `supabase db dump --linked --dry-run` printed the current database
 password in command output. The password is considered exposed. The Owner accepted
 temporary continued use and requires all passwords to be rotated at the end of this
-work stream. Plan v5 prohibits repeating that dry-run command.
+work stream. The two test-identity passwords live only in the mode-0600 external
+credential file and must be rotated with the rest. Plan v5 prohibits repeating that
+dry-run command.

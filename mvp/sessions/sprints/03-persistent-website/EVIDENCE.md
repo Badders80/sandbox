@@ -271,3 +271,109 @@ platform middleware runtime is `nodejs24.x`. This is a platform-level caveat, no
 Slice C functional failure, and belongs in the Slice C audit.
 
 The end-of-stream password rotation obligation remains mandatory.
+
+---
+
+# Sprint 03 evidence — Slice D
+
+Status: EVIDENCE READY — real session, cookie and RLS proof complete
+
+## Baseline and deployment
+
+- Plan: `PLAN.md` version 7.
+- Slice D fix commit: `1a34b78` — Supabase Auth cookies hardened.
+- Previous implementation commit: `8240828`.
+- Vercel project: `evolution-3-0-preview`
+  (`prj_3lYMiftdJZ1uE5aY8NdWMmBz8iPq`).
+- Final preview deployment: `dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj`.
+- Preview URL: `https://evolution-3-0-preview-b6clv8vp5-baddeley0-2132s-projects.vercel.app`.
+- Target/state: `preview`, `READY`; Node.js project/runtime `22.x`.
+
+## Cloud Auth configuration
+
+- Site URL: the final preview origin above.
+- Allowed redirects: exact preview origin `/**`, `http://localhost:3000/**` and
+  `http://127.0.0.1:3000/**`.
+- Email provider: enabled.
+- Google provider: disabled and not claimed as passing.
+- Exactly two Auth users exist, both Sprint 03 test identities.
+
+The two user IDs are retained in evidence with email masks only. Passwords and full
+emails live only in the mode-0600 external credential file.
+
+## Session and cookie proof
+
+The actual preview login form accepted the owner test identity and redirected to
+`/mystable`. Reload preserved the same URL and authenticated surface.
+
+Cookie metadata before and after reload is identical:
+
+```text
+name: sb-sjzhbssggonojtodcuzb-auth-token
+domain: evolution-3-0-preview-b6clv8vp5-baddeley0-2132s-projects.vercel.app
+path: /
+httpOnly: true
+secure: true
+sameSite: Lax
+```
+
+No cookie value, access token or refresh token is recorded. The cookie hardening fix
+sets `HttpOnly`, HTTPS-conditional `Secure`, `Path=/`, `SameSite=Lax`, and propagates
+Supabase's no-cache response headers in middleware.
+
+## RLS matrix
+
+| Probe | HTTP | Rows | Result |
+|---|---:|---:|---|
+| Identity A reads own account row | 200 | 1 | PASS |
+| Identity A queries Identity B account row | 200 | 0 | PASS |
+| Anonymous reads private accounts | 200 | 0 | PASS |
+| Anonymous reads published Mulan DSL | 200 | 1 | PASS |
+
+The own response contains only the test name and masked email. The public DSL row is
+Mulan, listed 5.00 / remaining 5.00, published true.
+
+## Gates
+
+- `pnpm -C website test -- auth-entry auth-cookie-security` — 13 files, 99 tests passed.
+- `pnpm -C website build` — EXIT 0.
+- `pnpm verify` — EXIT 0; engine 439 passed / 1 skipped, website 99 passed, both builds.
+- `git diff --check` — EXIT 0.
+- Public `/`, `/marketplace`, Mulan page and `/login` — HTTP 200.
+- No localhost references in public HTML.
+- `just -f sessions/sprints/justfile check-sprint 03-persistent-website` — PASS.
+
+## Evidence files
+
+- `evidence/slice-d-auth-rls.log` — 228-line auth/RLS/browser transcript; SHA-256
+  `0fcb003ebb9c35108716639671484ebb94b6a6a0810c50f0b0dc1d7bf921075a`.
+- `evidence/slice-d-code.log` — 382-line focused/full gate transcript; SHA-256
+  `a19a2a0fa9d601822e00c3010e46f9f4e5438f66940c9552bc98a017f19cb8c5`.
+- `evidence/slice-d-auth-users.json`
+- `evidence/slice-d-auth-config.json`
+- `evidence/slice-d-deployment.json`
+- `evidence/slice-d-rls-own.json`
+- `evidence/slice-d-rls-cross-user.json`
+- `evidence/slice-d-rls-anonymous-private.json`
+- `evidence/slice-d-rls-public.json`
+- `evidence/slice-d-cookie-metadata.json`
+- `evidence/slice-d-cookie-metadata-refresh.json` — matching SHA-256
+  `1b49a976b947d649f15e1d56da46c7c413730c3b87914299a2e54bbf59fdfef1`.
+- `evidence/slice-d-login-form.png`
+- `evidence/slice-d-authenticated.png`
+- `evidence/slice-d-refreshed.png`
+- `evidence/slice-d-provision-auth.sh`
+- `evidence/slice-d-rls-probes.sh`
+- `evidence/slice-d-browser-session.sh`
+- `evidence/slice-d-public-regression.sh`
+- `evidence/slice-d-page--.html`
+- `evidence/slice-d-page--marketplace.html`
+- `evidence/slice-d-page--marketplace-mulan-the-brave.html`
+- `evidence/slice-d-page--login.html`
+
+## Residual risk
+
+Vercel's platform middleware remains `nodejs24.x` while the project/build and
+application runtime are Node `22.x`; this is the previously accepted platform caveat.
+The two test Auth accounts remain for audit use. Passwords and all other exposed
+credentials must be rotated at the end of the work stream.

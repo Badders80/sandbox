@@ -21,7 +21,7 @@ controls have evidence.
 | Phase | State |
 |---|---|
 | A. Engine and visual baseline | Complete — push done: origin/dsl-sidequest @ 632198d |
-| B. Persistent website plumbing | SSR auth merged locally in Sprint 02; preview/cloud wiring pending |
+| B. Persistent website plumbing | Preview, public reads, Auth, hardened cookies and RLS proven; rollback pending |
 | C. Purchase-journey redesign | Complete — Sprint 01 Round 5 audit PASS |
 | D. Production money path | Not started |
 | E. Post-sale legal and recovery | Partially built; production proof outstanding |
@@ -167,7 +167,7 @@ sprint-scope decision.
 
 ## Next action
 
-Execute Sprint 3 Slice D against the accepted preview: configure cloud Auth redirects,
-create exactly two approved test identities, and prove real cookies, refresh, own-row
-visibility and cross-user/anonymous denial. Then stop for audit. End-of-stream password
-rotation remains mandatory.
+Run the independent audit for Sprint 3 Slice D. Preview
+`dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj` proves real login, Secure/HttpOnly session cookies,
+reload persistence and the own/cross-user/anonymous/public RLS matrix. End-of-stream
+password rotation remains mandatory.

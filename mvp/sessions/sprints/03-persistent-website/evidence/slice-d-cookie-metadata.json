@@ -1,0 +1,11 @@
+[
+  {
+    "name": "sb-sjzhbssggonojtodcuzb-auth-token",
+    "domain": "evolution-3-0-preview-b6clv8vp5-baddeley0-2132s-projects.vercel.app",
+    "path": "/",
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "Lax",
+    "expires": 1830648086.926764
+  }
+]

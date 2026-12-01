@@ -1,0 +1,6 @@
+{
+  "site_url": "https://evolution-3-0-preview-b6clv8vp5-baddeley0-2132s-projects.vercel.app",
+  "uri_allow_list": "https://evolution-3-0-preview-b6clv8vp5-baddeley0-2132s-projects.vercel.app/**,http://localhost:3000/**,http://127.0.0.1:3000/**",
+  "external_email_enabled": true,
+  "external_google_enabled": false
+}

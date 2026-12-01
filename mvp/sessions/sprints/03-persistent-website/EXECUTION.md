@@ -1,6 +1,6 @@
 # Sprint execution — 03-persistent-website — Slice D
 
-Status: executing — real sessions, cookies and RLS proof
+Status: EVIDENCE READY — Slice D complete; independent audit pending
 
 ## Baseline
 
@@ -12,6 +12,9 @@ Status: executing — real sessions, cookies and RLS proof
 - Cloud Auth project: `sjzhbssggonojtodcuzb`, schema `00035`
 - Plan: `PLAN.md` version 7
 - Review: Slice C Round 5 PASS accepted by Owner Evo on 2026-12-01
+- Slice D fix commit: `1a34b78`
+- Final preview: `dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj`, target `preview`, READY
+- Final preview URL: `https://evolution-3-0-preview-b6clv8vp5-baddeley0-2132s-projects.vercel.app`
 
 ## Slice contract
 
@@ -103,5 +106,5 @@ From `/home/evo/sandbox/mvp`:
 ## Standard handoff line
 
 ```text
-Next: run the audit on Slice D from /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website against preview dpl_CLg6xKSyDbZ971KLmra6DPaskYaq and evidence/slice-d-auth-rls.log (see AUDITOR-PROMPT.md).
+Next: run the audit on Slice D from /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website against preview dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj, implementation commit 1a34b78 and evidence/slice-d-auth-rls.log (see AUDITOR-PROMPT.md).
 ```

@@ -1,7 +1,7 @@
 # Sprint 03 — Persistent website execution plan
 
 Plan version: 7 (2026-12-01 — Slice D auth identities and RLS proof locked)
-Plan status: APPROVED — Slice D executing
+Plan status: EVIDENCE READY — Slice D complete; independent audit pending
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: independent Owner-operated chat, recorded in `REVIEW.md`
