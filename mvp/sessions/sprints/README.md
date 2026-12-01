@@ -13,24 +13,52 @@ DRAFT → IN REVIEW → APPROVED → EXECUTING → EVIDENCE READY → COMPLETE
 Only one sprint may be `ACTIVE` in `CONTINUE.md`. A sprint moves through these
 gates by updating `STATE.md`; chat approval is not the record.
 
-1. The planner writes or updates `PLAN.md` and sets `STATE.md` to `IN REVIEW`.
-2. An independent reviewer records findings and a verdict in `REVIEW.md`.
-3. Material findings are resolved before `STATE.md` becomes `APPROVED`.
-4. The executor runs one vertical slice at a time using `EXECUTION.md`.
-5. Each run finishes with gates, `EVIDENCE.md` and a precise `STATE.md` update.
+1. The owner confirms the cast **once for this chat**; the planner writes it to
+   `CAST.md` (use `CAST-TEMPLATE.md`). It covers every slice in the chat.
+2. The planner writes or updates `PLAN.md` and sets `STATE.md` to `IN REVIEW`.
+3. Plan review is on request, not a gate. When the owner says "review the plan",
+   any agent in the chat reads `PLAN.md` + `STATE.md` and returns a short list of
+   gaps, contradictions or missing gates against the slice-contract fields. The
+   owner accepts or amends; the planner records one line in `STATE.md` Decisions
+   and may set `APPROVED`. No reviewers are spawned and no review file is written.
+4. The executor runs one vertical slice at a time using `EXECUTION.md` (use
+   `EXECUTION-TEMPLATE.md`).
+5. Each slice finishes with its gates, raw output in `EVIDENCE.md`, and a
+   rewritten `STATE.md`.
 6. An agent stops at the slice boundary even when later slices appear obvious.
+7. The slice audit is a gate re-run by whoever is in the chat. An independent
+   auditor and a `REVIEW.md` round are required only when a gate is not a pure
+   command with a stated result, or when the same agent planned and executed
+   that slice.
+
+## Freshness gate
+
+Before `APPROVED`, before any execution, and at the start of any audit, run:
+
+```text
+just -f sessions/sprints/justfile check-sprint <sprint-folder>
+```
+
+It fails on: a missing cast, an unsigned cast (`Cast confirmed` unchecked), a
+`CONTINUE.md` pointer that disagrees with `STATE.md`, an unrecognised status
+line, or a missing/empty evidence artifact. A failure is a governance finding,
+not a code finding.
 
 ## Role contract
 
-Planning, review and execution are separate roles. They may run in different
-agents or harnesses, but they never write the same artifact at the same time.
+Roles are named jobs, not models or harnesses. A role says what a worker may
+write and what it must not do; the sprint never stores which harness fills it.
 
 | Role | Writes | Must not do |
 |---|---|---|
-| Planner / monitor | `PLAN.md`, `STATE.md`, `IDEAS.md` | Execute implementation code or self-approve review |
-| Reviewer | `REVIEW.md` only | Modify code while reviewing |
+| Owner | Scope decisions and gate acceptance | Treat chat approval as a file record |
+| Planner | `PLAN.md`, `STATE.md`, `IDEAS.md` | Execute slice code or self-approve a review |
 | Executor | Approved slice code, tests, `EVIDENCE.md`, `STATE.md` | Change sprint scope or begin the next slice |
-| Founder / owner | Scope decisions and gate acceptance | Treat chat approval as a file record |
+| Auditor | `REVIEW.md` only, when triggered | Modify code while reviewing |
+
+No artifact has two writers at the same time. One worker may hold more than one
+role in a run, but the file boundary still applies. Roles may share a harness;
+the evidence law below, not the harness, is the safeguard.
 
 The sprint folder is the shared seam. Each role reads the latest files before
 acting and records its output there. Chat may discuss the work, but a decision
@@ -39,24 +67,113 @@ is not durable until the relevant sprint file is updated.
 Recommended sequence:
 
 ```text
-Planner writes PLAN/STATE
-→ Reviewer writes REVIEW
-→ Planner resolves findings and marks APPROVED
-→ Executor runs one slice from EXECUTION
-→ Executor updates EVIDENCE/STATE and stops
-→ Reviewer checks the slice evidence
-→ Planner selects the next slice
+Owner confirms cast once → CAST.md
+→ Planner writes PLAN/STATE
+→ (on request) "review the plan" → gap list in chat → one line in STATE → APPROVED
+→ Executor runs one slice from EXECUTION.md
+→ Executor re-runs gates, updates EVIDENCE + STATE, stops
+→ (if triggered) independent auditor writes REVIEW.md
+→ Owner reads result → next slice or fix
 ```
+
+## Cast for the chat
+
+The harness or model behind each role is chosen **once per chat** and confirmed
+with the owner before work starts. It is recorded in the sprint's `CAST.md`
+using `CAST-TEMPLATE.md`; `README.md` does not store the cast. The same cast
+covers every slice in the chat.
+
+**Cast shape (for reference only — actual cast lives in `CAST.md`):**
+
+| Role | Harness / model | Status |
+|---|---|---|
+| Planner | unassigned | |
+| Executor | unassigned | |
+| Auditor | unassigned | |
+
+Rules:
+
+- A chat begins by asking the owner who is doing what, then writing `CAST.md` once.
+- Work may not start until `CAST.md` names an executor. An independent auditor is
+  named only when the slice-audit trigger applies.
+- The executor of a slice may not audit the same slice when an independent audit
+  is required.
+- A new work chat rewrites `CAST.md`. The previous cast is not a precedent.
+- An audit chat does not rewrite `CAST.md`; it records its harness/model in
+  `REVIEW.md` and leaves the execution cast intact.
+- A mid-chat role or harness change is written to `CAST.md` once, when it happens.
+
+## Slice contract
+
+A slice may not be executed until it has a contract in `PLAN.md`. The Planner
+writes the contract at plan time; it is simultaneously the execution roadmap and
+the audit checklist.
+
+```text
+### Slice <letter> — <name>
+
+- Serves: the LAUNCH-DOD.md step this slice advances.
+- Entry state: branch, commit and prior-slice evidence it assumes.
+- Build: what changes; allowed source and test paths.
+- Pass condition: the user-visible outcome that must be demonstrable.
+- Gates: exact commands and their required results, or named artifacts to produce.
+- Evidence artifact: what EVIDENCE.md must contain this run.
+- Out of bounds: files and behaviours this slice must not touch.
+- Hands to next slice: the state the next slice may assume.
+```
+
+Auditing a slice means re-running its gates and checking its evidence artifact.
+It does not mean re-reading the whole diff and forming an opinion.
+
+`PLAN.md` is the single owner of the slice contract. `EXECUTION.md` does not copy
+it; it names the slice and records only the run-specific binding (baseline
+commit, environment, exact commands). A copied contract is a second source that
+can drift.
+
+## Evidence law
+
+Nothing is accepted as assumed. Every claim in `EVIDENCE.md` or `REVIEW.md`
+carries at least one of:
+
+- a command and its current output;
+- a commit SHA plus a path;
+- a screenshot or file created by this run.
+
+Prose without an artifact is a plan, not evidence. A result from an earlier
+session or another harness is stale until re-run. `Verified` means the gate was
+run in this run.
+
+## Overhead budget
+
+Structure earns its place only by preventing a wrong slice or a false "done".
+Targets per sprint, not hard limits:
+
+- ≤ ~400 lines of process documents (PLAN ~150, EXECUTION ~40, EVIDENCE ~80,
+  REVIEW ~80, STATE ~40, CAST ~30).
+- Reads use the tiers in `EXECUTION-TEMPLATE.md`; source files only for the
+  current slice.
+- Full `pnpm verify` at each slice completion and at sprint close. Later audit
+  rounds re-run the failed gate plus any gate the fix touches, not the whole
+  matrix.
+- `REVIEW.md` keeps every verdict; a superseded round may collapse to a one-line
+  summary naming the round and outcome.
+
+The freshness gate is cheap (seconds) and stays mandatory.
 
 ## Required files
 
 - `STATE.md` — current status, next action, decisions, artifacts and blockers.
-  Always update this before ending a work session.
-- `PLAN.md` — required before a sprint can enter review.
+  Carries a **Position in the build** block naming the `LAUNCH-DOD.md` step and
+  the sprints it depends on and feeds. Always update before ending a session.
+  Use `STATE-TEMPLATE.md`; rewrite the file, never append dated history.
+- `CAST.md` — the roles and the harness/model filling each for this chat. Written
+  once at the start; use `CAST-TEMPLATE.md`.
+- `PLAN.md` — required before a sprint can enter review. Every slice it
+  introduces must carry a slice contract (see below).
 - `EXECUTION.md` — required for the current slice/run; use
   `EXECUTION-TEMPLATE.md` for new runs.
-- `REVIEW.md` — required before execution can begin; use
-  `REVIEW-TEMPLATE.md` for each review round.
+- `REVIEW.md` — only when an independent audit is triggered; use
+  `REVIEW-TEMPLATE.md` for each round.
 
 ## Conditional files
 
@@ -65,8 +182,11 @@ Planner writes PLAN/STATE
 
 ## Non-negotiable execution rules
 
-- Read `LAUNCH-DOD.md`, the sprint `STATE.md`, `PLAN.md`, `REVIEW.md`,
-  `EXECUTION.md`, and every target source file before editing.
+- Read `CAST.md`, `STATE.md`, this slice's contract in `PLAN.md`, `EXECUTION.md`,
+  and every target source file before editing. Read `REVIEW.md` and older
+  evidence only when auditing or when the slice cites them.
+- Do not edit until `CAST.md` names this chat's executor. An independent auditor
+  is required only when the slice-audit trigger applies.
 - Record the baseline branch and commit before editing.
 - Work on one vertical slice only. Do not continue into the next slice.
 - Never replace a working file wholesale unless the execution contract says so.
@@ -84,16 +204,33 @@ Give an executor the sprint root and one named sprint:
 
 ```text
 Read:
-- /home/evo/sandbox/mvp/LAUNCH-DOD.md
-- /home/evo/sandbox/mvp/DOD.md
 - /home/evo/sandbox/mvp/CONTINUE.md
 - this README
-- the named sprint's STATE.md, PLAN.md, REVIEW.md, EXECUTION.md and EVIDENCE.md
+- the named sprint's CAST.md, STATE.md, PLAN.md (this slice) and EXECUTION.md
+- every target source file
 
 Execute only the slice named in EXECUTION.md.
-Read every target file in full before editing.
-Run the listed gates, update EVIDENCE.md and STATE.md, then stop.
+Run the listed gates, paste raw output into EVIDENCE.md, rewrite STATE.md, then stop.
+An independent audit and REVIEW.md are needed only when the trigger applies.
 ```
+
+## Standard handoff line
+
+When work moves to a different chat, the handing-off turn ends with exactly one
+fenced code block containing the handoff line. The recipient copies this block
+into the next chat window as the first instruction. No extra text may follow it.
+Inside one chat, no handoff line is needed — just continue.
+
+| Role | Handoff line |
+|---|---|
+| Planner (plan ready) | `Next: (optional) review /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder>/PLAN.md against /home/evo/sandbox/mvp/LAUNCH-DOD.md.` |
+| Executor (ready for slice audit) | `Next: run the audit on Slice <X> from /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> against commit <sha> (see AUDITOR-PROMPT.md).` |
+| Auditor - PASS | `Completed: The audit on Slice <X> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and PASS; Next: you are clear to start Slice <Y> of <sprint-folder>.` |
+| Auditor - FAIL | `Completed: The audit on Slice <X> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and FAIL; Next: resolve the findings in REVIEW.md Round <N> before advancing.` |
+
+The authoritative entry files are `/home/evo/sandbox/mvp/CONTINUE.md` (active
+sprint pointer) and `<sprint_folder>/STATE.md` (resume point). Any relative
+reference such as `../../../CONTINUE.md` resolves to that absolute path.
 
 Do not store the live project state here. `CONTINUE.md` points to the active
 sprint; the sprint's `STATE.md` carries its detailed resume point.

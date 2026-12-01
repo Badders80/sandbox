@@ -9,20 +9,48 @@ Status: draft
 - Worktree must be clean:
 - Plan version/commit:
 - Review verdict:
+- Cast (`CAST.md`): executor = ; auditor =
 
 ## Read first
 
-- `../../../LAUNCH-DOD.md`
-- `../../../DOD.md`
-- `../../../CONTINUE.md`
-- `../README.md`
-- This sprint's `STATE.md`, `PLAN.md`, `REVIEW.md`, `EVIDENCE.md`
+Always:
+
+- `/home/evo/sandbox/mvp/CONTINUE.md`
+- `../../../LAUNCH-DOD.md` (sprint boundary only)
+- This sprint's `CAST.md`, `STATE.md`, `REVIEW.md` (latest round only)
+
+This slice only:
+
+- This sprint's `PLAN.md` (the slice contract) and `EXECUTION.md`
 - Every target source and test file in full
 
-## One slice
+On demand — cite, do not re-read:
 
-- Slice name:
-- User-visible outcome:
+- `DOD.md`, earlier `REVIEW.md` rounds, older `EVIDENCE.md` sections
+- `../README.md` when a protocol question arises
+
+The absolute entry path is `/home/evo/sandbox/mvp/CONTINUE.md` (paired with
+this sprint's `STATE.md`). Relative references resolve to that path.
+
+## Slice contract
+
+Point to it; do not copy it. The contract lives in `PLAN.md` and must already
+contain: Serves, Entry state, Build, Pass condition, Gates, Evidence artifact,
+Out of bounds, Hands to next slice. If any field is missing, stop and send the
+planner back — do not invent it at run time.
+
+- Slice: `<letter>` — `<name>`
+- Contract: `PLAN.md` § Slice `<letter>`
+
+## Run binding
+
+- Executor harness/model (from `CAST.md`):
+- Worktree and baseline commit:
+- Environment flips this run (e.g. `.env.local` target):
+- Commands to reproduce:
+
+## Bounds
+
 - Source files allowed:
 - Tests allowed:
 - Files explicitly out of bounds:
@@ -37,21 +65,33 @@ Status: draft
 
 ## Gates
 
-- Targeted tests:
+- Targeted tests (command → required result):
 - Production build:
 - Full gate:
 - Database gate, when relevant:
 - Browser checks:
+
+## Audit binding
+
+The auditor will re-run the gates above and check `EVIDENCE.md`; it will not
+form an opinion on the diff. Record here anything the auditor must know to run
+them the same way.
+
+- Environment/preconditions:
+- Commands the auditor must reproduce:
 
 ## Evidence
 
 Update `EVIDENCE.md` with:
 
 - branch and commit;
-- commands and current results;
+- commands and their current output (not a summary of it);
 - screenshots when UI changed;
 - mocked/configured/blocked distinctions;
 - any remaining risk.
+
+Evidence law: a claim without a command, commit or file from this run is not
+evidence.
 
 ## Stop conditions
 
@@ -65,8 +105,21 @@ Update `EVIDENCE.md` with:
 Report only:
 
 - what was implemented;
-- what was verified;
+- what was verified, with the commands that verified it;
 - what remains mocked/configured/blocked;
 - the exact next slice.
 
 Do not claim the sprint complete. A slice is not a sprint.
+
+## Handoff
+
+If the independent-audit trigger applies (a gate is not a pure command, or the
+same agent planned and executed this slice), end with exactly one fenced code
+block containing:
+
+```
+Next: run the audit on Slice <X> from /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> against commit <sha> (see AUDITOR-PROMPT.md).
+```
+
+Otherwise — the normal case — write no handoff line: update `EVIDENCE.md`, rewrite
+`STATE.md`, and continue with the next slice.
