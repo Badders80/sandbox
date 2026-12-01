@@ -1,7 +1,7 @@
 # Sprint 04 — Production money path execution plan
 
-Plan version: 1 (2026-12-01 — hosted production-equivalent money-path plan)
-Plan status: IN REVIEW — independent Owner-operated plan audit required
+Plan version: 1.1 (2026-12-01 — hosted payment-failure and pack-recovery gates added)
+Plan status: IN REVIEW — fresh independent Owner-operated plan audit required
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: Owner-operated separate chat, recorded in `REVIEW.md`
@@ -121,7 +121,9 @@ Out:
 - Environment names: `WEBSITE_SUPABASE_URL`, `WEBSITE_SUPABASE_ANON_KEY`,
   `WEBSITE_ENGINE_URL`, `WEBSITE_ENGINE_INTERNAL_TOKEN`, `WEBSITE_BUY_ENABLED`,
   `WEBSITE_R2_PUBLIC_URL`.
-- `WEBSITE_BUY_ENABLED=false` until Slice B passes.
+- `WEBSITE_BUY_ENABLED=false` on creation and throughout Slice A. Slice B starts
+  with it false, verifies the private service boundary, then flips it to true,
+  redeploys, and runs the hosted purchase-handoff walk. It never starts as true.
 - The accepted `evolution-3-0-preview` project remains unchanged.
 
 ### Stripe
@@ -246,22 +248,36 @@ Out:
   3. Prove checkout is refused until the account is verified and acceptance is complete.
   4. Create one real Stripe test Checkout session from the dedicated preview. Verify
      its amount/stake/currency match the engine quote and one open hold reserves inventory.
-  5. Cancel/expire that checkout without payment; verify the hold releases exactly
-     once and no sale is written.
-  6. Record Stripe event IDs, delivered webhook timestamps and test-mode object IDs;
+  5. Create a second real test-mode Checkout session and complete hosted Checkout
+     with Stripe's declined test card. Require the Stripe-signed
+     `payment_intent.payment_failed` event to reach the hosted webhook with HTTP 2xx.
+     Verify the checkout is not completed, no sale is written and no success/email
+     side effect fires. Record the buyer-facing failed/cancelled/retry state.
+  6. Expire or release the failed-payment hold through the documented path and verify
+     inventory returns exactly once. Do not substitute a fixture or unsigned event
+     if Stripe does not deliver the failure webhook.
+  7. Cancel/expire the first checkout without payment; verify that hold also releases
+     exactly once and no sale is written.
+  8. Record Stripe event IDs, delivered webhook timestamps and test-mode object IDs;
      never record secret keys or cookies.
-- **Pass condition:** a Stripe-signed hosted webhook resolves the identity and
-  Checkout lifecycle; a valid test buyer reaches hosted Checkout; cancellation
-  returns inventory; no sale exists yet.
+- **Pass condition:** Stripe-signed hosted webhooks resolve the Identity, successful
+  Checkout-creation, declined-payment and cancellation/expiry lifecycles. A valid
+  test buyer reaches hosted Checkout; declined payment writes no sale; both failed
+  and cancelled holds return inventory exactly once; no sale exists yet.
 - **Gates:**
   - `pnpm verify` → exit 0.
   - Stripe webhook delivery log → 2xx for required signed events, 4xx for a bad signature.
   - Identity lifecycle walk → expected state transitions recorded.
-  - Test DB guard → exactly one terminal checkout/hold for the attempt, 0 sales,
-    inventory restored.
-  - Browser screenshots of identity states and hosted Checkout redirect.
+  - Hosted declined-payment walk with Stripe test decline card → signed
+    `payment_intent.payment_failed` delivered with 2xx; checkout not completed;
+    0 sales; no success/email side effect.
+  - Test DB guard → two terminal checkout attempts, both holds returned once,
+    0 sales, Mulan inventory restored to 5.00 / 5.00.
+  - Browser screenshots of identity states, hosted Checkout redirect, declined-payment
+    return/retry state and cancellation state.
   - Evidence: `slice-c-webhook.log`, `slice-c-identity.log`,
-    `slice-c-checkout.log`, Stripe event JSON with secrets removed, DB guard.
+    `slice-c-checkout.log`, `slice-c-payment-failure.log`,
+    `slice-c-payment-failure.png`, Stripe event JSON with secrets removed, DB guard.
 - **Out of bounds:** completing payment, writing a sale, live mode, pilot state,
   production aliases, fixture-based KYC.
 - **Hands to next slice:** hosted Identity, signed webhook and checkout reservation are proven.
@@ -307,8 +323,14 @@ Out:
      duplicate signed webhook replay, sale UPDATE/DELETE/TRUNCATE and close with a live hold.
   4. Verify the four-field ledger and `listed = sold + remaining`, with no negative inventory.
   5. Exercise preview rollback and restore: dedicated Vercel deployment and Fly release.
-  6. Restore Machine autostop; leave the sale/evidence on the isolated test stack only.
-  7. Confirm the launch pilot, production aliases and Sprint 03 preview are unchanged.
+  6. Preserve the exact executed-pack bytes served by MyStable as
+     `evidence/slice-e-executed-pack.pdf`; record their SHA-256 and prove they equal
+     the test DB export and served HTTP response.
+  7. Create a post-walk custom backup of the isolated test project under the
+     protected backup directory and write `evidence/slice-e-recovery-manifest.json`
+     with the test project ref, backup path/hash/bytes, sale id, contract id and pack hash.
+  8. Restore Machine autostop; leave the sale/evidence on the isolated test stack only.
+  9. Confirm the launch pilot, production aliases and Sprint 03 preview are unchanged.
 - **Pass condition:** one complete purchase produces exactly one sale and executable
   pack; all four refusals pass; ledger agrees; rollback works; launch and production
   references remain untouched.
@@ -320,13 +342,19 @@ Out:
   - Inventory/refusal matrix → PASS; no negative remaining.
   - Sale mutation SQL probes → update/delete/truncate refused; sale unchanged.
   - Browser/MyStable pack hash → DB export = served bytes = recorded hash.
+  - Preserved executed pack → `evidence/slice-e-executed-pack.pdf` exists and its
+    SHA-256 equals the served response, DB export and sale row hash.
+  - Post-walk recovery pointer → custom test-project backup exists, is mode 0600,
+    non-empty, hash/bytes match `slice-e-recovery-manifest.json`, and contains the sale/pack.
   - Fly and Vercel rollback → current → previous → current with health/public checks.
   - Evidence: `slice-e-walk.log`, `slice-e-refusals.log`, sale export, ledger view,
-    pack hash, Stripe event IDs, deployment/alias JSON, rollback log.
+    `slice-e-executed-pack.pdf`, `slice-e-recovery-manifest.json`, pack hash,
+    Stripe event IDs, deployment/alias JSON, rollback log.
 - **Out of bounds:** live money, second completed payment, pilot mutation, production
   cutover, credential rotation, archive recovery.
-- **Hands to next slice:** Sprint 05 receives one isolated test sale, executed pack,
-  signed webhook history, stable deployment IDs and rollback evidence.
+- **Hands to next slice:** Sprint 05 receives one isolated test sale, the exact served
+  executed-pack artifact, a signed failure/success webhook history, a post-walk test
+  backup/recovery pointer, stable deployment IDs and rollback evidence.
 
 ## Test plan
 
@@ -336,14 +364,15 @@ Out:
 - Database gate: `just verify-db` where the local target is applicable; hosted test
   changes use read-only equivalence and explicit SQL guards.
 - Targeted Vitest suites for engine client auth, operator auth, purchase gates,
-  webhook replay, inventory reservation, expiry and ledger.
+  webhook failure/replay, inventory reservation, expiry and ledger.
 - Project-ref guards before every hosted destructive/restore operation.
 
 ### Live browser and providers
 
 - Desktop and mobile checks of marketplace, Mulan, login, invest, identity and return.
 - HAR/network inspection for forbidden browser secrets and purchase calls.
-- Stripe Dashboard/event delivery inspection; test objects only.
+- Stripe Dashboard/event delivery inspection; test objects only, including a real
+  hosted Checkout decline and signed `payment_intent.payment_failed` delivery.
 - Fly status, machine health, logs and release inspection.
 - Vercel deployment inspection, preview environment names and alias/rollback evidence.
 
@@ -353,6 +382,8 @@ Out:
 - `listed_stake = sold_stake + open/paid holds + remaining_stake`.
 - `remaining_stake >= 0`.
 - `count(sales)` is 0 before Slice E and exactly 1 after the walk.
+- A declined hosted payment produces no sale, no success/email side effect and one
+  inventory release when its hold expires/releases.
 - Sale amount, stake, currency, contract ID and executed-pack hash match the checkout,
   Stripe session, served bytes and ledger.
 
@@ -381,7 +412,7 @@ Out:
 | Test purchase mutates launch inventory | Hard-stop exact-ref guard; dedicated test project only |
 | Vercel Preview environment gets repointed accidentally | Separate project and deployment IDs; Sprint 03 preview comparison gate |
 | Cold start delays webhook acceptance | Wake and health-check first; keep one Machine warm only for final walk |
-| Stripe Identity sandbox does not emit a desired event | Capture the provider limitation and stop for an Owner scope decision; no fixture substitution |
+| Stripe Identity or declined-payment sandbox does not emit a desired event | Capture the provider limitation and stop for an Owner scope decision; no fixture substitution |
 | Concurrent HTTP tests do not exercise the DB boundary | Drive the same reservation function and verify DB rows/invariants directly |
 | Secret leaks through logs or browser | Service token only on server; log/HAR secret scans; no secret values in evidence |
 | Fly autostop breaks cron or browser tests | Wake explicitly and wait for 1/1 health; restore autostop at slice end |
@@ -395,6 +426,8 @@ Out:
 - The Sprint 03 preview would need to be repointed or changed.
 - Live Stripe credentials or real money are required.
 - KYC evidence would require fabricated identity or an unsigned fixture.
+- A real hosted declined payment, signed `payment_intent.payment_failed` delivery or
+  correct inventory return cannot be demonstrated; stop rather than substitute a fixture.
 - Inventory would go negative, double-release or write a second sale.
 - A rollback or required evidence artifact fails.
 - Three consecutive fixes do not restore a failing gate; stop and identify the doubtful assumption.
@@ -426,13 +459,19 @@ its own evidence, and no slice proceeds on “looks right” evidence.
 - [ ] The disabled/enabled boundary for the two Vercel previews is explicit.
 - [ ] The internal-token/operator/webhook security boundaries are compatible.
 - [ ] Stripe test-mode and hosted-webhook evidence cannot be satisfied by a fixture.
+- [ ] Slice C explicitly gates a hosted declined payment, signed failure webhook,
+  no-sale outcome and one inventory release.
 - [ ] Concurrency and stale-hold tests exercise the database boundary rather than only the UI.
 - [ ] The final walk cannot mutate the launch pilot or production aliases.
 - [ ] Rollback has a current → previous → current gate.
 - [ ] Credential rotation is consistently deferred to the end of the work stream.
 - [ ] The Sprint 05 handoff is explicit.
+- [ ] Slice E preserves the exact executed-pack bytes and a post-walk recovery pointer.
 
 ## Revision log
 
 - v1 — initial production-equivalent plan after the Fly host, protected operator
   console, dedicated test-stack strategy and Owner-confirmed deferred rotation.
+- v1.1 — resolves Round 1 WARN: adds hosted declined-payment/signed failure-webhook
+  proof, preserves the executed pack and post-walk test recovery pointer, and removes
+  the Slice B buy-flag timing ambiguity.

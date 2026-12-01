@@ -1,6 +1,6 @@
 # Sprint 04 — Production money path
 
-Status: IN REVIEW — plan v1 ready for independent Owner-operated audit
+Status: IN REVIEW — PLAN v1.1 resolves Round 1 WARN; fresh audit required
 
 ## Goal
 
@@ -10,9 +10,9 @@ commercial refusals, without mutating the accepted launch pilot.
 
 ## Next action
 
-Run the independent plan audit on `PLAN.md` v1 from the Owner's separate audit
-chat. Do not approve or execute Slice A until the audit returns PASS or accepted
-WARN conditions.
+Run a fresh independent plan audit on `PLAN.md` v1.1 from the Owner's separate
+audit chat. Do not approve or execute Slice A until the fresh verdict is PASS or
+the Owner explicitly accepts any remaining WARN conditions.
 
 ## Position in the build
 
@@ -24,6 +24,9 @@ WARN conditions.
 ## Current position
 
 - Sprint 03 is COMPLETE after Round 7 audit PASS and Owner acceptance.
+- Round 1 plan review audited PLAN v1 at commit `ecf8900` and returned WARN for a
+  missing hosted PaymentIntent-failure proof, with two low handoff/preview-timing
+  findings. PLAN v1.1 resolves all three findings.
 - Implementation is `purchase-journey-visual` at `1f620e8`; it includes the
   Fly container, public health route and protected operator console.
 - Fly app `engine-curious-dew-5954` is deployed in Sydney on one shared-cpu-1x
@@ -38,6 +41,8 @@ WARN conditions.
 - Cloud pilot `sjzhbssggonojtodcuzb` remains at schema `00035`, 6 horses, 4
   parties, 5 roles, 1 published DSL, 0 sales, 0 checkouts and full 5.00 stake.
 - The accepted Sprint 03 Vercel preview remains untouched and fail-closed.
+- No Sprint 04 slice has started; the Sprint 04 test database has not been resumed
+  or restored and no purchase/provider walk has run.
 
 ## Decisions
 
@@ -67,5 +72,5 @@ WARN conditions.
 
 ## Blockers
 
-- Plan audit PASS and Owner acceptance are required before Slice A execution.
+- Fresh PLAN v1.1 audit PASS and Owner acceptance are required before Slice A execution.
 - No execution blocker remains beyond that approval.

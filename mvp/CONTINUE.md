@@ -3,8 +3,8 @@
 > Shape: **Next action · State · Ledger · Blocked**.
 
 **Next action:** Run the independent Owner-operated plan audit on
-`sessions/sprints/04-production-money-path/PLAN.md` v1. Sprint 04 does not execute
-until the plan review passes and the Owner accepts it.
+`sessions/sprints/04-production-money-path/PLAN.md` v1.1. Sprint 04 does not execute
+until the fresh review passes and the Owner accepts it.
 
 ## State — 2026-12-01
 
@@ -13,9 +13,9 @@ until the plan review passes and the Owner accepts it.
   are accepted. A dedicated preview alias moved to the previous known-good deployment
   and back; local `.env.local` and the cloud guard remained unchanged.
 
-- **Sprint 04 is IN REVIEW.** `CAST.md`, `PLAN.md` v1 and the refreshed `STATE.md`
-  define the isolated production-equivalent money path. The remaining gate is the
-  independent plan audit; no Sprint 04 slice has started.
+- **Sprint 04 is IN REVIEW.** Round 1 audited PLAN v1 as WARN; PLAN v1.1 now owns a
+  hosted declined-payment proof, preserves the executed pack/recovery pointer and
+  clarifies Slice B buy-flag timing. A fresh independent plan audit is the remaining gate.
 
 - **Credential rotation is deferred to the end of the work stream.** The Owner
   confirmed that exposed and test credentials rotate before the Sprint 06 security
