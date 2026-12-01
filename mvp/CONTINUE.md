@@ -2,10 +2,8 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Run the independent Sprint 04 Slice B audit against implementation
-`3a47db6`, Fly release v6, Preview `dpl_4jHoTQhkZYNoRVnoezrso9Yc4cib` and
-`sessions/sprints/04-production-money-path/EVIDENCE.md`. Slice C remains prohibited
-until the audit returns PASS and the Owner accepts it.
+**Next action:** open `sessions/sprints/04-production-money-path/REVIEW.md` and record
+Owner acceptance of the Slice B PASS at `daa6a40`.
 
 ## State — 2026-12-01
 
@@ -14,7 +12,7 @@ until the audit returns PASS and the Owner accepts it.
   are accepted. A dedicated preview alias moved to the previous known-good deployment
   and back; local `.env.local` and the cloud guard remained unchanged.
 
-- **Sprint 04 PLAN v1.5 is Owner-accepted.** The plan owns the hosted
+- **Sprint 04 PLAN v1.5 is Owner-authorized.** The plan owns the hosted
   declined-payment proof, executed-pack/recovery handoff and isolated test-stack
   strategy. v1.4 corrects Slice B to stop at complete legal acceptance with payment
   blocked at Identity-required; v1.5 adds the Slice C server-owned redirect-origin
@@ -25,12 +23,13 @@ until the audit returns PASS and the Owner accepts it.
   schema `00035` with exact app-data parity and two test Auth users. Fly release v6
   points at it, and the dedicated Vercel Preview is healthy.
 
-- **Sprint 04 Slice B is evidence-ready, audit pending.** Dedicated Preview
+- **Sprint 04 Slice B is COMPLETE — audit PASS at `daa6a40`.** Dedicated Preview
   `dpl_4jHoTQhkZYNoRVnoezrso9Yc4cib` has buying enabled only in its Preview scope.
   The authenticated test identity reached a real `162.50` initial / `32.50` monthly
   quote, compiled pack `1.0.4`, accepted PDS/SA plus all seven declarations, and
   correctly stopped with Start Identity enabled. No Identity, checkout or sale request
   was made; the test guard remains `00035 / 0 checkouts / 0 sales / 5.00 remaining`.
+  Slice C is unblocked pending Owner acceptance.
 
 - **Credential rotation is deferred to the end of the work stream.** The Owner
   confirmed that exposed and test credentials rotate before the Sprint 06 security
@@ -39,7 +38,7 @@ until the audit returns PASS and the Owner accepts it.
 - **Sprint 03 phase A is complete.** The accepted release baseline
   `purchase-journey-visual` at `632198d` was fast-forwarded to
   `origin/dsl-sidequest`. Local implementation has since advanced through the Fly
-  deployment and protected operator console to `1f620e8`.
+  deployment, protected operator console and internal bearer to `3a47db6`.
 
 - **Sprint 02 is COMPLETE — Round 8 audit PASS.** Four refusals + ledger agreement;
   pilot ledger 5.00 = 0.50 sold + 4.50 remaining. Launch inventory remains a clean
@@ -380,6 +379,7 @@ KYC evidence and the full checkout/sale chain remain open.
 
 | date | what | state |
 |---|---|---|
+| 2026-12-01 | Sprint 04 Slice B executed and independently audited PASS; Slice C unblocked pending Owner acceptance | done; evidence `086c67e`, audit `daa6a40`, implementation `3a47db6` |
 | 2026-11-27 | Sprint 1 execution attempt failed independent review | Worktree is dirty and non-compiling; see sprint `REVIEW.md`; clean Slice A re-run required |
 | 2026-11-27 | Sprint folders created and Sprint 1 execution plan written | `sessions/sprints/01-purchase-journey/PLAN.md` is ready to execute |
 | 2026-11-27 | Post-launch parking lot added with manual treatment and promotion triggers | `LAUNCH-DOD.md` makes deferred scope explicit |
@@ -433,23 +433,10 @@ KYC evidence and the full checkout/sale chain remain open.
 
 ## Blocked
 
-- **Release push and Track B baseline are outstanding.** Review the four local
-  commits, push them, then decide how to commit the SSR/middleware slice without
-  mixing it into the accepted visual/engine baseline.
-- **The purchase-journey visual contract is next.** The old five-screen modal
-  is implementation evidence, not the target flow.
-- **V2 Website cloud plumbing is next, not in this milestone.** Permanent
-  Supabase configuration, SSR/middleware wiring, deployment and the live Trainer
-  tab require a separately scoped website integration plan. Chunk 5 proves the
-  temporary route only.
-- **Hosted engine deployment remains deferred.** The accepted endpoint proves the
-  engine runtime connection and cloud database, not a remote engine deployment.
-- **Commercial terms:** final Mulan values are saved: $60 wholesale / $65 retail
-  per 1% per month, 75% investor return, 5% listed, 0.5% minimum, 0.5% steps,
-  subscription float, 14-day break, quarterly distributions and Jun 2027 expiry.
-- **Legally final documents:** current Rules source is not verified locally and
-  the documents still require legal sign-off.
-- **KYC evidence:** proof-of-address and NZTR eligibility evidence are not yet
-  proven against the current provider flow.
-- **Production sale:** durable document path and current legal-copy alignment
-  are not implemented.
+- **Owner acceptance:** Evo must accept the Slice B PASS at `daa6a40` before Slice C
+  starts.
+- **Slice C provider setup:** Fly `engine-curious-dew-5954` does not yet hold
+  `STRIPE_SECRET_KEY` or `STRIPE_WEBHOOK_SECRET`, and no hosted Stripe webhook is
+  registered.
+- **Credential rotation:** exposed and test credentials rotate in one batch before the
+  Sprint 06 security cutover.
