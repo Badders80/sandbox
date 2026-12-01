@@ -1,0 +1,1 @@
+{"upToDate":false,"dryRun":true,"migrations":["00034_legal_name_confirmation.sql","00035_executed_pack.sql"],"seeds":[],"roles":[],"message":"Finished supabase db push."}

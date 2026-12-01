@@ -2,16 +2,17 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Sprint 03 — Persistent website, Slice B. Slice A passed audit and is
-accepted. The Owner deferred credential rotation until the end of this work stream, so
-execute the approved backup, preflight, migration and postflight from `EXECUTION.md`,
-then stop for audit.
+**Next action:** Sprint 03 — Persistent website, Slice B audit. The cloud pilot is now
+at schema `00035`, canonical data is unchanged, and Slice B evidence is recorded. The
+Owner runs the independent Slice B audit in a separate chat. Do not begin Slice C until
+the verdict is accepted.
 
 ## State — 2026-12-01
 
-- **Sprint 03 Slice B is executing.** Slice A passed audit at `1b48d35`. Plan v5 has
-  exact backup and migration gates. The Owner accepted continuing before the mandatory
-  end-of-stream password rotation. The cloud pilot still needs `00034`/`00035`.
+- **Sprint 03 Slice B is complete and awaiting audit.** A verified 424,577-byte backup
+  preceded the migration. The cloud pilot is now at `00035` with 6 horses, 4 parties,
+  5 roles, 1 published DSL, zero sales/checkouts and Mulan at a full 5.00 stake.
+  End-of-stream password rotation remains mandatory.
 
 - **Sprint 03 phase A is complete.** `purchase-journey-visual` (16 commits, Sprint 02 included) was fast-forwarded to `origin/dsl-sidequest`; remote and local HEAD both `632198d`.
 

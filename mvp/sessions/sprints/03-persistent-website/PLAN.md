@@ -1,7 +1,7 @@
 # Sprint 03 — Persistent website execution plan
 
 Plan version: 5 (2026-12-01 — Owner deferred rotation; Slice B execution authorised)
-Plan status: APPROVED — Slice B executing under Owner-accepted credential risk
+Plan status: EVIDENCE READY — Slice B complete; independent audit pending
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: independent Owner-operated chat, recorded in `REVIEW.md`

@@ -1,6 +1,6 @@
 # Sprint 03 — Persistent website
 
-Status: EXECUTING — Slice B; credential rotation deferred by Owner to end of stream
+Status: EVIDENCE READY — Slice B complete; independent audit pending
 
 ## Goal
 
@@ -11,10 +11,9 @@ boundaries until engine hosting is approved in a later sprint.
 
 ## Next action
 
-Execute Slice B from `EXECUTION.md`: verify the current protected credential without
-printing it, take and validate the cloud backup, run the exact preflight, apply only
-migrations `00034`/`00035`, prove the postflight, update `EVIDENCE.md` and stop for
-audit.
+The Owner runs the independent Slice B audit in a separate chat against cloud schema
+`00035` and `evidence/slice-b-cloud-schema.log`. Do not begin Slice C until the
+verdict is accepted.
 
 ## Current position
 
@@ -29,13 +28,14 @@ audit.
   the environment matrix is explicit, all gates pass and evidence is recorded.
 - Round 3 audited Slice A PASS at `1b48d35`; the Owner accepted the same-chat audit
   exception for this slice only.
-- `PLAN.md` v5 contains exact backup, guard, dry-run and migration commands. The Owner
-  authorised Slice B to continue with the exposed credential before the
-  end-of-stream rotation.
-- Slice B is executing. No cloud migration or write has occurred yet.
+- Slice B is complete: a 424,577-byte custom backup was verified; migration dry-run
+  listed only `00034`/`00035`; both migrations applied; remote schema is `00035`.
+- Postflight data is unchanged: 6 horses, 4 parties, 5 party roles, 1 DSL,
+  1 published DSL, 0 sales, 0 checkouts, Mulan 5.00 listed / 5.00 remaining.
+- Slice C has not started.
 - LAUNCH-DOD phase A is complete at `632198d`.
-- The linked cloud pilot is at schema `00033`; migrations `00034` and `00035` are
-  pending remote application.
+- The linked cloud pilot is at schema `00035`; migrations `00034` and `00035` are
+  applied remotely.
 - The accepted website already contains the SSR/middleware work. The stale
   "re-apply from stash" entry instruction has been retired.
 
@@ -74,8 +74,8 @@ audit.
 
 ## Blockers
 
-- Slice A PASS is accepted. Slice B is authorised under the Owner's deferred-rotation
-  risk acceptance.
+- Slice A PASS is accepted. Slice B completed under the Owner's deferred-rotation risk
+  acceptance and now requires independent audit.
 - Vercel project access, cloud Supabase migration access and two test identities
   must be available at their respective slice gates.
 

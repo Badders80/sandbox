@@ -167,7 +167,8 @@ sprint-scope decision.
 
 ## Next action
 
-Execute the approved Sprint 3 Slice B migration contract, then stop for audit. The
-Owner deferred the exposed-credential rotation until the end of this work stream; that
-rotation remains mandatory. Keep preview buying fail-closed until the hosted-engine
-and production-money-path gates are owned by a later sprint.
+Run the independent audit for Sprint 3 Slice B. The cloud pilot is at `00035` with its
+canonical counts and full Mulan inventory unchanged. The Owner deferred the
+exposed-credential rotation until the end of this work stream; that rotation remains
+mandatory. Keep preview buying fail-closed until the hosted-engine and
+production-money-path gates are owned by a later sprint.

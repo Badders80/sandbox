@@ -1,6 +1,6 @@
 # Sprint execution — 03-persistent-website — Slice B
 
-Status: approved — cloud schema and inventory baseline
+Status: EVIDENCE READY — Slice B complete; independent audit pending
 
 ## Baseline
 
@@ -11,6 +11,8 @@ Status: approved — cloud schema and inventory baseline
 - Plan approval state: approved for Slice B; credential rotation deferred by Owner
 - Review: Slice A Round 3 PASS accepted on 2026-12-01
 - Cast: Planner/Executor = Codex in this chat; Slice B Auditor = separate chat required
+- Cloud result: schema `00035`; 6 horses, 4 parties, 5 party roles, 1 DSL,
+  1 published DSL, 0 sales, 0 checkouts, Mulan 5.00 listed / 5.00 remaining
 
 ## Read first
 
@@ -122,5 +124,5 @@ cloud reset or seed.
 ## Standard handoff line
 
 ```text
-Next: run the audit on Slice B from /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website against the Slice B cloud and repository state (see AUDITOR-PROMPT.md).
+Next: run the audit on Slice B from /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website against cloud schema 00035 and evidence/slice-b-cloud-schema.log (see AUDITOR-PROMPT.md).
 ```
