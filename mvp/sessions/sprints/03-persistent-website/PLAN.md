@@ -1,7 +1,7 @@
 # Sprint 03 — Persistent website execution plan
 
 Plan version: 8 (2026-12-01 — Slice E rollback alias and local fallback locked)
-Plan status: APPROVED — Slice E executing
+Plan status: EVIDENCE READY — Slice E complete; Sprint closure audit pending
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: independent Owner-operated chat, recorded in `REVIEW.md`

@@ -1,6 +1,6 @@
 # Sprint 03 — Persistent website
 
-Status: EXECUTING — Slice E rollback exercise and Sprint closure
+Status: EVIDENCE READY — Slice E complete; Sprint closure audit pending
 
 ## Goal
 
@@ -11,9 +11,9 @@ boundaries until engine hosting is approved in a later sprint.
 
 ## Next action
 
-Exercise preview rollback with a dedicated alias, prove the current preview is
-restored, prove local development remains on local Supabase, recheck the cloud guard,
-record evidence and stop for Slice E audit.
+The Owner runs the independent Slice E / Sprint 03 closure audit in a separate chat
+against the restored current preview and `evidence/slice-e-rollback.log`. Do not mark
+Sprint 03 complete until the audit passes and the Owner accepts the exit.
 
 ## Current position
 
@@ -43,9 +43,14 @@ record evidence and stop for Slice E audit.
   `dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj` and cloud schema `00035`.
 - Exactly two test identities exist. Browser login, hardened cookies, reload and
   own/cross-user/anonymous/public RLS gates pass.
-- Slice E is executing. The dedicated preview alias will move from
+- Slice E is complete. The dedicated preview alias moved from
   `dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj` to
-  `dpl_CLg6xKSyDbZ971KLmra6DPaskYaq` and back, followed by local and cloud guards.
+  `dpl_CLg6xKSyDbZ971KLmra6DPaskYaq` and back; all public checks passed.
+- Local development still serves Mulan from local Supabase; `.env.local` hash/mtime
+  are unchanged, and `just verify-db` passes at schema `00035`.
+- The post-rollback cloud guard remains 6 horses, 4 parties, 5 roles, 1 published DSL,
+  zero sales/checkouts, full 5.00 Mulan inventory and exactly two test Auth users/accounts.
+- Sprint 03 remains open only for independent closure audit and Owner acceptance.
 - LAUNCH-DOD phase A is complete at `632198d`.
 - The linked cloud pilot is at schema `00035`; migrations `00034` and `00035` are
   applied remotely.
@@ -87,7 +92,7 @@ record evidence and stop for Slice E audit.
 
 ## Blockers
 
-- Slices A–D are accepted. Slice E is executing under plan v8.
+- Slices A–D are accepted. Slice E is complete and awaiting closure audit under plan v8.
 
 ## Security incident
 

@@ -377,3 +377,103 @@ Vercel's platform middleware remains `nodejs24.x` while the project/build and
 application runtime are Node `22.x`; this is the previously accepted platform caveat.
 The two test Auth accounts remain for audit use. Passwords and all other exposed
 credentials must be rotated at the end of the work stream.
+
+---
+
+# Sprint 03 evidence — Slice E
+
+Status: EVIDENCE READY — rollback exercise complete; Sprint closure audit pending
+
+## Preview rollback
+
+- Current audited deployment: `dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj`.
+- Previous known-good deployment: `dpl_CLg6xKSyDbZ971KLmra6DPaskYaq`.
+- Dedicated preview rollback alias:
+  `https://evolution-3-0-preview-rollback.vercel.app`.
+- Current → previous → current alias re-pointing completed.
+- All three checked pages returned HTTP 200 at each step: `/`, `/marketplace` and
+  `/marketplace/mulan-the-brave`.
+- Mulan content remained present at each step; no localhost references appeared.
+- Final alias source is the current audited deployment above.
+
+Production aliases remained unchanged:
+
+```text
+evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app -> evolutionstables.nz
+evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app -> www.evolutionstables.nz
+evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app -> evolution-3-0.vercel.app
+```
+
+## Local-development fallback
+
+`website/.env.local` remained on local Supabase and the local engine:
+
+```text
+env_mtime_before = env_mtime_after = 2026-12-01 10:07:23.014798900 +1300
+env_sha256_before = env_sha256_after =
+2b226017d77fa1dcd81ad49997802ac978da7a7ef3c0bc2e7806eed9970925ee
+```
+
+The local Mulan page at `http://127.0.0.1:3000/marketplace/mulan-the-brave` returned
+HTTP 200 in curl and the browser, with Mulan content visible in both.
+
+`just verify-db` passed at local schema `00035`; all probes were green and narrative
+parity was 6/6.
+
+## Cloud guard after rollback
+
+The PostgreSQL 17 read-only guard returned:
+
+```text
+00035	6	4	5	1	1	0	0	5.00	5.00	2	2
+```
+
+Columns: schema, horses, parties, party roles, DSLs, published DSLs, sales, checkouts,
+listed stake, remaining stake, Auth users, account rows. All values remained at the
+expected post-Slice-D baseline.
+
+## Gates
+
+- `pnpm -C website test` — 13 files, 99 tests passed.
+- `pnpm -C website build` — EXIT 0.
+- `pnpm verify` — EXIT 0; engine 439 passed / 1 skipped, website 99 passed, both builds.
+- `git diff --check` — EXIT 0.
+- Alias rollback and restore — PASS.
+- Local development rollback — PASS.
+- Cloud data guard — PASS.
+
+## Evidence files
+
+- `evidence/slice-e-rollback.log` — 276 lines; SHA-256
+  `d807abbcc6cdeaf919441a0badbdd207c9009bec6dba1217054de9fb215ae78d`.
+- `evidence/slice-e-code.log` — 381 lines; SHA-256
+  `fdbcc3e8c5c39b4d5c04b6e5be8083959653de10a10e5618780dcaff7f531e32`.
+- `evidence/slice-e-alias-current-before.txt`
+- `evidence/slice-e-alias-previous.txt`
+- `evidence/slice-e-alias-current-restored.txt`
+- `evidence/slice-e-alias-final.txt`
+- `evidence/slice-e-current-deployment.json`
+- `evidence/slice-e-previous-deployment.json`
+- `evidence/slice-e-current-before-home.html`
+- `evidence/slice-e-current-before-marketplace.html`
+- `evidence/slice-e-current-before-mulan.html`
+- `evidence/slice-e-previous-home.html`
+- `evidence/slice-e-previous-marketplace.html`
+- `evidence/slice-e-previous-mulan.html`
+- `evidence/slice-e-current-restored-home.html`
+- `evidence/slice-e-current-restored-marketplace.html`
+- `evidence/slice-e-current-restored-mulan.html`
+- `evidence/slice-e-local-mulan.html`
+- `evidence/slice-e-local-mulan.txt`
+- `evidence/slice-e-local-mulan.png` — SHA-256
+  `6939621fb9573e1f2b4ba2e0c14a7772877651be5c06aa0293714e4c437c3de3`.
+- `evidence/slice-e-cloud-guard.tsv`.
+- `evidence/slice-e-preview-rollback.sh`
+- `evidence/slice-e-local-rollback.sh`
+- `evidence/slice-e-cloud-guard.sh`
+
+## Residual risk
+
+The dedicated preview rollback alias remains assigned to the current audited preview.
+Vercel's platform middleware remains `nodejs24.x` while project/application runtime is
+Node `22.x`. Password rotation remains mandatory at the end of the work stream.

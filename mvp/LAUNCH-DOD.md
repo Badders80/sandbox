@@ -21,7 +21,7 @@ controls have evidence.
 | Phase | State |
 |---|---|
 | A. Engine and visual baseline | Complete — push done: origin/dsl-sidequest @ 632198d |
-| B. Persistent website plumbing | Preview, public reads, Auth, hardened cookies and RLS proven; rollback pending |
+| B. Persistent website plumbing | Preview, public reads, Auth, hardened cookies, RLS and rollback proven; closure audit pending |
 | C. Purchase-journey redesign | Complete — Sprint 01 Round 5 audit PASS |
 | D. Production money path | Not started |
 | E. Post-sale legal and recovery | Partially built; production proof outstanding |
@@ -37,7 +37,7 @@ an evidence-backed state that the next sprint can build on.
 | **0. Authority reset** | Complete | Retire V2 planning, preserve the live rulebook and R2 reference, establish MVP and Launch DoDs | MVP is the sole active planning authority; historical branches and worktrees are archived |
 | **1. Purchase journey** | Complete | Turn the fixture-backed three-stage journey into the real local purchase flow | Authenticated investor reaches Stripe test checkout from real engine quote, documents and KYC |
 | **2. Sale and MyStable** | Complete | Complete the trust path from payment to recorded holding | One webhook writes one sale; executed pack is linked and served; manual email and proof-of-address follow-up are recorded |
-| **3. Persistent website** | In review | Run a persistent preview against the accepted cloud pilot with public reads, auth, RLS and rollback; engine-dependent buying stays disabled | Auth cookies, RLS, cloud reads, rollback and deployment checks pass |
+| **3. Persistent website** | Closure audit pending | Run a persistent preview against the accepted cloud pilot with public reads, auth, RLS and rollback; engine-dependent buying stays disabled | Auth cookies, RLS, cloud reads, rollback and deployment checks pass |
 | **4. Production money path** | Planned | Prove payment, identity and inventory under production-equivalent configuration | Purchase walk and all four commercial refusals pass without oversell or duplicate sale |
 | **5. Recovery and launch assurance** | Planned | Make the sale, documents and ledger recoverable | Executed pack archive, contract ID, backup restore and offsite copy are verified |
 | **6. Security cutover** | Planned | Move traffic safely to the protected production surface | Cloudflare Access, secret rotation, final launch walk and rollback evidence are recorded |
@@ -167,6 +167,6 @@ sprint-scope decision.
 
 ## Next action
 
-Execute Sprint 3 Slice E: exercise preview rollback with the dedicated preview-only
-alias, restore the current audited preview, prove local development, and recheck cloud
-data. Then stop for audit. End-of-stream password rotation remains mandatory.
+Run the independent Slice E / Sprint 3 closure audit against the restored current
+preview and rollback evidence. Do not mark Sprint 3 complete until the audit passes and
+the Owner accepts it. End-of-stream password rotation remains mandatory.

@@ -1,6 +1,6 @@
 # Sprint execution — 03-persistent-website — Slice E
 
-Status: executing — preview rollback, local fallback and Sprint closure
+Status: EVIDENCE READY — Slice E complete; Sprint closure audit pending
 
 ## Baseline
 
@@ -12,6 +12,9 @@ Status: executing — preview rollback, local fallback and Sprint closure
 - Vercel project: `evolution-3-0-preview`
 - Plan: `PLAN.md` version 8
 - Review: Slice D Round 6 PASS accepted by Owner Evo on 2026-12-01
+- Rollback result: current → previous → current completed on the dedicated preview alias
+- Local result: Mulan served locally; `.env.local` unchanged; `just verify-db` PASS
+- Cloud result: schema/count/inventory/Auth/account guard unchanged
 
 ## Slice contract
 
@@ -98,5 +101,5 @@ gates. No credentials, cookie values or production alias changes.
 ## Standard handoff line
 
 ```text
-Next: run the audit on Slice E from /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website against rollback evidence and the restored current preview (see AUDITOR-PROMPT.md).
+Next: run Sprint 03 closure audit on Slice E from /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website against the restored current preview and evidence/slice-e-rollback.log (see AUDITOR-PROMPT.md).
 ```
