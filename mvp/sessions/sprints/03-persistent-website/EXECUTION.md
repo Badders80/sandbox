@@ -1,18 +1,16 @@
-# Sprint execution — 03-persistent-website — Slice A
+# Sprint execution — 03-persistent-website — Slice B
 
-Status: AUDITED PASS — Slice A accepted; no further action
+Status: approved — cloud schema and inventory baseline
 
 ## Baseline
 
 - Implementation branch: `purchase-journey-visual`
-- Baseline commit: `632198d`
 - Slice A implementation commit: `1b48d35`
-- Implementation worktree: no tracked modifications; existing untracked
-  `evidence/banner/*.pdf` and `website/.impeccable/` must be preserved
-- Plan: `PLAN.md` version 3
-- Plan approval commit: sandbox `49c7844`
-- Review verdict: Round 3 Slice A PASS accepted by Owner Evo on 2026-12-01
-- Cast: Planner/Executor = Codex in this chat; Auditor = separate Owner-operated chat
+- Slice B starting commit: `1b48d35`
+- Plan: `PLAN.md` version 5
+- Plan approval state: approved for Slice B; credential rotation deferred by Owner
+- Review: Slice A Round 3 PASS accepted on 2026-12-01
+- Cast: Planner/Executor = Codex in this chat; Slice B Auditor = separate chat required
 
 ## Read first
 
@@ -21,49 +19,84 @@ Status: AUDITED PASS — Slice A accepted; no further action
 - `/home/evo/sandbox/mvp/CONTINUE.md`
 - `/home/evo/sandbox/mvp/sessions/sprints/README.md`
 - This sprint's `CAST.md`, `STATE.md`, `PLAN.md`, `REVIEW.md` and `EVIDENCE.md`
-- `website/.env.example` in full before editing
-
-The absolute entry path is `/home/evo/sandbox/mvp/CONTINUE.md`. Implementation
-commands run from `/home/evo/evolution/engine_v2/website`; sprint-governance
-commands run from `/home/evo/sandbox/mvp`.
+- `supabase/migrations/00034_legal_name_confirmation.sql` in full
+- `supabase/migrations/00035_executed_pack.sql` in full
 
 ## Slice contract
 
-- Slice name: A — Environment and rollback contract
-- Serves: LAUNCH-DOD B step 6 and the deployment preconditions for steps 4–5
-- Entry state: accepted implementation baseline `632198d`; cloud read-only at
-  `00033`; no preview deployment or rollback documentation
-- Build: add `website/docs/PREVIEW-DEPLOYMENT.md` and
-  `website/docs/CLOUD-LOCAL-ROLLBACK.md`; clarify `website/.env.example` with an
-  explicit local/preview contract; document secrets, commands, stop conditions,
-  expected observations and evidence
-- Pass condition: an operator can configure local and Vercel preview independently
-  and execute deployment/local rollback from the written procedure
-- Evidence artifact: `evidence/slice-a-env-contract.log`
-- Hands to next slice: an approved environment/rollback contract with no secret values
+- Slice name: B — Cloud schema and inventory baseline
+- Serves: LAUNCH-DOD B steps 4–5
+- Entry state: Slice A PASS; cloud linked at `00033`; `00034`/`00035` local-only;
+  no preview deployment
+- Build: verify protected credential; take a custom logical backup; verify backup hash
+  and readability; run exact preflight; migrate; prove `00035`; rerun exact postflight;
+  run code gates and record evidence
+- Pass condition: remote schema `00035`; horses 6, parties 4, party roles 5, DSLs 1,
+  published DSLs 1, sales 0, checkouts 0; Mulan listed/remaining stake both 5.00
+- Evidence artifact: `evidence/slice-b-cloud-schema.log`
+- Hands to next slice: cloud pilot at `00035` with a verified full-stake, zero-sale baseline
 
 ## Bounds
 
-- Source files allowed: `website/.env.example`, `website/docs/PREVIEW-DEPLOYMENT.md`,
-  `website/docs/CLOUD-LOCAL-ROLLBACK.md`
-- Tests allowed: none; documentation-only source slice
-- Files explicitly out of bounds: all `website/src`, `website/tests`, `engine/src`,
-  `supabase`, deployment configuration, `.env.local`, cloud data and auth users
+- Source files allowed: no source changes expected; a minimal read-only verifier may be
+  added only if the exact commands below cannot be recorded reliably
+- Tests allowed: targeted test for any new verifier only
+- Files explicitly out of bounds: app code, website runtime, seeds, content, auth users,
+  local Supabase, preview deployment, purchase/payment paths and `.env.local`
+- Cloud writes allowed: only migrations `00034` and `00035`, performed by the Supabase
+  migration runner
 
-## Implementation contract
+## Credential handling
 
-- Existing behavior to preserve: no application runtime changes; local development
-  remains local; preview buying remains disabled and fail-closed in later Slice C work
-- Framework/library constraints: no dependency or deployment-config changes
-- Data authority: cloud pilot `sjzhbssggonojtodcuzb` for preview; local Supabase for
-  local development
-- Placeholder policy: variable names and examples only; never values or credentials
-- Prohibited shortcuts: copying `.env.local`, printing keys, reusing local values in
-  preview, using a service-role key in the website or claiming deployment/rollback ran
-- Documentation must state: code commands run from the implementation root; sprint
-  gates run from the MVP root; preview evidence runs from the Sprint root
+Use only the mode-0600 file
+`/home/evo/.supabase/pilots/sjzhbssggonojtodcuzb.dbpass`. Never print the password or
+the constructed URL. Do not run `supabase db dump --linked --dry-run`; it prints the
+password. This Slice B is proceeding before rotation only because the Owner accepted
+that risk and requires a final all-password rotation.
 
-## Gates
+## Exact backup and preflight
+
+From `/home/evo/evolution/engine_v2/website`, do not enable shell tracing:
+
+```bash
+DB_PASS_FILE=/home/evo/.supabase/pilots/sjzhbssggonojtodcuzb.dbpass
+DB_PASS="$(tr -d '\r\n' < "$DB_PASS_FILE")"
+DB_PASS_ENC="$(printf '%s' "$DB_PASS" | jq -sRr @uri)"
+CLOUD_DB_URL="postgresql://postgres:${DB_PASS_ENC}@db.sjzhbssggonojtodcuzb.supabase.co:5432/postgres"
+export PGPASSWORD="$DB_PASS"
+export PGCONNECT_TIMEOUT=10 PGSSLMODE=require
+unset DB_PASS DB_PASS_ENC
+```
+
+Capture the exact preflight using the SQL in `PLAN.md` § Slice B. Record the output,
+but no credential. Back up with custom format:
+
+```bash
+BACKUP_FILE="/home/evo/.supabase/pilots/backups/sjzhbssggonojtodcuzb-$(date -u +%Y%m%dT%H%M%SZ).dump"
+pg_dump "$CLOUD_DB_URL" --format=custom --no-owner --no-privileges --file "$BACKUP_FILE"
+chmod 600 "$BACKUP_FILE"
+sha256sum "$BACKUP_FILE"
+pg_restore --list "$BACKUP_FILE" | rg 'TABLE DATA public (dsls|horses|sales|checkout_sessions)'
+```
+
+The backup must be non-empty, mode 0600, hash-recorded and readable by `pg_restore`.
+Stop if any condition fails.
+
+## Migration and postflight
+
+Only after the backup and preflight pass:
+
+```bash
+supabase db push --db-url "$CLOUD_DB_URL" --dry-run
+supabase db push --db-url "$CLOUD_DB_URL" --yes
+supabase migration list --db-url "$CLOUD_DB_URL"
+```
+
+The dry-run must show only `00034` and `00035`; the final migration list must show both
+as remote. Re-run the exact preflight and require schema `00035` with every other value
+unchanged.
+
+## Code gates
 
 From `/home/evo/evolution/engine_v2/website`:
 
@@ -71,53 +104,23 @@ From `/home/evo/evolution/engine_v2/website`:
 - `pnpm -C website build` → exit 0
 - `pnpm verify` → exit 0
 - `git diff --check` → exit 0
-- `test -s website/docs/PREVIEW-DEPLOYMENT.md` → exit 0
-- `test -s website/docs/CLOUD-LOCAL-ROLLBACK.md` → exit 0
-- `rg -n 'SUPABASE_SERVICE_ROLE_KEY|STRIPE_SECRET_KEY' website/src website/.env.example`
-  → no matches (exit 1 from `rg` is the expected no-match result)
-
-From `/home/evo/sandbox/mvp/sessions/sprints/03-persistent-website`:
-
-- Record the redacted environment matrix and all above command/output pairs in
-  `evidence/slice-a-env-contract.log`
 
 From `/home/evo/sandbox/mvp`:
 
 - `just -f sessions/sprints/justfile check-sprint 03-persistent-website` → exit 0
-  after `EVIDENCE.md` and `STATE.md` are updated
 
-## Audit binding
+## Evidence and stop conditions
 
-- Auditor must re-run every gate from the stated root.
-- The secret scan is expected to find no matches from the implementation root.
-- Sprint governance commands are expected from the MVP root.
-- No deployment, cloud migration or browser walk is part of Slice A.
+`EVIDENCE.md` must add Slice B with the backup path, size and hash; migration dry-run;
+pre/post schema/count/inventory output; code gate results; and the unchanged-data
+assertions. Redact all credentials and connection strings.
 
-## Evidence
-
-`EVIDENCE.md` must record:
-
-- implementation branch and commit with any uncommitted documentation paths;
-- current command output from every gate;
-- the exact files changed;
-- a redacted local/preview environment-variable matrix;
-- docs existence and secret-scan results;
-- mocked/configured/blocked distinctions and residual risks.
-
-## Stop conditions
-
-- Any tracked implementation file outside the three allowed paths changes.
-- A gate fails after three focused fixes.
-- Documentation requires a credential or live deployment to prove its content.
-- Any task would begin Slice B, cloud migration or deployment.
-
-## Completion response
-
-Report only what was implemented, commands that verified it, remaining
-configured/blocked items and the exact next audit. Do not claim Sprint 03 complete.
+Stop on any unexpected preflight value, backup failure, migration list difference,
+postflight count change, or data write outside the two migrations. Do not attempt a
+cloud reset or seed.
 
 ## Standard handoff line
 
 ```text
-Completed: The audit on Slice A of /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website (commit 1b48d35) was run and PASS; Next: rotate the exposed cloud database password and prepare Slice B execution.
+Next: run the audit on Slice B from /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website against the Slice B cloud and repository state (see AUDITOR-PROMPT.md).
 ```

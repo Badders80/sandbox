@@ -167,7 +167,7 @@ sprint-scope decision.
 
 ## Next action
 
-Rotate the exposed cloud database password before Sprint 3 Slice B. After the
-protected credential is replaced, execute only the approved Slice B migration
-contract and stop for audit. Keep preview buying fail-closed until the hosted-engine
+Execute the approved Sprint 3 Slice B migration contract, then stop for audit. The
+Owner deferred the exposed-credential rotation until the end of this work stream; that
+rotation remains mandatory. Keep preview buying fail-closed until the hosted-engine
 and production-money-path gates are owned by a later sprint.

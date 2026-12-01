@@ -28,6 +28,10 @@ Owner-directed exception: the Slice A audit was run in this chat rather than a
 separate auditor chat. The Owner accepted its fresh evidence and PASS on 2026-12-01.
 This exception is limited to Slice A; each later slice must use a separate audit chat.
 
+Owner risk acceptance: the database password exposed by the 2026-12-01 CLI dry-run
+will be rotated at the end of this work stream. The Owner explicitly authorised Slice B
+to continue before rotation; the credential must never be printed or committed.
+
 ## Owner sign-off
 
 - [x] Cast confirmed — planning and execution are assigned; execution remains gated

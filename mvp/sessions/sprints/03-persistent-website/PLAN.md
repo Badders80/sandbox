@@ -1,7 +1,7 @@
 # Sprint 03 — Persistent website execution plan
 
-Plan version: 4 (2026-12-01 — Slice B credential and backup gates made executable)
-Plan status: APPROVED — Slice B blocked only on post-exposure database-password rotation
+Plan version: 5 (2026-12-01 — Owner deferred rotation; Slice B execution authorised)
+Plan status: APPROVED — Slice B executing under Owner-accepted credential risk
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: independent Owner-operated chat, recorded in `REVIEW.md`
@@ -83,8 +83,10 @@ from the protected credential file. Commands in the evidence transcript refer on
 to shell variables, never credential values.
 
 The previous database password was exposed in an interactive CLI dry-run on
-2026-12-01. It is considered compromised. Slice B may not start until the Owner has
-rotated the Supabase database password and updated the mode-0600 credential file.
+2026-12-01. It is considered compromised. The Owner explicitly accepted deferring
+rotation until the end of this work stream so execution can continue. Slice B may use
+the existing protected credential without printing it; the end-of-stream rotation gate
+remains mandatory.
 
 ## Locked decisions
 
@@ -220,8 +222,8 @@ production launch
 - **Serves:** LAUNCH-DOD B steps 4–5: the persistent website must read and authenticate
   against a schema-compatible cloud pilot.
 - **Entry state:** Slice A audited PASS; cloud linked at `00033`; migrations `00034`
-  and `00035` pending; no preview deployment yet; database password rotated after the
-  2026-12-01 dry-run exposure and stored in the protected credential file.
+  and `00035` pending; no preview deployment yet; the Owner accepted deferred rotation
+  after the 2026-12-01 dry-run exposure, with end-of-stream rotation still mandatory.
 - **Build:** create a logical backup of the active cloud pilot and record its path
   and SHA-256. Run a read-only preflight for schema, counts and Mulan inventory.
   Apply migrations `00034` and `00035` with the linked Supabase CLI, then prove the
@@ -505,4 +507,9 @@ Version 4 incorporates the pre-Slice-B review:
 5. The backup and guard commands are now exact and use the protected credential file.
 6. `supabase db dump --linked --dry-run` is prohibited because it exposes the database
    password in its printed command.
-7. The database password exposed on 2026-12-01 must be rotated before Slice B starts.
+7. The database password exposed on 2026-12-01 must be rotated at the end of this work
+   stream; the Owner explicitly deferred it to continue execution.
+
+Version 5 records the Owner's 2026-12-01 decision to defer the mandatory credential
+rotation until the end of this work stream. The exposure and end-of-stream rotation
+obligation remain recorded.
