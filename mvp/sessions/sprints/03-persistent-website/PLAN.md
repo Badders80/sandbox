@@ -1,7 +1,7 @@
 # Sprint 03 — Persistent website execution plan
 
-Plan version: 7 (2026-12-01 — Slice D auth identities and RLS proof locked)
-Plan status: EVIDENCE READY — Slice D complete; independent audit pending
+Plan version: 8 (2026-12-01 — Slice E rollback alias and local fallback locked)
+Plan status: APPROVED — Slice E executing
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: independent Owner-operated chat, recorded in `REVIEW.md`
@@ -432,13 +432,18 @@ production launch
 ### Slice E — Rollback exercise and Sprint closure
 
 - **Serves:** LAUNCH-DOD B step 6 and the rollback portion of the Sprint 3 exit.
-- **Entry state:** Slices A–D audited PASS; at least one previous known-good preview
-  deployment exists; local environment remains unchanged.
-- **Build:** exercise the documented Vercel application rollback to the previous
-  known-good preview and back to the audited current deployment. Exercise local
-  development rollback using the existing local env, local Supabase and local engine.
-  Record timing, deployment IDs, URLs and content assertions. Recheck the cloud data
-  guard and update `STATE.md`, `CONTINUE.md`, `LAUNCH-DOD.md` and `EVIDENCE.md`.
+- **Entry state:** Slices A–D audited PASS. Current audited deployment is
+  `dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj`; previous known-good public/fail-closed deployment
+  is `dpl_CLg6xKSyDbZ971KLmra6DPaskYaq`. The preview project has no stable alias, so
+  `vercel rollback` has no safe target. Local environment remains unchanged.
+- **Build:** create a dedicated preview-only alias on a unique `.vercel.app` hostname,
+  point it at the audited current deployment, then re-point it to the previous
+  known-good preview and back. This is the actual application rollback because the
+  project has no existing stable preview alias. Never use or modify the production
+  `evolution-3-0` aliases. Exercise local development using the unchanged
+  `website/.env.local`, local Supabase and a local website process. Record timing,
+  alias assignments, deployment IDs, URLs and content assertions. Recheck the cloud
+  data guard and update State/Continue/Launch-DOD/Evidence.
 - **Pass condition:** the previous preview restores with the expected public pages and
   cloud target; the audited current preview is restored; local development renders the
   same Mulan surface without changing cloud or local data; cloud schema/count/inventory
@@ -545,3 +550,7 @@ cloud Supabase URL and publishable key with buying disabled and the engine URL a
 
 Version 7 adds the Slice D cloud Auth configuration, two isolated test identities,
 session-cookie metadata capture and exact own/cross-user/anonymous RLS probes.
+
+Version 8 replaces the unusable bare `vercel rollback` expectation with a dedicated
+preview-only alias on `dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj`, re-pointed to
+`dpl_CLg6xKSyDbZ971KLmra6DPaskYaq` and back. No production alias participates.

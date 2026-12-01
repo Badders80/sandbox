@@ -167,7 +167,6 @@ sprint-scope decision.
 
 ## Next action
 
-Run the independent audit for Sprint 3 Slice D. Preview
-`dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj` proves real login, Secure/HttpOnly session cookies,
-reload persistence and the own/cross-user/anonymous/public RLS matrix. End-of-stream
-password rotation remains mandatory.
+Execute Sprint 3 Slice E: exercise preview rollback with the dedicated preview-only
+alias, restore the current audited preview, prove local development, and recheck cloud
+data. Then stop for audit. End-of-stream password rotation remains mandatory.

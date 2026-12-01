@@ -371,3 +371,87 @@ None.
 This review modifies only REVIEW.md. No application code, tests, migrations beyond the already-approved 00034/00035, cloud data, or deployment state were changed during this audit. All gates were re-run from the roots specified in EXECUTION.md and produced the required results. Browser/HAR evidence was freshly captured in this run and independently inspected for /api/purchase/ requests; none were found.
 
 Completed: The audit on Slice C of /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website (commit 8240828, deployment dpl_CLg6xKSyDbZ971KLmra6DPaskYaq) was run and PASS; Next: you are clear to start Slice D of 03-persistent-website.
+---
+
+## Round 6 — Sprint 03 Slice D audit
+
+Review type: slice
+
+Auditor harness/model: Codex desktop / GPT-5 (same harness as the Executor; this round was run in the current chat at the Owner's request, deviating from CAST.md's separate Owner-operated auditor chat).
+
+Cast (CAST.md): Manual independent review is selected. See CAST.md:17-20 and CAST.md:51-59. Deviation: this audit was not run in a separate chat.
+
+Reviewed plan version/commit: PLAN.md version 7 (2026-12-01) at sandbox commit 492f4af (sprint record).
+
+Reviewed implementation commit: purchase-journey-visual / origin/dsl-sidequest at 1a34b7866b69d9d841fc843a8b9c9e86e040d5fd.
+
+Reviewed preview deployment: dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj, project evolution-3-0-preview (prj_3lYMiftdJZ1uE5aY8NdWMmBz8iPq).
+
+Slice contract audited: Sprint 03 Slice D — Real sessions, cookies and RLS proof (PLAN.md and EXECUTION.md).
+
+Verdict: PASS — all Slice D gates passed, real cloud sessions and RLS are proven, and evidence artifacts match this run. The audit was not independently separated from execution; see Findings.
+
+### Gates re-run
+
+| Gate | Command | Result this run | Matches EVIDENCE.md? |
+|---|---|---|---|
+| Sprint governance | cd /home/evo/sandbox/mvp && just -f sessions/sprints/justfile check-sprint 03-persistent-website | PASS — all Slice D evidence artifacts present and non-empty | Yes |
+| Implementation worktree | cd /home/evo/evolution/engine_v2/website && git rev-parse HEAD && git status --short && git diff --check | HEAD 1a34b78; only untracked evidence/banner/*.pdf and website/.impeccable/; diff check EXIT 0 | Yes |
+| Auth/cookie tests | cd /home/evo/evolution/engine_v2/website && pnpm -C website test -- auth-entry auth-cookie-security | EXIT 0 — 13 files, 99 tests passed | Yes |
+| Full verification | cd /home/evo/evolution/engine_v2/website && pnpm verify | EXIT 0 — engine 439 passed / 1 skipped; website 99 passed; both builds passed | Yes |
+| Public regression | bash evidence/slice-d-public-regression.sh | / 200, /marketplace 200, /marketplace/mulan-the-brave 200, /login 200; Mulan content present; no localhost references | Yes |
+| RLS probes | bash evidence/slice-d-rls-probes.sh | own status=200 rows=1; cross-user status=200 rows=0; anonymous-private status=200 rows=0; public-dsl status=200 rows=1 | Yes |
+| Browser session and reload | bash evidence/slice-d-browser-session.sh | login_url and refresh_url both contain /mystable; 1 cookie before and after; cookie name sb-sjzhbssggonojtodcuzb-auth-token with httpOnly=true, secure=true, path=/, sameSite=Lax | Yes |
+| Cookie metadata match | diff evidence/slice-d-cookie-metadata.json evidence/slice-d-cookie-metadata-refresh.json | identical SHA-256 d15b2a2f3e806bc1269dc7f02f654f64975309f12f9a01fe94498988cabcbc6e | Yes |
+| Vercel deployment target | vercel inspect dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj | id dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj, url evolution-3-0-preview-b6clv8vp5-baddeley0-2132s-projects.vercel.app, target=preview, readyState=READY | Yes |
+| Secret/service-role scan | rg -n 'evo_access_token|service_role|SUPABASE_SERVICE_ROLE_KEY|STRIPE_SECRET_KEY' website/src website/.env.example | EXIT 1 — zero matches | Yes |
+
+### Findings
+
+| Severity | Finding | Evidence | Required action |
+|---|---|---|---|
+| Process note (non-blocking) | This Slice D audit was performed in the same chat/model as the Executor, not in a separate Owner-operated chat as CAST.md:12 and CAST.md:17-20 require. The Owner explicitly requested the audit in this chat, so the evidence was re-run fresh and is valid, but the independent separation safeguard was not observed. | CAST.md:12, CAST.md:17-20; Owner message requesting audit in current chat. | If strict cast separation is required, re-run this exact audit in a separate Owner-operated chat and replace this round. Otherwise, update CAST.md to reflect the actual harness arrangement for this run and accept this PASS. |
+| Security note (non-blocking, Owner-accepted) | The database password and two test-identity passwords were exposed only within mode-0600 credential files. The earlier `supabase db dump --linked --dry-run` on 2026-12-01 exposed the database password; rotation is mandatory at end-of-stream. | STATE.md "Security incident"; PLAN.md version 5/v7; EVIDENCE.md residual risk. | Rotate all exposed passwords (database and test identities) at end of stream; do not repeat the unsafe dry-run command. |
+| Platform note (non-blocking, informational) | Vercel deployment JSON shows build/runtime Node 22.x, while platform middleware runtime is nodejs24.x. This is the previously accepted platform caveat. | evidence/slice-d-deployment.json build output. | No action required for Slice D; monitor for future runtime compatibility. |
+
+### Scope and non-findings
+
+- Reviewed:
+  - EXECUTION.md Slice D contract, bounds, gates and stop conditions.
+  - EVIDENCE.md Slice D section and all evidence/slice-d-* files.
+  - PLAN.md Slice D pass condition and out-of-bounds list.
+  - Source files changed in commit 1a34b78: website/src/utils/supabase/cookieOptions.ts, website/src/utils/supabase/middleware.ts, website/src/utils/supabase/server.ts, website/tests/auth-cookie-security.test.ts.
+- Checked and ruled out:
+  - Implementation commit 1a34b78 changed only the four allowed paths (4 files, 69 insertions, 3 deletions). git show --stat confirms.
+  - No tracked modifications in engine/src, supabase, deployment configuration, or .env.local.
+  - No service-role key (SUPABASE_SERVICE_ROLE_KEY) or Stripe secret (STRIPE_SECRET_KEY) in website/src or website/.env.example; no evo_access_token reads in website/src.
+  - Cloud Auth site_url set to final preview origin; uri_allow_list includes preview origin, localhost:3000 and 127.0.0.1:3000; external_email_enabled true; external_google_enabled false.
+  - Exactly two Auth users exist in the cloud project, both Sprint 03 test identities; evidence shows total_auth_users=2.
+  - RLS matrix passes: own row visible (1 row), cross-user row invisible (0 rows), anonymous private rows invisible (0 rows), public Mulan DSL visible (1 row).
+  - Browser login through preview /login form redirected to /mystable; reload stayed at /mystable; cookie metadata is identical before and after reload and contains one HttpOnly, Secure, Path=/, SameSite=Lax Supabase auth cookie.
+  - Public pages remain 200 with no localhost references after auth changes.
+  - No new sales, checkouts, content edits, engine hosting, production alias, DNS or unrelated auth-user changes occurred in this slice.
+- Out of scope:
+  - Slice E rollback execution and Sprint closure.
+  - Password rotation (deferred to end of stream).
+
+### Decision
+
+- [x] PASS — execution (or the next slice) may begin.
+- [ ] WARN — may begin only with the named conditions.
+- [ ] FAIL — do not proceed on this implementation.
+
+### Conditions before next slice
+
+1. Owner accepts this same-chat audit deviation, or re-runs the audit in a separate Owner-operated chat.
+2. Owner maintains the deferred password rotation obligation for end-of-stream (database + test identities).
+
+### Evidence required before a new verdict
+
+None.
+
+### Auditor note
+
+This review modifies only REVIEW.md. No application code, tests, migrations beyond the already-approved 00034/00035, cloud data, or deployment state were changed during this audit. All gates were re-run from the roots specified in EXECUTION.md and produced the required results. The browser session walk used the live preview form, real test-identity credentials, and saved only cookie metadata (no values); RLS probes used the cloud publishable key and real user JWTs.
+
+Completed: The audit on Slice D of /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website (commit 1a34b78, deployment dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj) was run and PASS; Next: you are clear to start Slice E of 03-persistent-website.

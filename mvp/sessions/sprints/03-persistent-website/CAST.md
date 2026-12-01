@@ -40,6 +40,10 @@ The Owner accepted the Slice C same-chat audit PASS on 2026-12-01 and directed S
 to proceed. Test identities are limited to the two named Sprint 03 accounts; no other
 Auth users may be created or removed in this slice.
 
+The Owner accepted the Slice D same-chat audit PASS on 2026-12-01 and directed Slice E
+to proceed. Rollback verification may create only the dedicated Sprint 03 preview
+alias; production aliases and the production project remain out of bounds.
+
 ## Owner sign-off
 
 - [x] Cast confirmed — planning and execution are assigned; execution remains gated

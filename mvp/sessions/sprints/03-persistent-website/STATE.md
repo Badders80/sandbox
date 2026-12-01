@@ -1,6 +1,6 @@
 # Sprint 03 — Persistent website
 
-Status: EVIDENCE READY — Slice D complete; independent audit pending
+Status: EXECUTING — Slice E rollback exercise and Sprint closure
 
 ## Goal
 
@@ -11,9 +11,9 @@ boundaries until engine hosting is approved in a later sprint.
 
 ## Next action
 
-The Owner runs the independent Slice D audit in a separate chat against preview
-`dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj`, implementation commit `1a34b78` and
-`evidence/slice-d-auth-rls.log`. Do not begin Slice E until the verdict is accepted.
+Exercise preview rollback with a dedicated alias, prove the current preview is
+restored, prove local development remains on local Supabase, recheck the cloud guard,
+record evidence and stop for Slice E audit.
 
 ## Current position
 
@@ -38,11 +38,14 @@ The Owner runs the independent Slice D audit in a separate chat against preview
 - Slice C passed audit (Round 5); the Owner accepted the same-chat exception.
 - Public reads are 200; `/invest` is explicitly disabled; all five purchase probes
   return the locked 503; browser/HAR evidence shows zero purchase requests.
+- Slice D passed audit (Round 6); the Owner accepted the same-chat exception.
 - Slice D is complete against final preview
   `dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj` and cloud schema `00035`.
 - Exactly two test identities exist. Browser login, hardened cookies, reload and
   own/cross-user/anonymous/public RLS gates pass.
-- Slice E has not started.
+- Slice E is executing. The dedicated preview alias will move from
+  `dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj` to
+  `dpl_CLg6xKSyDbZ971KLmra6DPaskYaq` and back, followed by local and cloud guards.
 - LAUNCH-DOD phase A is complete at `632198d`.
 - The linked cloud pilot is at schema `00035`; migrations `00034` and `00035` are
   applied remotely.
@@ -84,8 +87,7 @@ The Owner runs the independent Slice D audit in a separate chat against preview
 
 ## Blockers
 
-- Slices A–C are accepted. Slice D is complete and awaiting audit under plan v7.
-- Slice E rollback execution is blocked until Slice D is audited PASS.
+- Slices A–D are accepted. Slice E is executing under plan v8.
 
 ## Security incident
 
