@@ -1,6 +1,6 @@
 # Sprint execution — 03-persistent-website — Slice A
 
-Status: EVIDENCE READY — documentation contract complete; independent slice audit pending
+Status: AUDITED PASS — Slice A accepted; no further action
 
 ## Baseline
 
@@ -11,7 +11,7 @@ Status: EVIDENCE READY — documentation contract complete; independent slice au
   `evidence/banner/*.pdf` and `website/.impeccable/` must be preserved
 - Plan: `PLAN.md` version 3
 - Plan approval commit: sandbox `49c7844`
-- Review verdict: Round 2 WARN accepted by Owner Evo on 2026-12-01
+- Review verdict: Round 3 Slice A PASS accepted by Owner Evo on 2026-12-01
 - Cast: Planner/Executor = Codex in this chat; Auditor = separate Owner-operated chat
 
 ## Read first
@@ -119,5 +119,5 @@ configured/blocked items and the exact next audit. Do not claim Sprint 03 comple
 ## Standard handoff line
 
 ```text
-Next: run the audit on Slice A from /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website against implementation commit 1b48d35 (see AUDITOR-PROMPT.md).
+Completed: The audit on Slice A of /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website (commit 1b48d35) was run and PASS; Next: rotate the exposed cloud database password and prepare Slice B execution.
 ```

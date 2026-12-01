@@ -24,6 +24,10 @@ Rules:
   to the Planner/Executor, then a new review round is recorded.
 - A new run rewrites this file. Sprint 02's cast is not authority for Sprint 03.
 
+Owner-directed exception: the Slice A audit was run in this chat rather than a
+separate auditor chat. The Owner accepted its fresh evidence and PASS on 2026-12-01.
+This exception is limited to Slice A; each later slice must use a separate audit chat.
+
 ## Owner sign-off
 
 - [x] Cast confirmed — planning and execution are assigned; execution remains gated

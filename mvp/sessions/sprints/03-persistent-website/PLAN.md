@@ -1,7 +1,7 @@
 # Sprint 03 — Persistent website execution plan
 
-Plan version: 3 (2026-12-01 — Round 2 command-location WARN resolved)
-Plan status: APPROVED — Owner accepted the Round 2 WARN conditions on 2026-12-01
+Plan version: 4 (2026-12-01 — Slice B credential and backup gates made executable)
+Plan status: APPROVED — Slice B blocked only on post-exposure database-password rotation
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: independent Owner-operated chat, recorded in `REVIEW.md`
@@ -69,6 +69,22 @@ Out:
   this sprint's `evidence/` directory.
 - Relative paths in implementation commands (`website/src`, `website/.env.example`,
   `pnpm -C website ...`) are relative to the implementation root only.
+
+## Cloud database credential handling
+
+The cloud credential is read only from the mode-0600 file
+`/home/evo/.supabase/pilots/sjzhbssggonojtodcuzb.dbpass`. It is never copied into
+the repository, printed, passed through command substitution visible in logs, or
+recorded in evidence.
+
+Do not run `supabase db dump --linked --dry-run`: the Supabase CLI prints the database
+password in that dry-run output. Use `pg_dump` directly with `PGPASSWORD` populated
+from the protected credential file. Commands in the evidence transcript refer only
+to shell variables, never credential values.
+
+The previous database password was exposed in an interactive CLI dry-run on
+2026-12-01. It is considered compromised. Slice B may not start until the Owner has
+rotated the Supabase database password and updated the mode-0600 credential file.
 
 ## Locked decisions
 
@@ -204,20 +220,83 @@ production launch
 - **Serves:** LAUNCH-DOD B steps 4–5: the persistent website must read and authenticate
   against a schema-compatible cloud pilot.
 - **Entry state:** Slice A audited PASS; cloud linked at `00033`; migrations `00034`
-  and `00035` pending; no preview deployment yet.
+  and `00035` pending; no preview deployment yet; database password rotated after the
+  2026-12-01 dry-run exposure and stored in the protected credential file.
 - **Build:** create a logical backup of the active cloud pilot and record its path
   and SHA-256. Run a read-only preflight for schema, counts and Mulan inventory.
   Apply migrations `00034` and `00035` with the linked Supabase CLI, then prove the
   remote schema is `00035`. Add or update only the minimum read-only cloud
   verification tooling needed for this sprint; do not reuse the stale historical
   parity script as a `00035` proof.
+- **Credential setup:** never echo the password or constructed URL. From the
+  implementation root, set shell-only values:
+
+  ```bash
+  DB_PASS_FILE=/home/evo/.supabase/pilots/sjzhbssggonojtodcuzb.dbpass
+  DB_PASS="$(tr -d '\r\n' < "$DB_PASS_FILE")"
+  DB_PASS_ENC="$(printf '%s' "$DB_PASS" | jq -sRr @uri)"
+  CLOUD_DB_URL="postgresql://postgres:${DB_PASS_ENC}@db.sjzhbssggonojtodcuzb.supabase.co:5432/postgres"
+  export PGPASSWORD="$DB_PASS"
+  export PGCONNECT_TIMEOUT=10 PGSSLMODE=require
+  unset DB_PASS DB_PASS_ENC
+  ```
+
+- **Backup:** use a timestamped path under
+  `/home/evo/.supabase/pilots/backups/`, create the custom-format logical backup,
+  chmod it 0600, hash it and prove it is readable:
+
+  ```bash
+  BACKUP_FILE="/home/evo/.supabase/pilots/backups/sjzhbssggonojtodcuzb-$(date -u +%Y%m%dT%H%M%SZ).dump"
+  pg_dump "$CLOUD_DB_URL" --format=custom --no-owner --no-privileges --file "$BACKUP_FILE"
+  chmod 600 "$BACKUP_FILE"
+  sha256sum "$BACKUP_FILE"
+  pg_restore --list "$BACKUP_FILE" | rg 'TABLE DATA public (dsls|horses|sales|checkout_sessions)'
+  ```
+
+- **Exact preflight:** run this before the migration and again after it:
+
+  ```sql
+  select
+    (select max(version) from supabase_migrations.schema_migrations) as schema_version,
+    (select count(*) from public.horses) as horses,
+    (select count(*) from public.parties) as parties,
+    (select count(*) from public.party_roles) as party_roles,
+    (select count(*) from public.dsls) as dsls,
+    (select count(*) from public.dsls where published) as published_dsls,
+    (select count(*) from public.sales) as sales,
+    (select count(*) from public.checkout_sessions) as checkouts,
+    d.listed_stake,
+    d.stake_remaining
+  from public.dsls d
+  join public.horses h on h.id = d.horse_id
+  where h.slug = 'mulan-the-brave' and d.published;
+  ```
+
+  Preflight must return exactly:
+
+  ```text
+  00033 | 6 | 4 | 5 | 1 | 1 | 0 | 0 | 5.00 | 5.00
+  ```
+
+  Postflight must return the same values with schema version `00035`.
+
+- **Forward migration:** after backup/readability and preflight pass:
+
+  ```bash
+  supabase db push --db-url "$CLOUD_DB_URL" --dry-run
+  supabase db push --db-url "$CLOUD_DB_URL" --yes
+  supabase migration list --db-url "$CLOUD_DB_URL"
+  ```
+
+  The dry-run must list only `00034` and `00035`; the final list must show both as
+  remote.
 - **Pass condition:** remote migration list ends at `00035`; pre/post counts show no
   data loss; cloud sales remain zero, checkouts remain zero and Mulan remains
   published with `listed_stake = 5.00` and `stake_remaining = 5.00`. Any mismatch
   stops the sprint for Owner disposition.
 - **Gates:** pre/post `supabase migration list --linked`; backup SHA check; read-only
-  `psql "$CLOUD_DB_URL"` count/inventory queries; `pnpm verify`; any new verifier's
-  targeted test; `just -f sessions/sprints/justfile check-sprint
+  `psql "$CLOUD_DB_URL"` count/inventory queries; `pg_restore --list`; `pnpm verify`;
+  any new verifier's targeted test; `just -f sessions/sprints/justfile check-sprint
   03-persistent-website` from the MVP root.
 - **Evidence artifact:** `evidence/slice-b-cloud-schema.log` with the backup location,
   hash, migration IDs, counts before/after and expected/result rows. Credentials and
@@ -420,3 +499,10 @@ Round 2 plan audit (2026-12-01) returned WARN against version 2 commit `77b1533`
 
 The Owner accepted the Round 2 WARN conditions on 2026-12-01. Version 3 is approved
 for Slice A execution only.
+
+Version 4 incorporates the pre-Slice-B review:
+
+5. The backup and guard commands are now exact and use the protected credential file.
+6. `supabase db dump --linked --dry-run` is prohibited because it exposes the database
+   password in its printed command.
+7. The database password exposed on 2026-12-01 must be rotated before Slice B starts.

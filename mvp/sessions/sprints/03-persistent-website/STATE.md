@@ -1,6 +1,6 @@
 # Sprint 03 — Persistent website
 
-Status: EVIDENCE READY — Slice A complete at `1b48d35`; independent audit pending
+Status: BLOCKED — Slice A PASS accepted; Slice B awaits database-password rotation
 
 ## Goal
 
@@ -11,9 +11,10 @@ boundaries until engine hosting is approved in a later sprint.
 
 ## Next action
 
-The Owner runs the independent Slice A audit in a separate chat against
-implementation commit `1b48d35`. `REVIEW.md` must be extended with a Slice A
-verdict. Do not begin Slice B until the audit passes or its WARN is accepted.
+The Owner must rotate the Supabase database password for
+`sjzhbssggonojtodcuzb` after the 2026-12-01 CLI dry-run exposure, then replace the
+mode-0600 value in `/home/evo/.supabase/pilots/sjzhbssggonojtodcuzb.dbpass`.
+After that, prepare and execute Slice B from plan version 4.
 
 ## Current position
 
@@ -26,7 +27,12 @@ verdict. Do not begin Slice B until the audit passes or its WARN is accepted.
   an explicit command-location contract; the Owner accepted the WARN conditions.
 - Slice A is complete at `1b48d35`: preview deployment and rollback contracts exist,
   the environment matrix is explicit, all gates pass and evidence is recorded.
-- Five sequential slices still require an audit between slices; Slice B has not begun.
+- Round 3 audited Slice A PASS at `1b48d35`; the Owner accepted the same-chat audit
+  exception for this slice only.
+- Slice B planning is revised in `PLAN.md` v4 with exact backup, guard, dry-run and
+  migration commands. Execution is blocked on credential rotation after the CLI
+  dry-run exposed the old database password.
+- Slice B has not begun. No cloud migration or new cloud write has occurred.
 - LAUNCH-DOD phase A is complete at `632198d`.
 - The linked cloud pilot is at schema `00033`; migrations `00034` and `00035` are
   pending remote application.
@@ -68,6 +74,13 @@ verdict. Do not begin Slice B until the audit passes or its WARN is accepted.
 
 ## Blockers
 
-- Slice A must pass independent audit before Slice B begins.
+- Slice A PASS is accepted. Slice B requires a rotated cloud database password.
 - Vercel project access, cloud Supabase migration access and two test identities
   must be available at their respective slice gates.
+
+## Security incident
+
+On 2026-12-01, `supabase db dump --linked --dry-run` printed the current database
+password in command output. The password is considered exposed and must not be reused.
+Slice B is prohibited until rotation is complete and the protected credential file has
+been replaced. Plan v4 prohibits that dry-run command.

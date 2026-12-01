@@ -127,3 +127,82 @@ Not applicable: still a plan audit. Read-only checks were run; Slice A was not e
 1. Correct the engine-specific secret scan and state the implementation repo root for code/build gates.
 2. Keep sprint governance gates in the MVP root.
 3. Run the final entry-state recheck already reserved by `CAST.md:49`.
+---
+
+## Round 3 — Sprint 03 Slice A audit
+
+Review type: slice
+
+Auditor harness/model: Codex desktop / GPT-5 (same harness as the Executor; this round was run in the current chat at the Owner's request, deviating from CAST.md's separate Owner-operated auditor chat).
+
+Cast (CAST.md): Manual independent review is selected. See CAST.md:17-20 and CAST.md:51-59. Deviation: this audit was not run in a separate chat.
+
+Reviewed plan version/commit: PLAN.md version 3 (2026-12-01) at sandbox commit 49c7844.
+
+Reviewed implementation commit: purchase-journey-visual / origin/dsl-sidequest at 1b48d35d7b80abe6de089ec526b81534f04fbbdf.
+
+Slice contract audited: Sprint 03 Slice A — Environment and rollback contract (PLAN.md and EXECUTION.md).
+
+Verdict: PASS — all Slice A gates passed, implementation stayed within bounds, and evidence artifacts match this run. The audit was not independently separated from execution; see Findings.
+
+### Gates re-run
+
+| Gate | Command | Result this run | Matches EVIDENCE.md? |
+|---|---|---|---|
+| Sprint governance | cd /home/evo/sandbox/mvp && just -f sessions/sprints/justfile check-sprint 03-persistent-website | PASS — evidence artifact check OK | Yes |
+| Implementation HEAD and state | cd /home/evo/evolution/engine_v2/website && git rev-parse HEAD && git status --short | 1b48d35d7b80abe6de089ec526b81534f04fbbdf; only untracked evidence/banner/*.pdf and website/.impeccable/ present | Yes |
+| Diff check | cd /home/evo/evolution/engine_v2/website && git diff --check | EXIT 0 | Yes |
+| Website tests | cd /home/evo/evolution/engine_v2/website && pnpm -C website test | EXIT 0 — 11 files, 89 tests passed | Yes |
+| Website build | cd /home/evo/evolution/engine_v2/website && pnpm -C website build | EXIT 0 — Next.js production build complete | Yes |
+| Full verification | cd /home/evo/evolution/engine_v2/website && pnpm verify | EXIT 0 — engine 439 passed / 1 skipped; website 89 passed; both builds passed | Yes |
+| Deployment doc exists | cd /home/evo/evolution/engine_v2/website && test -s website/docs/PREVIEW-DEPLOYMENT.md | EXIT 0 — non-empty | Yes |
+| Rollback doc exists | cd /home/evo/evolution/engine_v2/website && test -s website/docs/CLOUD-LOCAL-ROLLBACK.md | EXIT 0 — non-empty | Yes |
+| Secret boundary | cd /home/evo/evolution/engine_v2/website && rg -n 'SUPABASE_SERVICE_ROLE_KEY|STRIPE_SECRET_KEY' website/src website/.env.example | EXIT 1 — zero matches | Yes |
+| Document SHA-256 | cd /home/evo/evolution/engine_v2/website && sha256sum website/docs/PREVIEW-DEPLOYMENT.md website/docs/CLOUD-LOCAL-ROLLBACK.md | Hashes match EVIDENCE.md: bc81d5ec4a43885b03dc5cf06d08142623d9506e36ca6e7407c15a9ea2dc8e72 and 47e1d36bc6573a747da2ce43715500b6f245d45d111434af3731fb65c9e1113a | Yes |
+| Evidence artifact | ls -l /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website/evidence/slice-a-env-contract.log | 18430 bytes, non-empty, recorded at sandbox commit 17f2b1c | Yes |
+
+### Findings
+
+| Severity | Finding | Evidence | Required action |
+|---|---|---|---|
+| Process note (non-blocking) | This Slice A audit was performed in the same chat/model as the Executor, not in a separate Owner-operated chat as CAST.md:12 and CAST.md:17-20 require. The Owner explicitly requested the audit in this chat, so the evidence was re-run fresh and is valid, but the independent separation safeguard was not observed. | CAST.md:12, CAST.md:17-20; Owner message requesting audit in current chat. | If strict cast separation is required, re-run this exact audit in a separate Owner-operated chat and replace this round. Otherwise, update CAST.md to reflect the actual harness arrangement for this run and accept this PASS. |
+
+### Scope and non-findings
+
+- Reviewed:
+  - EXECUTION.md Slice A contract, bounds, gates and stop conditions.
+  - EVIDENCE.md and evidence/slice-a-env-contract.log.
+  - website/docs/PREVIEW-DEPLOYMENT.md, website/docs/CLOUD-LOCAL-ROLLBACK.md, and website/.env.example.
+  - CAST.md role separation requirement.
+- Checked and ruled out:
+  - Implementation commit 1b48d35 changed only the three allowed paths (website/.env.example, website/docs/PREVIEW-DEPLOYMENT.md, website/docs/CLOUD-LOCAL-ROLLBACK.md). git show --stat 1b48d35 confirms 3 files changed, 269 insertions(+), 2 deletions(-).
+  - No tracked modifications in website/src, website/tests, engine/src, supabase, deployment configuration, or .env.local.
+  - No service-role key (SUPABASE_SERVICE_ROLE_KEY) or Stripe secret (STRIPE_SECRET_KEY) in website/src or website/.env.example.
+  - No cloud migration, Vercel project, auth user, sale, checkout, or inventory change occurred in this slice.
+  - The fail-closed purchase boundary remains deferred to Slice C; Slice A does not claim it.
+- Out of scope:
+  - Live Vercel preview deployment or HTTP evidence (Slice B/C).
+  - Cloud migration from 00033 to 00035 (Slice B).
+  - Auth/RLS walkthrough (Slice C).
+  - Purchase fail-closed implementation verification (Slice C).
+  - Rollback execution against a live deployment (Slice E).
+
+### Decision
+
+- [x] PASS — execution (or the next slice) may begin.
+- [ ] WARN — may begin only with the named conditions.
+- [ ] FAIL — do not proceed on this implementation.
+
+### Conditions before next slice
+
+None. If the Owner requires strict cast separation, replace this round with a separate-chat audit before starting Slice B.
+
+### Evidence required before a new verdict
+
+None.
+
+### Auditor note
+
+This review modifies only REVIEW.md. No application code, tests, migrations, cloud data, or deployment state were changed during this audit. All gates were re-run from the roots specified in EXECUTION.md and produced the required results.
+
+Completed: The audit on Slice A of /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website (commit 1b48d35d7b80abe6de089ec526b81534f04fbbdf) was run and PASS; Next: you are clear to start Slice B of 03-persistent-website.

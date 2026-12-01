@@ -2,17 +2,17 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Sprint 03 — Persistent website, Slice A audit. Slice A is complete
-at implementation commit `1b48d35`; preview deployment and cloud/local rollback
-contracts are documented and all gates pass. The Owner runs the independent slice
-audit in a separate chat. Do not begin Slice B until the verdict is accepted.
+**Next action:** Sprint 03 — Persistent website, rotate the exposed cloud database
+password. Slice A passed audit at `1b48d35` and is accepted. Plan v4 makes Slice B
+executable, but the 2026-12-01 CLI dry-run exposed the current password. Rotate it,
+update `/home/evo/.supabase/pilots/sjzhbssggonojtodcuzb.dbpass`, then run Slice B.
 
 ## State — 2026-12-01
 
-- **Sprint 03 Slice A is complete at `1b48d35`.** Preview deployment and cloud/local
-  rollback contracts are documented, the env matrix is explicit, and
-  `pnpm verify`, the secret scan and documentation gates pass. The linked cloud pilot
-  remains at `00033`; `00034`/`00035` are pending. Independent Slice A audit is next.
+- **Sprint 03 Slice A passed audit at `1b48d35`.** Preview deployment and cloud/local
+  rollback contracts are documented and accepted. Slice B is prepared in plan v4 but
+  blocked on cloud database-password rotation after a CLI dry-run exposed the old
+  password. The linked cloud pilot remains at `00033`; no cloud migration ran.
 
 - **Sprint 03 phase A is complete.** `purchase-journey-visual` (16 commits, Sprint 02 included) was fast-forwarded to `origin/dsl-sidequest`; remote and local HEAD both `632198d`.
 

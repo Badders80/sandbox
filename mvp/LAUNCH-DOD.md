@@ -167,7 +167,7 @@ sprint-scope decision.
 
 ## Next action
 
-Run the independent audit for Sprint 3 Slice A at implementation commit `1b48d35`.
-After acceptance, continue one approved slice at a time against the persistent
-preview. Keep preview buying fail-closed until the hosted-engine and
-production-money-path gates are owned by a later sprint.
+Rotate the exposed cloud database password before Sprint 3 Slice B. After the
+protected credential is replaced, execute only the approved Slice B migration
+contract and stop for audit. Keep preview buying fail-closed until the hosted-engine
+and production-money-path gates are owned by a later sprint.
