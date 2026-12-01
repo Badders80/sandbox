@@ -1,7 +1,7 @@
 # Sprint 03 — Persistent website execution plan
 
-Plan version: 5 (2026-12-01 — Owner deferred rotation; Slice B execution authorised)
-Plan status: EVIDENCE READY — Slice B complete; independent audit pending
+Plan version: 6 (2026-12-01 — Slice C fail-closed implementation and Vercel deployment locked)
+Plan status: APPROVED — Slice C executing
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: independent Owner-operated chat, recorded in `REVIEW.md`
@@ -313,7 +313,8 @@ production launch
 - **Serves:** LAUNCH-DOD B steps 4–6, the public-read portion of the Sprint 3 exit,
   and the Round 1 audit's fail-closed purchase-boundary finding.
 - **Entry state:** Slice B audited PASS; cloud at `00035`; environment contract
-  approved; Vercel preview project not yet accepted.
+  approved; Vercel CLI authentication is pending the Owner completing the device
+  login; no preview project is linked on this machine.
 - **Build:** add one central server-side purchase-availability helper and use it in
   `/marketplace/[slug]/invest` and every exported handler under `/api/purchase/*`.
   When disabled, the invest page returns the server-rendered disabled surface before
@@ -330,6 +331,14 @@ production launch
   handlers and focused website tests. `PurchaseJourney.tsx` may change only to accept
   or enforce the explicit server-derived availability contract; its existing local
   enabled behaviour must remain green.
+- **Vercel setup:** authenticate the CLI with `vercel login`; the Owner completes the
+  device URL in the browser. Never commit the Vercel token or `.vercel/` link. Link
+  the app directory and create/use one preview project, recording its name and ID.
+  Configure Preview scope with
+  `WEBSITE_SUPABASE_URL=https://sjzhbssggonojtodcuzb.supabase.co`, the cloud
+  publishable key, `WEBSITE_R2_PUBLIC_URL` from the approved public origin,
+  `WEBSITE_BUY_ENABLED=false`; remove/unset `WEBSITE_ENGINE_URL` and
+  `WEBSITE_PREVIEW_STACK`. Private API keys are prohibited.
 - **Pass condition:** preview home, marketplace and Mulan horse page return 200;
   Mulan content comes from the cloud pilot; no deployed response references
   `localhost`, `127.0.0.1`, the local Supabase project or a local engine; the buy
@@ -448,6 +457,8 @@ production launch
 ## Dependencies and stop conditions
 
 - Vercel account access and permission to create/link the preview project.
+- Interactive Vercel device-login completion by the Owner. The CLI has no stored
+  credential at entry; deployment stops until login succeeds.
 - Supabase access to back up and migrate the accepted cloud pilot.
 - Two Owner-approved test identities for cloud Auth/RLS proof.
 - R2 public origin for image rendering; missing R2 is acceptable only if the page's
@@ -513,3 +524,7 @@ Version 4 incorporates the pre-Slice-B review:
 Version 5 records the Owner's 2026-12-01 decision to defer the mandatory credential
 rotation until the end of this work stream. The exposure and end-of-stream rotation
 obligation remain recorded.
+
+Version 6 adds the Slice C deployment prerequisites discovered during review: Vercel
+authentication requires the Owner's device login, and the Preview project must use the
+cloud Supabase URL and publishable key with buying disabled and the engine URL absent.

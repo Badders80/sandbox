@@ -167,8 +167,7 @@ sprint-scope decision.
 
 ## Next action
 
-Run the independent audit for Sprint 3 Slice B. The cloud pilot is at `00035` with its
-canonical counts and full Mulan inventory unchanged. The Owner deferred the
-exposed-credential rotation until the end of this work stream; that rotation remains
-mandatory. Keep preview buying fail-closed until the hosted-engine and
-production-money-path gates are owned by a later sprint.
+Complete Sprint 3 Slice C: authenticate Vercel, deploy the cloud-backed preview and
+prove public reads with every purchase entry point fail-closed. Then stop for audit.
+The Owner deferred the exposed-credential rotation until the end of this work stream;
+that rotation remains mandatory.

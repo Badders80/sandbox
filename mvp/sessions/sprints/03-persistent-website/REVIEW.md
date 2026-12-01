@@ -206,3 +206,83 @@ None.
 This review modifies only REVIEW.md. No application code, tests, migrations, cloud data, or deployment state were changed during this audit. All gates were re-run from the roots specified in EXECUTION.md and produced the required results.
 
 Completed: The audit on Slice A of /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website (commit 1b48d35d7b80abe6de089ec526b81534f04fbbdf) was run and PASS; Next: you are clear to start Slice B of 03-persistent-website.
+---
+
+## Round 4 — Sprint 03 Slice B audit
+
+Review type: slice
+
+Auditor harness/model: Codex desktop / GPT-5 (same harness as the Executor; this round was run in the current chat at the Owner's request, deviating from CAST.md's separate Owner-operated auditor chat).
+
+Cast (CAST.md): Manual independent review is selected. See CAST.md:17-20 and CAST.md:51-59. Deviation: this audit was not run in a separate chat.
+
+Reviewed plan version/commit: PLAN.md version 5 (2026-12-01) at sandbox commit 37efd7d (sprint record); implementation branch unchanged at 1b48d35.
+
+Reviewed implementation commit: purchase-journey-visual / origin/dsl-sidequest at 1b48d35d7b80abe6de089ec526b81534f04fbbdf.
+
+Slice contract audited: Sprint 03 Slice B — Cloud schema and inventory baseline (PLAN.md and EXECUTION.md).
+
+Verdict: PASS — all Slice B gates passed, cloud data is unchanged, backup is verified, and evidence artifacts match this run. The audit was not independently separated from execution; see Findings.
+
+### Gates re-run
+
+| Gate | Command | Result this run | Matches EVIDENCE.md? |
+|---|---|---|---|
+| Sprint governance | cd /home/evo/sandbox/mvp && just -f sessions/sprints/justfile check-sprint 03-persistent-website | PASS — all Slice B evidence artifacts present and non-empty | Yes |
+| Implementation worktree | cd /home/evo/evolution/engine_v2/website && git rev-parse HEAD && git status --short && git diff --check | HEAD 1b48d35; only untracked evidence/banner/*.pdf and website/.impeccable/; diff check EXIT 0 | Yes |
+| Backup file exists, size, mode, hash | stat + sha256sum /home/evo/.supabase/pilots/backups/sjzhbssggonojtodcuzb-20261201T001815Z.dump | 424577 bytes, mode 0600, SHA-256 c6581c2735233fe71983bfda73e8fffe9bde5a9e2290a40fdd57e8158764c66e | Yes |
+| Backup contents (PG 17.12 docker) | docker run --rm -i --network host public.ecr.aws/supabase/postgres:17.12.0.000 pg_restore --list < $BACKUP_FILE | rg 'TABLE DATA public (dsls|horses|sales|checkout_sessions)' | Found TABLE DATA for public.checkout_sessions, public.dsls, public.horses, public.sales | Yes |
+| Current cloud postflight (PG 17.12 docker) | docker run --rm --network host public.ecr.aws/supabase/postgres:17.12.0.000 psql ... exact preflight SQL | 00035 6 4 5 1 1 0 0 5.00 5.00 | Yes |
+| Evidence preflight file | cat evidence/slice-b-preflight.tsv | 00033 6 4 5 1 1 0 0 5.00 5.00 | Yes |
+| Evidence postflight file | cat evidence/slice-b-postflight.tsv | 00035 6 4 5 1 1 0 0 5.00 5.00 | Yes |
+| Migration dry-run evidence | cat evidence/slice-b-migration-dry-run.txt | JSON lists only 00034_legal_name_confirmation.sql and 00035_executed_pack.sql; dryRun=true | Yes |
+| Migration list evidence | cat evidence/slice-b-migration-list.txt | JSON shows remote through 00035 (local=remote for all 35 migrations) | Yes |
+| Website tests | cd /home/evo/evolution/engine_v2/website && pnpm -C website test | EXIT 0 — 11 files, 89 tests passed (run via pnpm verify) | Yes |
+| Full verification | cd /home/evo/evolution/engine_v2/website && pnpm verify | EXIT 0 — engine 439 passed / 1 skipped; website 89 passed; both builds passed | Yes |
+| Evidence artifact | ls -l + sha256sum evidence/slice-b-cloud-schema.log | 20527 bytes, non-empty, SHA-256 df7fc3b6924c16ed4414d3b2996edf79f2a62f373cb516b36340139495b090c8 | Yes |
+
+### Findings
+
+| Severity | Finding | Evidence | Required action |
+|---|---|---|---|
+| Process note (non-blocking) | This Slice B audit was performed in the same chat/model as the Executor, not in a separate Owner-operated chat as CAST.md:12 and CAST.md:17-20 require. The Owner explicitly requested the audit in this chat, so the evidence was re-run fresh and is valid, but the independent separation safeguard was not observed. | CAST.md:12, CAST.md:17-20; Owner message requesting audit in current chat. | If strict cast separation is required, re-run this exact audit in a separate Owner-operated chat and replace this round. Otherwise, update CAST.md to reflect the actual harness arrangement for this run and accept this PASS. |
+| Security note (non-blocking, Owner-accepted) | The database password was exposed in an earlier `supabase db dump --linked --dry-run` on 2026-12-01. Slice B proceeded under Owner-accepted deferred rotation. Rotation must occur at the end of the work stream. | STATE.md "Security incident"; PLAN.md version 5; EVIDENCE.md residual risk. | Rotate all exposed passwords at end of stream; do not repeat the unsafe dry-run command. |
+
+### Scope and non-findings
+
+- Reviewed:
+  - EXECUTION.md Slice B contract, bounds, credential handling, gates and stop conditions.
+  - EVIDENCE.md Slice B section and all evidence/slice-b-* files.
+  - PLAN.md Slice B pass condition and out-of-bounds list.
+  - supabase/migrations/00034_legal_name_confirmation.sql and 00035_executed_pack.sql (schema-only changes, no data manipulation).
+- Checked and ruled out:
+  - Implementation HEAD remains 1b48d35; no tracked source files in website/src, website/tests, engine/src, supabase, deployment configuration, or .env.local changed during Slice B. Sandbox commit 37efd7d changed only sprint docs and evidence files (14 files, 827 insertions, 27 deletions).
+  - Backup is non-empty (424577 bytes), mode 0600, hash matches, and pg_restore --list via PostgreSQL 17.12 docker image shows table data for horses, DSLs, sales and checkout_sessions.
+  - Cloud postflight matches expected: schema 00035, 6 horses, 4 parties, 5 roles, 1 DSL, 1 published DSL, 0 sales, 0 checkouts, Mulan 5.00 listed / 5.00 remaining.
+  - Migration dry-run listed only 00034 and 00035; final migration list shows both applied remotely.
+  - No new sales, checkouts, auth users, content edits, seeds, local Supabase changes, Vercel project creation, or preview deployment occurred in this slice.
+- Out of scope:
+  - Slice C purchase fail-closed implementation.
+  - Vercel project linking and preview deployment.
+  - Password rotation (deferred to end of stream).
+
+### Decision
+
+- [x] PASS — execution (or the next slice) may begin.
+- [ ] WARN — may begin only with the named conditions.
+- [ ] FAIL — do not proceed on this implementation.
+
+### Conditions before next slice
+
+1. Owner accepts this same-chat audit deviation, or re-runs the audit in a separate Owner-operated chat.
+2. Owner maintains the deferred password rotation obligation for end-of-stream.
+
+### Evidence required before a new verdict
+
+None.
+
+### Auditor note
+
+This review modifies only REVIEW.md. No application code, tests, migrations beyond the two approved cloud migrations, cloud data, or deployment state were changed during this audit. All gates were re-run from the roots specified in EXECUTION.md and produced the required results. The re-run cloud checks used the same PostgreSQL 17.12 docker image and the same mode-0600 password file as the Executor's evidence scripts; no password was printed.
+
+Completed: The audit on Slice B of /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website (commit 37efd7d; cloud schema 00035) was run and PASS; Next: you are clear to start Slice C of 03-persistent-website.

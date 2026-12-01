@@ -2,16 +2,16 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Sprint 03 — Persistent website, Slice B audit. The cloud pilot is now
-at schema `00035`, canonical data is unchanged, and Slice B evidence is recorded. The
-Owner runs the independent Slice B audit in a separate chat. Do not begin Slice C until
-the verdict is accepted.
+**Next action:** Sprint 03 — Persistent website, Slice C deployment. The fail-closed
+purchase boundary is implemented and committed at `8240828`; tests and full verify are
+green. Complete the Vercel device login, configure Preview environment and deploy, then
+run the public-read and no-purchase-request gates.
 
 ## State — 2026-12-01
 
-- **Sprint 03 Slice B is complete and awaiting audit.** A verified 424,577-byte backup
-  preceded the migration. The cloud pilot is now at `00035` with 6 horses, 4 parties,
-  5 roles, 1 published DSL, zero sales/checkouts and Mulan at a full 5.00 stake.
+- **Sprint 03 Slice C is executing.** Slice B passed audit. The purchase boundary now
+  fails closed at the page and every purchase API handler, with 96 tests passing and
+  commit `8240828`. Vercel device authentication is required before preview deployment.
   End-of-stream password rotation remains mandatory.
 
 - **Sprint 03 phase A is complete.** `purchase-journey-visual` (16 commits, Sprint 02 included) was fast-forwarded to `origin/dsl-sidequest`; remote and local HEAD both `632198d`.

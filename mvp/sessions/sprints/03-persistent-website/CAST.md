@@ -32,6 +32,10 @@ Owner risk acceptance: the database password exposed by the 2026-12-01 CLI dry-r
 will be rotated at the end of this work stream. The Owner explicitly authorised Slice B
 to continue before rotation; the credential must never be printed or committed.
 
+The Owner accepted the Slice B same-chat audit PASS on 2026-12-01 and directed Slice C
+to proceed. The same audit-context exception remains explicitly acknowledged; every
+completed slice still stops for an Owner-run review before the next slice.
+
 ## Owner sign-off
 
 - [x] Cast confirmed — planning and execution are assigned; execution remains gated

@@ -1,6 +1,6 @@
 # Sprint 03 — Persistent website
 
-Status: EVIDENCE READY — Slice B complete; independent audit pending
+Status: EXECUTING — Slice C; fail-closed code green, Vercel authentication pending
 
 ## Goal
 
@@ -11,9 +11,9 @@ boundaries until engine hosting is approved in a later sprint.
 
 ## Next action
 
-The Owner runs the independent Slice B audit in a separate chat against cloud schema
-`00035` and `evidence/slice-b-cloud-schema.log`. Do not begin Slice C until the
-verdict is accepted.
+Complete the Vercel device login, link the preview project, configure Preview-scope
+environment values, deploy and run the public-read/fail-closed proof. Slice D auth/RLS
+work remains blocked until Slice C is audited.
 
 ## Current position
 
@@ -32,7 +32,10 @@ verdict is accepted.
   listed only `00034`/`00035`; both migrations applied; remote schema is `00035`.
 - Postflight data is unchanged: 6 horses, 4 parties, 5 party roles, 1 DSL,
   1 published DSL, 0 sales, 0 checkouts, Mulan 5.00 listed / 5.00 remaining.
-- Slice C has not started.
+- Slice B passed audit (Round 4); the Owner accepted the same-chat exception.
+- Slice C is executing. The central fail-closed purchase boundary and tests are green;
+  the preview deployment awaits Vercel device authentication.
+- Slice D has not started.
 - LAUNCH-DOD phase A is complete at `632198d`.
 - The linked cloud pilot is at schema `00035`; migrations `00034` and `00035` are
   applied remotely.
@@ -74,8 +77,7 @@ verdict is accepted.
 
 ## Blockers
 
-- Slice A PASS is accepted. Slice B completed under the Owner's deferred-rotation risk
-  acceptance and now requires independent audit.
+- Slices A and B are accepted. Slice C is executing under the approved plan v6.
 - Vercel project access, cloud Supabase migration access and two test identities
   must be available at their respective slice gates.
 
