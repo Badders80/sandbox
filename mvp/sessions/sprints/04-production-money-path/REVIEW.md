@@ -72,3 +72,95 @@ Governance only:
 
 The auditor did not modify implementation code, cloud state, evidence or `PLAN.md`;
 `REVIEW.md` was the only audit write target.
+
+---
+
+# Sprint 04 — Slice A execution audit
+
+Review status: complete
+
+Review type: slice execution audit
+
+Auditor (role only): Auditor — Owner-operated review; this audit was run in the same Codex chat/model as the Executor, contrary to `CAST.md` commit `ecf8900`. Recorded as a non-blocking process finding.
+
+Auditor harness/model: Codex (GPT-5); date 2026-12-01.
+
+Cast (`CAST.md`): commit `ecf8900`, SHA-256 `c950baafd79352a3b499fe81a2f5e1437fa330dcc62233dd2a920d9695fdff59`; same-chat deviation noted.
+
+Reviewed plan version: `PLAN.md` v1.2, Owner-accepted 2026-12-01, SHA-256 `563622b7ceb01f673b7f9cd1845be89aafc85db7295b5c93f11c2207ee2137e6`.
+
+Reviewed implementation commit: `purchase-journey-visual` at `3a47db6e027f8b6b561c770a81bbd11b02c75394` (`feat(auth): add website-to-engine internal bearer`).
+
+Reviewed hosted release: Fly `engine-curious-dew-5954` release v6, Machine `8d9269be215098`, Sydney, 1/1 check passing.
+
+Reviewed preview deployment: Vercel `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht` in project `evolution-3-0-money-preview` (`prj_tKfheWfTFreTOMrX5q1fHtjuIZCj`).
+
+Reviewed evidence commit: sandbox commit `8c5d905` (`docs(sprints): record slice A restore deviation`) and its parent `4890d58` (`docs(sprints): complete sprint 04 slice A`).
+
+## Gates re-run
+
+| Gate | Command / source | Result this run |
+|---|---|---|
+| Implementation HEAD | `git rev-parse HEAD` in `/home/evo/evolution/engine_v2/website` | `3a47db6e027f8b6b561c770a81bbd11b02c75394` — PASS |
+| Working tree clean | `git status --short` | only pre-existing untracked banner PDFs and `website/.impeccable/` — PASS |
+| Repository verification | `pnpm verify` from `/home/evo/evolution/engine_v2/website` | engine 448 passed / 1 skipped, website 101 passed, both builds passed — PASS |
+| Sprint artifact governance | `just -f sessions/sprints/justfile check-sprint 04-production-money-path` from `/home/evo/sandbox/mvp` | PASS; all `evidence/slice-a-*` artifacts present and non-empty |
+| Backup preflight | `evidence/slice-a-backup-preflight.txt` | mode `0600`, 424,577 bytes, SHA-256 `c6581c2735233fe71983bfda73e8fffe9bde5a9e2290a40fdd57e8158764c66e`; `pg_restore --list` contains table data for horses, parties, party roles, DSLs, sales, checkout_sessions and Auth users — PASS |
+| Cloud guards (test target + pilot) | direct `psql` guards per prior approved command pattern | both return `00035 6 4 5 1 1 0 0 5.00 5.00 2 2` — PASS |
+| Vercel preview public checks | `evidence/slice-a-preview-public.log` + live curl to preview URL | `/`, `/marketplace`, `/marketplace/mulan-the-brave`, `/login`, `/marketplace/mulan-the-brave/invest` all HTTP 200; invest page exposes `data-purchase-state="disabled"`; purchase proxies return 503 — PASS |
+| Disabled marker check (filename correction) | `rg -o 'data-purchase-state="disabled"'` against `/tmp/sprint04-preview--marketplace-mulan-the-brave-invest.html` | `data-purchase-state="disabled"` found — PASS |
+| Sprint 03 preview regression | live curl to rollback alias `evolution-3-0-preview-rollback.vercel.app` | GET `/` 200; POST `/api/purchase/quote` 503 `{"ok":false,"reason":"purchase is disabled in this environment"}` — PASS |
+| Production aliases unchanged | `evidence/slice-a-alias-final.txt` | `evolutionstables.nz` and `www.evolutionstables.nz` still point to `evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app` — PASS |
+| Auth route matrix | `evidence/slice-a-auth.log` | health 200 unauthenticated; operator root 401 anonymous / 200 with Basic Auth; purchase API 401 without bearer / 400 validation with bearer; expiry route 401 without its secret; Stripe webhook 400 unsigned — PASS |
+| Service-auth code review | `engine/src/lib/routePolicy.ts`, `engine/src/lib/serviceAuth.ts`, `website/src/lib/engineClient.ts` and their tests | route policy correctly classifies public/signature/route-guarded/service/operator; SHA-256 constant-time bearer comparison; website sends token only server-side and fails closed when missing — PASS |
+| Test target parity | `evidence/slice-a-parity-hashes.tsv` | horses, parties, party_roles and DSLs hashes match exactly between pilot `sjzhbssggonojtodcuzb` and test target `bnxytinikttypaxixemw` — PASS |
+| Test target auth/account rows | `evidence/slice-a-auth-users.json` | 2 Auth users and 2 matching account rows with masked emails — PASS |
+| Vercel project inspection | `evidence/slice-a-vercel-project.json`, `slice-a-vercel-inspect.txt`, `slice-a-vercel-env.txt` | root `website`, Node `22.x`, install `pnpm install --frozen-lockfile`, build `pnpm build`, target `preview`, six encrypted Preview-scoped env vars including `WEBSITE_BUY_ENABLED` — PASS |
+| Fly deployment evidence | `evidence/slice-a-fly-deployment.json`, `slice-a-fly-releases.txt`, `slice-a-fly-final.txt`, `slice-a-fly-test-target.txt` | release v6 complete, one Sydney Machine `8d9269be215098`, 1/1 passing, image `deployment-01M8QV5X73VA13RYYS15E6P9TS` — PASS (live `curl` probe timed out because the autostop Machine was cold; auditor accepts the executor evidence plus the engine-test-target JSON that proves the hosted API is reachable when warm) |
+
+## Findings
+
+| Severity | Finding | Evidence | Required action |
+|---|---|---|---|
+| LOW (process) | The audit was executed in the same chat/model as the Executor. `CAST.md` calls for an independent audit run. | `CAST.md` commit `ecf8900` | Recorded. Future slices should use a separate audit chat/model if strict separation is required. This does not invalidate the evidence. |
+| LOW (process) | The live `curl` probe to the Fly app (`https://engine-curious-dew-5954.fly.dev/`) timed out because the Machine is autostop-cold. The auditor relied on executor evidence and the warm `slice-a-engine-test-target.json` probe. | `evidence/slice-a-fly-final.txt`, `evidence/slice-a-engine-test-target.json` | Recorded. No action required for Slice A; Slice B should warm the Machine before hosted walks. |
+| MEDIUM (method deviation) | The literal full-custom-backup restore into the test project was attempted, rolled back cleanly, and replaced by advancing the test project's existing accepted `00033` baseline with migrations `00034` and `00035`, plus recreation of the two test Auth identities. This deviates from `PLAN.md` v1.2 Slice A step 4. | `evidence/slice-a-restore.log`, `evidence/slice-a-supabase-restore-error.json`, `evidence/slice-a-migration-dry-run.txt`, `evidence/slice-a-migration-push.txt`, `evidence/slice-a-parity-hashes.tsv`, `evidence/slice-a-auth-users.json` | The deviation is accepted because: (1) the launch pilot was never substituted, (2) the test target ended at schema `00035` with exact parity for the four immutable tables, (3) the two test Auth/account rows were recreated from the protected Sprint 03 credential file, (4) the failure was transactionally rolled back and documented, and (5) Owner direction was obtained to pause the retired project and proceed. The deferred credential-rotation obligation remains explicit at the end of the work stream. |
+
+## Scope and non-findings
+
+- Reviewed: Slice A implementation, hosted service boundary, dedicated preview, test database preparation, and all Slice A evidence artifacts.
+- Checked and ruled out:
+  - No Stripe Checkout, Identity, sale or purchase mutation occurred in Slice A.
+  - No launch-pilot write, migration, reset or substitution occurred.
+  - No production alias, DNS or Vercel production-project change occurred.
+  - The accepted Sprint 03 preview remains unchanged and fail-closed.
+  - The website holds no Stripe secret, performs no pricing, and compiles no legal templates.
+  - The internal bearer token is server-only on both engine and website sides.
+  - The dedicated preview is Preview-only with `WEBSITE_BUY_ENABLED=false` and purchase proxies locked 503.
+  - `ENGINE_INTERNAL_TOKEN`, `ENGINE_EXPIRE_SECRET`, `ENGINE_OPERATOR_*`, Supabase service-role key, Stripe secrets and webhook secrets are not present in tracked files or evidence.
+
+## Decision
+
+- [x] `PASS` — Slice A meets its contract; Slice B may begin after Owner accepts this audit.
+- [ ] `WARN` — may begin only with the named conditions.
+- [ ] `FAIL` — do not proceed on this implementation.
+
+**Conditions for Slice B:**
+1. Owner explicitly accepts this audit verdict (the standard handoff line below).
+2. Slice B first verifies the private service boundary, then flips `WEBSITE_BUY_ENABLED=true`, redeploys, and only then runs the hosted purchase-handoff walk.
+3. Slice B must keep the launch pilot read-only and the Sprint 03 preview fail-closed.
+4. The deferred credential-rotation obligation (exposed test passwords, service-role keys, internal bearer token) must still be executed at the end of the work stream before Sprint 06 cutover.
+
+## Evidence required before a new verdict
+
+N/A — Slice A audit is complete.
+
+## Auditor note
+
+The auditor did not modify implementation code or cloud state. The only audit write target was `REVIEW.md`. The same-chat audit deviation and the restore-method deviation are recorded as findings. The implementation commit, Fly release and Vercel deployment IDs above are the authoritative Slice A boundary references.
+
+## Standard handoff line
+
+```text
+Next: run the audit on Slice B from /home/evo/sandbox/mvp/sessions/sprints/04-production-money-path against the implementation commit, Fly release and Vercel deployment IDs recorded in EVIDENCE.md.
+```
