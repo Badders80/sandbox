@@ -11,8 +11,8 @@ boundaries until engine hosting is approved in a later sprint.
 
 ## Next action
 
-Rotate all exposed and test credentials. Then begin Sprint 04 with a fresh cast and a
-reviewed plan. Sprint 04 execution has not started.
+Sprint 03 is closed. Sprint 04 is separately IN REVIEW with a fresh cast and plan.
+Credential rotation remains deferred to the end of the work stream, before Sprint 06.
 
 ## Current position
 
@@ -94,8 +94,8 @@ reviewed plan. Sprint 04 execution has not started.
 ## Blockers
 
 - Sprint 03 has no open audit blocker.
-- Rotation of every exposed and test credential is mandatory before Sprint 04
-  execution.
+- Rotation of every exposed and test credential is mandatory before the Sprint 06
+  security cutover at the end of the work stream; it is not a Sprint 04 blocker.
 
 ## Security incident
 

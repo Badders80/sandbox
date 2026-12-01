@@ -504,5 +504,5 @@ Status: COMPLETE
   probes returned the locked 503 response; and the dedicated rollback alias returned
   200.
 - Sprint 04 has not started.
-- Rotation of every exposed and test credential remains mandatory before Sprint 04
-  execution.
+- Rotation of every exposed and test credential remains mandatory before the Sprint 06
+  security cutover at the end of the work stream.

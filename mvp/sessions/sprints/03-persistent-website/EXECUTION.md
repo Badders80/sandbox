@@ -101,6 +101,6 @@ gates. No credentials, cookie values or production alias changes.
 ## Standard handoff line
 
 ```text
-Next: rotate all exposed and test credentials, then begin Sprint 04 with a fresh cast
-and a reviewed plan. Sprint 04 execution has not started.
+Next: run the independent Sprint 04 plan review. Credential rotation remains scheduled
+for the end of the work stream, before Sprint 06.
 ```

@@ -46,8 +46,8 @@ alias; production aliases and the production project remain out of bounds.
 
 The Owner accepted the Slice E / Sprint 03 closure audit PASS (Round 7) on 2026-12-01,
 including the recorded same-chat audit-context deviation. Sprint 03 is complete.
-Rotation of every exposed and test credential remains mandatory before Sprint 04
-execution; Sprint 04 has not started.
+Rotation of every exposed and test credential remains mandatory before the Sprint 06
+security cutover at the end of the work stream; it is not a Sprint 04 blocker.
 
 ## Owner sign-off
 

@@ -2,8 +2,9 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Rotate all exposed and test credentials. Then start Sprint 04 with a
-fresh cast and a reviewed plan. Sprint 04 execution has not started.
+**Next action:** Run the independent Owner-operated plan audit on
+`sessions/sprints/04-production-money-path/PLAN.md` v1. Sprint 04 does not execute
+until the plan review passes and the Owner accepts it.
 
 ## State — 2026-12-01
 
@@ -12,7 +13,18 @@ fresh cast and a reviewed plan. Sprint 04 execution has not started.
   are accepted. A dedicated preview alias moved to the previous known-good deployment
   and back; local `.env.local` and the cloud guard remained unchanged.
 
-- **Sprint 03 phase A is complete.** `purchase-journey-visual` (16 commits, Sprint 02 included) was fast-forwarded to `origin/dsl-sidequest`; remote and local HEAD both `632198d`.
+- **Sprint 04 is IN REVIEW.** `CAST.md`, `PLAN.md` v1 and the refreshed `STATE.md`
+  define the isolated production-equivalent money path. The remaining gate is the
+  independent plan audit; no Sprint 04 slice has started.
+
+- **Credential rotation is deferred to the end of the work stream.** The Owner
+  confirmed that exposed and test credentials rotate before the Sprint 06 security
+  cutover. Rotation is mandatory but is not a Sprint 04 entry blocker.
+
+- **Sprint 03 phase A is complete.** The accepted release baseline
+  `purchase-journey-visual` at `632198d` was fast-forwarded to
+  `origin/dsl-sidequest`. Local implementation has since advanced through the Fly
+  deployment and protected operator console to `1f620e8`.
 
 - **Sprint 02 is COMPLETE — Round 8 audit PASS.** Four refusals + ledger agreement;
   pilot ledger 5.00 = 0.50 sold + 4.50 remaining. Launch inventory remains a clean

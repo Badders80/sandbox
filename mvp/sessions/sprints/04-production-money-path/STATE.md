@@ -1,18 +1,71 @@
 # Sprint 04 — Production money path
 
-Status: planned
+Status: IN REVIEW — plan v1 ready for independent Owner-operated audit
 
 ## Goal
 
-Prove checkout, KYC and inventory under production-equivalent Stripe and cloud
-configuration, including all four commercial refusals.
+Prove payment, identity and inventory under a production-equivalent hosted
+configuration, including one complete test-mode purchase and all four
+commercial refusals, without mutating the accepted launch pilot.
 
 ## Next action
 
-Not started.
+Run the independent plan audit on `PLAN.md` v1 from the Owner's separate audit
+chat. Do not approve or execute Slice A until the audit returns PASS or accepted
+WARN conditions.
 
-## Entry condition
+## Position in the build
 
-- persistent preview from Sprint 03;
-- production-equivalent Stripe and Identity configuration;
-- a repeatable purchase and failure-test procedure.
+- **LAUNCH-DOD step:** D. Production money path, steps 10–12.
+- **Depends on:** Sprint 01 purchase journey; Sprint 02 sale/MyStable; Sprint 03
+  persistent website, Auth, RLS and rollback.
+- **Feeds:** Sprint 05 recovery and launch assurance.
+
+## Current position
+
+- Sprint 03 is COMPLETE after Round 7 audit PASS and Owner acceptance.
+- Implementation is `purchase-journey-visual` at `1f620e8`; it includes the
+  Fly container, public health route and protected operator console.
+- Fly app `engine-curious-dew-5954` is deployed in Sydney on one shared-cpu-1x
+  Machine with 1 GB RAM and autostop/autostart enabled.
+- Fly account `baddeley0@gmail.com` is on the Free plan and in good standing. The
+  Machine is listed as deployed and `/api/health` returns 200.
+- The operator console is protected by HTTP Basic Auth. `/api/health` is public;
+  the Stripe webhook remains public only with signature verification.
+- Fly currently holds the accepted cloud pilot URL and service-role secret for
+  read-only operator access. Slice A must repoint it to the isolated test target
+  before any purchase test.
+- Cloud pilot `sjzhbssggonojtodcuzb` remains at schema `00035`, 6 horses, 4
+  parties, 5 roles, 1 published DSL, 0 sales, 0 checkouts and full 5.00 stake.
+- The accepted Sprint 03 Vercel preview remains untouched and fail-closed.
+
+## Decisions
+
+- All exposed and test credentials are rotated at the end of the work stream,
+  before the Sprint 06 cutover. Rotation is mandatory but not a Sprint 04 entry
+  blocker.
+- Sprint 04 runs Stripe in test mode only. It never uses live keys or takes a
+  real payment.
+- The disposable Supabase project `bnxytinikttypaxixemw`, after an exact project
+  ref guard, is the only permitted purchase-test database reset/restore target.
+- The Sprint 04 website uses a separate Vercel preview project/environment. The
+  Sprint 03 preview is not repointed.
+- The launch pilot and production aliases are read-only reference data during
+  Sprint 04. They are never the purchase-test target.
+- Waitlist intent is non-binding interest only: no priority, queue position,
+  inventory hold or ownership claim.
+
+## Artifacts
+
+- Cast: `CAST.md`
+- Plan: `PLAN.md`
+- Review: `REVIEW.md` (Auditor creates)
+- Execution: `EXECUTION.md` (created only for an approved slice)
+- Evidence: `EVIDENCE.md` (created by the Executor after plan approval)
+- External operator credentials:
+  `/home/evo/.config/fly/engine-curious-dew-5954/operator.env` (mode 0600)
+
+## Blockers
+
+- Plan audit PASS and Owner acceptance are required before Slice A execution.
+- No execution blocker remains beyond that approval.
