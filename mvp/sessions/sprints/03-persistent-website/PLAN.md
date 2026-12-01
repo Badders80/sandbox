@@ -1,7 +1,7 @@
 # Sprint 03 — Persistent website execution plan
 
-Plan version: 6 (2026-12-01 — Slice C fail-closed implementation and Vercel deployment locked)
-Plan status: EVIDENCE READY — Slice C complete; independent audit pending
+Plan version: 7 (2026-12-01 — Slice D auth identities and RLS proof locked)
+Plan status: APPROVED — Slice D executing
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: independent Owner-operated chat, recorded in `REVIEW.md`
@@ -394,6 +394,20 @@ production launch
   UI and middleware. Fix only source defects demonstrated by this walk. Use the two
   test identities to prove own-row visibility and cross-user/private-row denial.
   Do not use the service role in the website, a pre-seeded token or a cookie shim.
+- **Auth configuration:** set cloud Auth `site_url` to the current preview origin and
+  include the exact preview and local callback origins. Keep the existing email
+  provider setting; Google remains out of scope. Store only the non-secret Auth
+  configuration in evidence.
+- **Test identities:** create two email-confirmed identities through the Supabase Admin
+  API with `full_name` metadata so the signup trigger creates their private account
+  rows. Keep emails, user IDs and passwords in a mode-0600 external credential file;
+  commit only IDs and redacted emails. Use the cloud publishable key plus each real
+  session JWT for RLS probes.
+- **RLS probes:** with identity A prove its own `public.accounts` row is visible; with
+  identity A querying identity B's account ID prove the row is invisible; with only
+  the publishable key prove `public.accounts` is denied/empty; with the publishable
+  key prove the published Mulan DSL remains visible. Save status and response bodies
+  without tokens.
 - **Pass condition:** email/password login on preview sets the Supabase SSR cookies;
   a signed-in session survives navigation and refresh; the user can see their own
   private profile/state; a second user cannot see the first user's private row;
@@ -528,3 +542,6 @@ obligation remain recorded.
 Version 6 adds the Slice C deployment prerequisites discovered during review: Vercel
 authentication requires the Owner's device login, and the Preview project must use the
 cloud Supabase URL and publishable key with buying disabled and the engine URL absent.
+
+Version 7 adds the Slice D cloud Auth configuration, two isolated test identities,
+session-cookie metadata capture and exact own/cross-user/anonymous RLS probes.

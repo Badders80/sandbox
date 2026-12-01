@@ -2,17 +2,17 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Sprint 03 — Persistent website, Slice C audit. The Node 22 preview is
-ready at `dpl_CLg6xKSyDbZ971KLmra6DPaskYaq`; public reads, fail-closed purchase and
-evidence gates pass. The Owner runs the independent audit in a separate chat. Do not
-begin Slice D until the verdict is accepted.
+**Next action:** Sprint 03 — Persistent website, Slice D. Configure cloud Auth for the
+preview origin, create exactly two approved test identities, and prove real browser
+sessions, cookie refresh, own-row visibility and anonymous/cross-user denial. Stop for
+audit after evidence is recorded.
 
 ## State — 2026-12-01
 
-- **Sprint 03 Slice C is complete and awaiting audit.** Commit `8240828` fails the
-  purchase boundary closed. Preview `dpl_CLg6xKSyDbZ971KLmra6DPaskYaq` is READY on
-  Node 22 with public reads 200, zero purchase requests and exact 503 route probes.
-  End-of-stream password rotation remains mandatory.
+- **Sprint 03 Slice C passed audit.** Preview
+  `dpl_CLg6xKSyDbZ971KLmra6DPaskYaq` is READY on Node 22 with public reads 200, zero
+  purchase requests and exact 503 route probes. Slice D is now proving cloud Auth and
+  RLS with exactly two approved test identities.
 
 - **Sprint 03 phase A is complete.** `purchase-journey-visual` (16 commits, Sprint 02 included) was fast-forwarded to `origin/dsl-sidequest`; remote and local HEAD both `632198d`.
 

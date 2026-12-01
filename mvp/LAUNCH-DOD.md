@@ -167,7 +167,7 @@ sprint-scope decision.
 
 ## Next action
 
-Run the independent audit for Sprint 3 Slice C. Preview
-`dpl_CLg6xKSyDbZ971KLmra6DPaskYaq` is READY on Node 22 with public reads 200 and every
-purchase entry point fail-closed. The Owner deferred the exposed-credential rotation
-until the end of this work stream; that rotation remains mandatory.
+Execute Sprint 3 Slice D against the accepted preview: configure cloud Auth redirects,
+create exactly two approved test identities, and prove real cookies, refresh, own-row
+visibility and cross-user/anonymous denial. Then stop for audit. End-of-stream password
+rotation remains mandatory.

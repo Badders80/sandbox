@@ -286,3 +286,88 @@ None.
 This review modifies only REVIEW.md. No application code, tests, migrations beyond the two approved cloud migrations, cloud data, or deployment state were changed during this audit. All gates were re-run from the roots specified in EXECUTION.md and produced the required results. The re-run cloud checks used the same PostgreSQL 17.12 docker image and the same mode-0600 password file as the Executor's evidence scripts; no password was printed.
 
 Completed: The audit on Slice B of /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website (commit 37efd7d; cloud schema 00035) was run and PASS; Next: you are clear to start Slice C of 03-persistent-website.
+---
+
+## Round 5 — Sprint 03 Slice C audit
+
+Review type: slice
+
+Auditor harness/model: Codex desktop / GPT-5 (same harness as the Executor; this round was run in the current chat at the Owner's request, deviating from CAST.md's separate Owner-operated auditor chat).
+
+Cast (CAST.md): Manual independent review is selected. See CAST.md:17-20 and CAST.md:51-59. Deviation: this audit was not run in a separate chat.
+
+Reviewed plan version/commit: PLAN.md version 6 (2026-12-01) at sandbox commit edc4c50 (sprint record).
+
+Reviewed implementation commit: purchase-journey-visual / origin/dsl-sidequest at 8240828f34bd06805bedf895b6c3d0e8e35ea509.
+
+Reviewed preview deployment: dpl_CLg6xKSyDbZ971KLmra6DPaskYaq, project evolution-3-0-preview (prj_3lYMiftdJZ1uE5aY8NdWMmBz8iPq).
+
+Slice contract audited: Sprint 03 Slice C — Persistent preview and public reads (PLAN.md and EXECUTION.md).
+
+Verdict: PASS — all Slice C gates passed, the preview is fail-closed, public reads work from the cloud pilot, and evidence artifacts are present. The audit was not independently separated from execution; see Findings.
+
+### Gates re-run
+
+| Gate | Command | Result this run | Matches EVIDENCE.md? |
+|---|---|---|---|
+| Sprint governance | cd /home/evo/sandbox/mvp && just -f sessions/sprints/justfile check-sprint 03-persistent-website | PASS — all Slice C evidence artifacts present and non-empty | Yes |
+| Implementation worktree | cd /home/evo/evolution/engine_v2/website && git rev-parse HEAD && git status --short && git diff --check | HEAD 8240828; only untracked evidence/banner/*.pdf and website/.impeccable/; diff check EXIT 0 | Yes |
+| Disabled tests | cd /home/evo/evolution/engine_v2/website && pnpm -C website test -- purchase-disabled | EXIT 0 — 12 files, 96 tests passed | Yes |
+| Full verification | cd /home/evo/evolution/engine_v2/website && pnpm verify | EXIT 0 — engine 439 passed / 1 skipped; website 96 passed; both builds passed | Yes |
+| Preview public reads | bash evidence/slice-c-preview-proof.sh | / 200, /marketplace 200, /marketplace/mulan-the-brave 200, /invest 200; Mulan content present; buy control absent; no localhost references | Yes |
+| Vercel deployment target | vercel inspect dpl_CLg6xKSyDbZ971KLmra6DPaskYaq | id, url, target=preview, readyState=READY | Yes |
+| Vercel project protection | vercel project protection evolution-3-0-preview | projectId prj_3lYMiftdJZ1uE5aY8NdWMmBz8iPq, name evolution-3-0-preview, ssoProtection=null | Yes |
+| Preview env names | vercel env ls preview | WEBSITE_BUY_ENABLED, WEBSITE_R2_PUBLIC_URL, WEBSITE_SUPABASE_ANON_KEY, WEBSITE_SUPABASE_URL in Preview scope; WEBSITE_ENGINE_URL and WEBSITE_PREVIEW_STACK absent | Yes |
+| Purchase route probes | bash evidence/slice-c-route-probes.sh | POST/GET to /api/purchase/quote, /documents, /identity, /checkout all returned 503 with locked JSON | Yes |
+| Browser fail-closed proof | bash evidence/slice-c-browser-proof.sh | data-purchase-state="disabled"; network filter: "No requests captured"; HAR saved with 22 requests | Yes |
+| HAR independent inspection | jq URLs from fresh HAR | no /api/purchase/ requests found | Yes (new HAR file produced by this run) |
+
+### Findings
+
+| Severity | Finding | Evidence | Required action |
+|---|---|---|---|
+| Process note (non-blocking) | This Slice C audit was performed in the same chat/model as the Executor, not in a separate Owner-operated chat as CAST.md:12 and CAST.md:17-20 require. The Owner explicitly requested the audit in this chat, so the evidence was re-run fresh and is valid, but the independent separation safeguard was not observed. | CAST.md:12, CAST.md:17-20; Owner message requesting audit in current chat. | If strict cast separation is required, re-run this exact audit in a separate Owner-operated chat and replace this round. Otherwise, update CAST.md to reflect the actual harness arrangement for this run and accept this PASS. |
+| Security note (non-blocking, Owner-accepted) | The database password was exposed in an earlier `supabase db dump --linked --dry-run` on 2026-12-01. Slice C proceeded under Owner-accepted deferred rotation. Rotation must occur at the end of the work stream. | STATE.md "Security incident"; PLAN.md version 5/v6; EVIDENCE.md residual risk. | Rotate all exposed passwords at end of stream; do not repeat the unsafe dry-run command. |
+| Platform note (non-blocking, informational) | Vercel deployment JSON shows build/runtime Node 22.x, while platform middleware runtime is nodejs24.x. This is a platform-level caveat, not a Slice C functional failure. | evidence/slice-c-deployment.json build output. | No action required for Slice C; monitor for future runtime compatibility. |
+
+### Scope and non-findings
+
+- Reviewed:
+  - EXECUTION.md Slice C contract, bounds, gates and stop conditions.
+  - EVIDENCE.md Slice C section and all evidence/slice-c-* files.
+  - PLAN.md Slice C pass condition and out-of-bounds list.
+  - Source files changed in commit 8240828: website/src/lib/purchaseAvailability.ts, website/src/app/marketplace/[slug]/invest/page.tsx, website/src/app/api/purchase/checkout/route.ts, website/src/app/api/purchase/documents/route.ts, website/src/app/api/purchase/identity/route.ts, website/src/app/api/purchase/quote/route.ts, website/src/lib/engineClient.ts, website/tests/purchase-disabled.test.ts.
+- Checked and ruled out:
+  - Implementation commit 8240828 changed only the eight allowed paths (8 files, 148 insertions, 2 deletions). git show --stat confirms.
+  - No tracked modifications in engine/src, supabase, deployment configuration, or .env.local.
+  - No service-role key or Stripe secret in website/src or website/.env.example.
+  - The purchase availability guard is checked before auth resolution and before mounting PurchaseJourney in the invest page.
+  - All five purchase route handlers check isPurchaseEnabled() before request parsing, auth resolution, or engine access.
+  - Preview env contains exactly WEBSITE_SUPABASE_URL, WEBSITE_SUPABASE_ANON_KEY, WEBSITE_R2_PUBLIC_URL, WEBSITE_BUY_ENABLED=false in Preview scope; WEBSITE_ENGINE_URL and WEBSITE_PREVIEW_STACK are absent.
+  - Vercel project target is preview, not production; no production alias created; ssoProtection is null (publicly readable).
+  - No new sales, checkouts, cloud data writes, auth-user creation, content edits, or DNS changes occurred in this slice.
+- Out of scope:
+  - Slice D real sessions, cookies and RLS proof.
+  - Slice E rollback execution against a live deployment.
+  - Password rotation (deferred to end of stream).
+
+### Decision
+
+- [x] PASS — execution (or the next slice) may begin.
+- [ ] WARN — may begin only with the named conditions.
+- [ ] FAIL — do not proceed on this implementation.
+
+### Conditions before next slice
+
+1. Owner accepts this same-chat audit deviation, or re-runs the audit in a separate Owner-operated chat.
+2. Owner maintains the deferred password rotation obligation for end-of-stream.
+
+### Evidence required before a new verdict
+
+None.
+
+### Auditor note
+
+This review modifies only REVIEW.md. No application code, tests, migrations beyond the already-approved 00034/00035, cloud data, or deployment state were changed during this audit. All gates were re-run from the roots specified in EXECUTION.md and produced the required results. Browser/HAR evidence was freshly captured in this run and independently inspected for /api/purchase/ requests; none were found.
+
+Completed: The audit on Slice C of /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website (commit 8240828, deployment dpl_CLg6xKSyDbZ971KLmra6DPaskYaq) was run and PASS; Next: you are clear to start Slice D of 03-persistent-website.

@@ -36,6 +36,10 @@ The Owner accepted the Slice B same-chat audit PASS on 2026-12-01 and directed S
 to proceed. The same audit-context exception remains explicitly acknowledged; every
 completed slice still stops for an Owner-run review before the next slice.
 
+The Owner accepted the Slice C same-chat audit PASS on 2026-12-01 and directed Slice D
+to proceed. Test identities are limited to the two named Sprint 03 accounts; no other
+Auth users may be created or removed in this slice.
+
 ## Owner sign-off
 
 - [x] Cast confirmed — planning and execution are assigned; execution remains gated

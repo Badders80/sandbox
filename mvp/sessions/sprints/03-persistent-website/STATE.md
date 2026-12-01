@@ -1,6 +1,6 @@
 # Sprint 03 — Persistent website
 
-Status: EVIDENCE READY — Slice C complete; independent audit pending
+Status: EXECUTING — Slice D; cloud Auth and RLS proof in progress
 
 ## Goal
 
@@ -11,9 +11,9 @@ boundaries until engine hosting is approved in a later sprint.
 
 ## Next action
 
-The Owner runs the independent Slice C audit in a separate chat against the preview
-deployment, implementation commit `8240828` and `evidence/slice-c-*.log`. Do not begin
-Slice D until the verdict is accepted.
+Configure cloud Auth for the preview origin, create only the two approved test
+identities, prove real browser login/cookie refresh and run the own/cross-user/
+anonymous RLS probes. Then record evidence and stop for Slice D audit.
 
 ## Current position
 
@@ -35,9 +35,10 @@ Slice D until the verdict is accepted.
 - Slice B passed audit (Round 4); the Owner accepted the same-chat exception.
 - Slice C is complete. Vercel project `evolution-3-0-preview` serves
   deployment `dpl_CLg6xKSyDbZ971KLmra6DPaskYaq` at target `preview`.
+- Slice C passed audit (Round 5); the Owner accepted the same-chat exception.
 - Public reads are 200; `/invest` is explicitly disabled; all five purchase probes
   return the locked 503; browser/HAR evidence shows zero purchase requests.
-- Slice D has not started.
+- Slice D is executing against the same preview and cloud schema `00035`.
 - LAUNCH-DOD phase A is complete at `632198d`.
 - The linked cloud pilot is at schema `00035`; migrations `00034` and `00035` are
   applied remotely.
@@ -79,7 +80,7 @@ Slice D until the verdict is accepted.
 
 ## Blockers
 
-- Slices A and B are accepted. Slice C is executing under the approved plan v6.
+- Slices A–C are accepted. Slice D is executing under approved plan v7.
 - Vercel project access and cloud Supabase migration access are confirmed. Two test
   identities are still required for Slice D.
 
