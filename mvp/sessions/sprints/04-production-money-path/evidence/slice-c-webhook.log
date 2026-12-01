@@ -1,0 +1,115 @@
+# Sprint 04 Slice C Step 1 — hosted Stripe webhook setup
+
+Date: 2026-12-02
+
+## Pre-state
+
+Command:
+
+```bash
+/home/evo/.fly/bin/flyctl secrets list --app engine-curious-dew-5954 --json
+```
+
+Result before mutation: no `STRIPE_SECRET_KEY` and no `STRIPE_WEBHOOK_SECRET`.
+
+Command:
+
+```bash
+export STRIPE_API_KEY="$STRIPE_SECRET_KEY"; stripe webhook_endpoints list
+```
+
+Result:
+
+```json
+{"object":"list","data":[],"has_more":false,"url":"/v1/webhook_endpoints"}
+```
+
+## Hosted endpoint registration
+
+Command: `stripe webhook_endpoints create` against
+`https://engine-curious-dew-5954.fly.dev/api/stripe/webhook` in test mode.
+
+Response metadata:
+
+```json
+{
+  "id": "we_1UhxLEJ2fl0Q0SxY7Ayt3114",
+  "object": "webhook_endpoint",
+  "description": "Sprint 04 hosted test-mode webhooks",
+  "status": "enabled",
+  "livemode": false,
+  "url": "https://engine-curious-dew-5954.fly.dev/api/stripe/webhook",
+  "enabled_events": [
+    "identity.verification_session.created",
+    "identity.verification_session.requires_input",
+    "identity.verification_session.verified",
+    "identity.verification_session.canceled",
+    "checkout.session.completed",
+    "checkout.session.expired",
+    "payment_intent.payment_failed"
+  ]
+}
+```
+
+The signing secret was read only into shell and passed to Fly; it was not
+printed, logged, committed, or stored in this evidence.
+
+## Fly secret deployment
+
+Command:
+
+```bash
+/home/evo/.fly/bin/flyctl secrets set --app engine-curious-dew-5954 \
+  STRIPE_SECRET_KEY="..." STRIPE_WEBHOOK_SECRET="..."
+```
+
+Result: machine update succeeded; DNS configuration verified.
+
+Post-deploy secrets list (names/digests/status only):
+
+```json
+[
+  {"name":"STRIPE_SECRET_KEY","digest":"36bee8aadc64dd1d","status":"Deployed"},
+  {"name":"STRIPE_WEBHOOK_SECRET","digest":"2661d696fea6e2c4","status":"Deployed"}
+]
+```
+
+The pre-existing six secret names remain deployed. Their values are not shown.
+
+## Fly release
+
+Command: `/home/evo/.fly/bin/flyctl releases --app engine-curious-dew-5954 --json`
+
+Current release:
+
+```json
+{
+  "ID": "yaZe4zjKK0pZnT1Zz8N7ZqYG",
+  "Version": 8,
+  "Status": "complete",
+  "InProgress": false,
+  "ImageRef": "registry.fly.io/engine-curious-dew-5954:deployment-01M8QV5X73VA13RYYS15E6P9TS",
+  "CreatedAt": "2026-12-01T20:08:00Z"
+}
+```
+
+## Live boundary checks
+
+Commands:
+
+```bash
+curl -sS -o /tmp/sprint04-health.json -w '%{http_code}\n' \
+  https://engine-curious-dew-5954.fly.dev/api/health
+curl -sS -o /tmp/sprint04-unsigned-webhook.json -w '%{http_code}\n' \
+  -X POST https://engine-curious-dew-5954.fly.dev/api/stripe/webhook \
+  -H 'Content-Type: application/json' --data '{}'
+```
+
+Results:
+
+```text
+GET /api/health -> 200 {"ok":true,"service":"engine","environment":"production"}
+POST /api/stripe/webhook unsigned -> 400 {"ok":false,"reason":"missing Stripe-Signature header"}
+```
+
+No database checkout, sale or inventory mutation occurred as part of Step 1.

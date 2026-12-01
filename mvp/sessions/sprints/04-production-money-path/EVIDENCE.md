@@ -1,10 +1,21 @@
 # Sprint 04 evidence — plan baseline
 
-Status: SLICE C EXECUTION — Slice B audit PASS at `REVIEW.md` commit `daa6a40`;
-Owner accepted 2026-12-02
+Status: SLICE C STEP 1 COMPLETE — Slice B audit PASS at `REVIEW.md` commit
+`daa6a40`; Owner accepted 2026-12-02
 
 The independent Slice B audit returned PASS at `daa6a40`. The Owner accepted it on
 2026-12-02, and Slice C is authorized.
+
+## Slice C Step 1 — hosted webhook setup
+
+- Hosted Stripe test webhook registered:
+  `we_1UhxLEJ2fl0Q0SxY7Ayt3114` →
+  `https://engine-curious-dew-5954.fly.dev/api/stripe/webhook`.
+- Events: Identity created/requires-input/verified/canceled, Checkout
+  completed/expired, and PaymentIntent payment_failed. Test mode only.
+- Fly secrets `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are deployed.
+  Fly release v8 is complete. Evidence: `evidence/slice-c-webhook.log`.
+- Live probe: health 200; unsigned webhook 400.
 
 This record captures the entry facts used by `PLAN.md` v1. It is not slice
 evidence and does not approve execution.

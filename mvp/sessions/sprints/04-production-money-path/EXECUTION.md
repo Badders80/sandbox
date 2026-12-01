@@ -1,6 +1,6 @@
 # Sprint execution — 04-production-money-path — Slice C
 
-Status: EXECUTION — Slice B PASS Owner-accepted 2026-12-02
+Status: STEP 1 COMPLETE — Slice B PASS Owner-accepted 2026-12-02
 
 ## Baseline
 
@@ -11,7 +11,8 @@ Status: EXECUTION — Slice B PASS Owner-accepted 2026-12-02
   `website/.impeccable/`.
 - Plan: `PLAN.md` v1.5; Slice B audit PASS independently recorded in `REVIEW.md`.
 - Review verdict: Slice B `PASS`; Owner accepted 2026-12-02.
-- Fly: `engine-curious-dew-5954`, release v6, Machine `8d9269be215098`, Sydney.
+- Fly: `engine-curious-dew-5954`, current Slice C setup release v8,
+  Machine `8d9269be215098`, Sydney.
 - Test target: `bnxytinikttypaxixemw`, schema `00035`, 0 checkouts, 0 sales,
   Mulan inventory `5.00 / 5.00`, 2 test Auth users/accounts.
 - Dedicated Vercel project: `evolution-3-0-money-preview`
@@ -20,7 +21,8 @@ Status: EXECUTION — Slice B PASS Owner-accepted 2026-12-02
   `WEBSITE_BUY_ENABLED=true` in Preview scope.
 - Rollback pointer: `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht` with buying disabled.
 - Accepted Sprint 03 preview: `evolution-3-0-preview`; do not change.
-- Entry Stripe state: no hosted webhook registered.
+- Entry Stripe state: no hosted webhook registered. Step 1 has since registered
+  `we_1UhxLEJ2fl0Q0SxY7Ayt3114` and deployed the Stripe/webhook secrets on Fly.
 
 ## Slice contract (copied from `PLAN.md`)
 

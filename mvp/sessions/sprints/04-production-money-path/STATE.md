@@ -10,9 +10,10 @@ commercial refusals, without mutating the accepted launch pilot.
 
 ## Next action
 
-Slice C is now authorized. Execute Slice C Step 1 by registering the hosted
-Stripe test webhook and setting its signing secret on Fly; record the resulting
-webhook/Fly evidence as `slice-c-webhook.log` before any Identity or Checkout walk.
+Slice C Step 1 is complete: hosted test webhook
+`we_1UhxLEJ2fl0Q0SxY7Ayt3114` is registered and Fly release v8 deploys
+`STRIPE_SECRET_KEY` plus its signing secret. Next, add the exact website-origin
+allowlist and refusal tests before any real Identity or Checkout walk.
 
 ## Position in the build
 
