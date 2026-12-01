@@ -18,7 +18,8 @@ the Slice A evidence. Slice B remains prohibited until audit PASS and Owner acce
   isolated test-stack strategy. The corrected Slice A adds exact Supabase relink,
   backup integrity, internal-token env/tests and Vercel Preview settings.
 
-- **Sprint 04 Slice A is complete and awaiting audit.** Retired `evo-02-prod` was
+- **Sprint 04 Slice A is complete and awaiting audit, with one recorded restore-method
+  deviation.** Retired `evo-02-prod` was
   paused with Owner approval. Test project `bnxytinikttypaxixemw` is active/linked at
   schema `00035` with exact app-data parity and two test Auth users. Fly release v6
   points at it, and the dedicated Vercel Preview is healthy with buying disabled.

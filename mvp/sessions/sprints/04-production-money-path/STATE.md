@@ -1,6 +1,6 @@
 # Sprint 04 — Production money path
 
-Status: EVIDENCE READY — Slice A complete; independent audit pending
+Status: EVIDENCE READY — Slice A complete with recorded restore-method deviation; audit pending
 
 ## Goal
 
@@ -37,6 +37,12 @@ v6, Preview deployment `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht`, and the evidence reco
   `bnxytinikttypaxixemw` is active and linked; the launch pilot is active and no longer
   linked. Migrations `00034`/`00035` are applied and the test guard is `00035` with
   exact app-data parity and two test Auth users/accounts.
+- **Recorded deviation for audit:** the literal full custom-backup restore could not
+  drop the managed `pgrst_drop_watch` event trigger as the non-owner restore role and
+  rolled back transactionally. The test project already held the accepted `00033`
+  baseline, so execution applied only `00034`/`00035`, recreated the two protected test
+  identities, and proved exact selected-column parity against the pilot. The auditor
+  must decide whether this satisfies PLAN v1.2's restore intent.
 - Dedicated Vercel project `evolution-3-0-money-preview` is deployed as Preview
   `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht`; its six runtime variables are Preview-only,
   buying is disabled, and public pages plus purchase fail-closed probes pass.

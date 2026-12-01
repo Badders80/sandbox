@@ -1,6 +1,6 @@
 # Sprint execution — 04-production-money-path — Slice A
 
-Status: EVIDENCE READY — Slice A complete; independent audit pending
+Status: EVIDENCE READY — Slice A complete with recorded restore-method deviation; audit pending
 
 ## Baseline
 
@@ -106,7 +106,10 @@ The Owner approved pausing retired `evo-02-prod`. The test project is active, li
 at schema `00035`, at exact app-data parity, and has two test Auth/account rows. Fly
 release v6 points at the test target. Dedicated Preview deployment
 `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht` is ready with buying disabled. All Slice A gates
-passed; execution is stopped for audit.
+passed, but the literal full-backup restore was blocked by managed event-trigger
+ownership and rolled back. The target's existing accepted `00033` baseline was advanced
+to `00035`, identities were recreated, and exact parity was proven. This method
+deviation is for Auditor disposition.
 
 ## Standard handoff line
 
