@@ -1,0 +1,13 @@
+[
+  {
+    "name": "sb-bnxytinikttypaxixemw-auth-token",
+    "domain": "evolution-3-0-money-preview-2949lcra6-baddeley0-2132s-projects.vercel.app",
+    "path": "/",
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "Lax",
+    "session": false,
+    "expires": 1830672217.499064,
+    "size": 2788
+  }
+]

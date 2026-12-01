@@ -1,6 +1,6 @@
 # Sprint 04 evidence — plan baseline
 
-Status: PLAN REVISION READY — PLAN v1.1 resolves Round 1 WARN; no Sprint 04 slice has executed
+Status: SLICE B EVIDENCE READY — independent Slice B audit pending
 
 This record captures the entry facts used by `PLAN.md` v1. It is not slice
 evidence and does not approve execution.
@@ -266,3 +266,158 @@ Status: EVIDENCE READY — isolated test stack, service boundary and dedicated p
 Slice A is evidence-ready for independent audit. No Stripe session, Identity session,
 Checkout hold or sale was created. Slice B remains prohibited until the Slice A audit
 returns PASS and the Owner accepts it.
+
+---
+
+# Sprint 04 evidence — Slice B
+
+Status: EVIDENCE READY — authenticated quote and legal pack reach the
+Identity-required boundary; no Identity, checkout or sale was created
+
+Reviewed planning boundary: PLAN v1.5 SHA-256
+`6198f492924d8004919b04bfeffa7ab241ee1e209a25bb6afe803737a0372547`;
+execution SHA-256
+`5202d1e39700cc1f27ee5bf99378d9cc543b46d381e912a8494a20c1d48531d1`.
+
+## Boundary correction
+
+The approved Slice B contract originally required reaching Pay while also forbidding
+Identity session creation. The test account is `unverified`, and the application
+correctly does not expose Pay until Identity is verified. PLAN v1.4 corrects the
+contract to stop at complete legal acceptance with Start Identity enabled. Slice C owns
+the real hosted Identity session and the transition to Pay.
+
+## Implementation and hosted releases
+
+- Implementation: `purchase-journey-visual` at
+  `3a47db6e027f8b6b561c770a81bbd11b02c75394`.
+- Fly: `engine-curious-dew-5954`, release v6, Machine `8d9269be215098`, Sydney.
+- Dedicated Vercel project: `evolution-3-0-money-preview`
+  (`prj_tKfheWfTFreTOMrX5q1fHtjuIZCj`).
+- Current Preview: `dpl_4jHoTQhkZYNoRVnoezrso9Yc4cib`, target `preview`,
+  `READY`, Node `22.x`, application runtime `nodejs22.x`.
+- Rollback Preview: `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht`, retained and still disabled.
+- Evidence: `evidence/slice-b-vercel-deployment.json`,
+  `evidence/slice-b-vercel-env.json`.
+- After the walk, `evidence/slice-b-fly-status-after.json` shows the single Sydney
+  Machine returned to `stopped` under autostop, and
+  `evidence/slice-b-fly-releases.json` shows release v6 `complete` with v5 retained.
+
+## Pre-flip and enablement
+
+- `evidence/slice-b-warmup.log`: Fly started from `stopped`; first health probe was
+  HTTP 200.
+- `evidence/slice-b-preflight.log`: health 200; operator 401 anonymous / 200 Basic;
+  purchase API 401 anonymous / 400 with internal bearer; expiry 401 without its
+  route secret; unsigned webhook 400.
+- `evidence/slice-b-disabled-before.log`: public routes returned 200, the invest page
+  exposed `data-purchase-state="disabled"`, and all four purchase proxies returned the
+  locked 503.
+- `WEBSITE_BUY_ENABLED=true` was written only to the dedicated project's Preview scope.
+  The environment remains six encrypted Preview-only variables; no production or
+  Sprint 03 environment changed.
+
+## Authenticated handoff
+
+- The Owner test identity signed in through the Preview. Cookie metadata proves one
+  Supabase auth cookie with `HttpOnly=true`, `Secure=true`, `SameSite=Lax`; the cookie
+  value is not recorded. Evidence: `evidence/slice-b-cookie-metadata.json`.
+- The live engine quote returned DSL
+  `ff316bf4-dce2-4160-b502-c89b58adf632`, stake `0.5`, initial payment `162.50`,
+  monthly payment `32.50`, term start `2026-12-01`, end `2027-06-30`, seven months and
+  investor split `75`. Evidence: `evidence/slice-b-quote.json`.
+- The compiled Investor Pack is version `1.0.4`. PDS SHA-256 is
+  `ec474a125f37e280c4a87fafeea93b576805b6b6fed149a40c6a6c6148d3b320`;
+  Syndicate Agreement SHA-256 is
+  `38cb1d1044bc3933343c0e299bbf36ff71802a9af4c12976b61a529c75b67521`.
+  Evidence: `evidence/slice-b-documents.json`.
+- Browser state recorded in `evidence/slice-b-walk.log`:
+  - signed in;
+  - PDS and SA accepted after scrolling each complete document;
+  - all seven statutory declarations accepted;
+  - signature exactly `Sprint 04 Owner Test`;
+  - nine of nine acceptance controls checked;
+  - Start Identity enabled;
+  - no Identity request was made.
+- `evidence/slice-b-api-requests.json` lists only two quote requests and one documents
+  request. `evidence/slice-b-auth.har` contains the authenticated handoff with cookie,
+  authorization and set-cookie fields removed and response content omitted.
+- Desktop and mobile legal-complete captures:
+  `evidence/slice-b-legal-complete-desktop.png` and
+  `evidence/slice-b-legal-complete-mobile.png`.
+- `evidence/slice-b-public-after.log` rechecks `/`, `/marketplace`, Mulan, `/login`
+  and the direct invest route after the flip; all returned 200.
+
+## Unauthenticated direct-route gate
+
+- `evidence/slice-b-unauth-requests.json` contains only the read-only quote request.
+- `evidence/slice-b-unauth-advance-requests.json` is empty after advancing to the
+  sign-in gate.
+- `evidence/slice-b-unauth-invest.png` and
+  `evidence/slice-b-unauth-advance.png` capture the direct invest page and sign-in
+  boundary. No documents, Identity or checkout request occurred.
+
+## Database and isolation guards
+
+- `evidence/slice-b-test-guard-before.tsv`:
+  `00035	0	0	2	2	5.00	5.00`.
+- `evidence/slice-b-test-guard-after.tsv`:
+  `00035	0	0	2	2	5.00	5.00`.
+- `evidence/slice-b-db-comparison.json` proves account
+  `08071624-2c54-4afa-bcd4-19b6b67b7311`, legal name `Sprint 04 Owner Test`,
+  KYC `unverified`, DSL identity, listed/remaining stake `5.00`, minimum `0.50`,
+  step `0.50`, expected initial payment `162.5000`, expected monthly payment
+  `32.5000` and expected term seven months.
+- `evidence/slice-b-old-preview-regression.log`: the Sprint 03 rollback preview still
+  exposes the disabled marker and its quote proxy still returns 503.
+
+## Security note
+
+The browser network diagnostic exposed the protected test login password in raw
+`postData` during this run. The raw HAR was deleted before retention; the retained
+Slice B HAR was filtered to remove cookie, authorization and set-cookie fields. No
+password, cookie value, JWT, bearer token or private key is retained in Slice B
+evidence. The Owner's mandatory end-of-stream credential rotation remains in force.
+`evidence/slice-b-secret-scan.log` and
+`evidence/slice-b-full-secret-scan.log` record zero matches for the two test passwords,
+operator password, internal token, expiry secret, JWT shape and Stripe secret shape;
+the sanitized HAR has zero request cookies, response cookies, authorization headers or
+set-cookie headers.
+
+## Artifacts
+
+- `evidence/slice-b-warmup.log`
+- `evidence/slice-b-preflight.log`
+- `evidence/slice-b-disabled-before.log`
+- `evidence/slice-b-vercel-env.json`
+- `evidence/slice-b-vercel-deployment.json`
+- `evidence/slice-b-fly-status-after.json`
+- `evidence/slice-b-fly-releases.json`
+- `evidence/slice-b-walk.log`
+- `evidence/slice-b-quote.json`
+- `evidence/slice-b-documents.json`
+- `evidence/slice-b-cookie-metadata.json`
+- `evidence/slice-b-har.har`
+- `evidence/slice-b-auth.har`
+- `evidence/slice-b-api-requests.json`
+- `evidence/slice-b-secret-scan.log`
+- `evidence/slice-b-full-secret-scan.log`
+- `evidence/slice-b-final-verify.log`
+- `evidence/slice-b-check-sprint.log`
+- `evidence/slice-b-diff-check.log`
+- `evidence/slice-b-unauth-invest.png`
+- `evidence/slice-b-unauth-invest.txt`
+- `evidence/slice-b-unauth-requests.json`
+- `evidence/slice-b-unauth.har`
+- `evidence/slice-b-unauth-advance.png`
+- `evidence/slice-b-unauth-advance.txt`
+- `evidence/slice-b-unauth-advance-url.txt`
+- `evidence/slice-b-unauth-advance-requests.json`
+- `evidence/slice-b-unauth-advance.har`
+- `evidence/slice-b-legal-complete-desktop.png`
+- `evidence/slice-b-legal-complete-mobile.png`
+- `evidence/slice-b-public-after.log`
+- `evidence/slice-b-test-guard-before.tsv`
+- `evidence/slice-b-test-guard-after.tsv`
+- `evidence/slice-b-db-comparison.json`
+- `evidence/slice-b-old-preview-regression.log`

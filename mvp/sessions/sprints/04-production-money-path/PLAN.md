@@ -1,7 +1,7 @@
 # Sprint 04 — Production money path execution plan
 
-Plan version: 1.2 (2026-12-01 — Slice A safety, env and test contract tightened)
-Plan status: APPROVED — Owner accepted PLAN v1.2 and directed Slice A execution
+Plan version: 1.5 (2026-12-01 — hosted return-URL allowlist added to Slice C)
+Plan status: APPROVED — Slice A PASS accepted; Slice B executed to its corrected boundary
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: Owner-operated separate chat, recorded in `REVIEW.md`
@@ -233,32 +233,65 @@ Out:
 ### Slice B — Hosted public and authenticated purchase handoff
 
 - **Serves:** D steps 9–10 integration under the hosted engine.
-- **Entry state:** Slice A PASS; `WEBSITE_BUY_ENABLED=false`; no checkout or sale.
+- **Entry state:** Slice A PASS accepted; dedicated preview
+  `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht` with `WEBSITE_BUY_ENABLED=false`; test DB has
+  0 checkouts and 0 sales; Fly may be autostop-cold.
 - **Build:**
-  1. Point the dedicated Vercel preview to the test stack and set
-     `WEBSITE_BUY_ENABLED=true` only after the private service boundary is verified.
-  2. Prove public marketplace/Mulan reads and authenticated login/session cookies
-     still work from the dedicated preview.
-  3. Exercise real engine quote and document requests through the website's
-     server-side proxy. Persist/compare the quote, legal versions, document hashes
-     and account identity against the test DB.
-  4. Prove the direct invest route cannot start a purchase without a valid session
-     and legal-name confirmation.
-  5. Keep the Sprint 03 preview disabled and verify its purchase probes still 503.
-- **Pass condition:** an authenticated test buyer reaches the hosted Pay step with
-  a server-authoritative quote and accepted legal documents; zero checkout rows
-  and zero sales are created; the old preview remains fail-closed.
+  1. Warm Fly and prove `/api/health` plus the existing internal-token boundary before
+     changing any Vercel buy flag. Record the current preview and Fly releases as
+     rollback pointers.
+  2. Prove the dedicated preview is still disabled before the flip: invest page shows
+     `data-purchase-state="disabled"` and purchase proxies return the locked 503.
+  3. Upsert `WEBSITE_BUY_ENABLED=true` on the dedicated Vercel project's Preview scope
+     only, then deploy a new Preview. Preserve `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht` as
+     the rollback deployment.
+  4. Prove public marketplace/Mulan reads and login/session cookies from the new
+     Preview. Use only the protected Sprint 04 Owner test identity.
+  5. Complete legal-name confirmation if required, choose a 0.5% stake, accept PDS/SA
+     and all seven declarations with the exact legal name, and reach the
+     Identity-required state. Verify Start Identity is enabled, but do not start an
+     Identity session; that call belongs to Slice C.
+  6. Capture HAR/network proof that browser calls stay on website-owned routes; the
+     server-side proxy alone receives quote/documents and sends the internal bearer.
+     Persist the quote, legal versions, document hashes and account identity and compare
+     them with the test DB. No browser response may contain a service-role, Stripe or
+     internal-token value.
+  7. Before sign-in, open the direct Mulan invest route and prove no documents, identity
+     or checkout request starts. A read-only quote may load; checkout controls and legal
+     progression remain gated by sign-in and legal-name confirmation.
+  8. After the authenticated legal-complete walk, assert the test DB still has 0
+     checkout rows and 0 sales. Recheck the Sprint 03 preview remains disabled with its
+     purchase probes returning 503.
+- **Pass condition:** an authenticated test buyer reaches the hosted
+  Identity-required boundary with a server-authoritative quote, compiled documents
+  and complete legal acceptance; zero Identity requests, checkout rows and sales are
+  created; the old preview remains fail-closed. Pay is reached only after Slice C
+  verifies identity.
 - **Gates:**
   - `pnpm verify` → exit 0.
+  - Warm-up log → Fly health 200 and engine route matrix unchanged.
+  - Pre-flip disabled proof → disabled marker plus four locked 503 purchase proxies.
+  - Dedicated Vercel env/deployment proof → buy true in Preview only; new deployment
+    READY at target `preview`; prior deployment preserved as rollback.
+  - Authenticated browser walk → login cookies, legal-name state, all nine acceptance
+    controls checked, matching signature, and Start Identity enabled; no Identity call.
   - Browser walk plus HAR/network evidence → quote/documents requests carry the
     internal token only server-side and no Stripe/service-role secret reaches the browser.
-  - Test DB guard before/after → 0 checkouts and 0 sales.
+  - Direct unauthenticated invest walk → no documents/identity/checkout request; sign-in
+    or legal-name gate remains.
+  - Test DB guard before/after → 2 Auth/account rows, account/quote fields match the
+    test DB, 0 checkouts and 0 sales. PDS/SA versions and hashes are recorded from the
+    compiled engine response because no checkout row may exist in Slice B.
   - Sprint 03 preview purchase probes → locked 503.
-  - Evidence: `slice-b-walk.log`, HAR, quote/documents JSON, screenshots, before/after DB guard.
+  - Evidence: `slice-b-warmup.log`, `slice-b-vercel-env.json`,
+    `slice-b-vercel-deployment.json`, `slice-b-walk.log`, HAR,
+    `slice-b-quote.json`, `slice-b-documents.json`, cookie metadata, DB comparison,
+    screenshots, before/after DB guards and old-preview 503 log.
 - **Out of bounds:** Stripe Identity/session creation, checkout reservation,
   new sales, live payment, pilot or Sprint 03 preview changes.
 - **Hands to next slice:** hosted quote/legal/auth path works with buy enabled only
-  on the dedicated preview.
+  on the dedicated preview, and Pay is correctly blocked until Slice C starts and
+  verifies a real hosted Identity session.
 
 ### Slice C — Real hosted Identity and Checkout handoff
 
@@ -270,20 +303,24 @@ Out:
   2. Prove a real Stripe Identity test session starts, returns through the website,
      and state moves through pending/requires-input/verified or failed/cancelled as
      delivered by Stripe. A retry may re-enter once; no fixture or unsigned event is accepted.
-  3. Prove checkout is refused until the account is verified and acceptance is complete.
-  4. Create one real Stripe test Checkout session from the dedicated preview. Verify
+  3. Construct Identity `return_url` and Checkout success/cancel URLs only from a
+     server-owned allowlist of exact website origins. Reject arbitrary browser-supplied
+     URLs, forwarded-host substitution, non-HTTPS origins and cross-origin redirects;
+     add unit tests for those refusals.
+  4. Prove checkout is refused until the account is verified and acceptance is complete.
+  5. Create one real Stripe test Checkout session from the dedicated preview. Verify
      its amount/stake/currency match the engine quote and one open hold reserves inventory.
-  5. Create a second real test-mode Checkout session and complete hosted Checkout
+  6. Create a second real test-mode Checkout session and complete hosted Checkout
      with Stripe's declined test card. Require the Stripe-signed
      `payment_intent.payment_failed` event to reach the hosted webhook with HTTP 2xx.
      Verify the checkout is not completed, no sale is written and no success/email
      side effect fires. Record the buyer-facing failed/cancelled/retry state.
-  6. Expire or release the failed-payment hold through the documented path and verify
+  7. Expire or release the failed-payment hold through the documented path and verify
      inventory returns exactly once. Do not substitute a fixture or unsigned event
      if Stripe does not deliver the failure webhook.
-  7. Cancel/expire the first checkout without payment; verify that hold also releases
+  8. Cancel/expire the first checkout without payment; verify that hold also releases
      exactly once and no sale is written.
-  8. Record Stripe event IDs, delivered webhook timestamps and test-mode object IDs;
+  9. Record Stripe event IDs, delivered webhook timestamps and test-mode object IDs;
      never record secret keys or cookies.
 - **Pass condition:** Stripe-signed hosted webhooks resolve the Identity, successful
   Checkout-creation, declined-payment and cancellation/expiry lifecycles. A valid
@@ -292,6 +329,8 @@ Out:
 - **Gates:**
   - `pnpm verify` → exit 0.
   - Stripe webhook delivery log → 2xx for required signed events, 4xx for a bad signature.
+  - Redirect-origin gate → cross-origin return/success/cancel attempts and forwarded-host
+    substitution are rejected before any Stripe object is created.
   - Identity lifecycle walk → expected state transitions recorded.
   - Hosted declined-payment walk with Stripe test decline card → signed
     `payment_intent.payment_failed` delivered with 2xx; checkout not completed;
@@ -503,3 +542,13 @@ its own evidence, and no slice proceeds on “looks right” evidence.
 - v1.2 — Owner accepted the plan and authorized Slice A. Adds the Supabase relink/ref
   gate, backup integrity preflight, named internal-token env/tests contract and exact
   Vercel monorepo project settings.
+- v1.3 — Slice A PASS accepted. Slice B adds explicit Fly warm-up, disabled pre-flip
+  proof, named Vercel rollback deployment, precise unauthenticated direct-invest
+  boundary and exact quote/document/cookie/DB evidence.
+- v1.4 — Corrects the Slice B boundary discovered during execution: the test account
+  is unverified and Slice B is forbidden from starting Identity, so Slice B passes at
+  complete legal acceptance with Pay blocked at Identity-required. PDS/SA hashes are
+  proven from the compiled engine response; no checkout row is created for DB hashes.
+- v1.5 — Slice C review adds an exact server-owned redirect-origin allowlist for Identity
+  return URLs and Checkout success/cancel URLs, with cross-origin and forwarded-host
+  refusal tests before any Stripe object is created.

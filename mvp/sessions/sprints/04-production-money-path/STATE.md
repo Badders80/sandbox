@@ -1,6 +1,6 @@
 # Sprint 04 — Production money path
 
-Status: EVIDENCE READY — Slice A complete with recorded restore-method deviation; audit pending
+Status: EVIDENCE READY — Slice B complete at the Identity-required boundary; audit pending
 
 ## Goal
 
@@ -10,9 +10,9 @@ commercial refusals, without mutating the accepted launch pilot.
 
 ## Next action
 
-Run the independent Slice A audit against implementation commit `3a47db6`, Fly release
-v6, Preview deployment `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht`, and the evidence recorded in
-`EVIDENCE.md`. Do not start Slice B until the audit passes and the Owner accepts it.
+Run the Slice B audit against implementation `3a47db6`, Fly release v6, Preview
+`dpl_4jHoTQhkZYNoRVnoezrso9Yc4cib` and the Slice B evidence. Slice C remains prohibited
+until that audit returns PASS and the Owner accepts it.
 
 ## Position in the build
 
@@ -43,25 +43,34 @@ v6, Preview deployment `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht`, and the evidence reco
   baseline, so execution applied only `00034`/`00035`, recreated the two protected test
   identities, and proved exact selected-column parity against the pilot. The auditor
   must decide whether this satisfies PLAN v1.2's restore intent.
-- Dedicated Vercel project `evolution-3-0-money-preview` is deployed as Preview
-  `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht`; its six runtime variables are Preview-only,
-  buying is disabled, and public pages plus purchase fail-closed probes pass.
-- Implementation is `purchase-journey-visual` at `1f620e8`; it includes the
-  Fly container, public health route and protected operator console.
+- Dedicated Vercel project `evolution-3-0-money-preview` now runs Preview
+  `dpl_4jHoTQhkZYNoRVnoezrso9Yc4cib`; its six runtime variables remain Preview-only.
+  The prior disabled deployment `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht` is the rollback
+  pointer.
+- The independent Slice A audit returned PASS and the Owner accepted it by directing
+  Slice B. The audit's low process notes and accepted restore-method deviation are
+  recorded in `REVIEW.md`.
+- Implementation is `purchase-journey-visual` at `3a47db6`; it includes the Fly
+  container, public health route, protected operator console and server-only internal
+  bearer between the website and engine.
 - Fly app `engine-curious-dew-5954` is deployed in Sydney on one shared-cpu-1x
   Machine with 1 GB RAM and autostop/autostart enabled.
 - Fly account `baddeley0@gmail.com` is on the Free plan and in good standing. The
   Machine is listed as deployed and `/api/health` returns 200.
 - The operator console is protected by HTTP Basic Auth. `/api/health` is public;
   the Stripe webhook remains public only with signature verification.
-- Fly currently holds the accepted cloud pilot URL and service-role secret for
-  read-only operator access. Slice A must repoint it to the isolated test target
-  before any purchase test.
+- Fly points at the isolated test target. Its health, operator, internal-token, expiry
+  and webhook boundaries passed the Slice B warm-up matrix.
 - Cloud pilot `sjzhbssggonojtodcuzb` remains at schema `00035`, 6 horses, 4
   parties, 5 roles, 1 published DSL, 0 sales, 0 checkouts and full 5.00 stake.
 - The accepted Sprint 03 Vercel preview remains untouched and fail-closed.
-- No Sprint 04 slice has started; the Sprint 04 test database has not been resumed
-  or restored and no purchase/provider walk has run.
+- Slice B ran against the isolated test target: real quote and compiled legal pack,
+  all nine acceptance controls checked, and the flow correctly blocked at
+  Identity-required. No Identity, checkout or sale request was made. Test guard remains
+  `00035`, 0 checkouts, 0 sales, 5.00 remaining.
+- Browser network diagnostics exposed the protected test login password in raw
+  `postData`. The raw HAR was deleted and retained evidence was sanitized. Mandatory
+  end-of-stream credential rotation remains recorded in `EVIDENCE.md`.
 
 ## Decisions
 
@@ -91,7 +100,5 @@ v6, Preview deployment `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht`, and the evidence reco
 
 ## Blockers
 
-- Slice A execution is authorized. A Slice A audit PASS and Owner acceptance are
-  required before Slice B.
-- No execution blocker remains. Slice A audit PASS and Owner acceptance are required
-  before Slice B.
+- Slice B is evidence-ready. Its audit PASS and Owner acceptance are required before
+  Slice C.

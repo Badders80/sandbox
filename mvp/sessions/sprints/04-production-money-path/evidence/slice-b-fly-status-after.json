@@ -1,0 +1,20 @@
+{
+  "app": "engine-curious-dew-5954",
+  "deployed": true,
+  "machines": [
+    {
+      "id": "8d9269be215098",
+      "state": "stopped",
+      "region": "syd",
+      "image": "registry.fly.io/engine-curious-dew-5954:deployment-01M8QV5X73VA13RYYS15E6P9TS",
+      "checks": [
+        {
+          "name": "servicecheck-00-http-3001",
+          "status": "warning",
+          "output": "the machine hasn't started",
+          "updated_at": "2026-12-01T08:14:00.076Z"
+        }
+      ]
+    }
+  ]
+}

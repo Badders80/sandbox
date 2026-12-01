@@ -1,0 +1,20 @@
+[
+  {
+    "account_id": "08071624-2c54-4afa-bcd4-19b6b67b7311",
+    "dsl_id": "ff316bf4-dce2-4160-b502-c89b58adf632",
+    "end_date": "2027-06-30",
+    "expected_initial_payment_nzd": "162.5000",
+    "expected_monthly_payment_nzd": "32.5000",
+    "expected_term_months": 7,
+    "full_name": "Sprint 04 Owner Test",
+    "investor_split": "75.00",
+    "kyc_status": "unverified",
+    "legal_name_confirmed": true,
+    "listed_stake": "5.00",
+    "min_stake": "0.50",
+    "payment_model": "subscription_float",
+    "retail_monthly_per_percent": "65.00",
+    "stake_remaining": "5.00",
+    "step": "0.50"
+  }
+]

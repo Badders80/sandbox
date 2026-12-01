@@ -1,0 +1,27 @@
+{
+  "id": "dpl_4jHoTQhkZYNoRVnoezrso9Yc4cib",
+  "name": "evolution-3-0-money-preview",
+  "url": "evolution-3-0-money-preview-2949lcra6-baddeley0-2132s-projects.vercel.app",
+  "target": "preview",
+  "readyState": "READY",
+  "createdAt": 1796111994506,
+  "builds": [
+    {
+      "id": "bld_4j7yc82lx",
+      "readyState": "READY",
+      "createdAt": 1796111994205,
+      "config": {
+        "framework": "nextjs",
+        "installCommand": "pnpm install --frozen-lockfile",
+        "buildCommand": "pnpm build",
+        "nodeVersion": "22.x",
+        "projectCreatedAt": 1796097460974,
+        "vercelConfig": {
+          "name": "evolution-3-0-money-preview",
+          "version": 2
+        }
+      },
+      "runtime": "nodejs22.x"
+    }
+  ]
+}

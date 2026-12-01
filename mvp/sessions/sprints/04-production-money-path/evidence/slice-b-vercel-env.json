@@ -1,0 +1,52 @@
+{
+  "envs": [
+    {
+      "id": "XnL8id7HEQfw8P9i",
+      "key": "WEBSITE_R2_PUBLIC_URL",
+      "type": "encrypted",
+      "target": [
+        "preview"
+      ]
+    },
+    {
+      "id": "hqy5Usz21snqvnHu",
+      "key": "WEBSITE_BUY_ENABLED",
+      "type": "encrypted",
+      "target": [
+        "preview"
+      ]
+    },
+    {
+      "id": "XIXzFY9mpAVcZAS9",
+      "key": "WEBSITE_ENGINE_INTERNAL_TOKEN",
+      "type": "encrypted",
+      "target": [
+        "preview"
+      ]
+    },
+    {
+      "id": "xNWNxLVb8J4tbN7j",
+      "key": "WEBSITE_ENGINE_URL",
+      "type": "encrypted",
+      "target": [
+        "preview"
+      ]
+    },
+    {
+      "id": "CdDyaX3wnbR7CErg",
+      "key": "WEBSITE_SUPABASE_ANON_KEY",
+      "type": "encrypted",
+      "target": [
+        "preview"
+      ]
+    },
+    {
+      "id": "GdwauWly030OauBG",
+      "key": "WEBSITE_SUPABASE_URL",
+      "type": "encrypted",
+      "target": [
+        "preview"
+      ]
+    }
+  ]
+}

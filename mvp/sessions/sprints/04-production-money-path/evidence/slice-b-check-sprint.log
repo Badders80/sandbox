@@ -1,0 +1,86 @@
+=== STATE.md Status (04-production-money-path) ===
+# Sprint 04 — Production money path
+=== CAST.md check (04-production-money-path) ===
+CAST.md exists
+Executor field present
+Auditor field present
+=== STATE.md consistency (04-production-money-path) ===
+# Sprint 04 — Production money path
+=== evidence artifact check (04-production-money-path) ===
+OK: evidence/slice-a-alias-final.txt
+OK: evidence/slice-a-auth-users.json
+OK: evidence/slice-a-auth.log
+OK: evidence/slice-a-backup-preflight.txt
+OK: evidence/slice-a-engine-test-target.json
+OK: evidence/slice-a-env.log
+OK: evidence/slice-a-final-verify.log
+OK: evidence/slice-a-fly-after-auth.txt
+OK: evidence/slice-a-fly-before.txt
+OK: evidence/slice-a-fly-deployment.json
+OK: evidence/slice-a-fly-final.txt
+OK: evidence/slice-a-fly-releases.txt
+OK: evidence/slice-a-fly-test-target.txt
+OK: evidence/slice-a-migration-dry-run.txt
+OK: evidence/slice-a-migration-push.txt
+OK: evidence/slice-a-operator-home.png
+OK: evidence/slice-a-operator-home.txt
+OK: evidence/slice-a-operator-test-stack.png
+OK: evidence/slice-a-operator-test-stack.txt
+OK: evidence/slice-a-parity-hashes.tsv
+OK: evidence/slice-a-pilot-guard.tsv
+OK: evidence/slice-a-preview-public.log
+OK: evidence/slice-a-projects-before.json
+OK: evidence/slice-a-projects-blocked.json
+OK: evidence/slice-a-projects-final.json
+OK: evidence/slice-a-projects-linked.json
+OK: evidence/slice-a-provision-auth.sh
+OK: evidence/slice-a-restore.log
+OK: evidence/slice-a-secrets-test-target.txt
+OK: evidence/slice-a-secrets.txt
+OK: evidence/slice-a-sprint03-preview-regression.log
+OK: evidence/slice-a-supabase-restore-error.json
+OK: evidence/slice-a-test-guard.tsv
+OK: evidence/slice-a-vercel-after.txt
+OK: evidence/slice-a-vercel-deployment.json
+OK: evidence/slice-a-vercel-deployments.json
+OK: evidence/slice-a-vercel-env.txt
+OK: evidence/slice-a-vercel-inspect.txt
+OK: evidence/slice-a-vercel-project.json
+OK: evidence/slice-a-vercel-protection.json
+OK: evidence/slice-b-api-requests.json
+OK: evidence/slice-b-auth.har
+OK: evidence/slice-b-check-sprint.log
+OK: evidence/slice-b-cookie-metadata.json
+OK: evidence/slice-b-db-comparison.json
+OK: evidence/slice-b-diff-check.log
+OK: evidence/slice-b-disabled-before.log
+OK: evidence/slice-b-documents.json
+OK: evidence/slice-b-final-verify.log
+OK: evidence/slice-b-fly-releases.json
+OK: evidence/slice-b-fly-status-after.json
+OK: evidence/slice-b-full-secret-scan.log
+OK: evidence/slice-b-har.har
+OK: evidence/slice-b-legal-complete-desktop.png
+OK: evidence/slice-b-legal-complete-mobile.png
+OK: evidence/slice-b-old-preview-regression.log
+OK: evidence/slice-b-preflight.log
+OK: evidence/slice-b-public-after.log
+OK: evidence/slice-b-quote.json
+OK: evidence/slice-b-secret-scan.log
+OK: evidence/slice-b-test-guard-after.tsv
+OK: evidence/slice-b-test-guard-before.tsv
+OK: evidence/slice-b-unauth-advance-requests.json
+OK: evidence/slice-b-unauth-advance-url.txt
+OK: evidence/slice-b-unauth-advance.har
+OK: evidence/slice-b-unauth-advance.png
+OK: evidence/slice-b-unauth-advance.txt
+OK: evidence/slice-b-unauth-invest.png
+OK: evidence/slice-b-unauth-invest.txt
+OK: evidence/slice-b-unauth-requests.json
+OK: evidence/slice-b-unauth.har
+OK: evidence/slice-b-vercel-deployment.json
+OK: evidence/slice-b-vercel-env.json
+OK: evidence/slice-b-walk.log
+OK: evidence/slice-b-warmup.log
+Evidence artifacts present and non-empty
+=== check-sprint PASS (04-production-money-path) ===

@@ -1,0 +1,11 @@
+GET / 200
+GET /marketplace 200
+GET /marketplace/mulan-the-brave 200
+GET /login 200
+GET /marketplace/mulan-the-brave/invest 200
+DISABLED_MARKER=data-purchase-state="disabled"
+POST /api/purchase/quote 503 {"ok":false,"reason":"purchase is disabled in this environment"}
+POST /api/purchase/documents 503 {"ok":false,"reason":"purchase is disabled in this environment"}
+POST /api/purchase/identity 503 {"ok":false,"reason":"purchase is disabled in this environment"}
+POST /api/purchase/checkout 503 {"ok":false,"reason":"purchase is disabled in this environment"}
+PRE_FLIP_DISABLED=PASS

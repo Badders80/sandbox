@@ -1,0 +1,20 @@
+[
+  {
+    "method": "POST",
+    "status": 200,
+    "url": "https://evolution-3-0-money-preview-2949lcra6-baddeley0-2132s-projects.vercel.app/api/purchase/quote",
+    "postData": "{\"dslId\":\"ff316bf4-dce2-4160-b502-c89b58adf632\"}"
+  },
+  {
+    "method": "POST",
+    "status": 200,
+    "url": "https://evolution-3-0-money-preview-2949lcra6-baddeley0-2132s-projects.vercel.app/api/purchase/quote",
+    "postData": "{\"dslId\":\"ff316bf4-dce2-4160-b502-c89b58adf632\",\"stake\":0.5}"
+  },
+  {
+    "method": "POST",
+    "status": 200,
+    "url": "https://evolution-3-0-money-preview-2949lcra6-baddeley0-2132s-projects.vercel.app/api/purchase/documents",
+    "postData": "{\"dslId\":\"ff316bf4-dce2-4160-b502-c89b58adf632\",\"stake\":0.5}"
+  }
+]

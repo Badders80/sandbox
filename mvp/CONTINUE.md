@@ -2,9 +2,10 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Run the independent Slice A audit against implementation commit
-`3a47db6`, Fly release v6, Preview deployment `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht`, and
-the Slice A evidence. Slice B remains prohibited until audit PASS and Owner acceptance.
+**Next action:** Run the independent Sprint 04 Slice B audit against implementation
+`3a47db6`, Fly release v6, Preview `dpl_4jHoTQhkZYNoRVnoezrso9Yc4cib` and
+`sessions/sprints/04-production-money-path/EVIDENCE.md`. Slice C remains prohibited
+until the audit returns PASS and the Owner accepts it.
 
 ## State — 2026-12-01
 
@@ -13,16 +14,23 @@ the Slice A evidence. Slice B remains prohibited until audit PASS and Owner acce
   are accepted. A dedicated preview alias moved to the previous known-good deployment
   and back; local `.env.local` and the cloud guard remained unchanged.
 
-- **Sprint 04 PLAN v1.2 is Owner-accepted and Slice A is executing.** The accepted
-  plan owns the hosted declined-payment proof, executed-pack/recovery handoff and
-  isolated test-stack strategy. The corrected Slice A adds exact Supabase relink,
-  backup integrity, internal-token env/tests and Vercel Preview settings.
+- **Sprint 04 PLAN v1.5 is Owner-accepted.** The plan owns the hosted
+  declined-payment proof, executed-pack/recovery handoff and isolated test-stack
+  strategy. v1.4 corrects Slice B to stop at complete legal acceptance with payment
+  blocked at Identity-required; v1.5 adds the Slice C server-owned redirect-origin
+  allowlist. Slice C owns the real Identity session and Pay step.
 
-- **Sprint 04 Slice A is complete and awaiting audit, with one recorded restore-method
-  deviation.** Retired `evo-02-prod` was
+- **Sprint 04 Slice A is audit PASS and Owner-accepted.** Retired `evo-02-prod` was
   paused with Owner approval. Test project `bnxytinikttypaxixemw` is active/linked at
   schema `00035` with exact app-data parity and two test Auth users. Fly release v6
-  points at it, and the dedicated Vercel Preview is healthy with buying disabled.
+  points at it, and the dedicated Vercel Preview is healthy.
+
+- **Sprint 04 Slice B is evidence-ready, audit pending.** Dedicated Preview
+  `dpl_4jHoTQhkZYNoRVnoezrso9Yc4cib` has buying enabled only in its Preview scope.
+  The authenticated test identity reached a real `162.50` initial / `32.50` monthly
+  quote, compiled pack `1.0.4`, accepted PDS/SA plus all seven declarations, and
+  correctly stopped with Start Identity enabled. No Identity, checkout or sale request
+  was made; the test guard remains `00035 / 0 checkouts / 0 sales / 5.00 remaining`.
 
 - **Credential rotation is deferred to the end of the work stream.** The Owner
   confirmed that exposed and test credentials rotate before the Sprint 06 security
