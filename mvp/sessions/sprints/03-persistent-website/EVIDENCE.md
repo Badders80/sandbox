@@ -414,8 +414,12 @@ env_sha256_before = env_sha256_after =
 2b226017d77fa1dcd81ad49997802ac978da7a7ef3c0bc2e7806eed9970925ee
 ```
 
-The local Mulan page at `http://127.0.0.1:3000/marketplace/mulan-the-brave` returned
-HTTP 200 in curl and the browser, with Mulan content visible in both.
+The first local Mulan check at `http://127.0.0.1:3000/marketplace/mulan-the-brave`
+returned HTTP 200 before the final rebuild. After the build replaced `.next`, that
+pre-existing listener returned 500; a clean built local server was started on port
+`3100` with the same `.env.local`. The final local Mulan check at
+`http://127.0.0.1:3100/marketplace/mulan-the-brave` returned HTTP 200 in curl and the
+browser, with Mulan content visible in both.
 
 `just verify-db` passed at local schema `00035`; all probes were green and narrative
 parity was 6/6.
@@ -444,8 +448,8 @@ expected post-Slice-D baseline.
 
 ## Evidence files
 
-- `evidence/slice-e-rollback.log` — 276 lines; SHA-256
-  `d807abbcc6cdeaf919441a0badbdd207c9009bec6dba1217054de9fb215ae78d`.
+- `evidence/slice-e-rollback.log` — 291 lines; SHA-256
+  `2b0bb907dc504960b3584ba35fb027b2522028ab3e4db99f3ee252c9b3e3ba11`.
 - `evidence/slice-e-code.log` — 381 lines; SHA-256
   `fdbcc3e8c5c39b4d5c04b6e5be8083959653de10a10e5618780dcaff7f531e32`.
 - `evidence/slice-e-alias-current-before.txt`
@@ -477,3 +481,5 @@ expected post-Slice-D baseline.
 The dedicated preview rollback alias remains assigned to the current audited preview.
 Vercel's platform middleware remains `nodejs24.x` while project/application runtime is
 Node `22.x`. Password rotation remains mandatory at the end of the work stream.
+The pre-existing local port 3000 listener is stale after the verification rebuild and
+should be restarted by the Owner; the clean built local check on port 3100 passed.

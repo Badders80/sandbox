@@ -8,7 +8,7 @@ export AGENT_BROWSER_SOCKET_DIR=/tmp/agent-browser-socket
 IMPL_ROOT=/home/evo/evolution/engine_v2/website
 EVIDENCE_DIR=/home/evo/sandbox/mvp/sessions/sprints/03-persistent-website/evidence
 ENV_FILE="$IMPL_ROOT/website/.env.local"
-LOCAL_URL=http://127.0.0.1:3000/marketplace/mulan-the-brave
+LOCAL_URL=http://127.0.0.1:3100/marketplace/mulan-the-brave
 SESSION=sprint03-rollback
 
 before_stat="$(stat -c '%y %s' "$ENV_FILE")"
