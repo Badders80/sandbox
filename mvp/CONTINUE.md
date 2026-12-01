@@ -2,9 +2,9 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Run the independent Owner-operated plan audit on
-`sessions/sprints/04-production-money-path/PLAN.md` v1.1. Sprint 04 does not execute
-until the fresh review passes and the Owner accepts it.
+**Next action:** Owner decides how to free a Supabase Free active-project slot: upgrade
+the organization or approve pausing a non-launch project. Then resume Slice A at the
+guarded test-project restore. Slice B remains prohibited.
 
 ## State — 2026-12-01
 
@@ -13,9 +13,15 @@ until the fresh review passes and the Owner accepts it.
   are accepted. A dedicated preview alias moved to the previous known-good deployment
   and back; local `.env.local` and the cloud guard remained unchanged.
 
-- **Sprint 04 is IN REVIEW.** Round 1 audited PLAN v1 as WARN; PLAN v1.1 now owns a
-  hosted declined-payment proof, preserves the executed pack/recovery pointer and
-  clarifies Slice B buy-flag timing. A fresh independent plan audit is the remaining gate.
+- **Sprint 04 PLAN v1.2 is Owner-accepted and Slice A is executing.** The accepted
+  plan owns the hosted declined-payment proof, executed-pack/recovery handoff and
+  isolated test-stack strategy. The corrected Slice A adds exact Supabase relink,
+  backup integrity, internal-token env/tests and Vercel Preview settings.
+
+- **Slice A is BLOCKED on Supabase capacity only.** Fly release v6 has deployed the
+  internal bearer/operator/webhook boundary and all hosted auth probes pass. Supabase
+  Free has both active-project slots occupied by the launch pilot and `evo-02-prod`,
+  so the test project cannot be activated without an Owner decision.
 
 - **Credential rotation is deferred to the end of the work stream.** The Owner
   confirmed that exposed and test credentials rotate before the Sprint 06 security

@@ -1,6 +1,6 @@
 # Sprint 04 — Production money path
 
-Status: IN REVIEW — PLAN v1.1 resolves Round 1 WARN; fresh audit required
+Status: BLOCKED — Slice A service boundary deployed; Supabase test project cannot activate
 
 ## Goal
 
@@ -10,9 +10,9 @@ commercial refusals, without mutating the accepted launch pilot.
 
 ## Next action
 
-Run a fresh independent plan audit on `PLAN.md` v1.1 from the Owner's separate
-audit chat. Do not approve or execute Slice A until the fresh verdict is PASS or
-the Owner explicitly accepts any remaining WARN conditions.
+Owner decision required: either upgrade the Supabase organization or pause/delete an
+active non-launch project to free one of the two Free-plan active-project slots. Then
+resume Slice A at the guarded test-project restore; do not substitute the launch pilot.
 
 ## Position in the build
 
@@ -27,6 +27,16 @@ the Owner explicitly accepts any remaining WARN conditions.
 - Round 1 plan review audited PLAN v1 at commit `ecf8900` and returned WARN for a
   missing hosted PaymentIntent-failure proof, with two low handoff/preview-timing
   findings. PLAN v1.1 resolves all three findings.
+- The Owner accepted PLAN v1.2 on 2026-12-01 and directed Slice A execution. The
+  Slice A review corrections are incorporated: Supabase relink/ref gate, backup
+  integrity preflight, internal-token env/tests, and exact Vercel monorepo settings.
+- Slice A service authentication is implemented and deployed at implementation
+  commit `3a47db6`, Fly release v6. Health, operator Basic Auth, internal bearer,
+  route-guarded expiry and unsigned-webhook behavior pass hosted probes.
+- Slice A database/Vercel preparation is blocked: Supabase Management API returned
+  `entitlement_required/free_project_limit` HTTP 403. Free permits two active
+  projects; launch pilot `sjzhbssggonojtodcuzb` and `evo-02-prod` currently occupy
+  both slots. Test project `bnxytinikttypaxixemw` remains inactive and unlinked.
 - Implementation is `purchase-journey-visual` at `1f620e8`; it includes the
   Fly container, public health route and protected operator console.
 - Fly app `engine-curious-dew-5954` is deployed in Sydney on one shared-cpu-1x
@@ -72,5 +82,8 @@ the Owner explicitly accepts any remaining WARN conditions.
 
 ## Blockers
 
-- Fresh PLAN v1.1 audit PASS and Owner acceptance are required before Slice A execution.
-- No execution blocker remains beyond that approval.
+- Slice A execution is authorized. A Slice A audit PASS and Owner acceptance are
+  required before Slice B.
+- Supabase organization upgrade or an Owner-approved pause of another active project
+  is required before the test target can be activated. The launch pilot and
+  `evo-02-prod` are not authorized for mutation by this chat.

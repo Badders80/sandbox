@@ -1,0 +1,138 @@
+[
+    {
+        "id": "8d9269be215098",
+        "name": "ancient-fog-6788",
+        "state": "started",
+        "region": "syd",
+        "image_ref": {
+            "registry": "registry.fly.io",
+            "repository": "engine-curious-dew-5954",
+            "tag": "deployment-01M8QV5X73VA13RYYS15E6P9TS",
+            "digest": "sha256:c74922a0cf9de91ec35becdcbc6afcba3f1b1583c423b843e7b4e1810f95093f"
+        },
+        "instance_id": "01M8QVAEQ3DDJNQJZM6QNARFY5",
+        "version": "01M8QVAEQ3DDJNQJZM6QNARFY5",
+        "private_ip": "fdaa:12a:e5c2:a7b:1b2:1954:7297:2",
+        "created_at": "2026-12-01T03:45:35Z",
+        "updated_at": "2026-12-01T03:46:14Z",
+        "config": {
+            "env": {
+                "FLY_PROCESS_GROUP": "app",
+                "NODE_ENV": "production",
+                "PORT": "3001",
+                "PRIMARY_REGION": "syd"
+            },
+            "init": {},
+            "guest": {
+                "cpu_kind": "shared",
+                "cpus": 1,
+                "memory_mb": 1024
+            },
+            "metadata": {
+                "fly_builder_id": "8744063b0e5218",
+                "fly_flyctl_deploy_update_id": "01M8QVA67RN0T6NDA141N2460G",
+                "fly_flyctl_version": "0.5.20",
+                "fly_platform_version": "v2",
+                "fly_process_group": "app",
+                "fly_release_id": "rel_3d092n51g53g2jxm",
+                "fly_release_version": "6"
+            },
+            "services": [
+                {
+                    "protocol": "tcp",
+                    "internal_port": 3001,
+                    "autostop": true,
+                    "autostart": true,
+                    "min_machines_running": 0,
+                    "ports": [
+                        {
+                            "port": 80,
+                            "handlers": [
+                                "http"
+                            ],
+                            "force_https": true
+                        },
+                        {
+                            "port": 443,
+                            "handlers": [
+                                "http",
+                                "tls"
+                            ]
+                        }
+                    ],
+                    "checks": [
+                        {
+                            "type": "http",
+                            "interval": "30s",
+                            "timeout": "5s",
+                            "grace_period": "15s",
+                            "method": "GET",
+                            "path": "/api/health"
+                        }
+                    ],
+                    "force_instance_key": null
+                }
+            ],
+            "image": "registry.fly.io/engine-curious-dew-5954:deployment-01M8QV5X73VA13RYYS15E6P9TS",
+            "restart": {
+                "policy": "on-failure",
+                "max_retries": 10
+            }
+        },
+        "events": [
+            {
+                "id": "01M8QVBMJAYQDMYGHRG80P36NA",
+                "type": "start",
+                "status": "started",
+                "request": {},
+                "source": "flyd",
+                "timestamp": 1796096774730
+            },
+            {
+                "id": "01M8QVBKTNR306CDJD4EZKR7FX",
+                "type": "start",
+                "status": "starting",
+                "source": "proxy",
+                "timestamp": 1796096773973
+            },
+            {
+                "id": "01M8QVB56DV97Z4GF6QS64GP1Y",
+                "type": "update",
+                "status": "stopped",
+                "request": {
+                    "rootfs_usage": {
+                        "image_bytes": 2094530560,
+                        "overlay_bytes": 0
+                    }
+                },
+                "source": "flyd",
+                "timestamp": 1796096758989
+            },
+            {
+                "id": "01M8QVAEWXJ3828QD2155RTCJ3",
+                "type": "launch",
+                "status": "created",
+                "source": "user",
+                "timestamp": 1796096736157
+            },
+            {
+                "id": "01M8QVAEQ3DDJNQJZM6WX8807H",
+                "type": "promote",
+                "status": "pending",
+                "request": {},
+                "source": "flyd",
+                "timestamp": 1796096735971
+            }
+        ],
+        "checks": [
+            {
+                "name": "servicecheck-00-http-3001",
+                "status": "passing",
+                "output": "{\"ok\":true,\"service\":\"engine\",\"environment\":\"production\"}",
+                "updated_at": "2026-12-01T03:46:22.037Z"
+            }
+        ],
+        "host_status": "ok",
+        "cordoned": false
+    }
+]

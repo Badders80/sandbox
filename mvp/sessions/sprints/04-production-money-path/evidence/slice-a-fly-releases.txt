@@ -1,0 +1,7 @@
+ VERSION │ STATUS   │ DESCRIPTION │ USER                │ DATE
+ v6      │ complete │ Release     │ baddeley0@gmail.com │ 2m40s ago
+ v5      │ complete │ Release     │ baddeley0@gmail.com │ 57m45s ago
+ v4      │ complete │ Release     │ baddeley0@gmail.com │ 58m47s ago
+ v3      │ complete │ Release     │ baddeley0@gmail.com │ 1h3m ago
+ v2      │ failed   │ Release     │ baddeley0@gmail.com │ 1h7m ago
+ v1      │ running  │ Release     │ baddeley0@gmail.com │ 1h9m ago

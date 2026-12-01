@@ -1,0 +1,9 @@
+[1mApp[0m
+ Name     │ engine-curious-dew-5954
+ Owner    │ personal
+ Hostname │ engine-curious-dew-5954.fly.dev
+ Image    │ engine-curious-dew-5954:deployment-01M8QQZWNGFMBTQ64CBW502CKG
+
+[1mMachines[0m
+ PROCESS │ ID             │ VERSION │ REGION │ STATE   │ ROLE │ CHECKS             │ LAST UPDATED
+ app     │ 85e277c4122038 │ 5       │ syd    │ stopped │      │ 1 total, 1 warning │ 2026-12-01T03:22:54Z

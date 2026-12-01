@@ -1,0 +1,9 @@
+Fetching projects in baddeley0-2132s-projects
+> Projects found under baddeley0-2132s-projects  [946ms]
+
+  Project Name            Latest Production URL                             Updated   Node Version
+  evolution-3-0-preview   --                                                3h        22.x
+  evolution-3-0           https://www.evolutionstables.nz                   53d       22.x
+  evolution-2.2           https://evolution-22.vercel.app                   76d       22.x
+  02_website_main         https://02websitemain.vercel.app                  102d      24.x
+  v0-image-to-ascii       https://v0-image-to-ascii-five-hazel.vercel.app   199d      22.x

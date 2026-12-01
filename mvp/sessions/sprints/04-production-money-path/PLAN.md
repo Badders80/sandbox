@@ -1,7 +1,7 @@
 # Sprint 04 — Production money path execution plan
 
-Plan version: 1.1 (2026-12-01 — hosted payment-failure and pack-recovery gates added)
-Plan status: IN REVIEW — fresh independent Owner-operated plan audit required
+Plan version: 1.2 (2026-12-01 — Slice A safety, env and test contract tightened)
+Plan status: APPROVED — Owner accepted PLAN v1.2 and directed Slice A execution
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: Owner-operated separate chat, recorded in `REVIEW.md`
@@ -167,24 +167,44 @@ Out:
 - **Entry state:** implementation `1f620e8`; Fly health 200; pilot unchanged;
   disposable test project inactive; no Sprint 04 preview exists.
 - **Build:**
-  1. Resume `bnxytinikttypaxixemw` only after recording and asserting its exact
-     project ref. Restore the accepted custom backup, then verify schema/data
-     parity against the backup baseline.
-  2. Create/resolve the test project's service-role key without printing it.
-  3. Add `ENGINE_INTERNAL_TOKEN` support. Engine middleware must:
+  1. Record the current Supabase CLI link and assert that the launch pilot is the
+     linked project before changing anything. Resume/activate the inactive test
+     project only after recording its exact ref `bnxytinikttypaxixemw`.
+  2. Run `supabase link --project-ref bnxytinikttypaxixemw` using the protected
+     test-project password without printing it. Re-run `supabase projects list` and
+     require exactly the test project to show `linked:true` and the launch pilot to
+     show `linked:false`. No `--linked` database operation may run before this gate.
+  3. Verify the restore source before use: mode 0600, 424,577 bytes, SHA-256
+     `c6581c2735233fe71983bfda73e8fffe9bde5a9e2290a40fdd57e8158764c66e`,
+     and `pg_restore --list` contains data entries for horses, parties, party roles,
+     DSLs, sales, checkout sessions and Auth users.
+  4. Restore the accepted custom backup into the test project using the direct test
+     host/credentials, never a `--linked` reset. Verify schema `00035` and exact data
+     parity against the backup baseline. Any ref mismatch stops before restore.
+  5. Create/resolve the test project's service-role key without printing it. Generate
+     `ENGINE_INTERNAL_TOKEN` in the protected external operator file; never print it.
+  6. Add `ENGINE_INTERNAL_TOKEN` support. Engine middleware must:
      - keep the operator console behind Basic Auth;
      - keep `/api/health` public;
      - keep `/api/stripe/webhook` public only for signed Stripe requests;
-     - require the internal bearer token on quote/documents/identity/checkout;
+     - require `Authorization: Bearer <ENGINE_INTERNAL_TOKEN>` on
+       quote/documents/identity/checkout;
      - let `/api/purchase/expire` reach its existing `ENGINE_EXPIRE_SECRET` guard.
-  4. Update `website/src/lib/engineClient.ts` to send the internal bearer token;
-     no `NEXT_PUBLIC_` variable and no client exposure.
-  5. Repoint Fly secrets from the pilot to the test database and deploy the tested
+  7. Update `website/src/lib/engineClient.ts` to send the internal bearer token from
+     server-only `WEBSITE_ENGINE_INTERNAL_TOKEN`; no `NEXT_PUBLIC_` variable and no
+     client exposure. Add both names to their `.env.example` files.
+  8. Add named tests: engine service-auth middleware cases (health public, Stripe
+     webhook bypass, operator Basic, purchase bearer required, expiry route guard
+     path) and website engine-client tests proving the bearer is sent and the token
+     is absent from client-visible code.
+  9. Repoint Fly secrets from the pilot to the test database and deploy the tested
      image. Root remains authenticated; anonymous access stays 401.
-  6. Create the dedicated Vercel preview with `WEBSITE_BUY_ENABLED=false`, pointing
-     at Fly and the test database.
-  7. Record Fly release, Vercel deployment IDs, test project ref, backup hash and
-     rollback pointers.
+ 10. Create the dedicated Vercel project with monorepo root `website`, Node 22,
+     install `pnpm install --frozen-lockfile`, build `pnpm build`, and all runtime
+     variables scoped to Preview only. Set `WEBSITE_BUY_ENABLED=false`, point it at
+     Fly and the test database, and deploy only a Preview target.
+ 11. Record Fly release, Vercel project/deployment IDs, build settings, test project
+     ref, backup hash and rollback pointers.
 - **Pass condition:** the dedicated preview and Fly engine are both healthy; the
   authenticated operator console reads the test copy; anonymous operator/private
   API access is denied; internal-token purchase access succeeds; the launch pilot
@@ -192,11 +212,16 @@ Out:
 - **Gates:**
   - `pnpm verify` from the implementation root → exit 0.
   - Targeted auth tests → pass: operator 401 without Basic, 200 with Basic;
-    purchase API 401 without internal bearer, non-503/authorized with it.
+    purchase API 401 without internal bearer and successful with it; expiry guard
+    remains route-owned; website client sends the token only server-side.
+  - Supabase link gate → test project `linked:true`, launch pilot `linked:false`
+    before any linked command.
+  - Backup preflight → mode, bytes, SHA-256 and `pg_restore --list` table-data checks pass.
   - `curl /api/health` on Fly → 200 without secrets.
   - Test DB and pilot guards → exact project refs and expected counts.
   - Fly `status` → one Machine, 1/1 check.
-  - Vercel deployment inspection → target preview and expected environment names.
+  - Vercel project inspection → root `website`, Node 22, Preview-only environment
+    names, target `preview`, and no Production environment assignment.
   - Evidence artifacts: `slice-a-env.log`, `slice-a-auth.log`,
     `slice-a-test-guard.tsv`, `slice-a-pilot-guard.tsv`, deployment JSON, browser
     screenshot of authenticated operator home.
@@ -475,3 +500,6 @@ its own evidence, and no slice proceeds on “looks right” evidence.
 - v1.1 — resolves Round 1 WARN: adds hosted declined-payment/signed failure-webhook
   proof, preserves the executed pack and post-walk test recovery pointer, and removes
   the Slice B buy-flag timing ambiguity.
+- v1.2 — Owner accepted the plan and authorized Slice A. Adds the Supabase relink/ref
+  gate, backup integrity preflight, named internal-token env/tests contract and exact
+  Vercel monorepo project settings.

@@ -124,3 +124,82 @@ its creation and must leave the accepted preview unchanged.
 - Secret-pattern scan found no secret values; the only match was the literal
   forbidden prefix `sk_live_` in the Stripe test-mode rule.
 - No Sprint 04 slice has executed.
+
+## PLAN v1.2 authorization
+
+- PLAN SHA-256:
+  `563622b7ceb01f673b7f9cd1845be89aafc85db7295b5c93f11c2207ee2137e6`.
+- The Owner accepted PLAN v1.2 on 2026-12-01 and authorized Slice A execution,
+  stopping at the Slice A audit boundary.
+
+---
+
+# Sprint 04 evidence — Slice A
+
+Status: BLOCKED — service boundary complete; test project activation blocked by Supabase Free project limit
+
+## Implementation and hosted service boundary
+
+- Implementation commit: `3a47db6` (`feat(auth): add website-to-engine internal bearer`).
+- Fly release: v6, complete.
+- Fly Machine: `8d9269be215098`, Sydney, one 1 GB shared-cpu Machine, 1/1 check passing.
+- Fly image: `deployment-01M8QV5X73VA13RYYS15E6P9TS`.
+- `pnpm verify` exited 0: engine 448 passed / 1 skipped; website 101 passed; both builds passed.
+- `evidence/slice-a-auth.log` proves the hosted matrix:
+  - health 200 unauthenticated;
+  - operator home 401 anonymous and 200 with Basic Auth;
+  - purchase API 401 without internal bearer and reaches its 400 validation response with it;
+  - expiry route 401 without its route-owned secret;
+  - Stripe webhook 400 for an unsigned request.
+- `evidence/slice-a-operator-home.png` and `.txt` capture the authenticated operator
+  home; `Operator console` and `Mulan The Brave (NZ)` are present.
+
+## Supabase gate and blocker
+
+- `evidence/slice-a-projects-before.json` records the pilot `linked:true` and the test
+  project `INACTIVE/linked:false` before any link change.
+- The Supabase CLI refused the test-project link because the project is paused.
+- `evidence/slice-a-supabase-restore-error.json` records HTTP 403
+  `entitlement_required/free_project_limit` from the Management API restore request.
+- The Free plan permits two active projects; the launch pilot and `evo-02-prod` occupy
+  both slots. No non-launch project was paused or deleted without Owner approval.
+- `evidence/slice-a-projects-blocked.json` confirms the launch pilot is still linked
+  and the test project remains inactive/unlinked.
+
+## Safety and rollback
+
+- `evidence/slice-a-pilot-guard.tsv` remains:
+  `00035 6 4 5 1 1 0 0 5.00 5.00 2 2`.
+- No test database was linked, reset or restored.
+- No Fly secrets were changed from the accepted pilot database target.
+- No dedicated Vercel project was created or deployed.
+- Production and Sprint 03 Vercel projects remain unchanged; the current project list
+  is in `evidence/slice-a-vercel-after.txt` and contains no dedicated Sprint 04 project.
+- Fly rollback pointer: previous complete release v5; current release v6.
+
+## Artifacts
+
+- `evidence/slice-a-env.log`
+- `evidence/slice-a-auth.log`
+- `evidence/slice-a-pilot-guard.tsv`
+- `evidence/slice-a-fly-before.txt`
+- `evidence/slice-a-fly-after-auth.txt`
+- `evidence/slice-a-fly-deployment.json`
+- `evidence/slice-a-fly-releases.txt`
+- `evidence/slice-a-fly-final.txt`
+- `evidence/slice-a-secrets.txt`
+- `evidence/slice-a-projects-before.json`
+- `evidence/slice-a-projects-blocked.json`
+- `evidence/slice-a-supabase-restore-error.json`
+- `evidence/slice-a-vercel-after.txt`
+- `evidence/slice-a-operator-home.png`
+- `evidence/slice-a-operator-home.txt`
+
+## Remaining Slice A work
+
+- Activate `bnxytinikttypaxixemw` after the Owner frees a Free-plan slot or upgrades
+  the organization.
+- Link and prove the exact project ref, verify the accepted backup, restore and run
+  the test-target guard.
+- Create and deploy the dedicated Preview-only Vercel project.
+- Then stop for the independent Slice A audit.
