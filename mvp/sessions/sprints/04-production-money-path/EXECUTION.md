@@ -1,6 +1,6 @@
 # Sprint execution — 04-production-money-path — Slice B
 
-Status: EVIDENCE READY — hosted public and authenticated purchase handoff; audit pending
+Status: AUDIT PASS — Slice B PASS recorded at `daa6a40`; Owner acceptance pending
 
 ## Baseline
 
@@ -131,5 +131,5 @@ No credential, cookie value, JWT or private key may enter evidence.
 ## Standard handoff line
 
 ```text
-Next: run the audit on Slice B from /home/evo/sandbox/mvp/sessions/sprints/04-production-money-path against implementation commit 3a47db6, Preview deployment dpl_4jHoTQhkZYNoRVnoezrso9Yc4cib, Fly release v6 and the Slice B evidence in EVIDENCE.md.
+Next: Owner accepts Slice B PASS at daa6a40; then copy Slice C from PLAN.md into EXECUTION.md.
 ```

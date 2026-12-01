@@ -1,6 +1,6 @@
 # Sprint 04 — Production money path
 
-Status: EVIDENCE READY — Slice B complete at the Identity-required boundary; audit pending
+Status: AUDIT PASS — Slice B PASS recorded at `daa6a40`; Owner acceptance pending
 
 ## Goal
 
@@ -10,9 +10,8 @@ commercial refusals, without mutating the accepted launch pilot.
 
 ## Next action
 
-Run the Slice B audit against implementation `3a47db6`, Fly release v6, Preview
-`dpl_4jHoTQhkZYNoRVnoezrso9Yc4cib` and the Slice B evidence. Slice C remains prohibited
-until that audit returns PASS and the Owner accepts it.
+Record Owner acceptance of the Slice B PASS at `daa6a40`, then copy Slice C from
+`PLAN.md` into `EXECUTION.md`. Slice C remains prohibited until acceptance.
 
 ## Position in the build
 
@@ -100,5 +99,4 @@ until that audit returns PASS and the Owner accepts it.
 
 ## Blockers
 
-- Slice B is evidence-ready. Its audit PASS and Owner acceptance are required before
-  Slice C.
+- Slice B audit PASS is recorded; Owner acceptance is required before Slice C.
