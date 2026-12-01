@@ -1,135 +1,114 @@
-# Sprint execution — 04-production-money-path — Slice B
+# Sprint execution — 04-production-money-path — Slice C
 
-Status: AUDIT PASS — Slice B PASS recorded at `daa6a40`; Owner acceptance pending
+Status: EXECUTION — Slice B PASS Owner-accepted 2026-12-02
 
 ## Baseline
 
-- Implementation: `purchase-journey-visual` at `3a47db6`.
+- Branch: `purchase-journey-visual`.
+- Implementation: `purchase-journey-visual` at `3a47db6`
+  (`3a47db6e027f8b6b561c770a81bbd11b02c75394`).
+- Worktree: clean except the documented untracked banner PDFs and
+  `website/.impeccable/`.
+- Plan: `PLAN.md` v1.5; Slice B audit PASS independently recorded in `REVIEW.md`.
+- Review verdict: Slice B `PASS`; Owner accepted 2026-12-02.
 - Fly: `engine-curious-dew-5954`, release v6, Machine `8d9269be215098`, Sydney.
 - Test target: `bnxytinikttypaxixemw`, schema `00035`, 0 checkouts, 0 sales,
-  2 test Auth users/accounts.
+  Mulan inventory `5.00 / 5.00`, 2 test Auth users/accounts.
 - Dedicated Vercel project: `evolution-3-0-money-preview`
   (`prj_tKfheWfTFreTOMrX5q1fHtjuIZCj`).
-- Current Preview: `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht` with
-  `WEBSITE_BUY_ENABLED=false`; this deployment is the rollback pointer.
+- Current Preview: `dpl_4jHoTQhkZYNoRVnoezrso9Yc4cib` with
+  `WEBSITE_BUY_ENABLED=true` in Preview scope.
+- Rollback pointer: `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht` with buying disabled.
 - Accepted Sprint 03 preview: `evolution-3-0-preview`; do not change.
-- Plan: `PLAN.md` v1.4, Owner-authorized.
+- Entry Stripe state: no hosted webhook registered.
 
-## Slice contract
+## Slice contract (copied from `PLAN.md`)
 
-- **Slice:** B — Hosted public and authenticated purchase handoff.
-- **Serves:** LAUNCH-DOD D steps 9–10.
-- **Entry state:** Slice A PASS accepted; buy false; no checkout/sale; Fly may be cold.
-- **Build:** warm Fly and reverify the service boundary; prove the dedicated preview
-  is disabled; enable buying in its Preview scope; deploy a new Preview; login with the
-  owner test identity; complete legal name and all acceptance controls; reach the
-  Identity-required boundary with a real quote and compiled documents; prove the direct
-  unauthenticated route cannot start documents/identity/checkout; then stop.
-- **Pass condition:** authenticated buyer reaches the Identity-required boundary from
-  a server-authoritative quote and accepted legal pack, with no Identity call and
-  0 checkouts/sales; Sprint 03 preview stays fail-closed.
+- **Slice:** C — Real hosted Identity and Checkout handoff.
+- **Serves:** LAUNCH-DOD D step 11 and the Identity half of step 10.
+- **Entry state:** Slice B PASS; test DB has 0 checkouts and 0 sales; no hosted
+  webhook registered.
+- **Build:** register the hosted Stripe test webhook and set its signing secret on
+  Fly; prove a real Stripe Identity test session starts, returns through the website
+  and state moves through pending/requires-input/verified or failed/cancelled as
+  delivered by Stripe; add the server-owned exact-website-origin allowlist for Identity
+  return and Checkout success/cancel URLs with refusal tests; prove checkout is refused
+  until the account is verified and acceptance is complete; create one real test
+  Checkout session with matching amount/stake/currency and one open inventory hold;
+  create a second and complete it with a declined test card; require the Stripe-signed
+  `payment_intent.payment_failed` hosted webhook with HTTP 2xx, no sale and no
+  success/email side effect; expire/release the failed-payment hold exactly once; then
+  cancel/expire the first checkout and prove that hold releases exactly once.
+- **Pass condition:** Stripe-signed hosted webhooks resolve the Identity, successful
+  Checkout-creation, declined-payment and cancellation/expiry lifecycles. A valid test
+  buyer reaches hosted Checkout; declined payment writes no sale; both failed and
+  cancelled holds return inventory exactly once; no sale exists yet.
+- **Hands to next slice:** hosted Identity, signed webhook and checkout reservation
+  are proven.
 
-## Pre-flip gate
+## Implementation bounds
 
-1. Start/wake the Fly Machine and wait for `/api/health` HTTP 200.
-2. Re-run the current engine auth probes: operator 401/200; purchase API 401 without
-   bearer and accepted with bearer; unsigned webhook 400; expiry 401 without secret.
-3. On the current dedicated preview, prove invest shows
-   `data-purchase-state="disabled"` and quote/documents/identity/checkout return locked 503.
-4. Record test DB guard before the walk: 0 checkouts, 0 sales.
+- Likely engine source: `engine/src/lib/purchase.ts`, `engine/src/lib/stripe.ts`,
+  purchase API routes and `engine/src/app/api/stripe/webhook/route.ts` as needed.
+- Likely website source: `website/src/app/api/purchase/identity/route.ts`,
+  `website/src/app/api/purchase/checkout/route.ts` and related payment-flow components
+  only as needed.
+- Tests allowed: focused updates in `engine/tests` and `website/tests` that cover the
+  redirect-origin refusals, hosted-webhook handling and state transitions.
 
-## Enablement and walk
+## Out of bounds
 
-1. Upsert `WEBSITE_BUY_ENABLED=true` on project `prj_tKfheWfTFreTOMrX5q1fHtjuIZCj`,
-   target `preview` only. Do not modify any production or Sprint 03 environment.
-2. Deploy a new Preview from the current repo without a target flag, which Vercel CLI
-   treats as Preview. Preserve `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht` as rollback.
-3. Verify new project env remains six Preview-only entries and the deployment is READY
-   with target `preview`.
-4. Use the protected credentials in
-   `/home/evo/.supabase/pilots/sprint04-auth.env` for the owner test identity only.
-5. Capture public Mulan, login and session-cookie behavior without recording cookie
-   values. Complete legal-name confirmation if required.
-6. Open Mulan invest, choose 0.5%, accept PDS, SA and all seven declarations, sign using
-   exactly `Sprint 04 Owner Test`, complete legal review and reach the
-   Identity-required boundary. Do not click Start Identity or create an Identity session.
-7. Capture HAR/network evidence and the quote/documents response JSON. Confirm browser
-   requests reach website-owned `/api/purchase/*` routes and the internal token is not
-   visible in browser requests or page source.
-8. Compare quote amount/stake/currency, legal versions, document hashes and account
-   identity with the test DB.
-9. In a fresh unauthenticated browser context, open the direct Mulan invest route. A
-   quote request is allowed; document, identity and checkout requests must not occur.
-10. Stop at the Identity-required boundary. Do not click Start Identity, the payment
-    action, or create an Identity/Checkout Session.
+- Completing payment, writing a sale, live mode, fixture-based KYC.
+- Pilot state, production aliases, Sprint 03 preview state.
+- Credential rotation.
 
 ## Gates
 
 - `pnpm verify` from `/home/evo/evolution/engine_v2/website` → exit 0.
-- Fly warm/health/auth matrix → PASS.
-- Before guard → 0 checkouts and 0 sales.
-- Dedicated Preview buy flag → true in Preview only; new deployment READY/preview.
-- Login/session cookie metadata → secure cookie flags recorded without values.
-- Browser legal-complete walk → quote and compiled documents visible; legal-name/signature
-  match; nine acceptance controls checked; Start Identity enabled; no Identity call.
-- Test DB quote comparison → account ID, legal name, KYC state, stake, amount and term
-  match; pack version and PDS/SA hashes recorded from the engine response; 0 checkouts
-  and 0 sales.
-- Unauthenticated direct invest → no documents/identity/checkout request; sign-in or
-  legal-name gate remains.
-- Sprint 03 preview regression → disabled marker and locked 503 purchase probe.
+- Redirect-origin gate → cross-origin return/success/cancel attempts and
+  forwarded-host substitution are rejected before any Stripe object is created.
+- Stripe webhook delivery log → 2xx for required signed events; 4xx for a bad
+  signature.
+- Identity lifecycle walk → expected state transitions recorded.
+- Declined-payment walk → signed `payment_intent.payment_failed` delivered with 2xx;
+  checkout not completed; 0 sales; no success/email side effect.
+- Test DB guard → two terminal checkout attempts, both holds returned once, 0 sales,
+  Mulan inventory restored to `5.00 / 5.00`.
+- Browser screenshots of identity states, hosted Checkout redirect, declined-payment
+  return/retry state and cancellation state.
 - Sprint artifacts → `just -f sessions/sprints/justfile check-sprint
   04-production-money-path` PASS.
 
 ## Evidence
 
-Write Slice B to `EVIDENCE.md` with:
+Required Slice C artifacts include:
 
-- `slice-b-warmup.log`
-- `slice-b-preflight.log`
-- `slice-b-disabled-before.log`
-- `slice-b-vercel-env.json`
-- `slice-b-vercel-deployment.json`
-- `slice-b-walk.log`
-- `slice-b-quote.json`
-- `slice-b-documents.json`
-- `slice-b-cookie-metadata.json`
-- `slice-b-auth.har`
-- desktop/mobile legal-complete screenshots
-- `slice-b-test-guard-before.tsv`
-- `slice-b-test-guard-after.tsv`
-- `slice-b-db-comparison.json`
-- `slice-b-api-requests.json`
-- `slice-b-old-preview-regression.log`
-- `slice-b-secret-scan.log`
-- `slice-b-full-secret-scan.log`
-- `slice-b-final-verify.log`
-- `slice-b-check-sprint.log`
-- `slice-b-diff-check.log`
+- `slice-c-webhook.log`
+- `slice-c-identity.log`
+- `slice-c-checkout.log`
+- `slice-c-payment-failure.log`
+- `slice-c-payment-failure.png`
+- Stripe event JSON with secrets removed
+- browser evidence for identity states, hosted Checkout redirect, declined return
+  state and cancellation state
+- test DB guards/hold-release evidence
+- final `pnpm verify`, `check-sprint` and diff checks
 
-No credential, cookie value, JWT or private key may enter evidence.
-
-## Out of bounds
-
-- Stripe Identity or Checkout session creation; payment.
-- Checkout reservation, new sales, inventory mutation.
-- Pilot writes, production changes, Sprint 03 preview changes.
-- Credential rotation.
-- Enabling buy anywhere except the dedicated Sprint 04 Preview.
+No secret key, webhook signing secret, cookie value or token may enter evidence.
+Stripe event IDs and test-mode object IDs are required.
 
 ## Stop conditions
 
-- Fly does not warm or the auth matrix regresses.
-- The current preview is not disabled before the flip.
-- Buy cannot remain Preview-only.
-- Login, legal-name confirmation or legal acceptance fails.
-- Any document/identity/checkout request appears in the unauthenticated walk.
-- A checkout row, sale, pilot change or browser secret exposure occurs.
-- The authenticated buyer cannot reach the Identity-required boundary with
-  quote/documents matching the test DB.
+- The exact test database guard fails or any pilot write occurs.
+- The return/success/cancel URL is derived from an untrusted browser-supplied origin.
+- A required Stripe event is substituted by a fixture or unsigned request.
+- The declined-payment `payment_intent.payment_failed` event is not delivered to the
+  hosted webhook with HTTP 2xx.
+- Inventory is returned more than once or a sale is written before Slice E.
+- Any credential, cookie value, JWT or signing secret enters evidence.
 
 ## Standard handoff line
 
 ```text
-Next: Owner accepts Slice B PASS at daa6a40; then copy Slice C from PLAN.md into EXECUTION.md.
+Next: run the audit on Slice C from /home/evo/sandbox/mvp/sessions/sprints/04-production-money-path against the implementation commit, Fly release and Vercel deployment IDs recorded in EVIDENCE.md.
 ```

@@ -1,6 +1,6 @@
 # Sprint 04 — Production money path
 
-Status: AUDIT PASS — Slice B PASS recorded at `daa6a40`; Owner acceptance pending
+Status: Slice C EXECUTION — Slice B PASS Owner-accepted 2026-12-02
 
 ## Goal
 
@@ -10,8 +10,9 @@ commercial refusals, without mutating the accepted launch pilot.
 
 ## Next action
 
-Record Owner acceptance of the Slice B PASS at `daa6a40`, then copy Slice C from
-`PLAN.md` into `EXECUTION.md`. Slice C remains prohibited until acceptance.
+Slice C is now authorized. Execute Slice C Step 1 by registering the hosted
+Stripe test webhook and setting its signing secret on Fly; record the resulting
+webhook/Fly evidence as `slice-c-webhook.log` before any Identity or Checkout walk.
 
 ## Position in the build
 
@@ -49,6 +50,8 @@ Record Owner acceptance of the Slice B PASS at `daa6a40`, then copy Slice C from
 - The independent Slice A audit returned PASS and the Owner accepted it by directing
   Slice B. The audit's low process notes and accepted restore-method deviation are
   recorded in `REVIEW.md`.
+- The independent Slice B audit returned PASS at `daa6a40`; the Owner accepted it on
+  2026-12-02 and authorized Slice C.
 - Implementation is `purchase-journey-visual` at `3a47db6`; it includes the Fly
   container, public health route, protected operator console and server-only internal
   bearer between the website and engine.
@@ -99,4 +102,4 @@ Record Owner acceptance of the Slice B PASS at `daa6a40`, then copy Slice C from
 
 ## Blockers
 
-- Slice B audit PASS is recorded; Owner acceptance is required before Slice C.
+- No Sprint 04 blocker remains for Slice C. Hosted Stripe setup is Slice C Step 1.

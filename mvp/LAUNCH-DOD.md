@@ -23,7 +23,7 @@ controls have evidence.
 | A. Engine and visual baseline | Complete — push done: origin/dsl-sidequest @ 632198d |
 | B. Persistent website plumbing | Complete — preview, public reads, Auth, hardened cookies, RLS and rollback proven; Round 7 audit PASS |
 | C. Purchase-journey redesign | Complete — Sprint 01 Round 5 audit PASS |
-| D. Production money path | EXECUTING — Sprint 04 Slice B audit PASS; Slice C awaits Owner acceptance |
+| D. Production money path | EXECUTING — Sprint 04 Slice B PASS Owner-accepted; Slice C executing |
 | E. Post-sale legal and recovery | Partially built; production proof outstanding |
 | F. Security cutover | Not started |
 

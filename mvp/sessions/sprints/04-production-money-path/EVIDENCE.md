@@ -1,9 +1,10 @@
 # Sprint 04 evidence — plan baseline
 
-Status: SLICE B AUDIT PASS — `REVIEW.md` commit `daa6a40`; Owner acceptance pending
+Status: SLICE C EXECUTION — Slice B audit PASS at `REVIEW.md` commit `daa6a40`;
+Owner accepted 2026-12-02
 
-The independent Slice B audit returned PASS at `daa6a40`. Slice C is unblocked pending
-Owner acceptance.
+The independent Slice B audit returned PASS at `daa6a40`. The Owner accepted it on
+2026-12-02, and Slice C is authorized.
 
 This record captures the entry facts used by `PLAN.md` v1. It is not slice
 evidence and does not approve execution.
