@@ -2,17 +2,15 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Sprint 03 — Persistent website, Slice E / Sprint closure audit. Preview
-rollback, restoration, local development and the cloud guard all pass. The Owner runs
-the independent closure audit in a separate chat. Do not mark Sprint 03 complete until
-the verdict is accepted.
+**Next action:** Rotate all exposed and test credentials. Then start Sprint 04 with a
+fresh cast and a reviewed plan. Sprint 04 execution has not started.
 
 ## State — 2026-12-01
 
-- **Sprint 03 Slice E is complete and awaiting closure audit.** A dedicated preview
-  alias moved from the current audited deployment to the previous known-good deployment
-  and back. Local Mulan remains live, `.env.local` is unchanged, the local DB gate passes,
-  and the cloud guard is unchanged.
+- **Sprint 03 is COMPLETE — Round 7 closure audit PASS and Owner accepted.** All five
+  slices, the fail-closed purchase boundary, real session/RLS proof and preview rollback
+  are accepted. A dedicated preview alias moved to the previous known-good deployment
+  and back; local `.env.local` and the cloud guard remained unchanged.
 
 - **Sprint 03 phase A is complete.** `purchase-journey-visual` (16 commits, Sprint 02 included) was fast-forwarded to `origin/dsl-sidequest`; remote and local HEAD both `632198d`.
 

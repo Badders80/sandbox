@@ -1,6 +1,6 @@
 # Sprint 03 — Persistent website
 
-Status: EVIDENCE READY — Slice E complete; Sprint closure audit pending
+Status: COMPLETE — Sprint 03 Round 7 PASS; Owner accepted closure 2026-12-01
 
 ## Goal
 
@@ -11,9 +11,8 @@ boundaries until engine hosting is approved in a later sprint.
 
 ## Next action
 
-The Owner runs the independent Slice E / Sprint 03 closure audit in a separate chat
-against the restored current preview and `evidence/slice-e-rollback.log`. Do not mark
-Sprint 03 complete until the audit passes and the Owner accepts the exit.
+Rotate all exposed and test credentials. Then begin Sprint 04 with a fresh cast and a
+reviewed plan. Sprint 04 execution has not started.
 
 ## Current position
 
@@ -50,7 +49,9 @@ Sprint 03 complete until the audit passes and the Owner accepts the exit.
   are unchanged, and `just verify-db` passes at schema `00035`.
 - The post-rollback cloud guard remains 6 horses, 4 parties, 5 roles, 1 published DSL,
   zero sales/checkouts, full 5.00 Mulan inventory and exactly two test Auth users/accounts.
-- Sprint 03 remains open only for independent closure audit and Owner acceptance.
+- Slice E passed the Round 7 closure audit. The Owner accepted Sprint 03 closure on
+  2026-12-01; the audit's same-chat context deviation and deferred credential rotation
+  are recorded.
 - LAUNCH-DOD phase A is complete at `632198d`.
 - The linked cloud pilot is at schema `00035`; migrations `00034` and `00035` are
   applied remotely.
@@ -92,7 +93,9 @@ Sprint 03 complete until the audit passes and the Owner accepts the exit.
 
 ## Blockers
 
-- Slices A–D are accepted. Slice E is complete and awaiting closure audit under plan v8.
+- Sprint 03 has no open audit blocker.
+- Rotation of every exposed and test credential is mandatory before Sprint 04
+  execution.
 
 ## Security incident
 

@@ -1,6 +1,6 @@
 # Sprint execution — 03-persistent-website — Slice E
 
-Status: EVIDENCE READY — Slice E complete; Sprint closure audit pending
+Status: COMPLETE — Slice E and Sprint 03 closure accepted by the Owner
 
 ## Baseline
 
@@ -101,5 +101,6 @@ gates. No credentials, cookie values or production alias changes.
 ## Standard handoff line
 
 ```text
-Next: run Sprint 03 closure audit on Slice E from /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website against the restored current preview and evidence/slice-e-rollback.log (see AUDITOR-PROMPT.md).
+Next: rotate all exposed and test credentials, then begin Sprint 04 with a fresh cast
+and a reviewed plan. Sprint 04 execution has not started.
 ```

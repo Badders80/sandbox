@@ -455,3 +455,91 @@ None.
 This review modifies only REVIEW.md. No application code, tests, migrations beyond the already-approved 00034/00035, cloud data, or deployment state were changed during this audit. All gates were re-run from the roots specified in EXECUTION.md and produced the required results. The browser session walk used the live preview form, real test-identity credentials, and saved only cookie metadata (no values); RLS probes used the cloud publishable key and real user JWTs.
 
 Completed: The audit on Slice D of /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website (commit 1a34b78, deployment dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj) was run and PASS; Next: you are clear to start Slice E of 03-persistent-website.
+---
+
+## Round 7 — Sprint 03 Slice E / Sprint closure audit
+
+Review type: slice (closure)
+
+Auditor harness/model: Codex desktop / GPT-5 (same harness as the Executor; this round was run in the current chat at the Owner's request, deviating from CAST.md's separate Owner-operated auditor chat).
+
+Cast (CAST.md): Manual independent review is selected. See CAST.md:17-20 and CAST.md:51-59. Deviation: this audit was not run in a separate chat.
+
+Reviewed plan version/commit: PLAN.md version 8 (2026-12-01) at sandbox commit 7d98320 (sprint closure record).
+
+Reviewed implementation commit: purchase-journey-visual / origin/dsl-sidequest at 1a34b7866b69d9d841fc843a8b9c9e86e040d5fd.
+
+Reviewed preview deployment: current audited deployment dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj restored on dedicated alias evolution-3-0-preview-rollback.vercel.app.
+
+Slice contract audited: Sprint 03 Slice E — Rollback exercise and Sprint closure (PLAN.md and EXECUTION.md).
+
+Verdict: PASS — all Slice E gates passed, the preview alias rolled back and restored, local development remained independent, and the cloud data guard is unchanged. Sprint 03 is ready for Owner closure acceptance. The audit was not independently separated from execution; see Findings.
+
+### Gates re-run
+
+| Gate | Command | Result this run | Matches EVIDENCE.md? |
+|---|---|---|---|
+| Sprint governance | cd /home/evo/sandbox/mvp && just -f sessions/sprints/justfile check-sprint 03-persistent-website | PASS — all slice evidence artifacts present and non-empty | Yes |
+| Implementation worktree | cd /home/evo/evolution/engine_v2/website && git rev-parse HEAD && git status --short && git diff --check | HEAD 1a34b78; only untracked evidence/banner/*.pdf and website/.impeccable/; diff check EXIT 0 | Yes |
+| Full verification | cd /home/evo/evolution/engine_v2/website && pnpm verify | EXIT 0 — engine 439 passed / 1 skipped; website 99 passed; both builds passed | Yes |
+| Preview alias rollback | bash evidence/slice-e-preview-rollback.sh | alias current-before / 200, /marketplace 200, /marketplace/mulan-the-brave 200; alias previous / 200, /marketplace 200, /marketplace/mulan-the-brave 200; alias current-restored / 200, /marketplace 200, /marketplace/mulan-the-brave 200; CURRENT_RESTORED=dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj | Yes |
+| Local env unchanged | cat evidence/slice-e-rollback.log | env_mtime_before equals env_mtime_after and env_sha256_before equals env_sha256_after | Yes |
+| Cloud data guard | bash evidence/slice-e-cloud-guard.sh | 00035 6 4 5 1 1 0 0 5.00 5.00 2 2 | Yes |
+
+### Findings
+
+| Severity | Finding | Evidence | Required action |
+|---|---|---|---|
+| Process note (non-blocking) | This Slice E closure audit was performed in the same chat/model as the Executor, not in a separate Owner-operated chat as CAST.md:12 and CAST.md:17-20 require. The Owner explicitly requested the audit in this chat, so the evidence was re-run fresh and is valid, but the independent separation safeguard was not observed. | CAST.md:12, CAST.md:17-20; Owner message requesting audit in current chat. | If strict cast separation is required, re-run this exact audit in a separate Owner-operated chat and replace this round. Otherwise, update CAST.md to reflect the actual harness arrangement for this run and accept this PASS / closure. |
+| Security note (non-blocking, Owner-accepted) | The database password and two test-identity passwords remain exposed in mode-0600 credential files and must be rotated at the end of the work stream. The unsafe `supabase db dump --linked --dry-run` command was not repeated. | STATE.md "Security incident"; PLAN.md versions 5-8; EVIDENCE.md residual risk. | Rotate all exposed passwords at end of stream; do not repeat the unsafe dry-run command. |
+| Platform note (non-blocking, informational) | Vercel deployment JSON shows build/runtime Node 22.x, while platform middleware runtime is nodejs24.x. This is the previously accepted platform caveat. | evidence/slice-d-deployment.json and evidence/slice-e-current-deployment.json build output. | No action required for Sprint 03; monitor for future runtime compatibility. |
+
+### Scope and non-findings
+
+- Reviewed:
+  - EXECUTION.md Slice E contract, bounds, gates and stop conditions.
+  - EVIDENCE.md Slice E section and all evidence/slice-e-* files.
+  - PLAN.md Slice E pass condition and out-of-bounds list.
+  - Closure records: STATE.md, CONTINUE.md, LAUNCH-DOD.md Sprint 3 section.
+- Checked and ruled out:
+  - Implementation commit remains 1a34b78; no new tracked source changes in this slice. Sandbox closure commits dfe885a, b2c4ee3, b7c9c5a, 7d98320 changed only sprint docs and evidence files.
+  - Preview alias rollback moved from current dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj to previous dpl_CLg6xKSyDbZ971KLmra6DPaskYaq and back; all public checks 200 with Mulan content and no localhost references.
+  - Final alias assignment points to current audited deployment on evolution-3-0-preview-rollback.vercel.app; production aliases (evolutionstables.nz, www.evolutionstables.nz, evolution-3-0.vercel.app) remained unchanged and point to the production project, not the preview project.
+  - Cloud data guard after rollback remains at schema 00035, 6 horses, 4 parties, 5 party roles, 1 DSL, 1 published DSL, 0 sales, 0 checkouts, Mulan 5.00 listed / 5.00 remaining, 2 Auth users, 2 account rows.
+  - Local development evidence shows `.env.local` SHA-256 and mtime unchanged; `just verify-db` passes at local schema 00035.
+  - No new sales, checkouts, content edits, engine hosting, production alias changes, DNS changes or unrelated Auth-user mutations occurred in this slice.
+- Out of scope:
+  - Password rotation (deferred to end of work stream).
+  - Future Sprint 04 purchase enablement and engine hosting.
+
+### Sprint 03 closure assessment
+
+All five slices have been executed and audited:
+- Slice A (environment/rollback contract) — Round 3 PASS.
+- Slice B (cloud schema migration) — Round 4 PASS.
+- Slice C (persistent preview / fail-closed purchase) — Round 5 PASS.
+- Slice D (real sessions / cookies / RLS) — Round 6 PASS.
+- Slice E (rollback exercise / Sprint closure) — this Round 7 PASS.
+
+The LAUNCH-DOD B exit gate for Sprint 03 is satisfied: a preview deployment proves public reads, login/session cookies, RLS visibility, private-row denial and rollback using the accepted cloud project. Preview buying remains fail-closed. Production money-path work remains untouched.
+
+### Decision
+
+- [x] PASS — Sprint 03 may be marked COMPLETE and the Owner may accept the sprint exit.
+- [ ] WARN — may begin only with the named conditions.
+- [ ] FAIL — do not proceed on this implementation.
+
+### Conditions before marking Sprint 03 complete
+
+1. Owner accepts this same-chat audit deviation, or re-runs the audit in a separate Owner-operated chat.
+2. Owner maintains the deferred password rotation obligation for end-of-stream.
+
+### Evidence required before a new verdict
+
+None.
+
+### Auditor note
+
+This review modifies only REVIEW.md. No application code, tests, migrations beyond the already-approved 00034/00035, cloud data, or deployment state were changed during this audit. All gates were re-run from the roots specified in EXECUTION.md and produced the required results. The preview alias rollback was re-executed in this run and the cloud guard was re-run after the rollback.
+
+Completed: The audit on Slice E of /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website (restored current preview dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj) was run and PASS; Sprint 03 closure is recommended for Owner acceptance.

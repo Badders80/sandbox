@@ -382,7 +382,7 @@ credentials must be rotated at the end of the work stream.
 
 # Sprint 03 evidence — Slice E
 
-Status: EVIDENCE READY — rollback exercise complete; Sprint closure audit pending
+Status: COMPLETE — Round 7 audit PASS; Owner accepted Sprint 03 closure
 
 ## Preview rollback
 
@@ -483,3 +483,26 @@ Vercel's platform middleware remains `nodejs24.x` while project/application runt
 Node `22.x`. Password rotation remains mandatory at the end of the work stream.
 The pre-existing local port 3000 listener is stale after the verification rebuild and
 should be restarted by the Owner; the clean built local check on port 3100 passed.
+
+---
+
+# Sprint 03 closure
+
+Status: COMPLETE
+
+- Round 7 audited Slice E and the Sprint 03 exit: PASS, recommending Owner closure.
+- The Owner accepted the Round 7 PASS and Sprint 03 closure on 2026-12-01, including
+  the recorded same-chat audit-context deviation.
+- The dedicated preview rollback alias was restored to
+  `dpl_9fmG9QWsPi1srw9q9ckxkawJ26Fj`; production aliases and `evolution-3-0` remained
+  unchanged.
+- Slice A environment/rollback contract, Slice B cloud schema, Slice C persistent
+  fail-closed preview, Slice D sessions/RLS and Slice E rollback are all accepted.
+- Closure live check on 2026-12-01: `/`, `/marketplace`,
+  `/marketplace/mulan-the-brave` and `/marketplace/mulan-the-brave/invest` returned
+  200; the invest page exposed `data-purchase-state="disabled"`; all five purchase API
+  probes returned the locked 503 response; and the dedicated rollback alias returned
+  200.
+- Sprint 04 has not started.
+- Rotation of every exposed and test credential remains mandatory before Sprint 04
+  execution.
