@@ -1,6 +1,6 @@
 # Sprint 03 — Persistent website
 
-Status: EXECUTING — plan v3 approved; Slice A in progress
+Status: EVIDENCE READY — Slice A complete at `1b48d35`; independent audit pending
 
 ## Goal
 
@@ -11,9 +11,9 @@ boundaries until engine hosting is approved in a later sprint.
 
 ## Next action
 
-Execute Slice A only from `EXECUTION.md`: add the preview deployment and
-cloud/local rollback contracts, clarify `website/.env.example`, run every Slice A
-gate, update `EVIDENCE.md` and stop for independent slice audit.
+The Owner runs the independent Slice A audit in a separate chat against
+implementation commit `1b48d35`. `REVIEW.md` must be extended with a Slice A
+verdict. Do not begin Slice B until the audit passes or its WARN is accepted.
 
 ## Current position
 
@@ -24,8 +24,9 @@ gate, update `EVIDENCE.md` and stop for independent slice audit.
   Slice C.
 - Round 2 returned WARN for one implementation-root command defect. Version 3 adds
   an explicit command-location contract; the Owner accepted the WARN conditions.
-- `PLAN.md` v3 is approved for Slice A only. Five sequential slices still require an
-  audit between slices.
+- Slice A is complete at `1b48d35`: preview deployment and rollback contracts exist,
+  the environment matrix is explicit, all gates pass and evidence is recorded.
+- Five sequential slices still require an audit between slices; Slice B has not begun.
 - LAUNCH-DOD phase A is complete at `632198d`.
 - The linked cloud pilot is at schema `00033`; migrations `00034` and `00035` are
   pending remote application.
@@ -67,6 +68,6 @@ gate, update `EVIDENCE.md` and stop for independent slice audit.
 
 ## Blockers
 
-- Slice A must stop for independent audit after its gates and evidence are recorded.
+- Slice A must pass independent audit before Slice B begins.
 - Vercel project access, cloud Supabase migration access and two test identities
   must be available at their respective slice gates.

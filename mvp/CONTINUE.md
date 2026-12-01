@@ -2,17 +2,17 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Sprint 03 — Persistent website, Slice A. The Owner accepted the
-Round 2 WARN conditions and plan v3 fixes the command-location contract. Execute
-only the environment and rollback documentation slice from `EXECUTION.md`, record
-gates in `EVIDENCE.md`, update `STATE.md`, then stop for independent slice audit.
+**Next action:** Sprint 03 — Persistent website, Slice A audit. Slice A is complete
+at implementation commit `1b48d35`; preview deployment and cloud/local rollback
+contracts are documented and all gates pass. The Owner runs the independent slice
+audit in a separate chat. Do not begin Slice B until the verdict is accepted.
 
 ## State — 2026-12-01
 
-- **Sprint 03 plan v3 is approved for Slice A.** Round 1's fail-closed purchase
-  boundary and Round 2's command-location conditions are resolved. The linked cloud
-  pilot is at `00033`; `00034`/`00035` are pending. Slice A is documentation only;
-  no cloud, deployment, auth or purchase work starts yet.
+- **Sprint 03 Slice A is complete at `1b48d35`.** Preview deployment and cloud/local
+  rollback contracts are documented, the env matrix is explicit, and
+  `pnpm verify`, the secret scan and documentation gates pass. The linked cloud pilot
+  remains at `00033`; `00034`/`00035` are pending. Independent Slice A audit is next.
 
 - **Sprint 03 phase A is complete.** `purchase-journey-visual` (16 commits, Sprint 02 included) was fast-forwarded to `origin/dsl-sidequest`; remote and local HEAD both `632198d`.
 

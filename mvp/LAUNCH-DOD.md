@@ -167,7 +167,7 @@ sprint-scope decision.
 
 ## Next action
 
-Execute Sprint 3 Slice A from the approved plan, then stop for independent slice
-audit. Continue one approved slice at a time against the persistent preview. Keep
-preview buying fail-closed until the hosted-engine and production-money-path gates
-are owned by a later sprint.
+Run the independent audit for Sprint 3 Slice A at implementation commit `1b48d35`.
+After acceptance, continue one approved slice at a time against the persistent
+preview. Keep preview buying fail-closed until the hosted-engine and
+production-money-path gates are owned by a later sprint.
