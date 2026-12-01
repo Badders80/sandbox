@@ -164,3 +164,104 @@ The auditor did not modify implementation code or cloud state. The only audit wr
 ```text
 Next: run the audit on Slice B from /home/evo/sandbox/mvp/sessions/sprints/04-production-money-path against the implementation commit, Fly release and Vercel deployment IDs recorded in EVIDENCE.md.
 ```
+
+---
+
+# Sprint 04 — Slice B execution audit
+
+Review status: complete
+
+Review type: slice execution audit
+
+Auditor (role only): Auditor — Owner-operated review; same-chat/model deviation as Slice A audit, contrary to `CAST.md` commit `ecf8900`. Recorded as a non-blocking process finding.
+
+Auditor harness/model: Codex (GPT-5); date 2026-12-01.
+
+Cast (`CAST.md`): commit `ecf8900`, SHA-256 `c950baafd79352a3b499fe81a2f5e1437fa330dcc62233dd2a920d9695fdff59`; same-chat deviation noted.
+
+Reviewed plan version: `PLAN.md` v1.4 / v1.5, Owner-authorized for Slice B; execution SHA-256 `5202d1e39700cc1f27ee5bf99378d9cc543b46d381e912a8494a20c1d48531d1`.
+
+Reviewed implementation commit: `purchase-journey-visual` at `3a47db6e027f8b6b561c770a81bbd11b02c75394`.
+
+Reviewed hosted release: Fly `engine-curious-dew-5954` release v6, Machine `8d9269be215098`, Sydney.
+
+Reviewed preview deployment: Vercel `dpl_4jHoTQhkZYNoRVnoezrso9Yc4cib` in project `evolution-3-0-money-preview` (`prj_tKfheWfTFreTOMrX5q1fHtjuIZCj`), target `preview`.
+
+Reviewed rollback pointer: Vercel `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht` (Slice A disabled deployment, retained).
+
+Reviewed evidence commit: sandbox commit `086c67e` (`docs(sprints): record Sprint 04 Slice B evidence`).
+
+## Gates re-run
+
+| Gate | Command / source | Result this run |
+|---|---|---|
+| Implementation HEAD | `git rev-parse HEAD` in `/home/evo/evolution/engine_v2/website` | `3a47db6e027f8b6b561c770a81bbd11b02c75394` — PASS |
+| Working tree clean | `git status --short` | only pre-existing untracked banner PDFs and `website/.impeccable/` — PASS |
+| Repository verification | `pnpm verify` from `/home/evo/evolution/engine_v2/website` | engine 448 passed / 1 skipped, website 101 passed, both builds passed — PASS |
+| Sprint artifact governance | `just -f sessions/sprints/justfile check-sprint 04-production-money-path` from `/home/evo/sandbox/mvp` | PASS; all `evidence/slice-b-*` artifacts present and non-empty |
+| Diff check | `git diff --check` on the Sprint 04 package | PASS (the only whitespace hit is an unrelated file in `01-purchase-journey`) |
+| Vercel env inspection | `evidence/slice-b-vercel-env.json` | six encrypted variables, all scoped to `preview`, including `WEBSITE_BUY_ENABLED` — PASS |
+| Vercel deployment inspection | `evidence/slice-b-vercel-deployment.json` | project `evolution-3-0-money-preview`, target `preview`, framework `nextjs`, Node `22.x`, install `pnpm install --frozen-lockfile`, build `pnpm build`, runtime `nodejs22.x`, `READY` — PASS |
+| Preview public routes after flip | live `curl` to `https://evolution-3-0-money-preview-2949lcra6-baddeley0-2132s-projects.vercel.app` | `/` 200, `/marketplace` 200, `/login` 200 — PASS |
+| Purchase proxy enabled | live `curl` POST `/api/purchase/quote` with `{"dslId":"ff316bf4-dce2-4160-b502-c89b58adf632","stake":0.5}` | HTTP 200 with a matching quote object (same stake, horse, payment model, term, amounts as recorded evidence) — PASS |
+| Disabled marker before flip | `evidence/slice-b-disabled-before.log` | invest page exposed `data-purchase-state="disabled"` and all four purchase proxies returned 503 — PASS |
+| Pre-flip auth matrix | `evidence/slice-b-preflight.log` | health 200; operator 401/200; purchase API 401 without bearer / 400 with bearer; expiry 401 without its secret; unsigned webhook 400 — PASS |
+| Fly warmup | `evidence/slice-b-warmup.log` | Machine started from `stopped`; first health probe 200 — PASS |
+| Authenticated walk | `evidence/slice-b-walk.log` | signed in; 9/9 acceptance controls checked; signature exactly `Sprint 04 Owner Test`; Start Identity enabled; no Identity call — PASS |
+| Quote evidence | `evidence/slice-b-quote.json` + `slice-b-api-requests.json` | DSL `ff316bf4-dce2-4160-b502-c89b58adf632`, stake `0.5`, initial `162.50`, monthly `32.50`, term start `2026-12-01`, end `2027-06-30`, 7 months, investor split `75` — PASS |
+| Document evidence | `evidence/slice-b-documents.json` | pack version `1.0.4`; PDS SHA-256 `ec474a125f37e280c4a87fafeea93b576805b6b6fed149a40c6a6c6148d3b320`; SA SHA-256 `38cb1d1044bc3933343c0e299bbf36ff71802a9af4c12976b61a529c75b67521`; all seven declarations present — PASS |
+| Cookie metadata | `evidence/slice-b-cookie-metadata.json` | one Supabase auth cookie with `HttpOnly=true`, `Secure=true`, `SameSite=Lax`; no cookie value recorded — PASS |
+| DB guards before/after | `evidence/slice-b-test-guard-before.tsv` and `slice-b-test-guard-after.tsv` | both `00035 0 0 2 2 5.00 5.00` — PASS |
+| DB quote comparison | `evidence/slice-b-db-comparison.json` | account `08071624-2c54-4afa-bcd4-19b6b67b7311`, full name `Sprint 04 Owner Test`, KYC `unverified`, legal name confirmed, listed/remaining `5.00`, min `0.50`, step `0.50`, initial `162.5000`, monthly `32.5000`, term 7 months, investor split `75.00` — PASS |
+| Unauthenticated direct-route gate | `evidence/slice-b-unauth-invest.txt`, `slice-b-unauth-advance.txt`, `slice-b-unauth-requests.json`, `slice-b-unauth-advance-requests.json` | direct invest page shows sign-in gate; advancing redirects to login; only one read-only quote request recorded; no documents/identity/checkout request — PASS |
+| Sprint 03 preview regression | live `curl` to `https://evolution-3-0-preview-rollback.vercel.app` | GET invest page 200 with `data-purchase-state="disabled"`; POST `/api/purchase/quote` 503 `{"ok":false,"reason":"purchase is disabled in this environment"}` — PASS |
+| Secret scan | `evidence/slice-b-secret-scan.log` and `slice-b-full-secret-scan.log` | zero matches for owner/other test passwords, operator password, internal token, expiry secret, JWT shape, Stripe secret shape; zero HAR cookie/auth/set-cookie headers — PASS |
+| Fly status after walk | `evidence/slice-b-fly-status-after.json` | single Sydney Machine returned to `stopped` under autostop; release v6 remains `complete`, v5 retained — PASS |
+
+## Findings
+
+| Severity | Finding | Evidence | Required action |
+|---|---|---|---|
+| LOW (process) | Same-chat/model audit deviation, as with Slice A. `CAST.md` specifies an independent audit run. | `CAST.md` commit `ecf8900` | Recorded. Future slices should use a separate audit chat/model if strict separation is required. This does not invalidate the evidence. |
+| LOW (process) | The live `curl` probe to the Fly app was not re-run by the auditor because the Machine was stopped under autostop; the Slice A audit already covered the hosted auth matrix and this audit verified the purchase proxy through the warm Vercel preview. | `evidence/slice-b-fly-status-after.json` | Recorded. No action required for Slice B; Slice C must warm the Machine before Identity/Checkout walks. |
+| MEDIUM (process) | A browser network diagnostic exposed the protected test login password in raw `postData` during execution. The raw HAR was deleted and the retained HARs were filtered; secret scans show zero retained password matches. | `evidence/slice-b-secret-scan.log`, `slice-b-full-secret-scan.log` | Recorded as an execution hygiene note. The mandatory end-of-stream credential rotation remains in force. |
+
+## Scope and non-findings
+
+- Reviewed: Slice B implementation, hosted public/authenticated purchase handoff, dedicated preview enablement, test DB isolation, and all Slice B evidence artifacts.
+- Checked and ruled out:
+  - No Identity session, Checkout session, payment, sale or checkout row was created.
+  - No pilot write, migration, reset or substitution occurred.
+  - No production alias, DNS or Vercel production-project change occurred.
+  - The accepted Sprint 03 preview remains unchanged and fail-closed.
+  - The website holds no Stripe secret, performs no pricing, and compiles no legal templates.
+  - The internal bearer token is not visible in browser requests or retained HARs.
+  - `WEBSITE_BUY_ENABLED=true` was written only to the dedicated preview project.
+  - Fly release v6 is unchanged; rollback pointer v5 retained.
+
+## Decision
+
+- [x] `PASS` — Slice B meets its corrected contract; Slice C may begin after Owner accepts this audit.
+- [ ] `WARN` — may begin only with the named conditions.
+- [ ] `FAIL` — do not proceed on this implementation.
+
+**Conditions for Slice C:**
+1. Owner explicitly accepts this audit verdict.
+2. Slice C uses a real hosted Stripe test-mode Identity session and reaches the Pay step.
+3. The required hosted Stripe test-mode PaymentIntent failure walk must be completed before Slice C acceptance, per PLAN v1.2/1.5.
+4. The launch pilot and Sprint 03 preview remain untouched.
+5. The deferred credential-rotation obligation (exposed test passwords, service-role keys, internal bearer token) must still be executed at the end of the work stream before Sprint 06 cutover.
+
+## Evidence required before a new verdict
+
+N/A — Slice B audit is complete.
+
+## Auditor note
+
+The auditor did not modify implementation code or cloud state. The only audit write target was `REVIEW.md`. The same-chat audit deviation and the password-exposure hygiene note are recorded as findings. The implementation commit, Fly release and Vercel deployment IDs above are the authoritative Slice B boundary references.
+
+## Standard handoff line
+
+```text
+Next: run the audit on Slice C from /home/evo/sandbox/mvp/sessions/sprints/04-production-money-path against the implementation commit, Fly release and Vercel deployment IDs recorded in EVIDENCE.md.
+```
