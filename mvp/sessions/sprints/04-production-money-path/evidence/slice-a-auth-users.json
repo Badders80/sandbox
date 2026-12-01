@@ -1,0 +1,23 @@
+{
+  "owner": {
+    "id": "08071624-2c54-4afa-bcd4-19b6b67b7311",
+    "email": "s***@example.com"
+  },
+  "other": {
+    "id": "59858808-c5a5-4a01-92b4-d56dce6b0471",
+    "email": "s***@example.com"
+  },
+  "total_auth_users": 2,
+  "account_rows": [
+    {
+      "id": "08071624-2c54-4afa-bcd4-19b6b67b7311",
+      "full_name": "Sprint 04 Owner Test",
+      "email": "s***@example.com"
+    },
+    {
+      "id": "59858808-c5a5-4a01-92b4-d56dce6b0471",
+      "full_name": "Sprint 04 Other Test",
+      "email": "s***@example.com"
+    }
+  ]
+}

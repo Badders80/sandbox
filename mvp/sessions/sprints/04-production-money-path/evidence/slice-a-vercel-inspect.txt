@@ -1,0 +1,22 @@
+Fetching deployment "evolution-3-0-money-preview-r7lq3r1fy-baddeley0-2132s-projects.vercel.app" in baddeley0-2132s-projects
+> Fetched deployment "evolution-3-0-money-preview-r7lq3r1fy-baddeley0-2132s-projects.vercel.app" in baddeley0-2132s-projects [375ms]
+
+  General
+
+    id		dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht
+    name	evolution-3-0-money-preview
+    target	preview
+    status	● Ready
+    url		https://evolution-3-0-money-preview-r7lq3r1fy-baddeley0-2132s-projects.vercel.app
+    created	Tue Dec 01 2026 17:00:37 GMT+1300 (New Zealand Daylight Time) [2m ago]
+
+
+  Builds
+
+    ┌ .        [0ms]
+    ├── λ index (1.13MB) [iad1]
+    ├── λ _not-found (1.13MB) [iad1]
+    ├── λ _not-found.rsc (1.13MB) [iad1]
+    ├── λ index.rsc (1.13MB) [iad1]
+    ├── λ api/mystable/pack (1.29MB) [iad1]
+    └── 28 output items hidden

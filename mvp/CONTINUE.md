@@ -2,9 +2,9 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Owner decides how to free a Supabase Free active-project slot: upgrade
-the organization or approve pausing a non-launch project. Then resume Slice A at the
-guarded test-project restore. Slice B remains prohibited.
+**Next action:** Run the independent Slice A audit against implementation commit
+`3a47db6`, Fly release v6, Preview deployment `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht`, and
+the Slice A evidence. Slice B remains prohibited until audit PASS and Owner acceptance.
 
 ## State — 2026-12-01
 
@@ -18,10 +18,10 @@ guarded test-project restore. Slice B remains prohibited.
   isolated test-stack strategy. The corrected Slice A adds exact Supabase relink,
   backup integrity, internal-token env/tests and Vercel Preview settings.
 
-- **Slice A is BLOCKED on Supabase capacity only.** Fly release v6 has deployed the
-  internal bearer/operator/webhook boundary and all hosted auth probes pass. Supabase
-  Free has both active-project slots occupied by the launch pilot and `evo-02-prod`,
-  so the test project cannot be activated without an Owner decision.
+- **Sprint 04 Slice A is complete and awaiting audit.** Retired `evo-02-prod` was
+  paused with Owner approval. Test project `bnxytinikttypaxixemw` is active/linked at
+  schema `00035` with exact app-data parity and two test Auth users. Fly release v6
+  points at it, and the dedicated Vercel Preview is healthy with buying disabled.
 
 - **Credential rotation is deferred to the end of the work stream.** The Owner
   confirmed that exposed and test credentials rotate before the Sprint 06 security

@@ -1,6 +1,6 @@
 # Sprint 04 — Production money path
 
-Status: BLOCKED — Slice A service boundary deployed; Supabase test project cannot activate
+Status: EVIDENCE READY — Slice A complete; independent audit pending
 
 ## Goal
 
@@ -10,9 +10,9 @@ commercial refusals, without mutating the accepted launch pilot.
 
 ## Next action
 
-Owner decision required: either upgrade the Supabase organization or pause/delete an
-active non-launch project to free one of the two Free-plan active-project slots. Then
-resume Slice A at the guarded test-project restore; do not substitute the launch pilot.
+Run the independent Slice A audit against implementation commit `3a47db6`, Fly release
+v6, Preview deployment `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht`, and the evidence recorded in
+`EVIDENCE.md`. Do not start Slice B until the audit passes and the Owner accepts it.
 
 ## Position in the build
 
@@ -33,10 +33,13 @@ resume Slice A at the guarded test-project restore; do not substitute the launch
 - Slice A service authentication is implemented and deployed at implementation
   commit `3a47db6`, Fly release v6. Health, operator Basic Auth, internal bearer,
   route-guarded expiry and unsigned-webhook behavior pass hosted probes.
-- Slice A database/Vercel preparation is blocked: Supabase Management API returned
-  `entitlement_required/free_project_limit` HTTP 403. Free permits two active
-  projects; launch pilot `sjzhbssggonojtodcuzb` and `evo-02-prod` currently occupy
-  both slots. Test project `bnxytinikttypaxixemw` remains inactive and unlinked.
+- The Owner approved pausing retired `evo-02-prod`. Test project
+  `bnxytinikttypaxixemw` is active and linked; the launch pilot is active and no longer
+  linked. Migrations `00034`/`00035` are applied and the test guard is `00035` with
+  exact app-data parity and two test Auth users/accounts.
+- Dedicated Vercel project `evolution-3-0-money-preview` is deployed as Preview
+  `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht`; its six runtime variables are Preview-only,
+  buying is disabled, and public pages plus purchase fail-closed probes pass.
 - Implementation is `purchase-journey-visual` at `1f620e8`; it includes the
   Fly container, public health route and protected operator console.
 - Fly app `engine-curious-dew-5954` is deployed in Sydney on one shared-cpu-1x
@@ -84,6 +87,5 @@ resume Slice A at the guarded test-project restore; do not substitute the launch
 
 - Slice A execution is authorized. A Slice A audit PASS and Owner acceptance are
   required before Slice B.
-- Supabase organization upgrade or an Owner-approved pause of another active project
-  is required before the test target can be activated. The launch pilot and
-  `evo-02-prod` are not authorized for mutation by this chat.
+- No execution blocker remains. Slice A audit PASS and Owner acceptance are required
+  before Slice B.

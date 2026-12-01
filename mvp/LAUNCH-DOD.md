@@ -23,7 +23,7 @@ controls have evidence.
 | A. Engine and visual baseline | Complete — push done: origin/dsl-sidequest @ 632198d |
 | B. Persistent website plumbing | Complete — preview, public reads, Auth, hardened cookies, RLS and rollback proven; Round 7 audit PASS |
 | C. Purchase-journey redesign | Complete — Sprint 01 Round 5 audit PASS |
-| D. Production money path | BLOCKED — Sprint 04 Slice A needs a Supabase active-project slot |
+| D. Production money path | EXECUTING — Sprint 04 Slice A complete, audit pending |
 | E. Post-sale legal and recovery | Partially built; production proof outstanding |
 | F. Security cutover | Not started |
 
@@ -38,7 +38,7 @@ an evidence-backed state that the next sprint can build on.
 | **1. Purchase journey** | Complete | Turn the fixture-backed three-stage journey into the real local purchase flow | Authenticated investor reaches Stripe test checkout from real engine quote, documents and KYC |
 | **2. Sale and MyStable** | Complete | Complete the trust path from payment to recorded holding | One webhook writes one sale; executed pack is linked and served; manual email and proof-of-address follow-up are recorded |
 | **3. Persistent website** | Complete — Round 7 PASS | Run a persistent preview against the accepted cloud pilot with public reads, auth, RLS and rollback; engine-dependent buying stays disabled | Auth cookies, RLS, cloud reads, rollback and deployment checks pass |
-| **4. Production money path** | BLOCKED — Slice A | Prove payment, identity and inventory under production-equivalent configuration | Purchase walk and all four commercial refusals pass without oversell or duplicate sale |
+| **4. Production money path** | EXECUTING — Slice A audit pending | Prove payment, identity and inventory under production-equivalent configuration | Purchase walk and all four commercial refusals pass without oversell or duplicate sale |
 | **5. Recovery and launch assurance** | Planned | Make the sale, documents and ledger recoverable | Executed pack archive, contract ID, backup restore and offsite copy are verified |
 | **6. Security cutover** | Planned | Move traffic safely to the protected production surface | Cloudflare Access, secret rotation, final launch walk and rollback evidence are recorded |
 
@@ -168,7 +168,6 @@ sprint-scope decision.
 
 ## Next action
 
-Resolve the Supabase active-project limit by upgrading the organization or approving a
-non-launch project pause. Then resume Slice A at the guarded test-project restore.
-Exposed and test credentials remain scheduled for rotation before the Sprint 6 security
-cutover at the end of the work stream.
+Run the independent Sprint 04 Slice A audit. Slice B cannot start until the audit passes
+and the Owner accepts it. Exposed and test credentials remain scheduled for rotation
+before the Sprint 6 security cutover at the end of the work stream.

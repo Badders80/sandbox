@@ -136,7 +136,7 @@ its creation and must leave the accepted preview unchanged.
 
 # Sprint 04 evidence — Slice A
 
-Status: BLOCKED — service boundary complete; test project activation blocked by Supabase Free project limit
+Status: EVIDENCE READY — isolated test stack, service boundary and dedicated preview complete
 
 ## Implementation and hosted service boundary
 
@@ -151,55 +151,118 @@ Status: BLOCKED — service boundary complete; test project activation blocked b
   - purchase API 401 without internal bearer and reaches its 400 validation response with it;
   - expiry route 401 without its route-owned secret;
   - Stripe webhook 400 for an unsigned request.
-- `evidence/slice-a-operator-home.png` and `.txt` capture the authenticated operator
-  home; `Operator console` and `Mulan The Brave (NZ)` are present.
+- `evidence/slice-a-operator-test-stack.png` and `.txt` capture the authenticated
+  operator home after the test-database repoint; `Operator console` and
+  `Mulan The Brave (NZ)` are present.
 
-## Supabase gate and blocker
+## Supabase test target
 
 - `evidence/slice-a-projects-before.json` records the pilot `linked:true` and the test
   project `INACTIVE/linked:false` before any link change.
-- The Supabase CLI refused the test-project link because the project is paused.
-- `evidence/slice-a-supabase-restore-error.json` records HTTP 403
-  `entitlement_required/free_project_limit` from the Management API restore request.
-- The Free plan permits two active projects; the launch pilot and `evo-02-prod` occupy
-  both slots. No non-launch project was paused or deleted without Owner approval.
-- `evidence/slice-a-projects-blocked.json` confirms the launch pilot is still linked
-  and the test project remains inactive/unlinked.
+- The Owner approved pausing the retired `evo-02-prod` project. It is `INACTIVE`.
+- `evidence/slice-a-projects-linked.json` proves test project
+  `bnxytinikttypaxixemw` is `ACTIVE_HEALTHY/linked:true` and the launch pilot is
+  `ACTIVE_HEALTHY/linked:false`.
+- `evidence/slice-a-supabase-restore-error.json` preserves the initial HTTP 403
+  `free_project_limit` blocker before the retired project was paused.
+- `evidence/slice-a-backup-preflight.txt` verifies the 424,577-byte mode-0600 backup,
+  SHA-256 `c6581c2735233fe71983bfda73e8fffe9bde5a9e2290a40fdd57e8158764c66e`,
+  and the required table-data entries including Auth users.
+- A transactionally guarded full restore was attempted and rolled back cleanly when
+  the managed platform rejected dropping `pgrst_drop_watch` as non-owner; the failure
+  is retained in `evidence/slice-a-restore.log`.
+- Because the test project already held the accepted `00033` baseline, execution
+  continued from the source of truth: dry-run selected only `00034` and `00035`;
+  `supabase db push --linked` applied both and reached schema `00035`.
+- `evidence/slice-a-provision-auth.sh` recreated exactly the two test identities from
+  the protected Sprint 03 credential file; `evidence/slice-a-auth-users.json` records
+  two Auth users and two matching account rows with masked emails.
+- `evidence/slice-a-parity-hashes.tsv` proves exact selected-column parity between the
+  pilot and test target for horses, parties, party roles and DSLs.
+- `evidence/slice-a-test-guard.tsv` is:
+  `00035 6 4 5 1 1 0 0 5.00 5.00 2 2`.
+- `evidence/slice-a-engine-test-target.json` proves the hosted engine compiled Mulan
+  documents for the test-only account ID `08071624-2c54-4afa-bcd4-19b6b67b7311`
+  (`Sprint 04 Owner Test`), returning pack version `1.0.4` and HTTP 200.
+
+## Dedicated Vercel preview
+
+- Project `evolution-3-0-money-preview` was created at project ID
+  `prj_tKfheWfTFreTOMrX5q1fHtjuIZCj`.
+- `evidence/slice-a-vercel-project.json` records root directory `website`, framework
+  `nextjs`, Node `22.x`, install `pnpm install --frozen-lockfile`, build `pnpm build`.
+- `evidence/slice-a-vercel-env.txt` records exactly six encrypted variables, all scoped
+  to `preview`: Supabase URL/key, engine URL/internal token, buy flag and R2 origin.
+- Preview deployment `dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht` is READY at
+  `https://evolution-3-0-money-preview-r7lq3r1fy-baddeley0-2132s-projects.vercel.app`.
+  `evidence/slice-a-vercel-inspect.txt` records target `preview`.
+- An unintended first production-target deployment was deleted; the final deployment
+  list contains only the Preview deployment in `evidence/slice-a-vercel-deployments.json`.
+- Vercel Authentication was disabled only on this dedicated project; the final
+  protection state is in `evidence/slice-a-vercel-protection.json`.
+- `evidence/slice-a-preview-public.log` proves `/`, `/marketplace`, Mulan, `/login`
+  and the Mulan invest route return 200; the invest page exposes
+  `data-purchase-state="disabled"`; all four purchase proxies return the locked 503.
 
 ## Safety and rollback
 
 - `evidence/slice-a-pilot-guard.tsv` remains:
   `00035 6 4 5 1 1 0 0 5.00 5.00 2 2`.
-- No test database was linked, reset or restored.
-- No Fly secrets were changed from the accepted pilot database target.
-- No dedicated Vercel project was created or deployed.
-- Production and Sprint 03 Vercel projects remain unchanged; the current project list
-  is in `evidence/slice-a-vercel-after.txt` and contains no dedicated Sprint 04 project.
+- The accepted Sprint 03 rollback alias still returns 200 and remains fail-closed in
+  `evidence/slice-a-sprint03-preview-regression.log`.
+- Production aliases still point to
+  `evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app` in
+  `evidence/slice-a-alias-final.txt`; the production site returns 200.
+- Fly currently points at the test database. `evidence/slice-a-fly-test-target.txt`
+  records one healthy Sydney Machine on release v6.
 - Fly rollback pointer: previous complete release v5; current release v6.
+- No Identity, Checkout, sale or purchase mutation occurred.
 
 ## Artifacts
 
 - `evidence/slice-a-env.log`
 - `evidence/slice-a-auth.log`
+- `evidence/slice-a-final-verify.log`
+- `evidence/slice-a-auth-users.json`
+- `evidence/slice-a-backup-preflight.txt`
+- `evidence/slice-a-engine-test-target.json`
+- `evidence/slice-a-migration-dry-run.txt`
+- `evidence/slice-a-migration-push.txt`
+- `evidence/slice-a-parity-hashes.tsv`
+- `evidence/slice-a-provision-auth.sh`
+- `evidence/slice-a-restore.log`
+- `evidence/slice-a-test-guard.tsv`
 - `evidence/slice-a-pilot-guard.tsv`
 - `evidence/slice-a-fly-before.txt`
 - `evidence/slice-a-fly-after-auth.txt`
 - `evidence/slice-a-fly-deployment.json`
 - `evidence/slice-a-fly-releases.txt`
 - `evidence/slice-a-fly-final.txt`
+- `evidence/slice-a-fly-test-target.txt`
 - `evidence/slice-a-secrets.txt`
+- `evidence/slice-a-secrets-test-target.txt`
 - `evidence/slice-a-projects-before.json`
 - `evidence/slice-a-projects-blocked.json`
+- `evidence/slice-a-projects-linked.json`
+- `evidence/slice-a-projects-final.json`
 - `evidence/slice-a-supabase-restore-error.json`
 - `evidence/slice-a-vercel-after.txt`
+- `evidence/slice-a-vercel-project.json`
+- `evidence/slice-a-vercel-deployment.json`
+- `evidence/slice-a-vercel-deployments.json`
+- `evidence/slice-a-vercel-env.txt`
+- `evidence/slice-a-vercel-inspect.txt`
+- `evidence/slice-a-vercel-protection.json`
+- `evidence/slice-a-preview-public.log`
+- `evidence/slice-a-alias-final.txt`
+- `evidence/slice-a-sprint03-preview-regression.log`
 - `evidence/slice-a-operator-home.png`
 - `evidence/slice-a-operator-home.txt`
+- `evidence/slice-a-operator-test-stack.png`
+- `evidence/slice-a-operator-test-stack.txt`
 
-## Remaining Slice A work
+## Slice A boundary
 
-- Activate `bnxytinikttypaxixemw` after the Owner frees a Free-plan slot or upgrades
-  the organization.
-- Link and prove the exact project ref, verify the accepted backup, restore and run
-  the test-target guard.
-- Create and deploy the dedicated Preview-only Vercel project.
-- Then stop for the independent Slice A audit.
+Slice A is evidence-ready for independent audit. No Stripe session, Identity session,
+Checkout hold or sale was created. Slice B remains prohibited until the Slice A audit
+returns PASS and the Owner accepts it.

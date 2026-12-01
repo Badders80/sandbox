@@ -1,0 +1,56 @@
+Home
+
+RECORDS
+
+Horses
+Trainers
+Owners
+
+LISTINGS
+
+DSLs
+
+SALES
+
+Sales
+
+RECORDS
+
+Operator console
+
+Records → Listings → Sales. Every deal is assembled from these three record kinds, so they are the first thing to keep straight.
+
+Horses
+6
+First Gear (NZ)
+first-gear
+Hottathanafantasy (NZ)
+hottathanafantasy
+I Stole A Manolo (NZ)
+i-stole-a-manolo
+Lady Ketchikan (NZ)
+lady-ketchikan
+Mulan The Brave (NZ)
+Stephen Gray Racing
+Prudentia (NZ)
+prudentia
+VIEW ALL
++ NEW
+Trainers
+3
+Barbara Kennedy
+Barbara Kennedy Racing
+Lance O'Sullivan & Andrew Scott
+Wexford Stables
+Stephen Gray Racing
+Stephen Gray Racing (SGR)
+VIEW ALL
++ NEW
+Owners
+2
+B.A.X Bloodstock
+Kylie Bax
+Stephen Gray Racing
+—
+VIEW ALL
++ NEW

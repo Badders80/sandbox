@@ -1,6 +1,6 @@
 # Sprint execution — 04-production-money-path — Slice A
 
-Status: BLOCKED — service boundary deployed; Supabase Free active-project limit
+Status: EVIDENCE READY — Slice A complete; independent audit pending
 
 ## Baseline
 
@@ -100,13 +100,13 @@ No secret, JWT, cookie, API key or password value may enter evidence.
 - Dedicated Vercel project cannot remain Preview-only with expected settings.
 - Any operation would touch production, pilot or Sprint 03 preview.
 
-## Current blocker
+## Completion state
 
-The Supabase Management API restore request for `bnxytinikttypaxixemw` returned HTTP
-403 `entitlement_required/free_project_limit`. The Free plan allows two active
-projects; `sjzhbssggonojtodcuzb` and `evo-02-prod` currently use both. No test database
-or Vercel project was created. Resume after the Owner upgrades the organization or
-approves pausing a non-launch active project.
+The Owner approved pausing retired `evo-02-prod`. The test project is active, linked,
+at schema `00035`, at exact app-data parity, and has two test Auth/account rows. Fly
+release v6 points at the test target. Dedicated Preview deployment
+`dpl_75LtCYwnPx7MDL8B3ie4PX8i5Hht` is ready with buying disabled. All Slice A gates
+passed; execution is stopped for audit.
 
 ## Standard handoff line
 
