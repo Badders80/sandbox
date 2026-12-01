@@ -1,6 +1,6 @@
 # Sprint execution — 03-persistent-website — Slice C
 
-Status: executing — fail-closed code green; preview deployment pending Vercel login
+Status: EVIDENCE READY — Slice C complete; independent audit pending
 
 ## Baseline
 
@@ -10,6 +10,9 @@ Status: executing — fail-closed code green; preview deployment pending Vercel 
 - Plan: `PLAN.md` version 6
 - Review: Slice B Round 4 PASS accepted by Owner Evo on 2026-12-01
 - Cast: Planner/Executor = Codex in this chat; Slice C Auditor = separate chat required
+- Implementation commit: `8240828`
+- Preview deployment: `dpl_CLg6xKSyDbZ971KLmra6DPaskYaq` — target `preview`, READY
+- Preview URL: `https://evolution-3-0-preview-lwne01uf6-baddeley0-2132s-projects.vercel.app`
 
 ## Slice contract
 
@@ -104,5 +107,5 @@ or private keys.
 ## Standard handoff line
 
 ```text
-Next: run the audit on Slice C from /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website against the preview deployment, code commit and evidence (see AUDITOR-PROMPT.md).
+Next: run the audit on Slice C from /home/evo/sandbox/mvp/sessions/sprints/03-persistent-website against implementation commit 8240828, preview deployment dpl_CLg6xKSyDbZ971KLmra6DPaskYaq and evidence (see AUDITOR-PROMPT.md).
 ```

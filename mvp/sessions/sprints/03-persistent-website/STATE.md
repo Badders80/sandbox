@@ -1,6 +1,6 @@
 # Sprint 03 — Persistent website
 
-Status: EXECUTING — Slice C; fail-closed code green, Vercel authentication pending
+Status: EVIDENCE READY — Slice C complete; independent audit pending
 
 ## Goal
 
@@ -11,9 +11,9 @@ boundaries until engine hosting is approved in a later sprint.
 
 ## Next action
 
-Complete the Vercel device login, link the preview project, configure Preview-scope
-environment values, deploy and run the public-read/fail-closed proof. Slice D auth/RLS
-work remains blocked until Slice C is audited.
+The Owner runs the independent Slice C audit in a separate chat against the preview
+deployment, implementation commit `8240828` and `evidence/slice-c-*.log`. Do not begin
+Slice D until the verdict is accepted.
 
 ## Current position
 
@@ -33,8 +33,10 @@ work remains blocked until Slice C is audited.
 - Postflight data is unchanged: 6 horses, 4 parties, 5 party roles, 1 DSL,
   1 published DSL, 0 sales, 0 checkouts, Mulan 5.00 listed / 5.00 remaining.
 - Slice B passed audit (Round 4); the Owner accepted the same-chat exception.
-- Slice C is executing. The central fail-closed purchase boundary and tests are green;
-  the preview deployment awaits Vercel device authentication.
+- Slice C is complete. Vercel project `evolution-3-0-preview` serves
+  deployment `dpl_CLg6xKSyDbZ971KLmra6DPaskYaq` at target `preview`.
+- Public reads are 200; `/invest` is explicitly disabled; all five purchase probes
+  return the locked 503; browser/HAR evidence shows zero purchase requests.
 - Slice D has not started.
 - LAUNCH-DOD phase A is complete at `632198d`.
 - The linked cloud pilot is at schema `00035`; migrations `00034` and `00035` are
@@ -78,8 +80,8 @@ work remains blocked until Slice C is audited.
 ## Blockers
 
 - Slices A and B are accepted. Slice C is executing under the approved plan v6.
-- Vercel project access, cloud Supabase migration access and two test identities
-  must be available at their respective slice gates.
+- Vercel project access and cloud Supabase migration access are confirmed. Two test
+  identities are still required for Slice D.
 
 ## Security incident
 

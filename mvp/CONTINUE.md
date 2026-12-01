@@ -2,16 +2,16 @@
 
 > Shape: **Next action · State · Ledger · Blocked**.
 
-**Next action:** Sprint 03 — Persistent website, Slice C deployment. The fail-closed
-purchase boundary is implemented and committed at `8240828`; tests and full verify are
-green. Complete the Vercel device login, configure Preview environment and deploy, then
-run the public-read and no-purchase-request gates.
+**Next action:** Sprint 03 — Persistent website, Slice C audit. The Node 22 preview is
+ready at `dpl_CLg6xKSyDbZ971KLmra6DPaskYaq`; public reads, fail-closed purchase and
+evidence gates pass. The Owner runs the independent audit in a separate chat. Do not
+begin Slice D until the verdict is accepted.
 
 ## State — 2026-12-01
 
-- **Sprint 03 Slice C is executing.** Slice B passed audit. The purchase boundary now
-  fails closed at the page and every purchase API handler, with 96 tests passing and
-  commit `8240828`. Vercel device authentication is required before preview deployment.
+- **Sprint 03 Slice C is complete and awaiting audit.** Commit `8240828` fails the
+  purchase boundary closed. Preview `dpl_CLg6xKSyDbZ971KLmra6DPaskYaq` is READY on
+  Node 22 with public reads 200, zero purchase requests and exact 503 route probes.
   End-of-stream password rotation remains mandatory.
 
 - **Sprint 03 phase A is complete.** `purchase-journey-visual` (16 commits, Sprint 02 included) was fast-forwarded to `origin/dsl-sidequest`; remote and local HEAD both `632198d`.

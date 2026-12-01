@@ -176,3 +176,98 @@ failure and the passing retry are both retained in the transcript.
 The database password exposed during the earlier CLI `db dump --dry-run` remains in
 use under the Owner's explicit deferral. All exposed passwords must be rotated at the
 end of this work stream. The unsafe dry-run command has not been repeated.
+
+---
+
+# Sprint 03 evidence — Slice C
+
+Status: EVIDENCE READY — persistent preview and fail-closed purchase boundary complete
+
+## Baseline and implementation
+
+- Plan: `PLAN.md` version 6.
+- Implementation branch: `purchase-journey-visual`.
+- Implementation commit: `8240828` — fail-closed purchase boundary and tests.
+- Cloud data source: `sjzhbssggonojtodcuzb`, schema `00035`.
+- Vercel project: `evolution-3-0-preview`
+  (`prj_3lYMiftdJZ1uE5aY8NdWMmBz8iPq`).
+- Preview deployment: `dpl_CLg6xKSyDbZ971KLmra6DPaskYaq`.
+- Preview URL: `https://evolution-3-0-preview-lwne01uf6-baddeley0-2132s-projects.vercel.app`.
+- Deployment target: `preview`; ready state: `READY`.
+
+## Implementation boundary
+
+- Missing/false/malformed `WEBSITE_BUY_ENABLED` disables purchasing; exact `true` is
+  required to enable it.
+- Disabled `/invest` returns HTTP 200 with `data-purchase-state="disabled"` and does
+  not mount the live `PurchaseJourney`.
+- Quote, documents, identity POST, checkout POST and identity GET return HTTP 503 with:
+
+  ```json
+  {"ok":false,"reason":"purchase is disabled in this environment"}
+  ```
+
+- No browser `/api/purchase/*` request occurred from direct `/invest`.
+
+## Preview configuration
+
+Preview environment contains exactly these variables, all encrypted in Preview scope:
+
+```text
+WEBSITE_SUPABASE_URL
+WEBSITE_SUPABASE_ANON_KEY
+WEBSITE_R2_PUBLIC_URL
+WEBSITE_BUY_ENABLED=false
+```
+
+`WEBSITE_ENGINE_URL` and `WEBSITE_PREVIEW_STACK` are absent. Vercel Authentication is
+disabled (`ssoProtection: null`) so the preview is publicly readable. No production
+alias or production project was changed.
+
+## Gates
+
+| Gate | Result |
+|---|---|
+| `/`, `/marketplace`, `/marketplace/mulan-the-brave` | HTTP 200 |
+| Mulan content present | PASS |
+| Buy Now control absent | PASS |
+| `/invest` disabled marker | PASS — `data-purchase-state="disabled"` |
+| Browser purchase requests from direct `/invest` | PASS — no requests captured |
+| HAR inspection | PASS — 22 page requests, zero `/api/purchase/*` requests |
+| Purchase endpoint probes | PASS — five responses, HTTP 503, exact locked JSON |
+| No localhost references in public HTML | PASS |
+| Website tests | PASS — 12 files, 96 tests |
+| Website build | PASS |
+| Full verification | PASS — engine 439 passed / 1 skipped; website 96 passed; both builds |
+| Vercel target | PASS — `preview`, not production |
+| Sprint governance | PASS — `just -f sessions/sprints/justfile check-sprint 03-persistent-website` |
+
+## Evidence files
+
+- `evidence/slice-c-code.log` — 307 lines; SHA-256
+  `2908ca096461e53cabf4d7143c75fcacfd6564412e1d1e73d615cce8c9dc0dfa`.
+- `evidence/slice-c-preview-public.log` — 58 lines; SHA-256
+  `f29c80259f4c0e7a86813d89e58bb141807daf302551a290d0b03d0769e4a767`.
+- `evidence/slice-c-purchase-disabled.log` — 38 lines; SHA-256
+  `cf2500b46f325d253859e14ceeee77181f8b435b4517c2521634270135a7ab7c`.
+- `evidence/slice-c-invest-disabled.har` — SHA-256
+  `2dd8820460835799a83a9ae0f6fcb3a0252a31a42aee3218698bcae923b7f2f5`.
+- `evidence/slice-c-purchase-requests.txt` — states that no `/api/purchase/*` requests
+  were captured; the HAR independently contains zero matching request URLs.
+- `evidence/slice-c-network-filter.txt` — browser filter output: `No requests captured`.
+- `evidence/slice-c-invest-disabled.html` — rendered disabled invest surface.
+- `evidence/slice-c-invest-disabled.png` — SHA-256
+  `ad2abf199938236be06c60dbc97fc4adacba6b6f2db43ac21421190fd4d764ca`.
+- `evidence/slice-c-home.html`, `slice-c-marketplace.html`, `slice-c-mulan.html`,
+  `slice-c-invest.html`, `slice-c-deployment.json`, `slice-c-preview-env.txt` and
+  `slice-c-protection.json`.
+- `evidence/slice-c-preview-proof.sh`, `slice-c-purchase-disabled.log` producers
+  include `slice-c-browser-proof.sh` and `slice-c-route-probes.sh`.
+
+## Residual risk
+
+Vercel reports project/build Node `22.x` and `nodejs22.x` application runtime, but its
+platform middleware runtime is `nodejs24.x`. This is a platform-level caveat, not a
+Slice C functional failure, and belongs in the Slice C audit.
+
+The end-of-stream password rotation obligation remains mandatory.

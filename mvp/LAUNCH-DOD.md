@@ -167,7 +167,7 @@ sprint-scope decision.
 
 ## Next action
 
-Complete Sprint 3 Slice C: authenticate Vercel, deploy the cloud-backed preview and
-prove public reads with every purchase entry point fail-closed. Then stop for audit.
-The Owner deferred the exposed-credential rotation until the end of this work stream;
-that rotation remains mandatory.
+Run the independent audit for Sprint 3 Slice C. Preview
+`dpl_CLg6xKSyDbZ971KLmra6DPaskYaq` is READY on Node 22 with public reads 200 and every
+purchase entry point fail-closed. The Owner deferred the exposed-credential rotation
+until the end of this work stream; that rotation remains mandatory.

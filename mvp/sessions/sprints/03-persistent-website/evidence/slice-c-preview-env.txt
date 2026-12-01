@@ -1,0 +1,6 @@
+
+ name                               value               environments    created
+ WEBSITE_BUY_ENABLED                Encrypted           Preview         35m ago
+ WEBSITE_R2_PUBLIC_URL              Encrypted           Preview         35m ago
+ WEBSITE_SUPABASE_ANON_KEY          Encrypted           Preview         35m ago
+ WEBSITE_SUPABASE_URL               Encrypted           Preview         35m ago
