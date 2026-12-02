@@ -30,6 +30,9 @@ Execution protocol:
    - Findings with exact `file:line`, SQL output, or command evidence (no uncited opinions)
    - Clear overall verdict (PASS, WARN, or FAIL) and required next action.
 
+   Then commit `REVIEW.md` as its own record commit. Record commits are
+   pre-authorised; stage that file only.
+
 6. End your final response with exactly one fenced code block containing the
    standard handoff line from `README.md`:
    - PASS: `Completed: The audit on Slice <X> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and PASS; Next: you are clear to start Slice <Y> of <sprint-folder>.`

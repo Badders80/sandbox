@@ -41,6 +41,13 @@ gates by updating `STATE.md`; chat approval is not the record.
    command with a stated result, or when the same agent planned and executed
    that slice.
 
+## Record commits
+
+Record changes are committed as part of the step, not offered as a question. The
+executor commits the slice, the auditor commits its `REVIEW.md` round, and the
+planner commits `STATE.md`/`PLAN.md` updates. The Owner pre-authorises these
+record commits. Stage exact paths; never sweep unrelated work.
+
 ## Freshness gate
 
 Before any execution, and at the start of any audit, run:
@@ -65,7 +72,7 @@ write and what it must not do; the sprint never stores which harness fills it.
 | Owner | Scope decisions and gate acceptance | Treat chat approval as a file record |
 | Planner | `PLAN.md`, `STATE.md`, `IDEAS.md` | Execute slice code or self-approve a review |
 | Executor | Approved slice code, tests, `EVIDENCE.md`, `STATE.md` | Change sprint scope or begin the next slice |
-| Auditor | `REVIEW.md` only, when triggered | Modify code while reviewing |
+| Auditor | `REVIEW.md` only, when triggered; commits it | Modify code while reviewing |
 
 No artifact has two writers at the same time. One worker may hold more than one
 role in a run, but the file boundary still applies. Roles may share a harness;

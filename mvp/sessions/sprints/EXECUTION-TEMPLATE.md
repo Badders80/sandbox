@@ -88,6 +88,7 @@ Update `EVIDENCE.md` with:
 - branch and commit, including the slice commit SHA the auditor will audit;
 - commands and their current output (not a summary of it);
 - screenshots when UI changed;
+- tools or skills used, when they shaped the result;
 - mocked/configured/blocked distinctions;
 - any remaining risk.
 
