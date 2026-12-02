@@ -24,9 +24,9 @@ Access needs the zone, and the zone needs the nameservers moved from Metaname.
 - 07-A is unblocked: create the Access application and service token on
   `engine.evolutionstables.nz`.
 
-## Current facts (verified by dig)
+## Pre-cutover facts (verified by dig)
 
-- Registrar / authoritative DNS: **Metaname** (`ns1–ns3.metaname.net`, TTL 3600).
+- At capture, registrar / authoritative DNS: **Metaname** (`ns1–ns3.metaname.net`, TTL 3600).
 - Apex `A`: `216.198.79.1` (TTL 300).
 - `www`: CNAME `824ba3f3a817193c.vercel-dns-017.com` (TTL 300) → Vercel.
 - `MX`: Google Workspace, five rows — `aspmx.l.google.com` 1, `alt1`/`alt2` 5,

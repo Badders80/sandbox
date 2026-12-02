@@ -1,8 +1,9 @@
 # Sprint 07 — Security cutover execution plan
 
 Plan version: 1.4 (2026-12-02 — renumbered to Sprint 07; process review incorporated)
-Plan status: IN REVIEW — v1.4 awaits Owner acceptance; Slice A is blocked on
-Cloudflare zone/Access and Slices B–C wait for Sprint 06
+Plan status: IN REVIEW — v1.4 awaits Owner acceptance; Cloudflare DNS is
+delegated and serving, Sprint 06 is COMPLETE, and the Access application/service
+token remains pending for Slice A
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: Owner-managed independent `kimi-k2.7-code` auditor; assigned per executed slice
@@ -21,7 +22,8 @@ agreeing ledger record and tested rollback evidence.
 ## Entry facts
 
 - Implementation branch: `purchase-journey-visual`.
-- Implementation baseline: `4e244bf946de4e13126c00ac1d2b3f326684a7be`.
+- Implementation baseline: `88aeecfe969bc06b869c01c06d73024678d5df2c`
+  (Sprint 06 handoff; Slice A changes begin from this commit).
 - Sprint 04 and Sprint 05 are COMPLETE; Slices A–C of Sprint 05 passed independent
   audit and the Owner accepted the recovery handoff on 2026-12-02.
 - Production website project: Vercel `evolution-3-0`, currently serving
@@ -32,8 +34,9 @@ agreeing ledger record and tested rollback evidence.
 - Stripe live mode and a real-card launch walk require explicit Owner approval of
   the cutover window. Test mode cannot be relabelled as launch evidence.
 - Sprint 07 Slice A source/tests and local evidence are present in the worktree,
-  but remain unaccepted until the slice gate and audit complete. No Cloudflare,
-  Vercel, DNS, database, payment or production-traffic change has occurred.
+  but remain unaccepted until the slice gate and audit complete. DNS delegation
+  moved to Cloudflare as the Owner's external step; no Cloudflare Access, Vercel,
+  database, payment or production-traffic change has occurred.
 
 ## Position in the build
 

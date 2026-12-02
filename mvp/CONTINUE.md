@@ -4,10 +4,12 @@
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
 **Next action:** Owner reviews and accepts Sprint 07 `PLAN.md` v1.4, then
-activates Sprint 07 when Cloudflare zone/Access is available.
+activates Sprint 07. The Cloudflare zone is live; the remaining external gate is
+the Access application and service token for `engine.evolutionstables.nz`.
 
 **Active sprint:** None — Sprint 06 is COMPLETE. Sprint 07 remains BLOCKED on
-Cloudflare zone/Access and the Metaname DNS move.
+Owner acceptance of `PLAN.md` v1.4 and the Cloudflare Access application/service
+token.
 
 ## Completed
 
@@ -23,8 +25,8 @@ Cloudflare zone/Access and the Metaname DNS move.
 
 ## Blockers
 
-- Sprint 07 is BLOCKED on Cloudflare zone/Access and the Metaname DNS move.
-  `PLAN.md` v1.4 awaits Owner acceptance before activation.
+- Sprint 07 is BLOCKED on Owner acceptance of `PLAN.md` v1.4 and the Cloudflare
+  Access application/service token. DNS is delegated to Cloudflare and verified.
 
 ## Pointers
 
