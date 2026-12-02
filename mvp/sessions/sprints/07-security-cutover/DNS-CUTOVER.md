@@ -6,12 +6,23 @@ Access needs the zone, and the zone needs the nameservers moved from Metaname.
 ## Zone status
 
 - Zone created 2026-12-03 on the Free plan: `41001c1589095698e3fe5f60a49f5e96`.
-- Status: **Pending Nameserver Update** (expected until Metaname changes).
+- Status: **DELEGATED** — Metaname switched 2026-12-03 12:31 NZDT; the .nz
+  registry now returns betty + ken, and both answer the full 14-record zone.
 - Assigned nameservers: `betty.ns.cloudflare.com`, `ken.ns.cloudflare.com`.
 - Import: 14 records, verified 2026-12-03 against this inventory — exact match
   (1 A, 1 CNAME, 6 MX, 6 TXT). All rows DNS Only; no AAAA or CAA. DKIM values
   confirmed complete: google._domainkey 412 chars, resend._domainkey 218 chars,
   both ending IDAQAB. Pre-switch gate met.
+
+## Result (2026-12-03 12:33 NZDT)
+
+- Registry delegation: `betty.ns.cloudflare.com`, `ken.ns.cloudflare.com`.
+- Both Cloudflare nameservers serve: apex A `216.198.79.1`, `www` → Vercel,
+  5 Google MX, `send` MX/TXT, SPF, DMARC, Google and Resend DKIM (414/219 chars).
+- Public resolvers may keep the old Metaname delegation until the registry TTL
+  (86400s) expires; the records are identical, so mail and site are unaffected.
+- 07-A is unblocked: create the Access application and service token on
+  `engine.evolutionstables.nz`.
 
 ## Current facts (verified by dig)
 
