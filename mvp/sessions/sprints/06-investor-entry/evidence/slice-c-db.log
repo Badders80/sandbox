@@ -1,0 +1,39 @@
+schema_version:
+00037
+probe_00037:
+BEGIN
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+              set_config              
+--------------------------------------
+ f1000000-0000-4000-8000-000000000001
+(1 row)
+
+SET
+                                                                                 confirm_account_name                                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ (f1000000-0000-4000-8000-000000000001,"Aroha Williams",verified-name-match@example.co.nz,unverified,"2026-12-02 22:29:28.816018+00","2026-12-02 22:29:28.816018+00",Aroha,Williams,)
+(1 row)
+
+RESET
+INSERT 0 1
+INSERT 0 1
+UPDATE 1
+              set_config              
+--------------------------------------
+ f1000000-0000-4000-8000-000000000002
+(1 row)
+
+SET
+DO
+RESET
+INSERT 0 1
+ n |                       check_name                        | passed |                                detail                                
+---+---------------------------------------------------------+--------+----------------------------------------------------------------------
+ 1 | verified-name column and confirmation RPC are present   | t      | accounts.kyc_verified_name + public.confirm_account_name(text, text)
+ 2 | confirmation composes and confirms the full name        | t      | first=Aroha, last=Williams, full=Aroha Williams, confirmed=t
+ 3 | verified-name mismatch is refused and stays unconfirmed | t      | full=null, confirmed=f
+(3 rows)
+
+ROLLBACK

@@ -1,0 +1,4 @@
+url=http://127.0.0.1:3000/marketplace/mulan-the-brave/invest?view=verify&stake=0.5
+result=inline name confirmation persisted; Investor Pack unlocked
+first_name=Aroha	last_name=Williams	full_name_present=true	legal_confirmed=true	kyc_verified_name=Aroha Williams
+unauthenticated deep link opened the shared GET STARTED dialog; screenshot=slice-c-unauth-gate.png

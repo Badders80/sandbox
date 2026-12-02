@@ -1,0 +1,34 @@
+✓ Console log cleared
+✓ Mulan The Brave (NZ) — Evolution Stables
+  http://127.0.0.1:3004/marketplace/mulan-the-brave?buy=1
+✓ Done
+"{\"step\":\"initial_deep_link\",\"url\":\"http://127.0.0.1:3004/marketplace/mulan-the-brave?buy=1\",\"dialog\":true,\"inert\":true,\"overflow\":\"hidden\"}"
+"{\"step\":\"focus_last\",\"focus\":\"Review and sign\",\"visibleFocusable\":9}"
+✓ Done
+"{\"step\":\"focus_trap\",\"inside\":true,\"focus\":\"Close\"}"
+✓ Done
+✓ Done
+"{\"step\":\"escape_close\",\"url\":\"http://127.0.0.1:3004/marketplace/mulan-the-brave\",\"dialog\":false,\"inert\":false,\"restored\":true}"
+✓ Done
+✓ Done
+"{\"step\":\"trigger_open\",\"url\":\"http://127.0.0.1:3004/marketplace/mulan-the-brave?buy=1\",\"dialog\":true}"
+http://127.0.0.1:3004/marketplace/mulan-the-brave
+✓ Done
+"{\"step\":\"history_back\",\"url\":\"http://127.0.0.1:3004/marketplace/mulan-the-brave\",\"dialog\":false,\"restored\":true}"
+http://127.0.0.1:3004/marketplace/mulan-the-brave?buy=1
+✓ Done
+"{\"step\":\"history_forward\",\"url\":\"http://127.0.0.1:3004/marketplace/mulan-the-brave?buy=1\",\"dialog\":true}"
+✓ Done
+✓ Done
+✓ Done
+✓ Done
+"{\"step\":\"overlay_close\",\"url\":\"http://127.0.0.1:3004/marketplace/mulan-the-brave\",\"dialog\":false,\"inert\":false,\"restored\":true}"
+✓ Mulan The Brave (NZ) — Evolution Stables
+  http://127.0.0.1:3004/marketplace/mulan-the-brave?buy=1
+✓ Done
+"{\"step\":\"direct_refresh\",\"url\":\"http://127.0.0.1:3004/marketplace/mulan-the-brave?buy=1\",\"dialog\":true}"
+✓ Invest in Mulan The Brave (NZ) — Evolution Stables
+  http://127.0.0.1:3004/marketplace/mulan-the-brave/invest?view=terms&stake=0.5
+✓ Done
+✓ Done
+"{\"step\":\"invest_fallback\",\"url\":\"http://127.0.0.1:3004/marketplace/mulan-the-brave/invest?view=terms&stake=0.5\",\"dialog\":false,\"journey\":true}"

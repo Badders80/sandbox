@@ -1,0 +1,11 @@
+{
+  "provider": "google",
+  "status": "passed",
+  "return_url": "http://127.0.0.1:3000/marketplace?google-walk=success",
+  "google_identity_count": 1,
+  "account_row_count": 1,
+  "first_name": "",
+  "last_name": "",
+  "full_name_present": true,
+  "legal_name_confirmed": false
+}

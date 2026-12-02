@@ -1,0 +1,30 @@
+Slice D — Stripe test-mode purchase walk
+Date: 2026-12-03 (Pacific/Auckland)
+Mode: Stripe test mode only; no live keys or live payment state used
+Buyer: Aroha Williams <slice-b-email-1796246477@example.co.nz> (synthetic)
+Account: bdb29128-c0b8-4d07-93c6-c1c4b96b796e
+HTTPS origin: https://localhost:3443 (isolated local reverse proxy)
+Website: http://127.0.0.1:3002
+Engine: http://127.0.0.1:3003
+
+Entry: signed-in horse-page Buy Now opened the purchase dialog
+Terms: 0.5% stake, NZ$162.50 initial payment
+Legal: PDS and Syndicate Agreement read to the end; both accepted; all seven declarations accepted; typed signature matched the confirmed legal name
+Identity: existing test-mode verification state was verified
+Checkout: Stripe hosted test checkout accepted card 4242 4242 4242 4242, expiry 12/34, CVC 123
+Stripe session: cs_test_a0QZkSkpElZXto4S2KrDH2rHtaDYyt9nJ9REM9NBpdjjPxdY7ADanByUad
+Stripe return: https://localhost:3443/mystable?session_id=cs_test_a0QZkSkpElZXto4S2KrDH2rHtaDYyt9nJ9REM9NBpdjjPxdY7ADanByUad
+MyStable result: Aroha Williams; DOWNLOAD INVESTOR PACK visible
+
+Webhook:
+eventId: evt_1UiMQ5J2fl0Q0SxYMAj9BmIj
+eventType: checkout.session.completed
+action: sale_written
+emailWarnings: []
+
+Database read-back:
+rows_for_session=1
+sale_id=72749bcf-8185-49a6-8d37-6c25d4dd3e93
+amount=162.50
+currency=nzd
+Result: PASS — one Stripe test-mode sale created and the signed webhook wrote the holding.

@@ -1,0 +1,6 @@
+http://127.0.0.1:3000/marketplace?google-walk=success
+✓ Screenshot saved to /home/evo/sandbox/mvp/sessions/sprints/06-investor-entry/evidence/slice-b-google-walk.png
+--- masked database verification ---
+email_masked=a***@evolutionstables.nz	account_rows=1	first_name=<empty>	last_name=<empty>	full_name_present=true	legal_confirmed=false	identity_provider=google
+--- google identity count ---
+google	1

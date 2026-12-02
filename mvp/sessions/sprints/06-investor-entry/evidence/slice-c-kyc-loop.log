@@ -1,0 +1,177 @@
+evt_slice_c_synthetic_mismatch 200 {"ok":true,"value":{"action":"kyc_updated","accountId":"bdb29128-c0b8-4d07-93c6-c1c4b96b796e","kycStatus":"verified"}}
+--- mismatch after signed webhook ---
+verified	Aroha Wilson
+✓ Invest in Mulan The Brave (NZ) — Evolution Stables
+  http://127.0.0.1:3000/marketplace/mulan-the-brave/invest?view=verify&stake=0.5
+✓ Done
+✓ Done
+✓ Done
+✓ Done
+✓ Done
+--- AGENT_BROWSER_PAGE_CONTENT nonce=d5d8ac48eb87dc5fd2c303944332e2f4 origin=http://127.0.0.1:3000/marketplace/mulan-the-brave/invest?view=verify&stake=0.5 ---
+ABOUT
+MISSION
+MODEL
+MARKETPLACE
+MYSTABLE
+FAQ
+GET STARTED
+←
+BACK TO MULAN THE BRAVE (NZ)
+SIGN OUT
+
+INVESTOR CHECKOUT
+
+Your stake in Mulan The Brave (NZ)
+
+Review the terms, sign the legal pack and complete identity before the payment step. You can refresh or return without losing recorded acceptance.
+
+INVEST
+2
+VERIFY & SIGN
+3
+PAY
+
+STEP 2 · LEGAL NAME
+
+Confirm legal name
+
+This first and last name appear on the Product Disclosure Statement and Syndicate Agreement.
+
+CONFIRMATION REQUIRED
+
+Your identity check returned Aroha Wilson. Update the name below to match, confirm it, and sign the pack again before payment.
+
+FIRST NAME
+LAST NAME
+CONFIRM NAME & CONTINUE
+Confirm your name to continue
+
+The Investor Pack stays locked until your first and last name are confirmed and any identity mismatch is resolved.
+
+Mulan The Brave (NZ)
+
+Barn name Mulan · Kevin & Stephen Gray
+
+AVAILABLE
+YOUR STAKE
+0.5%
+DUE TODAY
+$163
+MONTHLY
+$33
+INVESTOR SPLIT
+75%
+CAMPAIGN END
+Jun 2027
+
+4.5% remains available. Your stake is reserved when checkout opens, not when it is selected.
+
+CONFIRM YOUR LEGAL NAME
+
+Legal pack 1.0.4 · Your acceptance is recorded before payment.
+
+PRIVACY POLICY
+TERMS OF SERVICE
+
+© 2026 EVOLUTION STABLES
+--- END_AGENT_BROWSER_PAGE_CONTENT nonce=d5d8ac48eb87dc5fd2c303944332e2f4 ---
+✓ Screenshot saved to /home/evo/sandbox/mvp/sessions/sprints/06-investor-entry/evidence/slice-c-kyc-mismatch.png
+evt_slice_c_synthetic_match 200 {"ok":true,"value":{"action":"kyc_updated","accountId":"bdb29128-c0b8-4d07-93c6-c1c4b96b796e","kycStatus":"verified"}}
+--- matching after signed webhook ---
+verified	Aroha Williams
+✓ Invest in Mulan The Brave (NZ) — Evolution Stables
+  http://127.0.0.1:3000/marketplace/mulan-the-brave/invest?view=verify&stake=0.5
+✓ Done
+--- AGENT_BROWSER_PAGE_CONTENT nonce=16d741a3e0f5f2b5ab25ad1448fa43ad origin=http://127.0.0.1:3000/marketplace/mulan-the-brave/invest?view=verify&stake=0.5 ---
+ABOUT
+MISSION
+MODEL
+MARKETPLACE
+MYSTABLE
+FAQ
+GET STARTED
+←
+BACK TO MULAN THE BRAVE (NZ)
+SIGN OUT
+
+INVESTOR CHECKOUT
+
+Your stake in Mulan The Brave (NZ)
+
+Review the terms, sign the legal pack and complete identity before the payment step. You can refresh or return without losing recorded acceptance.
+
+INVEST
+2
+VERIFY & SIGN
+3
+PAY
+
+STEP 2 · LEGAL NAME
+
+Confirm legal name
+
+This first and last name appear on the Product Disclosure Statement and Syndicate Agreement.
+
+CONFIRMED
+FIRST NAME
+LAST NAME
+UPDATE CONFIRMED NAME
+Review the pack and verify your identity
+
+The legal pack is tied to your selected stake and the published offer. Identity is required before payment.
+
+Product Disclosure Statement
+VERSION 1.0.4
+REVIEW
+Syndicate Agreement
+VERSION 1.0.4
+REVIEW
+Acceptance
+I have read and accept the Product Disclosure Statement.
+I have read and accept the Syndicate Agreement.
+
+Both boxes unlock after their document reaches the end.
+
+Statutory declarations
+0 OF 7
+Type your full legal name to sign
+
+Your signature must match your confirmed legal name — it does not match yet.
+
+Identity verification
+
+Identity confirms your identity once. Your legal acceptance remains attached if you leave and return.
+
+Your identity is verified. You can continue to the payment summary.
+
+Identity complete
+
+Mulan The Brave (NZ)
+
+Barn name Mulan · Kevin & Stephen Gray
+
+AVAILABLE
+YOUR STAKE
+0.5%
+DUE TODAY
+$163
+MONTHLY
+$33
+INVESTOR SPLIT
+75%
+CAMPAIGN END
+Jun 2027
+
+4.5% remains available. Your stake is reserved when checkout opens, not when it is selected.
+
+COMPLETE LEGAL REVIEW
+
+Legal pack 1.0.4 · Your acceptance is recorded before payment.
+
+PRIVACY POLICY
+TERMS OF SERVICE
+
+© 2026 EVOLUTION STABLES
+--- END_AGENT_BROWSER_PAGE_CONTENT nonce=16d741a3e0f5f2b5ab25ad1448fa43ad ---
+✓ Screenshot saved to /home/evo/sandbox/mvp/sessions/sprints/06-investor-entry/evidence/slice-c-kyc-match.png

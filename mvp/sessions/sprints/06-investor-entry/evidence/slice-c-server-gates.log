@@ -1,0 +1,27 @@
+
+ RUN  v3.2.7 /home/evo/evolution/engine_v2/website/website
+
+ ✓ tests/kyc-mismatch.test.ts (4 tests) 2ms
+ ✓ tests/name-confirm.test.ts (5 tests) 3ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  11:28:40
+   Duration  304ms (transform 52ms, setup 0ms, collect 72ms, tests 6ms, environment 0ms, prepare 118ms)
+
+
+ RUN  v3.2.7 /home/evo/evolution/engine_v2/website/engine
+
+ ✓ tests/purchase.test.ts (10 tests) 1243ms
+   ✓ Step 8a — Identity and Checkout gates > blocks Checkout unless kycStatus is verified, and writes no sale row on session creation  307ms
+   ✓ ruling 26 — checkout does not read the bucket > opens Checkout even when the horse holds no images  320ms
+   ✓ Step 8a — frozen sale documents survive later horse rename and DSL edits > keeps sold PDS/SA markdown and hashes untouched when the horse is renamed or re-priced  314ms
+ ✓ tests/stripe-webhook.test.ts (11 tests) 1738ms
+   ✓ Step 8a — recordWebhookEvent > writes the sale row from the bound checkout, decrements stake_remaining, flips to fully_allocated at 0, and is idempotent on replay  605ms
+   ✓ Step 8a — recordWebhookEvent > B4 — records Stripe's charged amount and currency on the sale  367ms
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  11:28:41
+   Duration  2.09s (transform 142ms, setup 0ms, collect 275ms, tests 2.98s, environment 0ms, prepare 97ms)
+

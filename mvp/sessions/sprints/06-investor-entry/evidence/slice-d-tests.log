@@ -1,0 +1,15 @@
+
+ RUN  v3.2.7 /home/evo/evolution/engine_v2/website/website
+
+ ✓ tests/purchase-modal.test.ts (5 tests) 3ms
+ ✓ tests/name-confirm.test.ts (5 tests) 5ms
+ ✓ tests/kyc-mismatch.test.ts (4 tests) 8ms
+ ✓ tests/purchase-journey-visual.test.ts (5 tests) 5ms
+ ✓ tests/entry-gate.test.ts (5 tests) 4ms
+ ✓ tests/purchase-origin.test.ts (37 tests) 16ms
+
+ Test Files  6 passed (6)
+      Tests  61 passed (61)
+   Start at  11:58:45
+   Duration  386ms (transform 229ms, setup 0ms, collect 450ms, tests 41ms, environment 1ms, prepare 357ms)
+

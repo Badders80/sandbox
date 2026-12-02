@@ -1,0 +1,8 @@
+{
+  "provider": "google",
+  "google": true,
+  "email": true,
+  "status": "blocked",
+  "error": "google_signin_required",
+  "reason": "The corrected OAuth client is accepted, but the available browser profile has no authenticated Google test account"
+}

@@ -1,0 +1,17 @@
+✓ Evolution Stables — The Future of Ownership Has Arrived
+  http://127.0.0.1:3000/
+✓ Done
+✓ Done
+✓ Done
+✓ Done
+✓ Done
+✓ Done
+mailpit_message=Reset your password	slice-b-email-1796246477@example.co.nz
+✓ Done
+http://127.0.0.1:3000/login/reset-password
+✓ Done
+✓ Done
+✓ Done
+✓ Done
+http://127.0.0.1:3000/mystable
+✓ Browser closed
