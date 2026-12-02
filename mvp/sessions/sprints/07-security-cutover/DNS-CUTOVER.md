@@ -9,8 +9,9 @@ Access needs the zone, and the zone needs the nameservers moved from Metaname.
 - Status: **Pending Nameserver Update** (expected until Metaname changes).
 - Assigned nameservers: `betty.ns.cloudflare.com`, `ken.ns.cloudflare.com`.
 - Import: 14 records, verified 2026-12-03 against this inventory — exact match
-  (apex A, www CNAME, 5 Google MX, SES send MX, 6 TXT). Safe to switch once the
-  DKIM TXT values are confirmed full-length in the zone.
+  (1 A, 1 CNAME, 6 MX, 6 TXT). All rows DNS Only; no AAAA or CAA. DKIM values
+  confirmed complete: google._domainkey 412 chars, resend._domainkey 218 chars,
+  both ending IDAQAB. Pre-switch gate met.
 
 ## Current facts (verified by dig)
 
