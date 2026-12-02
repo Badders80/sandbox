@@ -4,8 +4,19 @@ Status: EVIDENCE READY — Slice A executed; independent audit pending (2026-12-
 
 ## Next action
 
-Owner runs the independent Slice A audit from `AUDITOR-PROMPT.md`. Do not start
-Slice B until that audit returns PASS.
+Owner runs the independent Slice A audit. Do not start Slice B until that audit
+returns PASS.
+
+## Audit binding (Slice A)
+
+- Audit commit `04bdcd11ec2d0eccc278e3ec117c4a75e017ef75` in a detached worktree
+  at baseline `4e244bf946de4e13126c00ac1d2b3f326684a7be`; never the shared dirty
+  checkout, which holds uncommitted Sprint 07 work.
+- Copy `website/.env.local` into the worktree, then run
+  `pnpm install --frozen-lockfile` at its root before any gate.
+- Expected clean result: website 144 tests; engine 482 passed, 1 skipped. A 149
+  website count includes uncommitted Sprint 07 tests and is not clean evidence.
+- The five-file commit boundary and the gate list are in `PLAN.md` § Slice A.
 
 ## Position in the build
 

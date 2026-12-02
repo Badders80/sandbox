@@ -26,8 +26,9 @@ gates by updating `STATE.md`; chat approval is not the record.
    The cast covers every slice in the chat.
 4. The executor runs one vertical slice at a time using `EXECUTION.md` (use
    `EXECUTION-TEMPLATE.md`).
-5. Each slice finishes with its gates, raw output in `EVIDENCE.md`, and a
-   rewritten `STATE.md`.
+5. Each slice finishes with its gates, raw output in `EVIDENCE.md`, a rewritten
+   `STATE.md`, and a commit. Record the commit SHA in `EVIDENCE.md`; the auditor
+   audits that commit, never a dirty tree.
 6. An agent stops at the slice boundary even when later slices appear obvious.
 7. The slice audit is a gate re-run by whoever is in the chat. An independent
    auditor and a `REVIEW.md` round are required only when a gate is not a pure
@@ -75,7 +76,7 @@ Planner writes PLAN/STATE → IN REVIEW
 → (on request) "review the plan" → gap list in chat → one line in STATE → APPROVED
 → Owner confirms the cast once → CAST.md → EXECUTING
 → Executor runs one slice from EXECUTION.md
-→ Executor re-runs gates, updates EVIDENCE + STATE, stops
+→ Executor re-runs gates, updates EVIDENCE + STATE, commits the slice, stops
 → (if triggered) independent auditor writes REVIEW.md
 → Owner reads result → next slice or fix
 ```
@@ -205,6 +206,9 @@ The freshness gate is cheap (seconds) and stays mandatory.
   when the contract permits it. Never invent `test-account`, fake KYC or a fake
   checkout identity.
 - No completion claim without current command output and updated evidence.
+- Commit the slice before handoff — code, tests, `EVIDENCE.md`, `STATE.md` and
+  evidence artifacts — and record the commit SHA. Uncommitted work has no
+  auditable identity.
 - The agent summary must distinguish implemented, mocked, configured and blocked.
 
 ## Agent invocation

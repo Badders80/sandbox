@@ -85,7 +85,7 @@ them the same way.
 
 Update `EVIDENCE.md` with:
 
-- branch and commit;
+- branch and commit, including the slice commit SHA the auditor will audit;
 - commands and their current output (not a summary of it);
 - screenshots when UI changed;
 - mocked/configured/blocked distinctions;
@@ -108,6 +108,7 @@ Report only:
 - what was implemented;
 - what was verified, with the commands that verified it;
 - what remains mocked/configured/blocked;
+- the slice commit SHA;
 - the exact next slice.
 
 Do not claim the sprint complete. A slice is not a sprint.
@@ -122,5 +123,5 @@ block containing:
 Next: run the audit on Slice <X> from /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> against commit <sha> (see AUDITOR-PROMPT.md).
 ```
 
-Otherwise — the normal case — write no handoff line: update `EVIDENCE.md`, rewrite
-`STATE.md`, and continue with the next slice.
+Otherwise — the normal case — write no handoff line: update `EVIDENCE.md`,
+rewrite `STATE.md`, commit the slice, and stop at the slice boundary.
