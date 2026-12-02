@@ -38,8 +38,8 @@ gates by updating `STATE.md`; chat approval is not the record.
 6. An agent stops at the slice boundary even when later slices appear obvious.
 7. The slice audit is a gate re-run by whoever is in the chat. An independent
    auditor and a `REVIEW.md` round are required only when a gate is not a pure
-   command with a stated result, or when the same agent planned and executed
-   that slice.
+   command with a stated result — a manual walk, an external provider, or Owner
+   taste. Command-gated slices need only the re-run and its raw output.
 
 ## Record commits
 

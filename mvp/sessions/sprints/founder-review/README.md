@@ -223,8 +223,10 @@ final journey shell, not on a temporary page; the purchase modal wraps the
 existing `PurchaseJourney` instead of replacing it; the domain cutover is one
 event, not a staged move.
 
-Deferred: the purchase-surface visual pass, after Slice D and before Sprint 07
-Slice C.
+Visual alignment — post-launch (updated 2026-12-03): the pass was withdrawn from
+Sprint 06 (06F removed) so it does not hold the launch. Revisit after launch with
+one Impeccable pass against `DESIGN.md` §7–§8, desktop and mobile screenshots, and
+the design detector as the gate. Owner taste decides.
 
 ## Prerequisites / remaining questions
 

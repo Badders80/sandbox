@@ -39,8 +39,8 @@ owner accepts or amends; one line lands in the state file.
 
 The chat agent re-runs the contract's exact commands, pastes raw output, and
 updates the evidence and state. An independent auditor and a review file are
-required only when a gate is not a pure command with a stated result, or when
-the same agent planned and executed that slice.
+required only when a gate is not a pure command with a stated result — a manual
+walk, an external provider, or Owner taste.
 
 ## Unit contract (written at plan time)
 

@@ -1,6 +1,6 @@
 # Sprint 06 — Investor entry and purchase surface
 
-Plan version: 0.10 — Slice F (visual alignment) added; Slice B blocked on Google (2026-12-03)
+Plan version: 0.11 — 06F withdrawn to post-launch founder notes; Slice B blocked on Google (2026-12-03)
 Plan status: APPROVED — Slices 0–A audited PASS; Slice B is executed through the
 code, email, recovery and build gates; Google enablement and the live walk remain
 blocked.
@@ -18,7 +18,7 @@ before the domain is cut over.
   public launch walk.
 - **Depends on:** Sprint 05 (complete).
 - **Feeds:** Sprint 07 Slice B and Slice C.
-- **Execution order:** **Sprint 06 (0–F) → activate Sprint 07 → 07-A → 07-B →
+- **Execution order:** **Sprint 06 (0–E) → activate Sprint 07 → 07-A → 07-B →
   07-C.** One active sprint at a time.
 - The Owner may start the DNS/mail-record migration as an external action while
   this sprint runs; that is not sprint execution.
@@ -27,8 +27,8 @@ before the domain is cut over.
 
 1. Google Cloud OAuth client (web) + secret; redirect URIs for the current
    `vercel.app` host and `www.evolutionstables.nz`. As of 2026-12-03 the local
-   provider reports Google disabled and no client values are available. This
-   blocks provider enablement and the live Google walk, not local code gates.
+   provider and corrected client are valid; the remaining need is an authenticated
+   Google test account in the browser used for the live walk.
 2. Slice 0 maintenance window **approved for 2026-12-02** using active test
    project `bnxytinikttypaxixemw` as the temporary slot. Take a fresh dump and
    canary its pause/restore before touching `evo-02-prod`.
@@ -36,11 +36,10 @@ before the domain is cut over.
 ## Scope lock
 
 In: legacy-account export, name model, entry-gate modal, name confirmation, KYC
-mismatch loop, purchase modal, trainer public read, final visual alignment
-(Slice F).
+mismatch loop, purchase modal, trainer public read.
 
 Out: live Stripe keys, production cutover, Cloudflare Access itself (Sprint 07),
-new purchase logic.
+new purchase logic, visual restyle (post-launch, founder notes).
 
 ## Contract rules for every slice
 
@@ -208,9 +207,10 @@ new purchase logic.
 - **Evidence:** `evidence/slice-b-entry-gate.log`,
   `slice-b-auth-settings.json`, `slice-b-email-walk.log`,
   `slice-b-email-walk.png`, `slice-b-reset-walk.log`, `slice-b-mobile.png`,
-  `slice-b-verify.log`; when the provider is available,
-  `slice-b-google-walk.log` and `slice-b-google-walk.png`. The blocked provider
-  record is `slice-b-google-blocked.json`.
+  `slice-b-verify.log`, `slice-b-google-walk.log` and
+  `slice-b-google-signin-required.png`. The blocked record is
+  `slice-b-google-blocked.json`; the superseded invalid-client attempt is retained
+  as `slice-b-google-walk-invalid-client.log` and `.png`.
 - **Manual or external step:** Owner supplies the Google client ID/secret and
   redirect URIs outside the repository; Executor performs the walk. If the
   provider cannot be enabled, record the disabled response as
@@ -297,43 +297,6 @@ new purchase logic.
   to party data.
 - **Hands to next slice:** Sprint 06 close.
 
-## Slice F — Visual alignment (purchase surface)
-
-- **Serves:** the deferred purchase-surface restyle in
-  `../founder-review/README.md`; one visual language across home, marketplace and
-  the purchase surface.
-- **Entry state:** Slice E PASS and audited; every functional element is in place
-  (entry gate, name step, KYC loop, purchase modal, trainer tab); Sprint 07 is
-  not active.
-- **Build:** one visual pass across the purchase surface against `DESIGN.md`
-  §7–§8 — card shapes, stepper, display type, spacing, colour and motion. Reuse
-  the project tokens and existing primitives; presentation only. Do not chase
-  per-screenshot fixes.
-- **Pass condition:** the purchase surface reads as the same visual system as the
-  home page and marketplace under `DESIGN.md` §7–§8, on desktop and mobile, with
-  no change to purchase behaviour, routes or state machine.
-- **Gates:**
-  - `pnpm --dir website exec vitest run tests/purchase-flow.test.ts tests/purchase-modal.test.ts tests/entry-gate.test.ts`
-    → all pass.
-  - Desktop and mobile screenshots of the entry gate, step 2 and the purchase
-    modal: `evidence/slice-f-purchase-desktop.png`,
-    `evidence/slice-f-purchase-mobile.png`; no horizontal overflow at 390×844.
-  - Design detector run against `DESIGN.md` §7–§8 → no unresolved findings.
-    Evidence: `evidence/slice-f-design-detector.log`.
-  - axe reports zero violations on the entry gate and the purchase modal.
-    Evidence: `evidence/slice-f-axe.log`.
-  - `pnpm verify`, `git diff --check` and `check-sprint 06-investor-entry` → exit
-    0, 0 and PASS.
-- **Evidence:** `evidence/slice-f-tests.log`, `slice-f-purchase-desktop.png`,
-  `slice-f-purchase-mobile.png`, `slice-f-design-detector.log`, `slice-f-axe.log`,
-  `slice-f-verify.log`.
-- **Manual or external step:** Owner visually accepts the screenshots against
-  `DESIGN.md` §7–§8; the screenshots plus the detector log are the evidence.
-- **Out of bounds:** no purchase logic, route, state-machine, schema, API or copy
-  changes beyond presentation; no new component library or design-system
-  dependency; no live payment or production state.
-- **Hands to next slice:** the final-look surface for the Sprint 07 launch walk.
-
 ## Cross-slice hard stops
 
 - No credential or personal data in git, chat or command output.
@@ -341,11 +304,11 @@ new purchase logic.
 - A slice stops at its boundary; the KYC loop is the only in-slice return.
 - No slice runs until `STATE.md` is `APPROVED` and the cast is signed at
   `EXECUTING`.
-- The visual restyle runs only as Slice F, after E and before Sprint 07 Slice C;
-  no per-screenshot fixes before then.
+- The visual restyle is out of sprint scope; it returns post-launch from
+  `../founder-review/README.md`.
 
 ## Sprint close gate
 
-Slices 0–F pass with evidence and independent audit where triggered;
+Slices 0–E pass with evidence and independent audit where triggered;
 `pnpm verify`, `git diff --check` and `check-sprint 06-investor-entry` pass;
 `STATE.md` becomes COMPLETE. Sprint 07 may then be activated.

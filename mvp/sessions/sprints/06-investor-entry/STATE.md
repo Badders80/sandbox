@@ -1,13 +1,12 @@
 # Sprint 06 — Investor entry and purchase surface
 
-Status: BLOCKED — Slice B code/email/recovery gates pass; Google provider and live
-walk are unavailable (2026-12-03)
+Status: BLOCKED — Slice B code/email/recovery gates pass; Google client is valid,
+but no authenticated Google test account is available in the browser (2026-12-03)
 
 ## Next action
 
-Owner supplies the Google OAuth client ID/secret and redirect URIs, enables the
-provider, and runs the Slice B Google signup walk. Do not start Slice C until
-Slice B returns PASS.
+Make an authenticated Google test-account session available to agent-browser, then
+rerun the Slice B Google walk. Do not start Slice C until Slice B returns PASS.
 
 ## Position in the build
 
@@ -15,7 +14,7 @@ Slice B returns PASS.
   launch walk.
 - **Depends on:** Sprint 05; Slice 0 and Slice A audited PASS.
 - **Feeds:** Sprint 07 Slices B and C.
-- **Execution order:** Sprint 06 (0–F) → activate Sprint 07 → 07-A → 07-B → 07-C.
+- **Execution order:** Sprint 06 (0–E) → activate Sprint 07 → 07-A → 07-B → 07-C.
   One active sprint at a time.
 
 ## Current position
@@ -33,8 +32,9 @@ Slice B returns PASS.
 - The dirty shared-worktree full gate passes: website 154, engine 482 passed / 1
   skipped, both builds. Three preserved Sprint 07 tests account for the difference
   from the expected clean Slice B count of 151.
-- Google provider reports `external.google=false`; no client values are available.
-  This is the only Slice B blocker.
+- Google provider reports `external.google=true`; the corrected OAuth client is
+  accepted and Google presents its sign-in page. This browser profile has no
+  authenticated Google test account, so the one-click walk cannot complete.
 
 ## Decisions
 
@@ -45,15 +45,15 @@ Slice B returns PASS.
 - **Name authority:** `full_name` remains the PDS/SA and signature authority.
   First/last are capture fields; legal-name confirmation happens later.
 - **No inference:** email and Google display text never become legal-name fields.
-- **Visual alignment (2026-12-03):** the deferred restyle is Slice F (`06F`),
-  run after E and before Sprint 07 Slice C; no third-party design system.
+- **Visual alignment (2026-12-03):** 06F was withdrawn from sprint scope; the
+  restyle returns post-launch from `../founder-review/README.md`.
 - One active sprint only. Sprint 07 activates after Sprint 06 completes.
 - PII export lifecycle remains encrypted, 0600 and Owner-only.
 
 ## Artifacts
 
 - Cast: `CAST.md`
-- Plan: `PLAN.md` v0.10, Slice F added; Slice B executed through local gates
+- Plan: `PLAN.md` v0.11, 06F withdrawn to founder notes; Slice B blocked on Google
 - Execution: `EXECUTION.md` (Slice B)
 - Review: Slice 0 and A PASS; Slice B audit not started
 - Evidence: `EVIDENCE.md`; Slice B artifacts are `evidence/slice-b-*`

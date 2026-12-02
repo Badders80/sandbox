@@ -15,8 +15,8 @@ Rules:
 - This chat may not start until the Owner confirms the cast here.
 - The executor of a slice may not audit that slice when an independent audit is
   triggered.
-- Independent audit trigger: any gate is not a pure command with a stated result,
-  or the same agent planned and executed that slice.
+- Independent audit trigger: any gate is not a pure command with a stated result
+  (a manual walk, an external provider, or Owner taste).
 - A new work chat rewrites `CAST.md`. An audit chat records itself in `REVIEW.md`
   only.
 

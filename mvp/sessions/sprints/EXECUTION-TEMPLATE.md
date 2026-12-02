@@ -116,9 +116,8 @@ Do not claim the sprint complete. A slice is not a sprint.
 
 ## Handoff
 
-If the independent-audit trigger applies (a gate is not a pure command, or the
-same agent planned and executed this slice), end with exactly one fenced code
-block containing:
+If the independent-audit trigger applies (a gate is not a pure command), end
+with exactly one fenced code block containing:
 
 ```
 Next: run the audit on Slice <X> from /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> against commit <sha> (see AUDITOR-PROMPT.md).

@@ -21,7 +21,7 @@ external action; that is not sprint execution.
 
 ## Execution order (one active sprint at a time)
 
-`Sprint 06 (Slices 0–F)` → activate Sprint 07 → `07-A` → `07-B` → `07-C`.
+`Sprint 06 (Slices 0–E)` → activate Sprint 07 → `07-A` → `07-B` → `07-C`.
 
 There is no parallel sprint execution. While 07 is active, 06 is parked and
 `CONTINUE.md` names 07.
@@ -71,6 +71,8 @@ There is no parallel sprint execution. While 07 is active, 06 is parked and
 
 ## Blockers
 
+- **DNS runbook:** `DNS-CUTOVER.md` (records captured 2026-12-03); the
+  nameserver move is the Owner's external step.
 - Cloudflare zone and Access: the account has no `evolutionstables.nz` zone;
   DNS remains at Metaname. The Owner's DNS migration is the external lead item.
 - Slice A code is uncommitted until the Access gate can complete.

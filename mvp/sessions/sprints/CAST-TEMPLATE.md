@@ -20,8 +20,8 @@ Rules:
   is `APPROVED`.
 - The executor of a slice may not audit that slice when an independent audit is
   triggered.
-- Independent audit trigger: any gate is not a pure command with a stated result,
-  or the same agent planned and executed that slice.
+- Independent audit trigger: any gate is not a pure command with a stated result
+  (a manual walk, an external provider, or Owner taste).
 - A new chat rewrites this file. A mid-chat role or harness change is written
   here once, when it happens.
 
