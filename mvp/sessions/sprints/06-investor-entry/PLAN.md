@@ -1,8 +1,9 @@
 # Sprint 06 — Investor entry and purchase surface
 
-Plan version: 0.8 — Slice A EXECUTED; independent audit pending (2026-12-02)
-Plan status: APPROVED — Slice 0 audit PASS; Slice A evidence is ready for the
-next independent audit.
+Plan version: 0.10 — Slice F (visual alignment) added; Slice B blocked on Google (2026-12-03)
+Plan status: APPROVED — Slices 0–A audited PASS; Slice B is executed through the
+code, email, recovery and build gates; Google enablement and the live walk remain
+blocked.
 Founder review: `../founder-review/README.md` (closed; decisions locked).
 
 ## One-sentence outcome
@@ -17,7 +18,7 @@ before the domain is cut over.
   public launch walk.
 - **Depends on:** Sprint 05 (complete).
 - **Feeds:** Sprint 07 Slice B and Slice C.
-- **Execution order:** **Sprint 06 (0–E) → activate Sprint 07 → 07-A → 07-B →
+- **Execution order:** **Sprint 06 (0–F) → activate Sprint 07 → 07-A → 07-B →
   07-C.** One active sprint at a time.
 - The Owner may start the DNS/mail-record migration as an external action while
   this sprint runs; that is not sprint execution.
@@ -25,7 +26,9 @@ before the domain is cut over.
 ## External prerequisites (Owner)
 
 1. Google Cloud OAuth client (web) + secret; redirect URIs for the current
-   `vercel.app` host and `www.evolutionstables.nz`.
+   `vercel.app` host and `www.evolutionstables.nz`. As of 2026-12-03 the local
+   provider reports Google disabled and no client values are available. This
+   blocks provider enablement and the live Google walk, not local code gates.
 2. Slice 0 maintenance window **approved for 2026-12-02** using active test
    project `bnxytinikttypaxixemw` as the temporary slot. Take a fresh dump and
    canary its pause/restore before touching `evo-02-prod`.
@@ -33,10 +36,11 @@ before the domain is cut over.
 ## Scope lock
 
 In: legacy-account export, name model, entry-gate modal, name confirmation, KYC
-mismatch loop, purchase modal, trainer public read.
+mismatch loop, purchase modal, trainer public read, final visual alignment
+(Slice F).
 
 Out: live Stripe keys, production cutover, Cloudflare Access itself (Sprint 07),
-visual restyle (deferred pass), new purchase logic.
+new purchase logic.
 
 ## Contract rules for every slice
 
@@ -159,29 +163,62 @@ visual restyle (deferred pass), new purchase logic.
 ## Slice B — Entry gate modal
 
 - **Serves:** `GET STARTED` as the investor gate.
-- **Entry state:** Slice A PASS; Google OAuth client supplied by the Owner.
-- **Build:** open the sign-in/create-account modal from every `GET STARTED`;
-  email asks first/last; Google is one click and captures
-  `given_name`/`family_name`; enable the Google provider; return to the origin
-  page after auth. If Google omits one or both names, leave them empty and require
-  them at Slice C; never infer a legal name from email or profile display text.
-- **Pass condition:** a new user completes Google or email signup and lands back
-  where they started, with exactly one profile row.
+- **Entry state:** Slice A audit PASS in `REVIEW.md` Round 2 at `04bdcd1`; the
+  clean audit reports 146 website tests. The Owner directed Slice B. Google OAuth
+  values are not present, so the provider/walk portion is expected to block.
+- **Build:**
+  1. Add one shared entry-gate modal and open it from both desktop and mobile
+     `GET STARTED` actions. Preserve the current internal path and query for the
+     post-auth return. Use a centred card on desktop and full-screen sheet below
+     `sm`; trap focus, close on Escape/overlay/button, restore focus and lock
+     background scrolling.
+  2. Provide sign-in and create-account modes. Sign-in includes email/password,
+     Google, a forgot-password path and account-mode switches. Create-account
+     includes Google, required first name and last name, email and password.
+  3. Validate and trim first/last independently. Email signup sends only
+     `first_name` and `last_name` metadata; the database trigger composes
+     `full_name`. Never infer a legal name from email or Google display text and
+     never mark the legal name confirmed at signup.
+  4. Google signup is one click and returns to the origin. If Google omits one or
+     both names, leave them empty for Slice C. The callback must not detour a
+     normal entry signup through the standalone legal-name confirmation page.
+  5. Enable the Google provider only when the Owner supplies client values and
+     redirect URIs. Record the disabled provider response and stop the Google
+     portion when they are absent.
+- **Pass condition:** every `GET STARTED` opens the accessible entry-gate modal;
+  a new user completes email signup and lands back where they started with
+  exactly one account row. With provider values, Google signup does the same in
+  one click.
 - **Gates:**
-  - `pnpm --dir website exec vitest run tests/entry-gate.test.ts` → all pass.
+  - `pnpm --dir website exec vitest run tests/entry-gate.test.ts tests/auth-entry.test.ts`
+    → all pass.
+  - Source/behavior gate: both `GET STARTED` actions open the same dialog; the
+    dialog contains the required modes, names, Google action and forgot-password
+    path; the Google callback returns to the origin without a signup-time name
+    confirmation.
+  - Local email signup walk → returns to the origin and creates exactly one
+    `accounts` row with `first_name`, `last_name`, composed `full_name` and null
+    `legal_name_confirmed_at`. Evidence:
+    `evidence/slice-b-email-walk.log` and `evidence/slice-b-email-walk.png`.
   - `curl -sS "$WEBSITE_SUPABASE_URL/auth/v1/settings" -H "apikey: $WEBSITE_SUPABASE_ANON_KEY" > evidence/slice-b-auth-settings.json` and `jq -e '.external.google == true' evidence/slice-b-auth-settings.json` → exit 0.
   - Executor walks Google signup → returns to the origin page; one `accounts`
     row. Evidence: `evidence/slice-b-google-walk.log` and screenshot
     `evidence/slice-b-google-walk.png`.
-  - `pnpm verify` → exit 0.
+  - `pnpm verify`, `git diff --check` and `check-sprint 06-investor-entry` → exit 0.
 - **Evidence:** `evidence/slice-b-entry-gate.log`,
-  `slice-b-auth-settings.json`, `slice-b-google-walk.log`,
-  `slice-b-google-walk.png`, `slice-b-verify.log`.
+  `slice-b-auth-settings.json`, `slice-b-email-walk.log`,
+  `slice-b-email-walk.png`, `slice-b-reset-walk.log`, `slice-b-mobile.png`,
+  `slice-b-verify.log`; when the provider is available,
+  `slice-b-google-walk.log` and `slice-b-google-walk.png`. The blocked provider
+  record is `slice-b-google-blocked.json`.
 - **Manual or external step:** Owner supplies the Google client ID/secret and
   redirect URIs outside the repository; Executor performs the walk. If the
   provider cannot be enabled, record the disabled response as
   `evidence/slice-b-google-blocked.json` and stop.
-- **Out of bounds:** no purchase-flow changes.
+- **Out of bounds:** no purchase-flow or purchase-modal changes; no database
+  migration; no legal-name confirmation redesign; no Google credential in git,
+  chat or logs. Preserve the pre-existing Sprint 07 hunks in
+  `purchase-flow.test.ts`; only its signup-contract assertions may change.
 - **Hands to next slice:** a signed-in user with first/last possibly empty.
 
 ## Slice C — Name confirmation (step 2) and KYC loop
@@ -260,6 +297,43 @@ visual restyle (deferred pass), new purchase logic.
   to party data.
 - **Hands to next slice:** Sprint 06 close.
 
+## Slice F — Visual alignment (purchase surface)
+
+- **Serves:** the deferred purchase-surface restyle in
+  `../founder-review/README.md`; one visual language across home, marketplace and
+  the purchase surface.
+- **Entry state:** Slice E PASS and audited; every functional element is in place
+  (entry gate, name step, KYC loop, purchase modal, trainer tab); Sprint 07 is
+  not active.
+- **Build:** one visual pass across the purchase surface against `DESIGN.md`
+  §7–§8 — card shapes, stepper, display type, spacing, colour and motion. Reuse
+  the project tokens and existing primitives; presentation only. Do not chase
+  per-screenshot fixes.
+- **Pass condition:** the purchase surface reads as the same visual system as the
+  home page and marketplace under `DESIGN.md` §7–§8, on desktop and mobile, with
+  no change to purchase behaviour, routes or state machine.
+- **Gates:**
+  - `pnpm --dir website exec vitest run tests/purchase-flow.test.ts tests/purchase-modal.test.ts tests/entry-gate.test.ts`
+    → all pass.
+  - Desktop and mobile screenshots of the entry gate, step 2 and the purchase
+    modal: `evidence/slice-f-purchase-desktop.png`,
+    `evidence/slice-f-purchase-mobile.png`; no horizontal overflow at 390×844.
+  - Design detector run against `DESIGN.md` §7–§8 → no unresolved findings.
+    Evidence: `evidence/slice-f-design-detector.log`.
+  - axe reports zero violations on the entry gate and the purchase modal.
+    Evidence: `evidence/slice-f-axe.log`.
+  - `pnpm verify`, `git diff --check` and `check-sprint 06-investor-entry` → exit
+    0, 0 and PASS.
+- **Evidence:** `evidence/slice-f-tests.log`, `slice-f-purchase-desktop.png`,
+  `slice-f-purchase-mobile.png`, `slice-f-design-detector.log`, `slice-f-axe.log`,
+  `slice-f-verify.log`.
+- **Manual or external step:** Owner visually accepts the screenshots against
+  `DESIGN.md` §7–§8; the screenshots plus the detector log are the evidence.
+- **Out of bounds:** no purchase logic, route, state-machine, schema, API or copy
+  changes beyond presentation; no new component library or design-system
+  dependency; no live payment or production state.
+- **Hands to next slice:** the final-look surface for the Sprint 07 launch walk.
+
 ## Cross-slice hard stops
 
 - No credential or personal data in git, chat or command output.
@@ -267,10 +341,11 @@ visual restyle (deferred pass), new purchase logic.
 - A slice stops at its boundary; the KYC loop is the only in-slice return.
 - No slice runs until `STATE.md` is `APPROVED` and the cast is signed at
   `EXECUTING`.
-- Visual restyle is deferred to the pass after Slice D.
+- The visual restyle runs only as Slice F, after E and before Sprint 07 Slice C;
+  no per-screenshot fixes before then.
 
 ## Sprint close gate
 
-Slices 0–E pass with evidence and independent audit where triggered;
+Slices 0–F pass with evidence and independent audit where triggered;
 `pnpm verify`, `git diff --check` and `check-sprint 06-investor-entry` pass;
 `STATE.md` becomes COMPLETE. Sprint 07 may then be activated.

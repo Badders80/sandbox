@@ -1,70 +1,65 @@
 # Sprint 06 — Investor entry and purchase surface
 
-Status: EVIDENCE READY — Slice A executed; independent audit pending (2026-12-02)
+Status: BLOCKED — Slice B code/email/recovery gates pass; Google provider and live
+walk are unavailable (2026-12-03)
 
 ## Next action
 
-Owner runs the independent Slice A audit. Do not start Slice B until that audit
-returns PASS.
-
-## Audit binding (Slice A)
-
-- Audit commit `04bdcd11ec2d0eccc278e3ec117c4a75e017ef75` in a detached worktree
-  at baseline `4e244bf946de4e13126c00ac1d2b3f326684a7be`; never the shared dirty
-  checkout, which holds uncommitted Sprint 07 work.
-- Copy `website/.env.local` into the worktree, then run
-  `pnpm install --frozen-lockfile` at its root before any gate.
-- Expected clean result: website 144 tests; engine 482 passed, 1 skipped. A 149
-  website count includes uncommitted Sprint 07 tests and is not clean evidence.
-- The five-file commit boundary and the gate list are in `PLAN.md` § Slice A.
+Owner supplies the Google OAuth client ID/secret and redirect URIs, enables the
+provider, and runs the Slice B Google signup walk. Do not start Slice C until
+Slice B returns PASS.
 
 ## Position in the build
 
 - **LAUNCH-DOD step:** F. Security and cutover — product surface before the public
   launch walk.
-- **Depends on:** Sprint 05 and Slice 0 (audit PASS).
+- **Depends on:** Sprint 05; Slice 0 and Slice A audited PASS.
 - **Feeds:** Sprint 07 Slices B and C.
-- **Execution order:** Sprint 06 (0–E) → activate Sprint 07 → 07-A → 07-B → 07-C.
+- **Execution order:** Sprint 06 (0–F) → activate Sprint 07 → 07-A → 07-B → 07-C.
   One active sprint at a time.
 
 ## Current position
 
-- Slice 0 independent audit PASS, Round 1 in `REVIEW.md`.
-- Slice A evidence is ready on branch `purchase-journey-visual`, implementation
-  commit `04bdcd11ec2d0eccc278e3ec117c4a75e017ef75` from audit baseline
-  `4e244bf946de4e13126c00ac1d2b3f326684a7be`.
-- Migration `00036_account_names.sql` is applied to the local database at schema
-  `00036`.
-- The real signup trigger accepts empty names, ignores Google display text,
-  composes given/family names, preserves explicit legacy `full_name`, and leaves
-  legal-name confirmation null.
-- Targeted name-model tests, the database gate and `pnpm verify` pass.
-- No hosted database, purchase-flow or executed-pack changes were made.
+- Slice 0 audit PASS in `REVIEW.md` Round 1.
+- Slice A audit PASS in `REVIEW.md` Round 2 at `04bdcd1`; its clean run recorded
+  146 website tests, 482 engine tests and 1 skipped.
+- Slice B plan reviewed at v0.9 and executed through the local code/email gates.
+- Both desktop and mobile `GET STARTED` actions open one accessible entry-gate
+  modal; the 390×844 mobile sheet is full-screen and axe reports zero violations.
+- Email signup returns to the originating path with one account row, first/last
+  names, composed `full_name`, and null legal-name confirmation.
+- Forgot-password and recovery work end to end through local Mailpit and update
+  the password before returning to MyStable.
+- The dirty shared-worktree full gate passes: website 154, engine 482 passed / 1
+  skipped, both builds. Three preserved Sprint 07 tests account for the difference
+  from the expected clean Slice B count of 151.
+- Google provider reports `external.google=false`; no client values are available.
+  This is the only Slice B blocker.
 
 ## Decisions
 
-- **Plan acceptance (2026-12-02):** Owner Evo confirmed Codex as Planner/Executor
-  and the Owner as independent Auditor.
-- **Slice A review (2026-12-02):** the 00034 signup-confirmation assertion was
-  superseded and replaced with the current step-2 confirmation model.
+- **Plan acceptance:** Owner Evo confirmed Codex as Planner/Executor and the Owner
+  as independent Auditor.
+- **Slice A review:** the 00034 signup-confirmation assertion was superseded by the
+  current step-2 confirmation model.
 - **Name authority:** `full_name` remains the PDS/SA and signature authority.
-  First/last are capture fields; signup never marks the legal name confirmed.
-- **No inference:** email addresses and Google display `name` never become legal
-  name fields.
-- **Backfill:** only existing names with exactly two whitespace-separated tokens
-  populate first/last; every existing `full_name` is preserved.
-- One active sprint only. Sprint 07 is activated after Sprint 06 is COMPLETE.
+  First/last are capture fields; legal-name confirmation happens later.
+- **No inference:** email and Google display text never become legal-name fields.
+- **Visual alignment (2026-12-03):** the deferred restyle is Slice F (`06F`),
+  run after E and before Sprint 07 Slice C; no third-party design system.
+- One active sprint only. Sprint 07 activates after Sprint 06 completes.
 - PII export lifecycle remains encrypted, 0600 and Owner-only.
 
 ## Artifacts
 
 - Cast: `CAST.md`
-- Plan: `PLAN.md` (v0.8, Slice A executed)
-- Execution: `EXECUTION.md` (Slice A)
-- Review: Slice 0 PASS; Slice A audit pending
-- Evidence: Slice 0 retained; Slice A added in `EVIDENCE.md`
+- Plan: `PLAN.md` v0.10, Slice F added; Slice B executed through local gates
+- Execution: `EXECUTION.md` (Slice B)
+- Review: Slice 0 and A PASS; Slice B audit not started
+- Evidence: `EVIDENCE.md`; Slice B artifacts are `evidence/slice-b-*`
 
 ## Blockers
 
-- None in Slice A execution. Slice B is gated on the Slice A audit and the Google
-  OAuth client.
+- Google OAuth client ID/secret and redirect URIs are absent; provider remains
+  disabled and the live Google signup walk cannot run.
+- Slice C waits for Slice B PASS.

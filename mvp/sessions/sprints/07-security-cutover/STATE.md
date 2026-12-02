@@ -21,7 +21,7 @@ external action; that is not sprint execution.
 
 ## Execution order (one active sprint at a time)
 
-`Sprint 06 (Slices 0–E)` → activate Sprint 07 → `07-A` → `07-B` → `07-C`.
+`Sprint 06 (Slices 0–F)` → activate Sprint 07 → `07-A` → `07-B` → `07-C`.
 
 There is no parallel sprint execution. While 07 is active, 06 is parked and
 `CONTINUE.md` names 07.

@@ -41,7 +41,7 @@ agreeing ledger record and tested rollback evidence.
 - **Depends on:** accepted Sprint 05 archive, offsite restore and term-freeze
   runbook. Slices B and C additionally depend on **Sprint 06 COMPLETE**.
 - **Feeds:** production launch acceptance and the operating handoff.
-- **Execution order:** Sprint 06 (0–E) → activate Sprint 07 → A → B → C. One
+- **Execution order:** Sprint 06 (0–F) → activate Sprint 07 → A → B → C. One
   active sprint at a time; no parallel sprint execution.
 
 ## Scope lock
