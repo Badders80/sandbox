@@ -40,7 +40,7 @@ Manual or external step (who performs it, acceptable blocked-path evidence,
 fallback), Out of bounds, Hands to next slice. If any field is missing, stop and
 send the planner back — do not invent it at run time.
 
-- Slice: `<letter>` — `<name>`
+- Slice: `<sprint><letter>` (e.g. `06B`) — `<name>`
 - Contract: `PLAN.md` § Slice `<letter>`
 
 ## Run binding

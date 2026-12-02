@@ -4,6 +4,12 @@ Each sprint has its own durable folder. A sprint folder is the working memory fo
 that delivery chunk; `LAUNCH-DOD.md` remains the authority for sprint order and
 boundaries.
 
+## Naming
+
+Name work as `<sprint><slice>`: Sprint 06 Slice B is **06B**, Sprint 07 Slice A
+is **07A**. Use it in chat, `STATE.md`, `EVIDENCE.md`, commit messages and
+handoff lines. Sprint numbers keep two digits; the slice is one letter.
+
 ## Lifecycle
 
 ```text
