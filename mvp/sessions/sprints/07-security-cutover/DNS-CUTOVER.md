@@ -58,7 +58,7 @@ Nothing here can be executed by an agent without those sessions.
 7. **Metaname → nameservers** → replace with the Cloudflare pair. Save.
 8. Verify after propagation:
    - `dig +short NS evolutionstables.nz` → the Cloudflare pair.
-   - `dig +short MX evolutionstables.nz` → the four Google hosts.
+   - `dig +short MX evolutionstables.nz` → the five Google hosts.
    - `dig +short TXT evolutionstables.nz` → SPF and verification intact.
    - `dig +short www.evolutionstables.nz` → still Vercel.
    - Send and receive one email each way.
