@@ -20,9 +20,9 @@ Read these files in full before running any commands:
 
 Execution protocol:
 
-1. Run `just check-sprint <sprint_folder_name>` first. If it fails, stop and record a CRITICAL governance finding in REVIEW.md.
+1. Run `just -f sessions/sprints/justfile check-sprint <sprint_folder_name>` from `/home/evo/sandbox/mvp` first. If it fails, stop and record a CRITICAL governance finding in REVIEW.md.
 2. Inspect `git diff` for the commits cited in EVIDENCE.md against the Bounds and Out-of-Bounds rules in PLAN.md / EXECUTION.md.
-3. Re-run every command gate listed in PLAN.md / EXECUTION.md for the target slice (stop live dev servers or clear `.next` caches before running production builds). On a re-audit after fixes, re-run the failed gate plus any gate the fix touches; the full matrix runs at slice completion and sprint close. If the shared checkout is dirty, check the cited commit out in a detached worktree, copy the local env file in, install dependencies, and explain any test count that differs from `EVIDENCE.md`.
+3. Re-run every command gate listed in PLAN.md / EXECUTION.md for the target slice (stop live dev servers or clear `.next` caches before running production builds). On a re-audit after fixes, re-run the failed gate plus any gate the fix touches; the full matrix runs at slice completion and sprint close. If the shared checkout is dirty, check the cited commit out in a detached worktree, copy the required local env files in, install dependencies, and explain any test count that differs from `EVIDENCE.md`.
 4. Verify every artifact cited in EVIDENCE.md exists, is non-empty, and matches the live gate outputs.
 5. Append a structured Round entry to `<sprint_folder>/REVIEW.md` with:
    - Per-slice / per-gate PASS or FAIL table
@@ -35,8 +35,8 @@ Execution protocol:
 
 6. End your final response with exactly one fenced code block containing the
    standard handoff line from `README.md`:
-   - PASS: `Completed: The audit on Slice <X> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and PASS; Next: you are clear to start Slice <Y> of <sprint-folder>.`
-   - FAIL: `Completed: The audit on Slice <X> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and FAIL; Next: resolve the findings in REVIEW.md Round <N> before advancing.`
+   - PASS: `Completed: The audit on Slice <sprint><slice> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and PASS; Next: you are clear to start Slice <next-sprint><next-slice> of <sprint-folder>.`
+   - FAIL: `Completed: The audit on Slice <sprint><slice> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and FAIL; Next: resolve the findings in REVIEW.md Round <N> before advancing.`
 
 The authoritative entry files are `/home/evo/sandbox/mvp/CONTINUE.md` (active
 sprint pointer) and `<sprint_folder>/STATE.md` (resume point).

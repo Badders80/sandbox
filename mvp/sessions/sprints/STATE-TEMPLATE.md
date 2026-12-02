@@ -27,7 +27,7 @@ Status: <one lifecycle state> — <what just happened> (<date>)
 - Cast: `CAST.md`
 - Plan: `PLAN.md`
 - Execution: `EXECUTION.md`
-- Review: `REVIEW.md`
+- Review: `REVIEW.md` (only when an independent audit was triggered)
 - Evidence: `EVIDENCE.md`
 
 ## Blockers

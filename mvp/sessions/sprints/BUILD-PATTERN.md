@@ -22,7 +22,7 @@ begins** and recorded in `CAST.md`; planning and plan review need no cast.
 |---|---|---|
 | Owner | scope + gate acceptance | treat chat as the record |
 | Planner | PLAN, STATE | execute or self-approve review |
-| Executor | code, tests, EVIDENCE | change scope or start next slice |
+| Executor | code, tests, EVIDENCE, STATE | change scope or start next slice |
 | Auditor | REVIEW only, when triggered | modify code while reviewing |
 
 The cast is written once per chat, at execution start, and covers every slice in
@@ -40,7 +40,8 @@ owner accepts or amends; one line lands in the state file.
 The chat agent re-runs the contract's exact commands, pastes raw output, and
 updates the evidence and state. An independent auditor and a review file are
 required only when a gate is not a pure command with a stated result — a manual
-walk, an external provider, or Owner taste.
+walk, an external provider, or Owner taste. Audits always use the permanent
+`AUDITOR-PROMPT.md`; per-slice audit briefings are not created.
 
 ## Unit contract (written at plan time)
 
@@ -96,3 +97,8 @@ record a governance finding, not a code finding.
    REVIEW rounds (02 starts at Round 5) cost tokens and mislead readers.
 4. Same-chat audit with independence waived → the evidence law was the real
    safeguard; the cast's "independent" claim was then false.
+5. Split code and record repositories with a single-commit rule → code landed but
+   evidence and state remained uncommitted. Record implementation and record
+   commits separately.
+6. Audit PASS not propagated to STATE and the active pointer → the next agent
+   reopens a closed gate. Update the resume files in the same run as the verdict.

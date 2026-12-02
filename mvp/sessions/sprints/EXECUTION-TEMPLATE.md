@@ -6,7 +6,7 @@ Status: draft
 
 - Branch:
 - Commit:
-- Worktree must be clean:
+- Worktree: clean, or explicitly enumerate preserved unrelated hunks:
 - Plan version/commit:
 - Review verdict:
 - Cast (`CAST.md`): executor = ; auditor =
@@ -17,7 +17,8 @@ Always:
 
 - `/home/evo/sandbox/mvp/CONTINUE.md`
 - `../../../LAUNCH-DOD.md` (sprint boundary only)
-- This sprint's `CAST.md`, `STATE.md`, `REVIEW.md` (latest round only)
+- This sprint's `CAST.md`, `STATE.md`, and `REVIEW.md` only when auditing or when
+  the slice cites its latest round
 
 This slice only:
 
@@ -85,7 +86,8 @@ them the same way.
 
 Update `EVIDENCE.md` with:
 
-- branch and commit, including the slice commit SHA the auditor will audit;
+- branch and implementation commit SHA the auditor will audit;
+- record commit SHA(s), when the record repository is separate;
 - commands and their current output (not a summary of it);
 - screenshots when UI changed;
 - tools or skills used, when they shaped the result;
@@ -109,7 +111,7 @@ Report only:
 - what was implemented;
 - what was verified, with the commands that verified it;
 - what remains mocked/configured/blocked;
-- the slice commit SHA;
+- the implementation commit SHA and record commit SHA(s);
 - the exact next slice.
 
 Do not claim the sprint complete. A slice is not a sprint.
@@ -124,4 +126,5 @@ Next: run the audit on Slice <X> from /home/evo/sandbox/mvp/sessions/sprints/<sp
 ```
 
 Otherwise — the normal case — write no handoff line: update `EVIDENCE.md`,
-rewrite `STATE.md`, commit the slice, and stop at the slice boundary.
+rewrite `STATE.md`, commit the implementation and record paths separately, and
+stop at the slice boundary.

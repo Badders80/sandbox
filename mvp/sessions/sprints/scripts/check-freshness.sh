@@ -49,7 +49,7 @@ else
 fi
 
 if [[ $terminal -eq 0 && -f "${ROOT}/REVIEW.md" ]]; then
-  echo "OK: REVIEW.md present (independent audit on record)"
+  echo "INFO: REVIEW.md exists; verify its latest round against STATE.md"
 else
   echo "SKIP: no REVIEW.md (chat gate re-run covers this slice)"
 fi

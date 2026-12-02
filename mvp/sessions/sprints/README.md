@@ -16,7 +16,8 @@ handoff lines. Sprint numbers keep two digits; the slice is one letter.
 DRAFT → IN REVIEW → APPROVED → EXECUTING → EVIDENCE READY → COMPLETE
 ```
 
-Only one sprint may be `ACTIVE` in `CONTINUE.md`. A sprint moves through these
+Any non-terminal state may enter `BLOCKED` when an external gate prevents
+progress. Only one sprint may be `ACTIVE` in `CONTINUE.md`. A sprint moves through these
 gates by updating `STATE.md`; chat approval is not the record.
 
 1. The planner writes or updates `PLAN.md` and sets `STATE.md` to `IN REVIEW`.
@@ -33,20 +34,28 @@ gates by updating `STATE.md`; chat approval is not the record.
 4. The executor runs one vertical slice at a time using `EXECUTION.md` (use
    `EXECUTION-TEMPLATE.md`).
 5. Each slice finishes with its gates, raw output in `EVIDENCE.md`, a rewritten
-   `STATE.md`, and a commit. Record the commit SHA in `EVIDENCE.md`; the auditor
-   audits that commit, never a dirty tree.
+   `STATE.md`, and an implementation commit. Record the implementation commit SHA
+   in `EVIDENCE.md`; the auditor audits that commit, never a dirty tree.
 6. An agent stops at the slice boundary even when later slices appear obvious.
 7. The slice audit is a gate re-run by whoever is in the chat. An independent
    auditor and a `REVIEW.md` round are required only when a gate is not a pure
    command with a stated result — a manual walk, an external provider, or Owner
    taste. Command-gated slices need only the re-run and its raw output.
 
-## Record commits
+## Code and record commits
 
-Record changes are committed as part of the step, not offered as a question. The
-executor commits the slice, the auditor commits its `REVIEW.md` round, and the
-planner commits `STATE.md`/`PLAN.md` updates. The Owner pre-authorises these
-record commits. Stage exact paths; never sweep unrelated work.
+Code and records may live in separate repositories. In this project,
+implementation lives in `/home/evo/evolution/engine_v2/website` and sprint records
+live in `/home/evo/sandbox/mvp`.
+
+- The executor commits the implementation boundary in the code repository first,
+  then records that SHA in `EVIDENCE.md`.
+- The executor, auditor and planner commit their record changes separately in the
+  record repository. A record commit cannot contain the implementation unless the
+  two repositories have deliberately been combined.
+- Record changes are committed as part of the step, not offered as a question.
+  Stage exact paths; never sweep unrelated work.
+- The Owner pre-authorises implementation-boundary and record commits.
 
 ## Freshness gate
 
@@ -144,8 +153,9 @@ the audit checklist.
 - Hands to next slice: the state the next slice may assume.
 ```
 
-Auditing a slice means re-running its gates and checking its evidence artifact.
-It does not mean re-reading the whole diff and forming an opinion.
+Auditing a slice means re-running its gates, checking its evidence artifacts and
+inspecting the commit boundary against the out-of-bounds list. It does not mean
+forming a broad qualitative opinion on every changed line.
 
 `PLAN.md` is the single owner of the slice contract. `EXECUTION.md` does not copy
 it; it names the slice and records only the run-specific binding (baseline
@@ -219,9 +229,10 @@ The freshness gate is cheap (seconds) and stays mandatory.
   when the contract permits it. Never invent `test-account`, fake KYC or a fake
   checkout identity.
 - No completion claim without current command output and updated evidence.
-- Commit the slice before handoff — code, tests, `EVIDENCE.md`, `STATE.md` and
-  evidence artifacts — and record the commit SHA. Uncommitted work has no
-  auditable identity.
+- Commit the implementation boundary in its code repository before handoff and
+  record that SHA in `EVIDENCE.md`. Commit record-repository changes separately
+  with exact paths. In a combined repository, one commit may contain both.
+  Uncommitted work has no auditable identity.
 - The agent summary must distinguish implemented, mocked, configured and blocked.
 
 ## Agent invocation
@@ -236,8 +247,10 @@ Read:
 - every target source file
 
 Execute only the slice named in EXECUTION.md.
-Run the listed gates, paste raw output into EVIDENCE.md, rewrite STATE.md, then stop.
-An independent audit and REVIEW.md are needed only when the trigger applies.
+Run the listed gates, paste raw output into EVIDENCE.md, rewrite STATE.md, commit
+the implementation boundary and record commit with exact paths, then stop.
+An independent audit uses the permanent AUDITOR-PROMPT.md and is needed only when
+the trigger applies.
 ```
 
 ## Standard handoff line
@@ -250,9 +263,9 @@ Inside one chat, no handoff line is needed — just continue.
 | Role | Handoff line |
 |---|---|
 | Planner (plan ready) | `Next: (optional) review /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder>/PLAN.md against /home/evo/sandbox/mvp/LAUNCH-DOD.md.` |
-| Executor (ready for slice audit) | `Next: run the audit on Slice <X> from /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> against commit <sha> (see AUDITOR-PROMPT.md).` |
-| Auditor - PASS | `Completed: The audit on Slice <X> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and PASS; Next: you are clear to start Slice <Y> of <sprint-folder>.` |
-| Auditor - FAIL | `Completed: The audit on Slice <X> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and FAIL; Next: resolve the findings in REVIEW.md Round <N> before advancing.` |
+| Executor (ready for slice audit) | `Next: follow /home/evo/sandbox/mvp/sessions/sprints/AUDITOR-PROMPT.md to audit Slice <sprint><slice> in /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> against commit <sha>.` |
+| Auditor - PASS | `Completed: The audit on Slice <sprint><slice> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and PASS; Next: you are clear to start Slice <next-sprint><next-slice> of <sprint-folder>.` |
+| Auditor - FAIL | `Completed: The audit on Slice <sprint><slice> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and FAIL; Next: resolve the findings in REVIEW.md Round <N> before advancing.` |
 
 The authoritative entry files are `/home/evo/sandbox/mvp/CONTINUE.md` (active
 sprint pointer) and `<sprint_folder>/STATE.md` (resume point). Any relative
