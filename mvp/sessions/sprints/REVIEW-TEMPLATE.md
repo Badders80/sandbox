@@ -8,6 +8,11 @@ Auditor (role only):
 
 Auditor harness/model:
 
+<!-- Record the actual session harness/model. If the session does not expose it,
+write `unverified`. Never infer it from `CAST.md` or the executor: a wrong name
+falsely settles the independence question. -->
+
+
 Cast (`CAST.md`):
 
 Reviewed plan version/commit:

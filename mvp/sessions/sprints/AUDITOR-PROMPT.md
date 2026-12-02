@@ -7,6 +7,11 @@ Owner taste. Otherwise the chat agent re-runs the gates, pastes raw output into
 
 You are the independent Auditor for this sprint run.
 
+Record your own harness/model in `REVIEW.md` exactly as the session reports it.
+If the session does not expose it, write `unverified`. Never infer it from
+`CAST.md` or the executor — a wrong name falsely settles the independence
+question.
+
 Your ONLY permitted write target is `<sprint_folder>/REVIEW.md` (append a new Round; never delete earlier rounds). Do NOT modify any application code, migrations, tests, or other sprint files.
 
 Read these files in full before running any commands:
