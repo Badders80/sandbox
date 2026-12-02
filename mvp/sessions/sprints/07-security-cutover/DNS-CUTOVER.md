@@ -3,6 +3,14 @@
 Captured 2026-12-03. This is the external lead item blocking 07-A: Cloudflare
 Access needs the zone, and the zone needs the nameservers moved from Metaname.
 
+## Zone status
+
+- Zone created 2026-12-03 on the Free plan: `41001c1589095698e3fe5f60a49f5e96`.
+- Status: **Pending Nameserver Update** (expected until Metaname changes).
+- Assigned nameservers: `betty.ns.cloudflare.com`, `ken.ns.cloudflare.com`.
+- Import: Cloudflare reports 14 records. **Do not switch nameservers until the
+  zone list matches this inventory, including the email rows.**
+
 ## Current facts (verified by dig)
 
 - Registrar / authoritative DNS: **Metaname** (`ns1–ns3.metaname.net`, TTL 3600).
@@ -13,6 +21,11 @@ Access needs the zone, and the zone needs the nameservers moved from Metaname.
 - `TXT _dmarc`: `v=DMARC1; p=quarantine; rua=mailto:postmaster@evolutionstables.nz`.
 - `TXT google._domainkey`: Google DKIM key present (copy it exactly if Cloudflare
   does not import it).
+- `TXT resend._domainkey`: Resend DKIM key present (transactional mail).
+- `send` TXT: `v=spf1 include:amazonses.com ~all`; `send` MX:
+  `10 feedback-smtp.ap-northeast-1.amazonses.com` (SES bounce/feedback).
+- No `AAAA` for apex or `www`; no `CAA` records. If Cloudflare shows either, the
+  import invented something — investigate before switching.
 - `engine.evolutionstables.nz`: no record yet — created in 07-A and proxied.
 
 ## What only the Owner can do
@@ -34,14 +47,20 @@ Nothing here can be executed by an agent without those sessions.
    does not move here; only the zone does.
 5. Copy Cloudflare's two assigned nameservers. Note the current Metaname NS for
    rollback.
-6. **Metaname → nameservers** → replace with the Cloudflare pair. Save.
-7. Verify after propagation:
+6. **Pre-switch check (all must be true):**
+   - 4 Google MX rows exist; `send` MX and `send` TXT exist.
+   - Apex SPF, Google DKIM, Resend DKIM and DMARC TXT exist.
+   - Apex `A` = `216.198.79.1` and `www` CNAME = the Vercel target, both DNS Only.
+   - Every mail row is grey cloud (DNS Only). Nothing email-related proxied.
+   - No invented AAAA or CAA rows.
+7. **Metaname → nameservers** → replace with the Cloudflare pair. Save.
+8. Verify after propagation:
    - `dig +short NS evolutionstables.nz` → the Cloudflare pair.
    - `dig +short MX evolutionstables.nz` → the four Google hosts.
    - `dig +short TXT evolutionstables.nz` → SPF and verification intact.
    - `dig +short www.evolutionstables.nz` → still Vercel.
    - Send and receive one email each way.
-8. Only then start 07-A (Cloudflare Access on `engine.evolutionstables.nz`).
+9. Only then start 07-A (Cloudflare Access on `engine.evolutionstables.nz`).
 
 ## Rollback
 
