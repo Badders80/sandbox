@@ -46,4 +46,9 @@ sprint pointer) and `<sprint_folder>/STATE.md` (resume point).
 Follow sessions/sprints/AUDITOR-PROMPT.md to audit <sprint_folder> <slice_name>.
 ```
 
-This prompt is permanent — do NOT copy `audit-prompt-roundN.txt` across sprints. Let PLAN.md and EXECUTION.md drive the audit contract every time.
+In Claude Code this is also `/audit-sprint <sprint_folder> <slice_name>`.
+
+This prompt is permanent — do NOT copy `audit-prompt-roundN.txt` across sprints,
+and do NOT generate a per-sprint audit briefing. The plan and evidence are the
+contract; sprint-specific constraints belong in `STATE.md`, where the auditor
+already reads them.

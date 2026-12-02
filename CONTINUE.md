@@ -2,10 +2,22 @@
 
 > Shape (LOCKED): **Next action · State · Ledger · Blocked**. Chat is not storage.
 
-**Next action:** open
-`mvp/sessions/active/2026-11-13-marketplace-mystable.md` and begin the read-only
-production Marketplace audit from a clean website worktree based on
-`origin/dsl-sidequest`.
+**Next action:** open `/home/evo/sandbox/mvp/sessions/sprints/06-investor-entry/STATE.md`
+and run the independent Slice A audit at commit `04bdcd11ec2d0eccc278e3ec117c4a75e017ef75`.
+
+## State — 2026-12-02
+
+- **MVP Sprint 06 Slice 0 PASS.** The legacy account export is encrypted, hashed
+  and retained; `evo-02-prod` is back to `INACTIVE`.
+- **MVP Sprint 06 Slice A is evidence-ready.** Migration `00036` adds first/last
+  capture, relaxes `full_name`, preserves legacy names and leaves legal-name
+  confirmation to the documents step.
+- Slice A implementation is committed at
+  `04bdcd11ec2d0eccc278e3ec117c4a75e017ef75`.
+- `pnpm verify` passes with 149 website tests and 482 engine tests (1 skipped);
+  `just verify-db` passes at schema `00036`; both builds pass.
+- Slice B remains gated on the Slice A audit and Google OAuth credentials. Sprint
+  07 remains parked on Cloudflare DNS/Access.
 
 ## State — 2026-11-13
 
@@ -51,6 +63,7 @@ production Marketplace audit from a clean website worktree based on
 
 | date | what | repo | commit | state |
 |---|---|---|---|---|
+| 2026-12-02 | MVP Sprint 06 Slice 0 PASS; Slice A name model evidence ready | sandbox / engine_v2/website | `04bdcd1`, this wrap | Slice A audit pending |
 | 2026-11-13 | Landing merged; shared page foundation locked; next-session plan created | engine_v2/website / sandbox | `03ea397`, `ade0cc3`, this commit | done; pushed |
 | 2026-11-12 | V2 landing parity + final visual refinements | engine_v2/website | `c1ca04e`…`5726a51` | done; founder walk pending |
 | 2026-11-12 | wrap notes and branch publication | engine_v2/website | — | pushed |
@@ -61,11 +74,10 @@ production Marketplace audit from a clean website worktree based on
 
 ## Blocked
 
-- **Cloudflare Access** on the engine host — `/sales` has no in-app auth; do not
-  expose the host without it.
-- **F3** — external immutable document archive + manifest. **Priority.**
-- **F1 / F2 / F4 / F5** — contract ID; post-sale term freeze; offsite backup;
-  recovery drill.
-- **Mumbai project** `umxljalfbmvrocaopao` — confirm deleted.
-- **Keys** — the service-role JWT was pasted into chat; rotate in one batch at
-  cutover (ruled, not blocking).
+- **Slice A independent audit** — Owner-run audit must PASS before Slice B.
+- **Slice B Google OAuth** — client ID/secret and redirect URIs are still Owner
+  supplied.
+- **Sprint 07 Cloudflare** — parked until Sprint 06 completes and the DNS/Access
+  prerequisite exists.
+- **Hosted schema** — `00036` is local-only; no hosted migration is authorised
+  by this wrap.

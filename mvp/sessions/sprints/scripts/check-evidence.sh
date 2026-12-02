@@ -5,8 +5,13 @@ ROOT="/home/evo/sandbox/mvp/sessions/sprints/${SPRINT}"
 EVIDENCE="${ROOT}/EVIDENCE.md"
 
 if [[ ! -f "$EVIDENCE" ]]; then
-  echo "EVIDENCE.md missing at ${EVIDENCE}"
-  exit 1
+  status="$(grep -m1 '^Status:' "${ROOT}/STATE.md" 2>/dev/null | sed 's/^Status:[[:space:]]*//' || true)"
+  if grep -Eqi '^(executing|evidence ready|slice)' <<<"$status"; then
+    echo "EVIDENCE.md missing at ${EVIDENCE} (executing sprint)"
+    exit 1
+  fi
+  echo "SKIP: no EVIDENCE.md (not executing)"
+  exit 0
 fi
 
 missing=()

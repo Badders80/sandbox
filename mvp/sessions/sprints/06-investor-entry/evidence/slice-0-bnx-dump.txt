@@ -1,0 +1,2 @@
+mode=600 uid=1000 gid=1000 bytes=989270 path=/home/evo/.supabase/pilots/backups/bnxytinikttypaxixemw-20261202T044454Z-slice0-fresh.dump
+b48d3e1b943754466c19f4e6854661d8302fb62158ba439bd1af511ea095e589  /home/evo/.supabase/pilots/backups/bnxytinikttypaxixemw-20261202T044454Z-slice0-fresh.dump

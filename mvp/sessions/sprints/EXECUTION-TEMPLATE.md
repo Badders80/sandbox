@@ -36,8 +36,9 @@ this sprint's `STATE.md`). Relative references resolve to that path.
 
 Point to it; do not copy it. The contract lives in `PLAN.md` and must already
 contain: Serves, Entry state, Build, Pass condition, Gates, Evidence artifact,
-Out of bounds, Hands to next slice. If any field is missing, stop and send the
-planner back — do not invent it at run time.
+Manual or external step (who performs it, acceptable blocked-path evidence,
+fallback), Out of bounds, Hands to next slice. If any field is missing, stop and
+send the planner back — do not invent it at run time.
 
 - Slice: `<letter>` — `<name>`
 - Contract: `PLAN.md` § Slice `<letter>`

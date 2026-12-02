@@ -13,17 +13,22 @@ if [[ -z "$status" ]]; then
 fi
 terminal=0
 grep -qi 'complete' <<<"$status" && terminal=1
+blocked=0
+grep -qi '^blocked' <<<"$status" && blocked=1
 
 echo "--- status: ${status}"
 
-if [[ $terminal -eq 0 ]]; then
+executing=0
+grep -Eqi '^(executing|evidence ready|slice)' <<<"$status" && executing=1
+
+if [[ $executing -eq 1 ]]; then
   if grep -q '\[x\] Cast confirmed' "${ROOT}/CAST.md"; then
     echo "OK: cast signed off"
   else
-    echo "FAIL: CAST.md has no checked 'Cast confirmed'"; fail=1
+    echo "FAIL: executing sprint has no checked 'Cast confirmed'"; fail=1
   fi
 else
-  echo "SKIP: cast sign-off (terminal sprint)"
+  echo "SKIP: cast sign-off (not executing)"
 fi
 
 active="$(grep -m1 'Active sprint:' "$CONTINUE" || true)"
@@ -33,6 +38,8 @@ if [[ $terminal -eq 1 ]]; then
   else
     echo "OK: terminal sprint not named active"
   fi
+elif [[ $blocked -eq 1 ]]; then
+  echo "SKIP: blocked sprint; CONTINUE may name another"
 else
   if grep -qF "$SPRINT" <<<"$active"; then
     echo "OK: CONTINUE names ${SPRINT} as active"

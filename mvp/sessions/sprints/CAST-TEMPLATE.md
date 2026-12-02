@@ -2,8 +2,9 @@
 
 Chat: <date> — <purpose>
 
-Written once at the start of the chat. It covers every slice in this chat; do
-not re-confirm it per slice.
+Write this when execution begins (`APPROVED` → `EXECUTING`). Planning and plan
+review need no cast. Written once per chat; it covers every slice; do not
+re-confirm it per slice.
 
 ## Roles for this chat
 
@@ -15,7 +16,8 @@ not re-confirm it per slice.
 | Auditor | | | Only when triggered; writes REVIEW.md |
 
 Rules:
-- This chat may not start until the Owner confirms the cast here.
+- Execution may not start until the Owner confirms the cast here, after the plan
+  is `APPROVED`.
 - The executor of a slice may not audit that slice when an independent audit is
   triggered.
 - Independent audit trigger: any gate is not a pure command with a stated result,
@@ -25,7 +27,7 @@ Rules:
 
 ## Owner sign-off
 
-- [ ] Cast confirmed — work may begin.
+- [ ] Cast confirmed — execution may begin.
 - Owner: <name>
 - Date: <date>
 
@@ -38,6 +40,8 @@ slice and records the run binding; it does not copy the contract.
 
 - [ ] Every gate in the slice contracts is either a command with a stated
       expected result, or a named artifact recorded in `EVIDENCE.md`?
+- [ ] Every manual or external step names who performs it and the evidence form
+      if automation is blocked?
 - [ ] Entry state in the current slice contract matches reality (branch, commit,
       prior evidence)?
 - [ ] Out-of-bounds list in each slice contract is explicit?

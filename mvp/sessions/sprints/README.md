@@ -13,14 +13,17 @@ DRAFT → IN REVIEW → APPROVED → EXECUTING → EVIDENCE READY → COMPLETE
 Only one sprint may be `ACTIVE` in `CONTINUE.md`. A sprint moves through these
 gates by updating `STATE.md`; chat approval is not the record.
 
-1. The owner confirms the cast **once for this chat**; the planner writes it to
-   `CAST.md` (use `CAST-TEMPLATE.md`). It covers every slice in the chat.
-2. The planner writes or updates `PLAN.md` and sets `STATE.md` to `IN REVIEW`.
-3. Plan review is on request, not a gate. When the owner says "review the plan",
+1. The planner writes or updates `PLAN.md` and sets `STATE.md` to `IN REVIEW`.
+   No cast is needed for planning or plan review.
+2. Plan review is on request, not a gate. When the owner says "review the plan",
    any agent in the chat reads `PLAN.md` + `STATE.md` and returns a short list of
    gaps, contradictions or missing gates against the slice-contract fields. The
    owner accepts or amends; the planner records one line in `STATE.md` Decisions
    and may set `APPROVED`. No reviewers are spawned and no review file is written.
+3. **Cast at execution:** when the Owner accepts the plan and execution is about
+   to begin, the Owner confirms the cast once for this chat; the planner writes
+   it to `CAST.md` (use `CAST-TEMPLATE.md`) and sets `STATE.md` to `EXECUTING`.
+   The cast covers every slice in the chat.
 4. The executor runs one vertical slice at a time using `EXECUTION.md` (use
    `EXECUTION-TEMPLATE.md`).
 5. Each slice finishes with its gates, raw output in `EVIDENCE.md`, and a
@@ -33,16 +36,17 @@ gates by updating `STATE.md`; chat approval is not the record.
 
 ## Freshness gate
 
-Before `APPROVED`, before any execution, and at the start of any audit, run:
+Before any execution, and at the start of any audit, run:
 
 ```text
 just -f sessions/sprints/justfile check-sprint <sprint-folder>
 ```
 
-It fails on: a missing cast, an unsigned cast (`Cast confirmed` unchecked), a
-`CONTINUE.md` pointer that disagrees with `STATE.md`, an unrecognised status
-line, or a missing/empty evidence artifact. A failure is a governance finding,
-not a code finding.
+It fails on: an executing sprint with a missing or unsigned cast (`Cast
+confirmed` unchecked), a `CONTINUE.md` pointer that disagrees with `STATE.md`, an
+unrecognised status line, or a missing/empty evidence artifact while executing.
+Planning and review stages are not required to have a cast or evidence. A
+failure is a governance finding, not a code finding.
 
 ## Role contract
 
@@ -67,21 +71,22 @@ is not durable until the relevant sprint file is updated.
 Recommended sequence:
 
 ```text
-Owner confirms cast once → CAST.md
-→ Planner writes PLAN/STATE
+Planner writes PLAN/STATE → IN REVIEW
 → (on request) "review the plan" → gap list in chat → one line in STATE → APPROVED
+→ Owner confirms the cast once → CAST.md → EXECUTING
 → Executor runs one slice from EXECUTION.md
 → Executor re-runs gates, updates EVIDENCE + STATE, stops
 → (if triggered) independent auditor writes REVIEW.md
 → Owner reads result → next slice or fix
 ```
 
-## Cast for the chat
+## Cast at execution
 
 The harness or model behind each role is chosen **once per chat** and confirmed
-with the owner before work starts. It is recorded in the sprint's `CAST.md`
-using `CAST-TEMPLATE.md`; `README.md` does not store the cast. The same cast
-covers every slice in the chat.
+with the owner **when execution begins** (APPROVED → EXECUTING), not for plan
+review. It is recorded in the sprint's `CAST.md` using `CAST-TEMPLATE.md`;
+`README.md` does not store the cast. The same cast covers every slice in the
+chat.
 
 **Cast shape (for reference only — actual cast lives in `CAST.md`):**
 
@@ -93,8 +98,9 @@ covers every slice in the chat.
 
 Rules:
 
-- A chat begins by asking the owner who is doing what, then writing `CAST.md` once.
-- Work may not start until `CAST.md` names an executor. An independent auditor is
+- Execution begins by asking the owner who is doing what, then writing `CAST.md`
+  once. Planning and plan review need no cast.
+- Execution may not start until `CAST.md` names an executor. An independent auditor is
   named only when the slice-audit trigger applies.
 - The executor of a slice may not audit the same slice when an independent audit
   is required.
@@ -118,6 +124,8 @@ the audit checklist.
 - Pass condition: the user-visible outcome that must be demonstrable.
 - Gates: exact commands and their required results, or named artifacts to produce.
 - Evidence artifact: what EVIDENCE.md must contain this run.
+- Manual or external step: who performs it, the evidence form if automation is
+  blocked, and the fallback (or "none").
 - Out of bounds: files and behaviours this slice must not touch.
 - Hands to next slice: the state the next slice may assume.
 ```
@@ -167,7 +175,8 @@ The freshness gate is cheap (seconds) and stays mandatory.
   the sprints it depends on and feeds. Always update before ending a session.
   Use `STATE-TEMPLATE.md`; rewrite the file, never append dated history.
 - `CAST.md` — the roles and the harness/model filling each for this chat. Written
-  once at the start; use `CAST-TEMPLATE.md`.
+  once when execution begins; not needed for planning or plan review; use
+  `CAST-TEMPLATE.md`.
 - `PLAN.md` — required before a sprint can enter review. Every slice it
   introduces must carry a slice contract (see below).
 - `EXECUTION.md` — required for the current slice/run; use
@@ -248,4 +257,5 @@ tree unless the whole sprint system is being replaced.
 | 03 Persistent website | `03-persistent-website/` |
 | 04 Production money path | `04-production-money-path/` |
 | 05 Recovery and launch assurance | `05-recovery-and-launch-assurance/` |
-| 06 Security cutover | `06-security-cutover/` |
+| 06 Investor entry and purchase surface | `06-investor-entry/` (runs first) |
+| 07 Security cutover | `07-security-cutover/` |

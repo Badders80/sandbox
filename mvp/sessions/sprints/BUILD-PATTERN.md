@@ -15,8 +15,8 @@ copy this file, then make it the law in the new project.
 
 ## Roles
 
-Named jobs, not models. The harness is chosen once per chat and recorded in
-`CAST.md`.
+Named jobs, not models. The harness is chosen once per chat **when execution
+begins** and recorded in `CAST.md`; planning and plan review need no cast.
 
 | Role | Writes | Cannot |
 |---|---|---|
@@ -25,8 +25,8 @@ Named jobs, not models. The harness is chosen once per chat and recorded in
 | Executor | code, tests, EVIDENCE | change scope or start next slice |
 | Auditor | REVIEW only, when triggered | modify code while reviewing |
 
-The cast is written once per chat and covers every slice in it. Executor ≠
-Auditor only when an independent audit is triggered.
+The cast is written once per chat, at execution start, and covers every slice in
+it. Executor ≠ Auditor only when an independent audit is triggered.
 
 ## Plan review is on request
 
@@ -81,8 +81,9 @@ until re-run. Say implemented / mocked / configured / blocked explicitly.
 
 ## Freshness gate
 
-Run a mechanical check first: required files exist, cast is signed, evidence
-artifacts exist and are non-empty, state names the right unit. Fail = stop and
+Run a mechanical check first: required files exist, the cast is signed once
+executing, evidence artifacts exist and are non-empty once executing, state
+names the right unit. Fail = stop and
 record a governance finding, not a code finding.
 
 ## Failure modes seen in practice

@@ -22,10 +22,10 @@ controls have evidence.
 |---|---|
 | A. Engine and visual baseline | Complete — push done: origin/dsl-sidequest @ 632198d |
 | B. Persistent website plumbing | Complete — preview, public reads, Auth, hardened cookies, RLS and rollback proven; Round 7 audit PASS |
-| C. Purchase-journey redesign | Complete — Sprint 01 Round 5 audit PASS |
-| D. Production money path | EXECUTING — Sprint 04 Slice B PASS Owner-accepted; Slice C executing |
-| E. Post-sale legal and recovery | Partially built; production proof outstanding |
-| F. Security cutover | Not started |
+| C. Purchase-journey redesign | Complete — Sprint 01 Round 6 audit PASS |
+| D. Production money path | Complete — final Slice E audit PASS; Owner accepted |
+| E. Post-sale legal and recovery | Complete — Slices A–C audit PASS; Owner accepted |
+| F. Security cutover | BLOCKED — Sprint 07 Slice A Cloudflare zone/Access unavailable |
 
 ## Sprint map
 
@@ -35,12 +35,13 @@ an evidence-backed state that the next sprint can build on.
 | Sprint | Status | Primary outcome | Exit evidence |
 |---|---|---|---|
 | **0. Authority reset** | Complete | Retire V2 planning, preserve the live rulebook and R2 reference, establish MVP and Launch DoDs | MVP is the sole active planning authority; historical branches and worktrees are archived |
-| **1. Purchase journey** | Complete | Turn the fixture-backed three-stage journey into the real local purchase flow | Authenticated investor reaches Stripe test checkout from real engine quote, documents and KYC |
+| **1. Purchase journey** | Complete — Round 6 PASS | Turn the fixture-backed three-stage journey into the real local purchase flow | Authenticated investor reaches Stripe test checkout from real engine quote, documents and KYC |
 | **2. Sale and MyStable** | Complete | Complete the trust path from payment to recorded holding | One webhook writes one sale; executed pack is linked and served; manual email and proof-of-address follow-up are recorded |
 | **3. Persistent website** | Complete — Round 7 PASS | Run a persistent preview against the accepted cloud pilot with public reads, auth, RLS and rollback; engine-dependent buying stays disabled | Auth cookies, RLS, cloud reads, rollback and deployment checks pass |
-| **4. Production money path** | EXECUTING — Slice B PASS; Slice C waits on Owner acceptance | Prove payment, identity and inventory under production-equivalent configuration | Purchase walk and all four commercial refusals pass without oversell or duplicate sale |
-| **5. Recovery and launch assurance** | Planned | Make the sale, documents and ledger recoverable | Executed pack archive, contract ID, backup restore and offsite copy are verified |
-| **6. Security cutover** | Planned | Move traffic safely to the protected production surface | Cloudflare Access, secret rotation, final launch walk and rollback evidence are recorded |
+| **4. Production money path** | Complete — final audit PASS, Owner accepted | Prove payment, identity and inventory under production-equivalent configuration | One hosted sale, executed pack, exact refusal matrix, ledger invariants and rollback evidence all pass |
+| **5. Recovery and launch assurance** | Complete — Slices A–C audit PASS, Owner accepted | Make the sale, documents and ledger recoverable | Executed pack archive, contract ID, recorded delivery and receipt, offsite backup and isolated restore are verified |
+| **6. Investor entry and purchase surface** | IN REVIEW — not started; cast at execution | Google/email gate, confirmed legal name, six-step purchase modal | A visitor signs up, confirms the document name and completes a test-mode purchase in the modal |
+| **7. Security cutover** | BLOCKED — parked behind Sprint 06 | Move traffic safely to the protected production surface | Cloudflare Access, final launch walk and rollback evidence are recorded |
 
 ### Sprint 0 — Authority reset
 
@@ -130,11 +131,10 @@ restore the sale record from the documented recovery path.
 
 16. Apply Cloudflare Access or equivalent protection to the private engine
     host.
-17. Rotate exposed or development credentials in one coordinated cutover.
-18. Switch traffic, run the launch walk and retain the evidence package.
+17. Switch traffic, run the launch walk and retain the evidence package.
 
-Exit gate: the public site is live, the private engine is protected, secrets
-have been rotated, and the launch walk and rollback evidence are recorded.
+Exit gate: the public site is live, the private engine is protected, and the
+launch walk and rollback evidence are recorded.
 
 ## Non-negotiable gates
 
@@ -165,9 +165,11 @@ sprint-scope decision.
 | Multi-horse and multi-owner support | One-horse pilot only | A second horse or owner is approved for launch |
 | Automated monthly billing, dunning, payouts and tax workflows | Manual processes outside the application | Manual recurring operations become a material control risk |
 | Owner-to-Evolution authority workflow | Assumed complete outside the MVP | Evolution becomes an operator for third-party owners |
+| Exposed/test credential rotation | Founder-managed operational option outside the MVP; not a launch gate | Founder chooses a rotation window or accepts the documented operational risk |
 
 ## Next action
 
-Record Owner acceptance of Sprint 04 Slice B PASS at `daa6a40`, then execute Slice C
-from PLAN v1.5. Exposed and test credentials remain scheduled for rotation before the
-Sprint 6 security cutover at the end of the work stream.
+Owner accepts Sprint 06 plan v0.4; its cast is signed when execution begins; the Owner may create the
+Google OAuth client and start the Cloudflare DNS/mail-record migration externally.
+Sprint 07 stays parked until Sprint 06 is COMPLETE. Credential rotation remains a
+founder-managed post-MVP option and is not a launch gate.

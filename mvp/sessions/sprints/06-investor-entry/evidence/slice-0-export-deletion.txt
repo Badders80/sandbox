@@ -1,0 +1,8 @@
+PLAINTEXT_EXPORT=/tmp/slice0-export-plain.json
+ROUNDTRIP_COPY=/tmp/slice0-export-roundtrip.json
+PLAINTEXT_DELETED=true
+ROUNDTRIP_DELETED=true
+ENCRYPTED_EXPORT=/home/evo/.supabase/legacy-exports/evo-02-prod-20261202T045654Z.json.gpg
+ENCRYPTED_EXPORT_MODE=600
+KEY_MATERIAL=/home/evo/.supabase/legacy-exports/evo-02-prod-20261202T045654Z.key
+KEY_MATERIAL_MODE=600

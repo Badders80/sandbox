@@ -1,0 +1,22 @@
+schema_version=00036
+BEGIN
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ n |                            check_name                             | passed |                               detail                               
+---+-------------------------------------------------------------------+--------+--------------------------------------------------------------------
+ 1 | name columns and nullable full_name are present                   | t      | first_name:NO:''::text, full_name:YES:null, last_name:NO:''::text
+ 2 | no-name signup creates an empty unconfirmed account               | t      | first='', last='', full=null, confirmed=f
+ 3 | Google display name is not used as a legal name                   | t      | first='', last='', full=null
+ 4 | Google given/family names compose full_name without confirming it | t      | first='Aroha', last='Williams', full='Aroha Williams', confirmed=f
+ 5 | explicit legacy full_name is preserved and unconfirmed            | t      | first='', last='', full='Legacy Person', confirmed=f
+(5 rows)
+
+ROLLBACK
