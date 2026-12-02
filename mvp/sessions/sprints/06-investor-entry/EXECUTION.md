@@ -1,6 +1,6 @@
 # Sprint execution — 06-investor-entry — Slice E
 
-Status: evidence ready — 06E executed; independent audit pending
+Status: COMPLETE — 06E audit PASS; Sprint 06 closed
 
 ## Baseline
 
@@ -38,7 +38,7 @@ Status: evidence ready — 06E executed; independent audit pending
   refused with `401/42501`.
 - Database: schema `00038`; all probes pass; 7 read policies and 7 column-limited grants.
 - Screenshot: `evidence/slice-e-trainer.png`.
-- 21st review: 3 files, 0 findings. Axe: 0 violations.
+- 21st review: 3 files, 0 findings. Axe: 1 accepted best-practice heading-order note; 0 WCAG violations.
 - Security review: no blocking finding.
 - Clean-tree `pnpm verify`: website 169, engine 482 passed / 1 skipped, both builds.
 
@@ -48,4 +48,5 @@ Status: evidence ready — 06E executed; independent audit pending
 
 ## Completion
 
-Stop. Independent 06E audit is next. Do not close Sprint 06 until the audit passes.
+COMPLETE. 06E passed Round 6; the heading-order best-practice note is accepted in
+`STATE.md`. Sprint 06 is closed. Do not start Sprint 07 until the Owner activates it.

@@ -3,9 +3,9 @@
 Session-specific DoDs and wrap notes live here, outside the durable project
 entry documents.
 
-There are no active one-off session documents. Delivery work now lives in
-`sprints/`. The active sprint is `sprints/06-investor-entry/STATE.md`; its
-execution contract is `sprints/06-investor-entry/PLAN.md` (v0.8).
+There are no active one-off session documents. Delivery work lives in `sprints/`.
+Sprint 06 is COMPLETE. No sprint is active; Sprint 07 remains blocked and resumes
+only after Owner activation.
 
 The checkout and marketplace session records were archived on 2026-11-27 when
 the purchase journey moved to the dedicated contract.

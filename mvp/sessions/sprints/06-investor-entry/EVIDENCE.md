@@ -1,6 +1,6 @@
 # Sprint 06 evidence — Slices 0, A, B, C, D and E
 
-Status: Slices 0–D audit PASS; 06E evidence ready — independent audit pending
+Status: Slices 0–E audit PASS — Sprint 06 COMPLETE (2026-12-03)
 
 ## Baseline
 
@@ -364,7 +364,7 @@ None in Slice D execution. Independent audit is the next required gate.
 
 # Sprint 06 evidence — Slice E
 
-Status: EVIDENCE READY — 06E executed; independent audit pending
+Status: AUDIT PASS — Round 6; one best-practice heading-order note accepted
 
 ## Baseline
 
@@ -384,7 +384,7 @@ Status: EVIDENCE READY — 06E executed; independent audit pending
 | Public trainer read | PASS — anon REST returns Stephen Gray Racing with approved fields | `evidence/slice-e-party-read.json` |
 | Private-field refusal | PASS — anon `contact` and `other` both return `401/42501` | `evidence/slice-e-party-read.json` |
 | Mulan Trainer tab | PASS — Stephen Gray Racing, company, location, bio, achievements and official links visible | `evidence/slice-e-trainer.png` |
-| Accessibility | PASS — axe 0 violations | `evidence/slice-e-axe.json` |
+| Accessibility | PASS WITH ACCEPTED NOTE — axe reports one `heading-order` best-practice violation; no WCAG violation | `evidence/slice-e-axe.json`, `REVIEW.md` Round 6 |
 | UI review | PASS — 3 files, 0 findings | `evidence/slice-e-ui-review.log` |
 | Security review | PASS — no blocking finding; two informational notes recorded | `evidence/slice-e-security-review.md` |
 | Clean full repository gate | PASS — website 169, engine 482 passed / 1 skipped; both builds | `evidence/slice-e-verify.log` |
@@ -443,6 +443,8 @@ screenshot=1440x1000
   bumped from `00037` to `00038` as required by the migration.
 - No hosted database, party row or launch-pilot data was written.
 
-## Blocked
+## Close
 
-None in 06E execution. Independent audit is the next required gate.
+06E passed Round 6 and Sprint 06 is COMPLETE. The single axe `heading-order`
+best-practice note is accepted in `STATE.md`; no functional, security or WCAG
+failure remains.

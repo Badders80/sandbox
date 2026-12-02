@@ -1,8 +1,8 @@
 # Sprint 06 — Investor entry and purchase surface
 
-Plan version: 0.13 — 06F withdrawn to post-launch founder notes; Slice D executed (2026-12-03)
-Plan status: APPROVED — Slices 0–D audited PASS; Slice E is EVIDENCE READY at
-`7775a39`, independent audit pending.
+Plan version: 0.13 — 06F withdrawn to post-launch founder notes; Sprint complete (2026-12-03)
+Plan status: COMPLETE — Slices 0–E audited PASS; Owner accepted Sprint 06
+closure on 2026-12-03.
 Founder review: `../founder-review/README.md` (closed; decisions locked).
 
 ## One-sentence outcome
