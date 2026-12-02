@@ -19,7 +19,7 @@
             "version": "01M8SY55V18CYRF23XMSSFMQPM",
             "private_ip": "fdaa:12a:e5c2:a7b:1b2:1954:7297:2",
             "created_at": "2026-12-01T06:18:41Z",
-            "updated_at": "2026-12-02T02:19:06Z",
+            "updated_at": "2026-12-02T23:53:08Z",
             "config": {
                 "env": {
                     "FLY_PROCESS_GROUP": "app",
@@ -86,22 +86,22 @@
             },
             "events": [
                 {
-                    "id": "01M8T8RSS3SVZYYS4W7Z4414TQ",
+                    "id": "01M8WJT8AVC28MW92KHDP7QJ2J",
                     "type": "start",
                     "status": "started",
                     "request": {},
                     "source": "flyd",
-                    "timestamp": 1796177946403
+                    "timestamp": 1796255588699
                 },
                 {
-                    "id": "01M8T8RS7F548WCET006PRQ590",
+                    "id": "01M8WJT6HFGKYCKJX3ZP2TPMB1",
                     "type": "start",
                     "status": "starting",
                     "source": "proxy",
-                    "timestamp": 1796177945839
+                    "timestamp": 1796255586863
                 },
                 {
-                    "id": "01M8T1GR24FKYG36JMA2Y42EEW",
+                    "id": "01M8WHSQ3RGW766576BY17N9QB",
                     "type": "uncordon",
                     "status": "stopped",
                     "request": {
@@ -111,10 +111,10 @@
                         }
                     },
                     "source": "flyd",
-                    "timestamp": 1796170342468
+                    "timestamp": 1796254522488
                 },
                 {
-                    "id": "01M8T1GP77X23JH4EFVK9SN28E",
+                    "id": "01M8WHSMR2VPCZFGZXTPMZH950",
                     "type": "exit",
                     "status": "stopped",
                     "request": {
@@ -126,19 +126,19 @@
                             "guest_signal": -1,
                             "requested_stop": true,
                             "signal": -1,
-                            "exited_at": "2026-12-02T00:12:20.462Z"
+                            "exited_at": "2026-12-02T23:35:19.945Z"
                         }
                     },
                     "source": "flyd",
-                    "timestamp": 1796170340583
+                    "timestamp": 1796254520066
                 },
                 {
-                    "id": "01M8T1GN4FBVX4PJ7MW014Z5KC",
+                    "id": "01M8WHSM64RH9GVEHF8YXTXK95",
                     "type": "stop",
                     "status": "stopping",
                     "request": {},
                     "source": "proxy",
-                    "timestamp": 1796170339471
+                    "timestamp": 1796254519492
                 }
             ],
             "checks": [
@@ -146,7 +146,7 @@
                     "name": "servicecheck-00-http-3001",
                     "status": "passing",
                     "output": "{\"ok\":true,\"service\":\"engine\",\"environment\":\"production\"}",
-                    "updated_at": "2026-12-02T02:19:13.578Z"
+                    "updated_at": "2026-12-02T23:53:15.869Z"
                 }
             ],
             "host_status": "ok",

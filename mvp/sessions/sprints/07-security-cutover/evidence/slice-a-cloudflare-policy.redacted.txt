@@ -1,8 +1,18 @@
-Cloudflare Access provisioning: BLOCKED
-Required host: engine.evolutionstables.nz
-Authenticated Cloudflare account: 4a90e0c2bf572bab73cb6fbb38d49577
-Cloudflare zone lookup: no zone named evolutionstables.nz
-Authoritative DNS: ns1.metaname.net, ns2.metaname.net, ns3.metaname.net
-Required policy: Owner identity plus one service token; no broad public bypass
-Required action: move the zone to Cloudflare or provide a Cloudflare-managed hostname
+Cloudflare Access provisioning: PARTIAL — resources created; DNS binding pending
+Account: 4a90e0c2bf572bab73cb6fbb38d49577
+Organization: Evolution Stables
+Auth domain: green-flower-e054.cloudflareaccess.com
+Application ID: 846e918b-1e83-4999-80bc-a482b12c559e
+Application domain: engine.evolutionstables.nz
+Application type: self_hosted
+Policy 1: Owner email — allow — alex@evolutionstables.nz
+Policy 1 ID: 56178dd9-a7ac-4dca-a8ff-e978eec6da4a
+Policy 2: Website service token — non_identity
+Policy 2 ID: 9aee6d48-6031-425f-97f7-98fb5d0214e0
+Service token ID: 9671e63a-4cac-4cb2-95b4-bdc2c9545321
+Service token name: evolution-engine-website
+Service token duration: forever
+Access client ID last four: cess
+Access client secret last four: 1457
+Strict service-token authentication: enabled
 Secret values recorded: none

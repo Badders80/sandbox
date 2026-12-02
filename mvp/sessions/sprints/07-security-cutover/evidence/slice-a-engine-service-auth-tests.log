@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /home/evo/evolution/engine_v2/website/engine
+
+ ✓ tests/service-auth.test.ts (6 tests) 9ms
+ ✓ tests/stripe-webhook.test.ts (11 tests) 1484ms
+   ✓ Step 8a — recordWebhookEvent > writes the sale row from the bound checkout, decrements stake_remaining, flips to fully_allocated at 0, and is idempotent on replay  529ms
+
+ Test Files  2 passed (2)
+      Tests  17 passed (17)
+   Start at  12:54:15
+   Duration  2.01s (transform 213ms, setup 0ms, collect 251ms, tests 1.49s, environment 0ms, prepare 166ms)
+

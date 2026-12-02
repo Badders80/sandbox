@@ -1,9 +1,9 @@
 # Sprint cast — 07-security-cutover
 
-Chat: 2026-12-02 — prepare the security-cutover record before Sprint 05 closes
+Chat: 2026-12-03 — Sprint 07 plan approved; execute Slice A
 
-This cast covers every Sprint 07 slice. It was confirmed while Sprint 07 was
-parked behind Sprint 05; it does not activate Sprint 07 or approve execution.
+This cast covers Sprint 07 and was re-confirmed for the current execution chat.
+It authorises one slice at a time, beginning with 07A.
 
 ## Roles for this chat
 
@@ -16,12 +16,11 @@ parked behind Sprint 05; it does not activate Sprint 07 or approve execution.
 
 Rules:
 
-- The Owner confirmed this cast on 2026-12-02.
-- Codex may plan now but may not rotate credentials (a founder-managed post-MVP
-  option), change Cloudflare or Vercel,
-  deploy, move traffic or write execution artifacts until Sprint 05 is COMPLETE,
-  `CONTINUE.md` names Sprint 07, the freshness gate passes and the Owner approves
-  the plan and cutover window.
+- The Owner confirmed this cast and accepted `PLAN.md` v1.4 on 2026-12-03.
+- Codex may execute 07A only. It may create or configure the Cloudflare Access
+  resources required by the Slice A contract, but may not rotate credentials,
+  change public Vercel aliases, deploy traffic, write the database or enable
+  purchasing.
 - Every executed slice gets an independent `kimi-k2.7-code` audit before the next
   slice begins. The Executor and Auditor are separate runs.
 - The Auditor does not modify code, cloud state, secrets or evidence.
@@ -29,9 +28,9 @@ Rules:
 
 ## Owner sign-off
 
-- [x] Cast confirmed — planning may begin; execution remains gated.
+- [x] Cast confirmed — `PLAN.md` v1.4 accepted; 07A may execute.
 - Owner: Evo
-- Date: 2026-12-02
+- Date: 2026-12-03
 
 ## Slice contract source
 
@@ -55,6 +54,5 @@ will name the approved slice and record run-specific bindings.
 
 ## Plan review
 
-Plan review is on request. When requested, an agent reads `PLAN.md` and
-`STATE.md`, returns a short gap list in chat, and the Planner records the result
-in `STATE.md`. A separate review file is not created.
+`PLAN.md` v1.4 was reviewed, amended where needed and accepted by the Owner on
+2026-12-03. A separate review file is not created for plan review.

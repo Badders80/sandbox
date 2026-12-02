@@ -3,13 +3,12 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Owner reviews and accepts Sprint 07 `PLAN.md` v1.4, then
-activates Sprint 07. The Cloudflare zone is live; the remaining external gate is
-the Access application and service token for `engine.evolutionstables.nz`.
+**Next action:** Add `Zone → DNS → Edit` to the scoped Cloudflare API token or
+create the proxied `engine` CNAME manually, then run the live Access matrix for
+Slice 07A.
 
-**Active sprint:** None — Sprint 06 is COMPLETE. Sprint 07 remains BLOCKED on
-Owner acceptance of `PLAN.md` v1.4 and the Cloudflare Access application/service
-token.
+**Active sprint:** `07-security-cutover` — Slice 07A. Access resources are
+provisioned; the `engine` DNS record and live matrix remain blocked.
 
 ## Completed
 
@@ -25,8 +24,8 @@ token.
 
 ## Blockers
 
-- Sprint 07 is BLOCKED on Owner acceptance of `PLAN.md` v1.4 and the Cloudflare
-  Access application/service token. DNS is delegated to Cloudflare and verified.
+- Sprint 07 Slice A is BLOCKED on the `engine` DNS record. The management token
+  needs Zone DNS Edit or the Owner must add the CNAME manually.
 
 ## Pointers
 
