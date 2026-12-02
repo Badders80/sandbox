@@ -1,0 +1,10 @@
+anonymous_engine_root:
+curl: (6) Could not resolve host: engine.evolutionstables.nz
+http_status=000
+anonymous_purchase_quote:
+curl: (6) Could not resolve host: engine.evolutionstables.nz
+http_status=000
+direct_fly_health:
+http_status=200
+direct_fly_unsigned_webhook:
+http_status=400

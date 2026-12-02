@@ -1,0 +1,168 @@
+{
+    "AppURL": "https://2a09:8280:1::231:4985:0",
+    "Deployed": true,
+    "Hostname": "engine-curious-dew-5954.fly.dev",
+    "ID": "engine-curious-dew-5954",
+    "Machines": [
+        {
+            "id": "8d9269be215098",
+            "name": "ancient-fog-6788",
+            "state": "started",
+            "region": "syd",
+            "image_ref": {
+                "registry": "registry.fly.io",
+                "repository": "engine-curious-dew-5954",
+                "tag": "deployment-01M8SXVP4AETJWNH1VE3525K9D",
+                "digest": "sha256:916c3d892916742f5b379d9eae0f12c9ee97c2300b0657e4a421adf7d2a15aa5"
+            },
+            "instance_id": "01M8SY55V18CYRF23XMSSFMQPM",
+            "version": "01M8SY55V18CYRF23XMSSFMQPM",
+            "private_ip": "fdaa:12a:e5c2:a7b:1b2:1954:7297:2",
+            "created_at": "2026-12-01T06:18:41Z",
+            "updated_at": "2026-12-02T02:19:06Z",
+            "config": {
+                "env": {
+                    "FLY_PROCESS_GROUP": "app",
+                    "NODE_ENV": "production",
+                    "PORT": "3001",
+                    "PRIMARY_REGION": "syd"
+                },
+                "init": {},
+                "guest": {
+                    "cpu_kind": "shared",
+                    "cpus": 1,
+                    "memory_mb": 1024
+                },
+                "metadata": {
+                    "fly_builder_id": "8edde34b74d748",
+                    "fly_flyctl_deploy_update_id": "01M8SY54KKKKZMS8QNKVSDN6E3",
+                    "fly_flyctl_version": "0.5.20",
+                    "fly_platform_version": "v2",
+                    "fly_process_group": "app",
+                    "fly_release_id": "rel_ljg928jkkx17z43o",
+                    "fly_release_version": "17"
+                },
+                "services": [
+                    {
+                        "protocol": "tcp",
+                        "internal_port": 3001,
+                        "autostop": true,
+                        "autostart": true,
+                        "min_machines_running": 0,
+                        "ports": [
+                            {
+                                "port": 80,
+                                "handlers": [
+                                    "http"
+                                ],
+                                "force_https": true
+                            },
+                            {
+                                "port": 443,
+                                "handlers": [
+                                    "http",
+                                    "tls"
+                                ]
+                            }
+                        ],
+                        "checks": [
+                            {
+                                "type": "http",
+                                "interval": "30s",
+                                "timeout": "5s",
+                                "grace_period": "15s",
+                                "method": "GET",
+                                "path": "/api/health"
+                            }
+                        ],
+                        "force_instance_key": null
+                    }
+                ],
+                "image": "registry.fly.io/engine-curious-dew-5954:deployment-01M8SXVP4AETJWNH1VE3525K9D",
+                "restart": {
+                    "policy": "on-failure",
+                    "max_retries": 10
+                }
+            },
+            "events": [
+                {
+                    "id": "01M8T8RSS3SVZYYS4W7Z4414TQ",
+                    "type": "start",
+                    "status": "started",
+                    "request": {},
+                    "source": "flyd",
+                    "timestamp": 1796177946403
+                },
+                {
+                    "id": "01M8T8RS7F548WCET006PRQ590",
+                    "type": "start",
+                    "status": "starting",
+                    "source": "proxy",
+                    "timestamp": 1796177945839
+                },
+                {
+                    "id": "01M8T1GR24FKYG36JMA2Y42EEW",
+                    "type": "uncordon",
+                    "status": "stopped",
+                    "request": {
+                        "rootfs_usage": {
+                            "image_bytes": 2092957696,
+                            "overlay_bytes": 0
+                        }
+                    },
+                    "source": "flyd",
+                    "timestamp": 1796170342468
+                },
+                {
+                    "id": "01M8T1GP77X23JH4EFVK9SN28E",
+                    "type": "exit",
+                    "status": "stopped",
+                    "request": {
+                        "rootfs_usage": {
+                            "image_bytes": 2092957696,
+                            "overlay_bytes": 0
+                        },
+                        "exit_event": {
+                            "guest_signal": -1,
+                            "requested_stop": true,
+                            "signal": -1,
+                            "exited_at": "2026-12-02T00:12:20.462Z"
+                        }
+                    },
+                    "source": "flyd",
+                    "timestamp": 1796170340583
+                },
+                {
+                    "id": "01M8T1GN4FBVX4PJ7MW014Z5KC",
+                    "type": "stop",
+                    "status": "stopping",
+                    "request": {},
+                    "source": "proxy",
+                    "timestamp": 1796170339471
+                }
+            ],
+            "checks": [
+                {
+                    "name": "servicecheck-00-http-3001",
+                    "status": "passing",
+                    "output": "{\"ok\":true,\"service\":\"engine\",\"environment\":\"production\"}",
+                    "updated_at": "2026-12-02T02:19:13.578Z"
+                }
+            ],
+            "host_status": "ok",
+            "cordoned": false
+        }
+    ],
+    "Name": "engine-curious-dew-5954",
+    "Organization": {
+        "ID": "896mQD3oYX6ANTBln3aOD7GN5Oc5l3aj0",
+        "InternalNumericID": "2064633",
+        "Name": "",
+        "Slug": "personal",
+        "RawSlug": "",
+        "PaidPlan": false
+    },
+    "PlatformVersion": "machines",
+    "Status": "deployed",
+    "Version": 17
+}

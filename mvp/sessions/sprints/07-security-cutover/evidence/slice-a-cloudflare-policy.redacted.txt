@@ -1,0 +1,8 @@
+Cloudflare Access provisioning: BLOCKED
+Required host: engine.evolutionstables.nz
+Authenticated Cloudflare account: 4a90e0c2bf572bab73cb6fbb38d49577
+Cloudflare zone lookup: no zone named evolutionstables.nz
+Authoritative DNS: ns1.metaname.net, ns2.metaname.net, ns3.metaname.net
+Required policy: Owner identity plus one service token; no broad public bypass
+Required action: move the zone to Cloudflare or provide a Cloudflare-managed hostname
+Secret values recorded: none

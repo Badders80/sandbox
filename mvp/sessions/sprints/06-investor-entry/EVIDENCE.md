@@ -1,6 +1,7 @@
-# Sprint 06 evidence — Slice 0
+# Sprint 06 evidence — Slices 0 and A
 
-Status: EVIDENCE READY — Owner independent audit pending
+Status: Slice 0 audit PASS (Round 1); Slice A evidence ready — independent audit
+pending
 
 ## Baseline
 
@@ -131,7 +132,7 @@ Status: EVIDENCE READY — Owner independent audit pending
 | Google display-name isolation | PASS — display `name` not stored as legal name | `evidence/slice-a-db-probes.log` |
 | Google given/family composition | PASS — `full_name = 'Aroha Williams'`; unconfirmed | `evidence/slice-a-db-probes.log` |
 | Explicit legacy full name | PASS — preserved; legal confirmation null | `evidence/slice-a-db-probes.log` |
-| Full repository gate | PASS — 149 website tests, 482 engine tests, 1 skipped; both builds | `evidence/slice-a-verify.log` |
+| Full repository gate | PASS — 149 website tests, 482 engine tests, 1 skipped; both builds. This dirty-worktree run includes five Sprint 07 tests; the clean `04bdcd1` audit should report 144 website tests | `evidence/slice-a-verify.log` |
 | Commit boundary | PASS — five Slice A files only; unrelated dirty work preserved | `git show --stat 04bdcd1` |
 
 ## Current outputs
@@ -164,6 +165,10 @@ engine test:   Tests  482 passed | 1 skipped (483)
 website build: Done
 engine build: Done
 ```
+
+The `149` website-test result is not a clean replay of `04bdcd1`. The five-test
+difference is the uncommitted Sprint 07 `engine-client-auth.test.ts` work; run the
+audit in a clean worktree and record the clean count there.
 
 ## Deviations
 

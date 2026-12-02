@@ -40,7 +40,7 @@ an evidence-backed state that the next sprint can build on.
 | **3. Persistent website** | Complete — Round 7 PASS | Run a persistent preview against the accepted cloud pilot with public reads, auth, RLS and rollback; engine-dependent buying stays disabled | Auth cookies, RLS, cloud reads, rollback and deployment checks pass |
 | **4. Production money path** | Complete — final audit PASS, Owner accepted | Prove payment, identity and inventory under production-equivalent configuration | One hosted sale, executed pack, exact refusal matrix, ledger invariants and rollback evidence all pass |
 | **5. Recovery and launch assurance** | Complete — Slices A–C audit PASS, Owner accepted | Make the sale, documents and ledger recoverable | Executed pack archive, contract ID, recorded delivery and receipt, offsite backup and isolated restore are verified |
-| **6. Investor entry and purchase surface** | IN REVIEW — not started; cast at execution | Google/email gate, confirmed legal name, six-step purchase modal | A visitor signs up, confirms the document name and completes a test-mode purchase in the modal |
+| **6. Investor entry and purchase surface** | Evidence ready — Slice 0 audit PASS; Slice A built at `04bdcd1`, independent audit pending; Slices B–E not started | Google/email gate, confirmed legal name, six-step purchase modal | A visitor signs up, confirms the document name and completes a test-mode purchase in the modal |
 | **7. Security cutover** | BLOCKED — parked behind Sprint 06 | Move traffic safely to the protected production surface | Cloudflare Access, final launch walk and rollback evidence are recorded |
 
 ### Sprint 0 — Authority reset
@@ -169,7 +169,8 @@ sprint-scope decision.
 
 ## Next action
 
-Owner accepts Sprint 06 plan v0.4; its cast is signed when execution begins; the Owner may create the
-Google OAuth client and start the Cloudflare DNS/mail-record migration externally.
-Sprint 07 stays parked until Sprint 06 is COMPLETE. Credential rotation remains a
-founder-managed post-MVP option and is not a launch gate.
+Owner runs the independent Sprint 06 Slice A audit against `04bdcd1`; Slice B
+still requires the Google OAuth client. The Owner may start the Cloudflare
+DNS/mail-record migration externally. Sprint 07 stays parked until Sprint 06 is
+COMPLETE. Credential rotation remains a founder-managed post-MVP option and is
+not a launch gate.

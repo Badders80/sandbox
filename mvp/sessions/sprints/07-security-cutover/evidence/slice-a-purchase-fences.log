@@ -1,0 +1,12 @@
+[2mpurchase fences — website/[0m
+  [32mok[0m   00012_accounts_signup.sql populates public.accounts from auth.users
+  [32mok[0m   website/src/ imports nothing from engine/ or sandbox/rebuild
+  [32mok[0m   website/src/ holds no Stripe or service-role secret
+  [32mok[0m   website/src/ performs no pricing math or template compilation
+  [32mok[0m   only website/src/lib/mystable.ts queries accounts/sales/sale_followups; all other reads target dsls
+  [32mok[0m   verbatim refund sentence wired into BuyFlowModal.tsx
+  [32mok[0m   zero day-count expressions in buy flow copy
+  [32mok[0m   no "NZTR-verified member" claim in website/src/
+  [32mok[0m   website/src/app/mystable/page.tsx renders per request (force-dynamic)
+  [32mok[0m   no Stripe secret literal in any tracked file
+[32mpurchase fences: clean[0m [2m(7 rule groups)[0m
