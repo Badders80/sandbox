@@ -235,3 +235,19 @@ the design detector as the gate. Owner taste decides.
 2. Migration path for existing `accounts` rows (first/last backfill policy).
 3. Confirm the entry modal is the default from every `GET STARTED`, with a
    return path to the current page.
+
+## Post-launch candidates — Cloudflare (2026-12-03)
+
+Not in launch scope. A menu to pick from later, in rough value order:
+
+1. **Turnstile** on the entry gate — invisible bot protection for sign-ups.
+2. **WAF / rate limits** on `/auth`, checkout and webhook paths.
+3. **Cloudflare Images** — resize and format horse photos at the edge.
+4. **R2** — already in use; the natural home for Investor Packs and archives.
+5. **Zero Trust** for any operator/internal tool, not just the engine.
+6. **Tunnels** — demo the local engine or Supabase without opening ports.
+7. **Workers** — edge proxies or redirects if Vercel rewrites become limiting.
+8. **Stream** — video for Racing Weekly, if that workstream resumes.
+9. **Logpush** — request-level logs to R2 for launch forensics.
+
+Rule: adopt only when a real need appears; each one adds a dependency.
