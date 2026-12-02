@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /home/evo/evolution/engine_v2/website/website
+
+ ✓ tests/trainer-profile.test.ts (4 tests) 4ms
+ ✓ tests/marketplace-visual.test.ts (6 tests) 6ms
+ ✓ tests/listings.test.ts (16 tests) 27ms
+
+ Test Files  3 passed (3)
+      Tests  26 passed (26)
+   Start at  12:18:12
+   Duration  319ms (transform 90ms, setup 0ms, collect 205ms, tests 36ms, environment 0ms, prepare 141ms)
+

@@ -3,12 +3,13 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Owner runs the independent Slice A audit. Do not start Slice B
-until it returns PASS. Sprint 07 `PLAN.md` v1.4 still awaits acceptance.
+**Next action:** Owner runs the independent 06E audit against `7775a39` using
+`sessions/sprints/AUDITOR-PROMPT.md`. Do not close Sprint 06 until it returns
+PASS. Sprint 07 `PLAN.md` v1.4 still awaits acceptance.
 
-**Active sprint:** `06-investor-entry` — Slice A EVIDENCE READY, independent audit
-pending. Sprint 07 is PARKED (Cloudflare Access) and resumes only after Sprint 06
-completes.
+**Active sprint:** `06-investor-entry` — Slices 0–D audit PASS; 06E evidence is
+ready at `7775a39`, independent audit pending. Sprint 07 is BLOCKED (Cloudflare
+Access) and resumes only after Sprint 06 completes.
 
 ## Completed
 
@@ -23,7 +24,8 @@ completes.
 
 ## Blockers
 
-- Sprint 06 Slice B waits on the Slice A audit and the Google OAuth client.
+- 06E waits on its independent audit. Trainer public read, `contact`/`other`
+  refusal, accessibility, security review and the clean full gate pass.
 - Sprint 07 is parked on Cloudflare zone/Access (DNS at Metaname); it does not
   block Sprint 06.
 

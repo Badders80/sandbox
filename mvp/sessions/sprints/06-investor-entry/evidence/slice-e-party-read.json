@@ -1,0 +1,36 @@
+{
+  "schema": "00038",
+  "anon_safe_read_status": 200,
+  "published_dsl_id": "ff316bf4-dce2-4160-b502-c89b58adf632",
+  "trainer": {
+    "display_name": "Stephen Gray Racing",
+    "company": "Stephen Gray Racing (SGR)",
+    "location": "Copper Belt Lodge, Awahuri, Palmerston North, NZ",
+    "bio_present": true,
+    "achievements_present": true,
+    "official_link_count": 8,
+    "keys": [
+      "achievements",
+      "bio",
+      "company",
+      "display_name",
+      "facebook_url",
+      "instagram_url",
+      "links",
+      "location",
+      "website",
+      "x_url"
+    ]
+  },
+  "refused_columns": {
+    "contact": {
+      "status": 401,
+      "code": "42501"
+    },
+    "other": {
+      "status": 401,
+      "code": "42501"
+    }
+  },
+  "contact_or_other_present": false
+}
