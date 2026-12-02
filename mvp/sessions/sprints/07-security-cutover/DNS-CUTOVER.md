@@ -8,15 +8,17 @@ Access needs the zone, and the zone needs the nameservers moved from Metaname.
 - Zone created 2026-12-03 on the Free plan: `41001c1589095698e3fe5f60a49f5e96`.
 - Status: **Pending Nameserver Update** (expected until Metaname changes).
 - Assigned nameservers: `betty.ns.cloudflare.com`, `ken.ns.cloudflare.com`.
-- Import: Cloudflare reports 14 records. **Do not switch nameservers until the
-  zone list matches this inventory, including the email rows.**
+- Import: 14 records, verified 2026-12-03 against this inventory — exact match
+  (apex A, www CNAME, 5 Google MX, SES send MX, 6 TXT). Safe to switch once the
+  DKIM TXT values are confirmed full-length in the zone.
 
 ## Current facts (verified by dig)
 
 - Registrar / authoritative DNS: **Metaname** (`ns1–ns3.metaname.net`, TTL 3600).
 - Apex `A`: `216.198.79.1` (TTL 300).
 - `www`: CNAME `824ba3f3a817193c.vercel-dns-017.com` (TTL 300) → Vercel.
-- `MX`: Google Workspace (`aspmx.l.google.com` 1, `alt2` 5, `alt3`/`alt4` 10).
+- `MX`: Google Workspace, five rows — `aspmx.l.google.com` 1, `alt1`/`alt2` 5,
+  `alt3`/`alt4` 10.
 - `TXT @`: `v=spf1 include:_spf.google.com ~all`; `google-site-verification=…`.
 - `TXT _dmarc`: `v=DMARC1; p=quarantine; rua=mailto:postmaster@evolutionstables.nz`.
 - `TXT google._domainkey`: Google DKIM key present (copy it exactly if Cloudflare
@@ -48,7 +50,7 @@ Nothing here can be executed by an agent without those sessions.
 5. Copy Cloudflare's two assigned nameservers. Note the current Metaname NS for
    rollback.
 6. **Pre-switch check (all must be true):**
-   - 4 Google MX rows exist; `send` MX and `send` TXT exist.
+   - 5 Google MX rows exist; `send` MX and `send` TXT exist.
    - Apex SPF, Google DKIM, Resend DKIM and DMARC TXT exist.
    - Apex `A` = `216.198.79.1` and `www` CNAME = the Vercel target, both DNS Only.
    - Every mail row is grey cloud (DNS Only). Nothing email-related proxied.
