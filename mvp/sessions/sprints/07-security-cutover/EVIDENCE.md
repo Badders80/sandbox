@@ -164,3 +164,31 @@ Authoritative DNS: ns1.metaname.net, ns2.metaname.net, ns3.metaname.net
 
 No public alias, buy flag, database, sale, payment or traffic state was changed.
 The implementation remains uncommitted while Slice A is blocked.
+
+## Slice D — Account state before the live walk
+
+- Implementation commit: `d0046acec81f87d1d1cad6e475d772032aefab5c` (engine_v2/website)
+- Files:
+  - `website/src/components/AccountNavBar.tsx` (new)
+  - `website/src/lib/accountDisplayName.ts` (new)
+  - `website/src/components/NavBar.tsx` (modified)
+  - `website/src/app/layout.tsx` (modified)
+  - `website/src/components/auth/EntryGateModal.tsx` (modified)
+  - `website/src/app/login/LoginForm.tsx` (modified)
+  - `website/src/app/login/ForgotPasswordForm.tsx` (modified)
+  - `website/src/app/login/actions.ts` (modified)
+  - `website/src/app/login/page.tsx` (modified)
+  - `website/src/app/auth/callback/route.ts` (modified)
+  - `website/src/lib/auth.ts` (modified)
+  - `website/tests/account-state.test.ts` (new)
+  - `website/tests/entry-gate.test.ts` (modified)
+- Gates:
+  - `pnpm run lint` ✓
+  - `pnpm run typecheck` ✓
+  - `bash scripts/assert-design-tokens.sh` ✓
+  - All 178 vitest tests ✓ (6 new account-state tests)
+- Local evidence artifacts:
+  - `evidence/slice-d-local-anonymous-desktop.png`
+  - `evidence/slice-d-local-dialog-desktop.png`
+
+
