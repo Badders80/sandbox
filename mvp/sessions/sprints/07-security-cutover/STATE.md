@@ -34,6 +34,7 @@ resume the 07C live purchase walk with `baddeley0@gmail.com`.
 - 07E implementation: `35e1f98dab6f449ccc2d48205c6d8da2391c6c32`.
 - 07E candidate: `dpl_4ad1GeAMBVQ4gbgE4kQZk3o9cwyT`.
 - 07E record SHA: `feb2a28`.
+- 07E pre-walk capture: `9ce9639`.
 - Launch database `sjzhbssggonojtodcuzb` is at schema `00039`; launch baseline is
   4 accounts (2 synthetic + 2 approved Google), 6 horses, 1 DSL, 5.00 inventory,
   0 sales and 0 checkouts.
