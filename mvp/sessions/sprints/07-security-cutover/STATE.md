@@ -1,11 +1,11 @@
 # Sprint 07 — Security cutover
 
-Status: ACTIVE — 07C paused before the live walk; 07D account state in progress (2026-12-03)
+Status: EVIDENCE READY — 07D implementation complete; independent audit pending (2026-12-03)
 
 ## Next action
 
-Implement and independently audit Slice 07D account state, then deploy it as a
-no-domain candidate while keeping `www` and the apex unchanged.
+Deploy 07D no-domain candidate, verify on `cutover.evolutionstables.nz` desktop/mobile,
+rehearse alias rollback, then request independent `kimi-k2.7-code` audit.
 
 ## Position in the build
 
@@ -23,6 +23,7 @@ no-domain candidate while keeping `www` and the apex unchanged.
   rollback rehearsal; the live purchase walk has not occurred.
 - Slice 07D was accepted from `ACCOUNT-UX-REFERENCE.md` commit `efe0585`: signed-in
   header state and reference account-dialog behaviour before the live walk.
+- 07D implementation: `d0046ac` (engine_v2/website branch `purchase-journey-visual`).
 - Launch database `sjzhbssggonojtodcuzb` is at schema `00039`; launch baseline is
   2 synthetic users, 6 horses, 1 DSL, 5.00 inventory, 0 sales and 0 checkouts.
 - Fresh pre-cutover backup: 489,492 bytes, mode `0600`, SHA-256
@@ -62,12 +63,13 @@ no-domain candidate while keeping `www` and the apex unchanged.
 
 - Plan: `PLAN.md` v1.5 — 07D accepted
 - Execution: `EXECUTION.md` — 07D run binding
+- Evidence: `EVIDENCE.md` — 07D account state artifacts (local)
 - Evidence: `EVIDENCE.md` — 07A/07B PASS and 07C pre-live evidence
 - Review: `REVIEW.md` — Round 1 and Round 2 PASS
 - Production candidate: `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS`
 
 ## Blockers
 
-- Slice 07D independent audit and Owner acceptance.
+- 07D independent `kimi-k2.7-code` audit and Owner acceptance.
 - Then live Stripe key/webhook configuration and the buy-enabled walk for
   `baddeley0@gmail.com`.

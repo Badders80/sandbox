@@ -5,7 +5,8 @@ Status: active — 07C paused before the live walk; 07D account state in progres
 ## Baseline
 
 - Branch: `purchase-journey-visual`
-- Commit: `b6cc97bc9ff58b118ab253353e786f958f88a036`
+- Commit: `b6cc97bc9ff58b118ab253353e786f958f88a036` (07B baseline)
+- 07D implementation: `d0046acec81f87d1d1cad6e475d772032aefab5c` (engine_v2/website)
 - Worktree: preserve unrelated `.gitignore`, `.21st/`, banner PDFs,
   `website/.gitignore` and `website/.impeccable/` files.
 - Plan version: `PLAN.md` v1.5, approved 2026-12-03.
