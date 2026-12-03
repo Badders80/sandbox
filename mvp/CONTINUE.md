@@ -3,12 +3,12 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Complete and independently audit Slice 07D account state, then
-verify its no-domain candidate without moving `www` or the apex.
+**Next action:** Complete independent `kimi-k2.7-code` audit of Slice 07D account
+state, then resume Slice 07C live walk.
 
-**Active sprint:** `07-security-cutover` — Slice 07D. Public cutover and Google
-sign-in route pass, but Slice 07C is paused before the live walk until account
-state passes its independent audit.
+**Active sprint:** `07-security-cutover` — Slice 07D EVIDENCE READY (awaiting audit).
+Slice 07C paused before the live walk; Slice 07D implementation complete and
+verified on cutover; independent audit pending.
 
 ## Completed
 
@@ -26,6 +26,8 @@ state passes its independent audit.
 
 - Sprint 07 Slice C remains paused for the independent 07D account-state audit.
   Public `www` is on the cutover candidate; buying remains disabled.
+- Slice 07D implementation `d0046ac` complete; candidate `dpl_BLf79GrHvuzesvyjpDt4m8855WFo`
+  verified on `cutover`; alias rollback rehearsed; `www`/apex unchanged.
 
 ## Pointers
 

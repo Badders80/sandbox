@@ -1,6 +1,6 @@
 # Sprint 07 — Security cutover
 
-Status: EVIDENCE READY — 07D implementation complete; independent audit pending (2026-12-03)
+Status: EVIDENCE READY — 07D implementation delivered; independent audit pending (2026-12-03)
 
 ## Next action
 
