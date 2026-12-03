@@ -1,8 +1,8 @@
 # Sprint 07 — Security cutover execution plan
 
 Plan version: 1.4 (2026-12-02 — renumbered to Sprint 07; process review incorporated)
-Plan status: APPROVED — v1.4 accepted 2026-12-03; 07A PASS; 07B blocked on the
-Owner launch database/Stripe decision
+Plan status: APPROVED — v1.4 accepted 2026-12-03; 07A PASS; 07B candidate ready,
+blocked only on cutover DNS and rollback rehearsal
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: Owner-managed independent `kimi-k2.7-code` auditor; assigned per executed slice

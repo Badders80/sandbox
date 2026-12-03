@@ -1,0 +1,496 @@
+(node:3) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2m$ pnpm run typecheck && pnpm run lint && pnpm run test && pnpm run build[22m
+(node:16) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2m$ pnpm --recursive --if-present run typecheck[22m
+(node:29) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Scope: 2 of 3 workspace projects
+[36mengine[39m [96mtypecheck[39m$ next typegen && tsc --noEmit
+[35mwebsite[39m [96mtypecheck[39m$ next typegen && tsc --noEmit
+[35mwebsite[39m [96mtypecheck[39m: [90m(node:48) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtypecheck[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtypecheck[39m: [90m(node:42) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtypecheck[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtypecheck[39m: Generating route types...
+[36mengine[39m [96mtypecheck[39m: Generating route types...
+[35mwebsite[39m [96mtypecheck[39m: ✓ Route types generated successfully
+[36mengine[39m [96mtypecheck[39m: ✓ Route types generated successfully
+[35mwebsite[39m [96mtypecheck[39m: Done
+[36mengine[39m [96mtypecheck[39m: Done
+(node:125) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2m$ pnpm --recursive --if-present run lint[22m
+(node:138) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Scope: 2 of 3 workspace projects
+[36mengine[39m [96mlint[39m$ eslint . --max-warnings=0
+[35mwebsite[39m [96mlint[39m$ eslint . --max-warnings=0
+[35mwebsite[39m [96mlint[39m: [90m(node:157) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mlint[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mlint[39m: [90m(node:151) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mlint[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mlint[39m: Done
+[36mengine[39m [96mlint[39m: Done
+(node:186) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2m$ bash scripts/assert-no-anti-patterns.sh && bash scripts/assert-operations-doc.sh && bash scripts/assert-design-tokens.sh && bash scripts/assert-read-policies.sh && bash scripts/assert-search-layer.sh && bash scripts/assert-legal-templates.sh && bash scripts/assert-purchase-fences.sh && bash scripts/assert-email-fences.sh && pnpm --recursive --if-present run test[22m
+OK: 0 of 10 banned legacy tokens across 502 files.
+OK: engine/OPERATIONS.md present (595 lines).
+[32mdesign enforcement: clean[0m [2m(145 files scanned, theme file exempt)[0m
+[32mread policy enforcement: clean[0m [2m(7 policies, 7 grants, no direct reads)[0m
+[2msearch layer — website/[0m
+  [32mok[0m   website/src/app/robots.ts exists
+  [32mok[0m   website/src/app/sitemap.ts exists
+  [32mok[0m   website/src/app/marketplace/page.tsx renders per request
+  [32mok[0m   website/src/app/marketplace/[slug]/page.tsx renders per request
+  [32mok[0m   website/src/app/sitemap.ts renders per request
+  [32mok[0m   website/src/app/robots.ts reads nothing and stays static
+  [32mok[0m   the canonical host is the www host
+  [32mok[0m   the apex host appears as a URL nowhere in the app
+  [32mok[0m   robots.txt disallows /mystable
+  [32mok[0m   robots.txt disallows /login
+  [32mok[0m   robots.txt disallows /checkout
+  [32mok[0m   the sitemap derives its set from the read layer
+  [32mok[0m   the retired /horses/ path appears nowhere
+  [32mok[0m   every asset path resolves (21 referenced)
+[32msearch layer: clean[0m [2m(5 rule groups)[0m
+[32mok[0m eight legal prose files present
+[32mok[0m SHA256SUMS verifies for all eight files
+[32mok[0m no banned term in the raw corpus
+[32mok[0m SA zero soft slots, PDS all four
+[32mok[0m token union exhaustive and matched, braces balanced
+[32mok[0m compiler wired to the preview and the tests
+[32mok[0m legal templates
+[2mpurchase fences — website/[0m
+  [32mok[0m   00012_accounts_signup.sql populates public.accounts from auth.users
+  [32mok[0m   website/src/ imports nothing from engine/ or sandbox/rebuild
+  [32mok[0m   website/src/ holds no Stripe or service-role secret
+  [32mok[0m   website/src/ performs no pricing math or template compilation
+  [32mok[0m   only website/src/lib/mystable.ts queries accounts/sales/sale_followups; all other reads target dsls
+  [32mok[0m   verbatim refund sentence wired into BuyFlowModal.tsx
+  [32mok[0m   zero day-count expressions in buy flow copy
+  [32mok[0m   no "NZTR-verified member" claim in website/src/
+  [32mok[0m   website/src/app/mystable/page.tsx renders per request (force-dynamic)
+  [32mok[0m   no Stripe secret literal in any tracked file
+[32mpurchase fences: clean[0m [2m(7 rule groups)[0m
+[2memail fences — engine/ & website/[0m
+  [32mok[0m   EMAIL_KINDS contains the exact four email kinds and no fifth kind
+  [32mok[0m   canonical MyStable URL https://www.evolutionstables.nz/mystable present in engine/src/lib/email.ts
+  [32mok[0m   zero bare apex URLs in engine/src/lib/email.ts
+  [32mok[0m   zero Gmail SMTP references (smtp.gmail.com / nodemailer) in engine/src/ and website/src/
+  [32mok[0m   website/src/ holds zero email imports and zero ENGINE_EMAIL_* / ENGINE_FOUNDER_EMAIL references
+[32memail fences: clean[0m [2m(4 rule groups)[0m
+(node:1066) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Scope: 2 of 3 workspace projects
+[36mengine[39m [96mtest[39m$ vitest run
+[35mwebsite[39m [96mtest[39m$ vitest run
+[36mengine[39m [96mtest[39m: [90m(node:1079) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1085) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  RUN  v3.2.7 /home/evo/evolution/engine_v2/website/engine
+[35mwebsite[39m [96mtest[39m:  RUN  v3.2.7 /home/evo/evolution/engine_v2/website/website
+[35mwebsite[39m [96mtest[39m: [90m(node:1161) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:1194) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:1200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1191) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:1165) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:1156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:1159) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:1190) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:1183) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1253) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1235) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:1157) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:1171) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m:  ✓ tests/name-model.test.ts (5 tests) 3ms
+[35mwebsite[39m [96mtest[39m:  ✓ tests/purchase-journey-visual.test.ts (5 tests) 8ms
+[35mwebsite[39m [96mtest[39m:  ✓ tests/scroll-reveal.test.ts (3 tests) 5ms
+[35mwebsite[39m [96mtest[39m:  ✓ tests/purchase-disabled.test.ts (7 tests) 4ms
+[35mwebsite[39m [96mtest[39m: [90m(node:1525) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m:  ✓ tests/search.test.ts (20 tests) 23ms
+[35mwebsite[39m [96mtest[39m: [90m(node:1532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1539) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m:  ✓ tests/listings.test.ts (16 tests) 53ms
+[35mwebsite[39m [96mtest[39m:  ✓ tests/status.test.ts (9 tests) 32ms
+[36mengine[39m [96mtest[39m:  ✓ tests/loveracing-fetch.test.ts (21 tests) 36ms
+[35mwebsite[39m [96mtest[39m: [90m(node:1556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m:  ✓ tests/purchase-origin.test.ts (37 tests) 29ms
+[35mwebsite[39m [96mtest[39m:  ✓ tests/purchase-flow.test.ts (11 tests) 22ms
+[35mwebsite[39m [96mtest[39m: [90m(node:1585) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1598) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:1612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/legal-package.test.ts (3 tests) 84ms
+[35mwebsite[39m [96mtest[39m: [90m(node:1625) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/legal-compile.test.ts (34 tests) 107ms
+[35mwebsite[39m [96mtest[39m:  ✓ tests/auth-entry.test.ts (11 tests) 26ms
+[35mwebsite[39m [96mtest[39m: [90m(node:1650) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m:  ✓ tests/kyc-mismatch.test.ts (4 tests) 3ms
+[35mwebsite[39m [96mtest[39m:  ✓ tests/name-confirm.test.ts (5 tests) 32ms
+[36mengine[39m [96mtest[39m: [90m(node:1698) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m:  ✓ tests/engine-client-auth.test.ts (5 tests) 38ms
+[36mengine[39m [96mtest[39m: [90m(node:1742) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m:  ✓ tests/marketplace-visual.test.ts (6 tests) 10ms
+[35mwebsite[39m [96mtest[39m:  ✓ tests/entry-gate.test.ts (5 tests) 11ms
+[35mwebsite[39m [96mtest[39m: [90m(node:1781) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1766) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1799) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1827) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m:  ✓ tests/purchase-modal.test.ts (5 tests) 4ms
+[35mwebsite[39m [96mtest[39m:  ✓ tests/trainer-profile.test.ts (4 tests) 5ms
+[36mengine[39m [96mtest[39m:  ✓ tests/legal/archive.test.ts (13 tests) 20ms
+[35mwebsite[39m [96mtest[39m:  ✓ tests/page-foundation.test.ts (4 tests) 5ms
+[36mengine[39m [96mtest[39m:  ✓ tests/legal-templates.test.ts (15 tests) 20ms
+[35mwebsite[39m [96mtest[39m: [90m(node:1820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m:  ✓ tests/auth-cookie-security.test.ts (3 tests) 4ms
+[35mwebsite[39m [96mtest[39m: [90m(node:1902) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:1908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m:  ✓ tests/horse-cta.test.ts (3 tests) 3ms
+[35mwebsite[39m [96mtest[39m: [90m(node:1893) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/pricing.test.ts (26 tests) 21ms
+[36mengine[39m [96mtest[39m: [90m(node:1927) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1923) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1954) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m:  ✓ tests/scaffold.test.ts (1 test) 2ms
+[35mwebsite[39m [96mtest[39m:  ✓ tests/nav-motion.test.ts (3 tests) 3ms
+[35mwebsite[39m [96mtest[39m:  Test Files  22 passed (22)
+[35mwebsite[39m [96mtest[39m:       Tests  172 passed (172)
+[35mwebsite[39m [96mtest[39m:    Start at  14:01:25
+[35mwebsite[39m [96mtest[39m:    Duration  1.54s (transform 804ms, setup 0ms, collect 2.35s, tests 324ms, environment 3ms, prepare 2.35s)
+[35mwebsite[39m [96mtest[39m: [90m(node:2030) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: [90m(node:1977) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/checkout-reservation.test.ts (7 tests) 787ms
+[36mengine[39m [96mtest[39m:    ✓ B6 — reserve at Checkout > takes the stake out of the listing as soon as Checkout opens  767ms
+[36mengine[39m [96mtest[39m: [90m(node:1991) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/pack-banner.test.ts (2 tests) 900ms
+[36mengine[39m [96mtest[39m:    ✓ Investor Pack document status > draft packs keep the MOCK — NOT EXECUTED banner  412ms
+[36mengine[39m [96mtest[39m:    ✓ Investor Pack document status > executed packs print EXECUTED with the contract id and no MOCK banner  486ms
+[35mwebsite[39m [96mtest[39m: [90m(node:2057) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/storage.test.ts (43 tests) 22ms
+[36mengine[39m [96mtest[39m: [90m(node:2084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/term.test.ts (15 tests) 6ms
+[36mengine[39m [96mtest[39m:  ✓ tests/email.test.ts (13 tests) 899ms
+[36mengine[39m [96mtest[39m:    ✓ Step 9 — checkout email triggers and buyer-fault silence > sends founder_our_fault_failure (stage: checkout) and writes no sale row when stripe.createCheckoutSession throws  848ms
+[36mengine[39m [96mtest[39m: [90m(node:2102) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:2127) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:2139) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:2141) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mtest[39m: Done
+[36mengine[39m [96mtest[39m:  ✓ tests/dsl-save.test.ts (27 tests) 13ms
+[36mengine[39m [96mtest[39m:  ✓ tests/operator-auth.test.ts (3 tests) 16ms
+[36mengine[39m [96mtest[39m: [90m(node:2224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/service-auth.test.ts (6 tests) 21ms
+[36mengine[39m [96mtest[39m:  ✓ tests/structure.test.ts (9 tests) 9ms
+[36mengine[39m [96mtest[39m:  ✓ tests/dsl-edit.test.ts (14 tests) 9ms
+[36mengine[39m [96mtest[39m: [90m(node:2236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:2251) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/chunk3.test.ts (17 tests) 19ms
+[36mengine[39m [96mtest[39m: [90m(node:2260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:2270) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:2291) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/loveracing.test.ts (18 tests) 11ms
+[36mengine[39m [96mtest[39m:  ✓ tests/soft-content.test.ts (6 tests) 11ms
+[36mengine[39m [96mtest[39m: [90m(node:2351) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/readiness.test.ts (18 tests) 7ms
+[36mengine[39m [96mtest[39m:  ✓ tests/recovery/backup.test.ts (14 tests) 10ms
+[36mengine[39m [96mtest[39m: [90m(node:2362) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/term-sheet.test.ts (11 tests) 5ms
+[36mengine[39m [96mtest[39m: [90m(node:2375) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/dsl-images.test.ts (11 tests) 10ms
+[36mengine[39m [96mtest[39m: [90m(node:2376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:2403) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:2417) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/nztr-disclosure.test.ts (29 tests) 8ms
+[36mengine[39m [96mtest[39m:  ✓ tests/dsl-gate.test.ts (29 tests) 8ms
+[36mengine[39m [96mtest[39m:  ✓ tests/slug.test.ts (6 tests) 5ms
+[36mengine[39m [96mtest[39m: [90m(node:2477) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/recovery/term-freeze.test.ts (5 tests) 5ms
+[36mengine[39m [96mtest[39m: [90m(node:2478) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/narrative-parity.test.ts (7 tests) 2ms
+[36mengine[39m [96mtest[39m:  ✓ tests/scaffold.test.ts (1 test) 3ms
+[36mengine[39m [96mtest[39m: [90m(node:2493) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:2504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:2531) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:2517) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/social.test.ts (3 tests) 3ms
+[36mengine[39m [96mtest[39m:  ✓ tests/image-order.test.ts (6 tests) 9ms
+[36mengine[39m [96mtest[39m:  ✓ tests/dsl-lifecycle.test.ts (7 tests) 3ms
+[36mengine[39m [96mtest[39m: [90m(node:2596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:2606) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:2613) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/purchase.test.ts (10 tests) 2156ms
+[36mengine[39m [96mtest[39m:    ✓ Step 8a — Identity and Checkout gates > blocks Checkout unless kycStatus is verified, and writes no sale row on session creation  859ms
+[36mengine[39m [96mtest[39m:    ✓ ruling 26 — checkout does not read the bucket > opens Checkout even when the horse holds no images  412ms
+[36mengine[39m [96mtest[39m:    ✓ Step 8a — frozen sale documents survive later horse rename and DSL edits > keeps sold PDS/SA markdown and hashes untouched when the horse is renamed or re-priced  438ms
+[36mengine[39m [96mtest[39m:    ✓ Step 8a — frozen sale documents survive later horse rename and DSL edits > B5 — writes the checkout-time quote and documents even when the DSL is re-priced and renamed in between  384ms
+[36mengine[39m [96mtest[39m:  ✓ tests/postgrest-bytea.test.ts (2 tests) 3ms
+[36mengine[39m [96mtest[39m:  ↓ tests/chunk4-local-fixture.test.ts (1 test | 1 skipped)
+[36mengine[39m [96mtest[39m: [90m(node:2639) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:2654) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: [90m(node:2666) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/stripe-webhook.test.ts (11 tests) 2649ms
+[36mengine[39m [96mtest[39m:    ✓ Step 8a — recordWebhookEvent > writes the sale row from the bound checkout, decrements stake_remaining, flips to fully_allocated at 0, and is idempotent on replay  1208ms
+[36mengine[39m [96mtest[39m:    ✓ Step 8a — recordWebhookEvent > B4 — records Stripe's charged amount and currency on the sale  427ms
+[36mengine[39m [96mtest[39m:    ✓ Step 8a — recordWebhookEvent > B4 — refuses a sale when Stripe charged a different amount, keeps the hold, and alerts the founder  397ms
+[36mengine[39m [96mtest[39m:    ✓ Step 8a — recordWebhookEvent > B4 — refuses a session Stripe has not marked paid, and leaves the hold open  336ms
+[36mengine[39m [96mtest[39m: [90m(node:2723) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m:  ✓ tests/chunk4.test.ts (20 tests) 4381ms
+[36mengine[39m [96mtest[39m:    ✓ Chunk 4 — U21 sale-time start and remaining-month pricing > a dateless listing more than five months out is priced on the float  786ms
+[36mengine[39m [96mtest[39m:    ✓ Chunk 4 — U21 sale-time start and remaining-month pricing > a dateless listing with five months or less left sells upfront  508ms
+[36mengine[39m [96mtest[39m:    ✓ Chunk 4 — U21 sale-time start and remaining-month pricing > an upfront listing stays upfront for a long term  406ms
+[36mengine[39m [96mtest[39m:    ✓ Chunk 4 — U21 sale-time start and remaining-month pricing > sells a dateless listing with the sale start and documents, never writing dsls.term_start  394ms
+[36mengine[39m [96mtest[39m:    ✓ Chunk 4 — U21 sale-time start and remaining-month pricing > compiles an upfront document when five months or less remain  350ms
+[36mengine[39m [96mtest[39m:  Test Files  36 passed | 1 skipped (37)
+[36mengine[39m [96mtest[39m:       Tests  482 passed | 1 skipped (483)
+[36mengine[39m [96mtest[39m:    Start at  14:01:25
+[36mengine[39m [96mtest[39m:    Duration  5.19s (transform 1.48s, setup 0ms, collect 4.49s, tests 12.28s, environment 9ms, prepare 2.74s)
+[36mengine[39m [96mtest[39m: [90m(node:2750) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mtest[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mtest[39m: Done
+(node:2770) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2m$ pnpm --recursive --if-present run build[22m
+(node:2783) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Scope: 2 of 3 workspace projects
+[36mengine[39m [96mbuild[39m$ next build
+[35mwebsite[39m [96mbuild[39m$ next build
+[36mengine[39m [96mbuild[39m: [90m(node:2796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m: [90m(node:2802) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mbuild[39m:    ▲ Next.js 15.5.27
+[36mengine[39m [96mbuild[39m:    - Environments: .env.local
+[36mengine[39m [96mbuild[39m:    - Experiments (use with caution):
+[36mengine[39m [96mbuild[39m:      · serverActions
+[35mwebsite[39m [96mbuild[39m:    ▲ Next.js 15.5.27
+[35mwebsite[39m [96mbuild[39m:    - Environments: .env.local
+[36mengine[39m [96mbuild[39m:    Creating an optimized production build ...
+[35mwebsite[39m [96mbuild[39m:    Creating an optimized production build ...
+[36mengine[39m [96mbuild[39m: [90m(node:2855) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m: [90m(node:2856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m: [90m(node:2901) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m: [90m(node:2924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mbuild[39m: [90m(node:2933) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m:  ✓ Compiled successfully in 2.8s
+[35mwebsite[39m [96mbuild[39m:    Linting and checking validity of types ...
+[36mengine[39m [96mbuild[39m: [90m(node:2980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m: [90m(node:2990) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mbuild[39m:  ✓ Compiled successfully in 3.8s
+[36mengine[39m [96mbuild[39m:    Linting and checking validity of types ...
+[36mengine[39m [96mbuild[39m: [90m(node:3026) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m:    Collecting page data ...
+[35mwebsite[39m [96mbuild[39m: [90m(node:3047) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m: [90m(node:3054) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m: [90m(node:3097) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m: [90m(node:3096) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m: [90m(node:3048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m: [90m(node:3077) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m: [90m(node:3066) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m: [90m(node:3073) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m: [90m(node:3060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m:    Generating static pages (0/13) ...
+[35mwebsite[39m [96mbuild[39m: [90m(node:3119) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m:    Generating static pages (3/13) 
+[35mwebsite[39m [96mbuild[39m:    Generating static pages (6/13) 
+[35mwebsite[39m [96mbuild[39m:    Generating static pages (9/13) 
+[35mwebsite[39m [96mbuild[39m:  ✓ Generating static pages (13/13)
+[36mengine[39m [96mbuild[39m:    Collecting page data ...
+[36mengine[39m [96mbuild[39m: [90m(node:3188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mbuild[39m: [90m(node:3187) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mbuild[39m: [90m(node:3236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mbuild[39m: [90m(node:3189) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mbuild[39m: [90m(node:3212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mbuild[39m: [90m(node:3219) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mbuild[39m: [90m(node:3206) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mbuild[39m: [90m(node:3200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mbuild[39m: [90m(node:3237) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[35mwebsite[39m [96mbuild[39m:    Finalizing page optimization ...
+[35mwebsite[39m [96mbuild[39m:    Collecting build traces ...
+[36mengine[39m [96mbuild[39m:    Generating static pages (0/11) ...
+[36mengine[39m [96mbuild[39m: [90m(node:3259) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
+[36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
+[36mengine[39m [96mbuild[39m:    Generating static pages (2/11) 
+[36mengine[39m [96mbuild[39m:    Generating static pages (5/11) 
+[36mengine[39m [96mbuild[39m:    Generating static pages (8/11) 
+[36mengine[39m [96mbuild[39m:  ✓ Generating static pages (11/11)
+[36mengine[39m [96mbuild[39m:    Finalizing page optimization ...
+[36mengine[39m [96mbuild[39m:    Collecting build traces ...
+[35mwebsite[39m [96mbuild[39m: Route (app)                                 Size  First Load JS
+[35mwebsite[39m [96mbuild[39m: ┌ ○ /                                      921 B         112 kB
+[35mwebsite[39m [96mbuild[39m: ├ ○ /_not-found                            994 B         104 kB
+[35mwebsite[39m [96mbuild[39m: ├ ƒ /api/mystable/pack                     145 B         103 kB
+[35mwebsite[39m [96mbuild[39m: ├ ƒ /api/purchase/checkout                 145 B         103 kB
+[35mwebsite[39m [96mbuild[39m: ├ ƒ /api/purchase/documents                145 B         103 kB
+[35mwebsite[39m [96mbuild[39m: ├ ƒ /api/purchase/identity                 145 B         103 kB
+[35mwebsite[39m [96mbuild[39m: ├ ƒ /api/purchase/quote                    145 B         103 kB
+[35mwebsite[39m [96mbuild[39m: ├ ƒ /auth/callback                         145 B         103 kB
+[35mwebsite[39m [96mbuild[39m: ├ ƒ /auth/recovery                         145 B         103 kB
+[35mwebsite[39m [96mbuild[39m: ├ ƒ /login                                1.5 kB         107 kB
+[35mwebsite[39m [96mbuild[39m: ├ ƒ /login/confirm-name                  1.21 kB         107 kB
+[35mwebsite[39m [96mbuild[39m: ├ ƒ /login/forgot-password               1.17 kB         107 kB
+[35mwebsite[39m [96mbuild[39m: ├ ƒ /login/reset-password                1.12 kB         104 kB
+[35mwebsite[39m [96mbuild[39m: ├ ƒ /marketplace                         3.58 kB         115 kB
+[35mwebsite[39m [96mbuild[39m: ├ ƒ /marketplace/[slug]                  8.24 kB         132 kB
+[35mwebsite[39m [96mbuild[39m: ├ ƒ /marketplace/[slug]/invest             177 B         124 kB
+[35mwebsite[39m [96mbuild[39m: ├ ƒ /mystable                              161 B         106 kB
+[35mwebsite[39m [96mbuild[39m: ├ ○ /robots.txt                            145 B         103 kB
+[35mwebsite[39m [96mbuild[39m: └ ƒ /sitemap.xml                           145 B         103 kB
+[35mwebsite[39m [96mbuild[39m: + First Load JS shared by all             103 kB
+[35mwebsite[39m [96mbuild[39m:   ├ chunks/180-3697e50c25bfe1a3.js       46.4 kB
+[35mwebsite[39m [96mbuild[39m:   ├ chunks/3c63a50f-df0fb5ce01fda6fb.js  54.2 kB
+[35mwebsite[39m [96mbuild[39m:   └ other shared chunks (total)          1.92 kB
+[35mwebsite[39m [96mbuild[39m: ƒ Middleware                             94.6 kB
+[35mwebsite[39m [96mbuild[39m: ○  (Static)   prerendered as static content
+[35mwebsite[39m [96mbuild[39m: ƒ  (Dynamic)  server-rendered on demand
+[35mwebsite[39m [96mbuild[39m: Done
+[36mengine[39m [96mbuild[39m: Route (app)                                 Size  First Load JS
+[36mengine[39m [96mbuild[39m: ┌ ƒ /                                      189 B         106 kB
+[36mengine[39m [96mbuild[39m: ├ ○ /_not-found                            994 B         104 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /api/dsl/[id]/legal-preview            142 B         103 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /api/health                            142 B         103 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /api/purchase/checkout                 142 B         103 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /api/purchase/documents                142 B         103 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /api/purchase/expire                   142 B         103 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /api/purchase/identity                 142 B         103 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /api/purchase/quote                    142 B         103 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /api/stripe/webhook                    142 B         103 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /dsl                                   189 B         106 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /dsl/[id]                              189 B         106 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /dsl/[id]/edit                         124 B         114 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /dsl/[id]/legal                       1.3 kB         107 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /dsl/new                               123 B         114 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /horses                                189 B         106 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /horses/[id]                         1.77 kB         108 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /horses/[id]/edit                      189 B         106 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /horses/new                            189 B         106 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /owners                                189 B         106 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /owners/[id]                           189 B         106 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /owners/[id]/edit                    1.39 kB         107 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /owners/new                          1.39 kB         107 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /sales                                 189 B         106 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /trainers                              189 B         106 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /trainers/[id]                         189 B         106 kB
+[36mengine[39m [96mbuild[39m: ├ ƒ /trainers/[id]/edit                  1.39 kB         107 kB
+[36mengine[39m [96mbuild[39m: └ ƒ /trainers/new                        1.39 kB         107 kB
+[36mengine[39m [96mbuild[39m: + First Load JS shared by all             103 kB
+[36mengine[39m [96mbuild[39m:   ├ chunks/180-3697e50c25bfe1a3.js       46.4 kB
+[36mengine[39m [96mbuild[39m:   ├ chunks/3c63a50f-df0fb5ce01fda6fb.js  54.2 kB
+[36mengine[39m [96mbuild[39m:   └ other shared chunks (total)          1.92 kB
+[36mengine[39m [96mbuild[39m: ƒ Middleware                               35 kB
+[36mengine[39m [96mbuild[39m: ○  (Static)   prerendered as static content
+[36mengine[39m [96mbuild[39m: ƒ  (Dynamic)  server-rendered on demand
+[36mengine[39m [96mbuild[39m: Done

@@ -1,0 +1,14 @@
+rls:public.accounts:true
+rls:public.checkout_sessions:true
+rls:public.dsls:true
+rls:public.horses:true
+rls:public.parties:true
+rls:public.party_roles:true
+rls:public.sale_followups:true
+rls:public.sales:true
+policy:accounts:accounts_read_own:SELECT:public
+policy:dsls:dsls_read_published:SELECT:public
+policy:horses:horses_read_public:SELECT:public
+policy:parties:parties_read_public_trainer:SELECT:anon,authenticated
+policy:sale_followups:sale_followups_read_own:SELECT:public
+policy:sales:sales_read_own:SELECT:public

@@ -1,0 +1,6 @@
+anonymous_http=302
+anonymous_body='<html>\r\n<head><title>302 Found</title></head>\r\n<body>\r\n<center><h1>302 Found</h1></center>\r\n<hr><center>cloudflare</cent'
+access_only_http=401
+access_only_body='Engine service authentication required.'
+both_auth_http=400
+both_auth_body='{"ok":false,"reason":"dslId is required"}'

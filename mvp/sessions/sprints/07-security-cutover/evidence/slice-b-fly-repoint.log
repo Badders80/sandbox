@@ -1,0 +1,8 @@
+Updating existing machines in '[0;1;39mengine-curious-dew-5954[0m' with rolling strategy
+> Updating [0;1;39m8d9269be215098 [app][0m
+> Updating 8d9269be215098 [app]
+> Waiting for [0;1;39m8d9269be215098 [app][0m to have state: [0;33msettled[0m
+> Machine [0;1;39m8d9269be215098 [app][0m has state: [0;32msettled[0m
+✔ Machine [0;1;39m8d9269be215098 [app][0m update [0;32msucceeded[0m
+Checking DNS configuration for [0;1;39mengine-curious-dew-5954.fly.dev[0m
+[0;32m✓ DNS configuration verified[0m

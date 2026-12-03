@@ -1,14 +1,21 @@
 # Sprint 07 — Security cutover
 
-Status: BLOCKED — 07A PASS Round 1; 07B stopped before candidate for Owner launch database/Stripe confirmation (2026-12-03)
+Status: BLOCKED — 07B migration, engine repoint and candidate PASS; cutover DNS and rollback rehearsal pending (2026-12-03)
 
 ## Next action
 
-Owner confirms the launch database and Stripe mode. The planned launch database is
-Supabase `sjzhbssggonojtodcuzb`; the deployed engine currently reads
-`bnxytinikttypaxixemw` and uses Stripe test mode. After confirmation, configure the
-Production environment on Vercel project `evolution-3-0` and build the 07B
-candidate without moving aliases.
+Owner adds the staging DNS record:
+
+```text
+Type: A
+Name: cutover
+Target: 76.76.21.21
+Proxy: DNS only
+```
+
+Then run the `cutover.evolutionstables.nz` alias rehearsal:
+prior production → candidate `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS` → prior
+production, and verify `www` and apex never move.
 
 ## Position in the build
 
@@ -18,50 +25,47 @@ candidate without moving aliases.
 
 ## Current position
 
-- Slice 07A passed independent audit Round 1 at implementation commit `0f59933`;
-  `REVIEW.md` is committed as `a705c7e`. The Owner accepted the PASS handoff,
-  including the separate-chat Codex auditor instead of the cast's
-  `kimi-k2.7-code` harness.
-- The production Vercel project is `evolution-3-0`
-  (`prj_xxztNQporsqCJxd35MgrbaN7gqtB`). Its current production deployment is
-  `dpl_BWbb5WCLy3CwCxpNYNnH6VEqB28H`, serving both `www.evolutionstables.nz` and
-  the apex.
-- The checkout is currently linked to `evolution-3-0-money-preview`
-  (`prj_tKfheWfTFreTOMrX5q1fHtjuIZCj`). That project must not be used as the 07B
-  production target.
-- The `evolution-3-0` Production env inventory does not match the v1.4 contract:
-  it contains legacy names and lacks `WEBSITE_ENGINE_ACCESS_CLIENT_ID`,
-  `WEBSITE_ENGINE_ACCESS_CLIENT_SECRET`, `WEBSITE_PURCHASE_ALLOWED_ORIGINS` and
-  `WEBSITE_BUY_ENABLED`. No production env value or alias has been changed yet.
-- The deployed Fly engine currently reports Supabase project
-  `bnxytinikttypaxixemw` and Stripe `test` mode. This conflicts with the planned
-  launch database and live launch-walk requirement, so 07B cannot build a valid
-  production candidate until the Owner decides.
-- No database write, live payment, sale, buy-flag change or public alias move has
-  occurred.
+- Slice 07A passed audit Round 1 at `0f59933`; audit record `a705c7e`.
+- The launch database `sjzhbssggonojtodcuzb` was backed up before migration:
+  `ccdd63ad76d0c713b64dd4b4738506bf1191f243ad54ac579908f5e2a04c2cfe`.
+- Migrations `00036–00038` were applied, then source migration `00039` hardened
+  inherited broad grants. Schema is `00039`; both `probe-00038` and `probe-00039`
+  pass remotely. Sales/checkouts remain `0/0`, inventory remains `5.00`, and the
+  two synthetic `example.com` users remain as directed.
+- Fly now points to `sjzhbssggonojtodcuzb`; Stripe remains in `test` mode. Direct
+  health is `200`, anonymous Access probes redirect, Access-only returns `401`,
+  and both auth layers reach application validation `400`.
+- Production Vercel project `evolution-3-0` now has exactly the nine approved
+  Production env names. Its root/build settings match the working preview.
+- Candidate `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS` is READY at implementation commit
+  `b6cc97b`. Candidate routes return `200` through Vercel protection; the invest
+  page is `data-purchase-state="disabled"` and all four purchase proxies return
+  `503`.
+- HAR capture covers 88 requests. Service-role, Stripe secret, engine bearer and
+  Access client secret values are absent.
+- `www` and apex still point to prior deployment
+  `dpl_BWbb5WCLy3CwCxpNYNnH6VEqB28H`.
+- `cutover.evolutionstables.nz` is NXDOMAIN, so the staging alias and rollback
+  rehearsal cannot run yet.
 
 ## Decisions
 
-- Owner accepted `PLAN.md` v1.4 and authorised one slice at a time.
-- Owner accepted the Slice 07A independent audit Round 1 PASS and its
-  auditor-harness caveat.
-- 07B must target Vercel project `evolution-3-0`; the linked money-preview project
-  is not the production candidate project.
-- The launch database and Stripe mode are Owner decisions. No environment or
-  traffic change will be made from the currently observed `bnxytinikttypaxixemw`
-  + Stripe test state without explicit confirmation.
-- Public traffic remains on the prior deployment and buying remains disabled.
+- Use `sjzhbssggonojtodcuzb` as launch; keep `bnx…` as test.
+- 07B remains Stripe test mode and buying disabled; live Stripe is 07C only.
+- Keep the two synthetic `example.com` accounts until after the 07C launch walk.
+- Add `00039` because `sjzh` inherited legacy broad grants that exposed private
+  party columns despite RLS.
+- Public cutover has not occurred; `www`/apex remain on the prior deployment.
 
 ## Artifacts
 
-- Cast: `CAST.md` — current chat confirmed
 - Plan: `PLAN.md` v1.4 — approved
-- Execution: `EXECUTION.md` — 07B preflight binding, blocked
-- Evidence: `EVIDENCE.md` — 07A PASS evidence retained; 07B preflight recorded
+- Execution: `EXECUTION.md` — 07B run binding
+- Evidence: `EVIDENCE.md` — 07A PASS and 07B candidate evidence
 - Review: `REVIEW.md` — Round 1 PASS
+- Candidate: `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS`
 
 ## Blockers
 
-- Owner confirmation of the launch database and Stripe mode.
-- Production Vercel environment must be configured on `evolution-3-0` after that
-  decision; public aliases must remain unchanged.
+- Owner adds `cutover` A record `76.76.21.21`, DNS only.
+- Alias current → candidate → current rehearsal remains.

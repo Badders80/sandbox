@@ -1,0 +1,8 @@
+project_ref=sjzhbssggonojtodcuzb
+backup=/home/evo/.supabase/pilots/backups/sjzhbssggonojtodcuzb-20261203T005511Z-sprint07b-pre-migration.dump
+mode=0o600
+bytes=484469
+sha256=ccdd63ad76d0c713b64dd4b4738506bf1191f243ad54ac579908f5e2a04c2cfe
+TABLE DATA auth users=true
+TABLE DATA public sales=true
+TABLE DATA public checkout_sessions=true

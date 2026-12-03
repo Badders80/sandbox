@@ -1,4 +1,5 @@
 Fly app: engine-curious-dew-5954
-Supabase project ref: bnxytinikttypaxixemw
-Stripe mode: test
-Source: live printenv inside the deployed Fly machine; keys and values not recorded.
+Supabase project ref before 07B repoint: bnxytinikttypaxixemw
+Supabase project ref after 07B repoint: sjzhbssggonojtodcuzb
+Stripe mode after repoint: test
+Source: printenv inside the deployed Fly machine; secret values not recorded.

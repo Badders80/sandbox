@@ -3,12 +3,11 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Owner confirms the launch database and Stripe mode. The engine
-currently uses `bnxytinikttypaxixemw` + Stripe test; the planned database is
-`sjzhbssggonojtodcuzb`.
+**Next action:** Add DNS-only `A cutover.evolutionstables.nz → 76.76.21.21`,
+then run the staging alias rollback rehearsal.
 
-**Active sprint:** `07-security-cutover` — Slice 07B preflight. 07A passed audit;
-07B is blocked before the candidate build.
+**Active sprint:** `07-security-cutover` — Slice 07B. Migration, Fly repoint and
+candidate pass; alias rehearsal remains blocked on cutover DNS.
 
 ## Completed
 
@@ -24,8 +23,8 @@ currently uses `bnxytinikttypaxixemw` + Stripe test; the planned database is
 
 ## Blockers
 
-- Sprint 07 Slice B is BLOCKED on the Owner launch database/Stripe decision.
-  Public aliases and buying remain unchanged.
+- Sprint 07 Slice B is BLOCKED on `cutover.evolutionstables.nz` DNS. `www` and
+  apex remain unchanged; buying remains disabled.
 
 ## Pointers
 

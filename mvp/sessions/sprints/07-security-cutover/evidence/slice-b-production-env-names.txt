@@ -1,67 +1,20 @@
-R2_ACCOUNT_ID	production	sensitive
-R2_ACCESS_KEY_ID	production	sensitive
-R2_SECRET_ACCESS_KEY	production	sensitive
-R2_BUCKET_NAME	production	sensitive
-PURCHASES_ENABLED	production	plain
-SMTP_FROM	production	sensitive
-SMTP_PASS	production	sensitive
-SMTP_USER	production	sensitive
-SMTP_PORT	production	sensitive
-SMTP_HOST	production	sensitive
-NEXT_PUBLIC_APP_MEDIATED_GOOGLE	production	encrypted
-GOOGLE_OAUTH_CLIENT_SECRET	production,preview,development	encrypted
-GOOGLE_OAUTH_CLIENT_ID	production,preview,development	encrypted
-DUAL_WRITE_ENABLED	preview	encrypted
-DUAL_WRITE_ENABLED	production	encrypted
-DATA_READ_SOURCE	preview	encrypted
-DATA_READ_SOURCE	production	encrypted
-POSTHOG_PURCHASES_FLAG	preview	encrypted
-POSTHOG_PROJECT_ID	preview	encrypted
-POSTHOG_PURCHASES_FLAG	production	sensitive
-POSTHOG_PURCHASES_FLAG	development	encrypted
-DATA_READ_SOURCE	development	encrypted
-POSTHOG_PROJECT_ID	production	sensitive
-POSTHOG_PROJECT_ID	development	encrypted
-POSTHOG_PERSONAL_API_KEY	preview	sensitive
-NEXT_PUBLIC_POSTHOG_HOST	preview	sensitive
-NEXT_PUBLIC_POSTHOG_KEY	preview	sensitive
-SUPABASE_SERVICE_ROLE_KEY	preview	sensitive
-NEXT_PUBLIC_SUPABASE_ANON_KEY	preview	sensitive
-NEXT_PUBLIC_SUPABASE_URL	preview	sensitive
-DUAL_WRITE_ENABLED	development	encrypted
-POSTHOG_PERSONAL_API_KEY	development	encrypted
-POSTHOG_PERSONAL_API_KEY	production	sensitive
-NEXT_PUBLIC_POSTHOG_HOST	development	encrypted
-NEXT_PUBLIC_POSTHOG_HOST	production	sensitive
-NEXT_PUBLIC_POSTHOG_KEY	development	encrypted
-NEXT_PUBLIC_POSTHOG_KEY	production	sensitive
-SUPABASE_SERVICE_ROLE_KEY	development	encrypted
-SUPABASE_SERVICE_ROLE_KEY	production,preview,development	encrypted
-NEXT_PUBLIC_SUPABASE_ANON_KEY	development	encrypted
-NEXT_PUBLIC_SUPABASE_ANON_KEY	production,preview,development	encrypted
-NEXT_PUBLIC_SUPABASE_URL	development	encrypted
-NEXT_PUBLIC_SUPABASE_URL	production,preview,development	encrypted
-STRIPE_SECRET_KEY	production	sensitive
-STRIPE_CHECKOUT_WEBHOOK_SECRET	production	sensitive
-PAYMENT_RECOVER_SECRET	production	sensitive
-GOOGLE_SHEETS_COMMUNICATIONS_TAB	production	sensitive
-GOOGLE_SHEETS_LEADS_TAB	production	sensitive
-GOOGLE_SHEETS_HOLDINGS_TAB	production	sensitive
-GOOGLE_SHEETS_INVENTORY_TAB	production	sensitive
-ADMIN_NOTIFY_EMAIL	production	sensitive
-GOOGLE_SPREADSHEET_ID	production	sensitive
-GOOGLE_SERVICE_ACCOUNT_KEY	production	sensitive
-FIREBASE_SERVICE_ACCOUNT_KEY	development	encrypted
-FIREBASE_SERVICE_ACCOUNT_KEY	production	sensitive
-NEXT_PUBLIC_FIREBASE_CONFIG	development	encrypted
-NEXT_PUBLIC_FIREBASE_CONFIG	production	sensitive
-NEXT_PUBLIC_APP_URL	development	encrypted
-GOOGLE_CLIENT_SECRET	development	encrypted
-GOOGLE_CLIENT_SECRET	production	sensitive
-GOOGLE_OAUTH_TOKEN	production	sensitive
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY	development	encrypted
-STRIPE_KYC_WEBHOOK_SECRET	production	sensitive
-NEXT_PUBLIC_APP_URL	preview,production	sensitive
-NEXT_PUBLIC_FIREBASE_CONFIG	preview	sensitive
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY	production	sensitive
-ENABLE_GOOGLE_AUTH	production	sensitive
+(node:3) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Retrieving project…
+[90m>[39m Environment Variables found for [1mbaddeley0-2132s-projects/evolution-3-0[22m [90m[90m[249ms][39m[90m[39m
+
+ [2mname[22m                                       [2mvalue[22m               [2menvironments[22m        [2mcreated[22m    
+ [1mWEBSITE_SUPABASE_URL[22m                       [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
+ [1mWEBSITE_SUPABASE_ANON_KEY[22m                  [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
+ [1mWEBSITE_R2_PUBLIC_URL[22m                      [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
+ [1mWEBSITE_PURCHASE_ALLOWED_ORIGINS[22m           [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
+ [1mWEBSITE_ENGINE_URL[22m                         [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
+ [1mWEBSITE_ENGINE_INTERNAL_TOKEN[22m              [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
+ [1mWEBSITE_ENGINE_ACCESS_CLIENT_SECRET[22m        [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
+ [1mWEBSITE_ENGINE_ACCESS_CLIENT_ID[22m            [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
+ [1mWEBSITE_BUY_ENABLED[22m                        [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
+
+[2mCommon next commands:[22m
+[2m- [90m`[39m[36mvercel env add[39m[90m`[39m[22m
+[2m- [90m`[39m[36mvercel env rm[39m[90m`[39m[22m
+[2m- [90m`[39m[36mvercel env pull[39m[90m`[39m[22m

@@ -1,0 +1,17 @@
+BEGIN
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ n |                 check_name                  | passed |                            detail                            
+---+---------------------------------------------+--------+--------------------------------------------------------------
+ 1 | anon can read published catalog tables      | t      | dsls/horses SELECT only
+ 2 | anon cannot read private account tables     | t      | accounts/sales/followups/checkouts not granted to anon
+ 3 | authenticated can read own account surfaces | t      | read-own tables granted; checkout sessions stay service-only
+ 4 | no public write privileges remain           | t      | client roles have no direct table writes
+ 5 | trainer contact fields remain private       | t      | contacts and other are absent from column grants
+(5 rows)
+
+ROLLBACK

@@ -68,6 +68,31 @@ The observed engine state conflicts with the planned launch database
 `sjzhbssggonojtodcuzb` and the live launch-walk requirement. No Vercel environment
 value, alias, database, buy flag, payment or traffic state was changed.
 
+## Slice B — execution
+
+Status: BLOCKED — cutover DNS and staging rollback rehearsal pending.
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Pre-migration backup | PASS — 484,469 bytes, mode 0600, SHA-256 `ccdd63ad76d0c713b64dd4b4738506bf1191f243ad54ac579908f5e2a04c2cfe` | `evidence/slice-b-pre-migration-backup.txt` |
+| Migration 00036–00038 | PASS | `evidence/slice-b-migration-apply.log` |
+| Privilege-hardening migration 00039 | PASS — source migration added and applied | `evidence/slice-b-migration-00039.log` |
+| Remote schema/probes | PASS — schema 00039; probes 00038 + 00039 pass | `evidence/slice-b-probe-00038-remote.log`, `evidence/slice-b-probe-00039-remote.log` |
+| Pre/post data counts | PASS — 2 auth users, 6 horses, 1 DSL, 5.00 inventory, 0 sales, 0 checkouts | `evidence/slice-b-pre-migration-counts.tsv`, `evidence/slice-b-post-migration-counts.tsv` |
+| Fly repoint | PASS — `SUPABASE_URL` now resolves to `sjzhbssggonojtodcuzb`; Stripe remains `test` | `evidence/slice-b-fly-repoint.log`, `evidence/slice-b-engine-mode.txt` |
+| Production env | PASS — exactly the nine approved names | `evidence/slice-b-production-env-names.txt` |
+| Candidate | PASS — READY, Production target, commit `b6cc97b` | `evidence/slice-b-candidate-inspect.json`, `evidence/slice-b-candidate-deployment.json` |
+| Candidate routes | PASS via Vercel protection bypass — `/`, `/marketplace`, Mulan, invest all `200` | `evidence/slice-b-candidate-http.log` |
+| Buying disabled | PASS — invest state disabled; four purchase proxies `503` | `evidence/slice-b-buy-disabled.log` |
+| Browser HAR/secret scan | PASS — 88 requests; no service-role, Stripe, internal-token or Access-secret value | `evidence/slice-b-har.har`, `evidence/slice-b-secret-scan.log` |
+| Production aliases | PASS — `www` and apex unchanged | `evidence/slice-b-alias-before.txt`, `evidence/slice-b-alias-after.txt` |
+| Cutover DNS | BLOCKED — NXDOMAIN; required DNS-only A `cutover → 76.76.21.21` | `evidence/slice-b-cutover-dns.txt` |
+| Alias rehearsal | BLOCKED until DNS exists | `evidence/slice-b-cutover-alias-attempt.log` |
+
+The raw Vercel deployment URL uses SSO protection for all non-custom-domain
+deployments; app-level checks used the Vercel protection bypass. Public custom-
+domain checks remain part of the blocked alias rehearsal.
+
 ## Historical Slice A — v1.1 run
 
 Status: BLOCKED under the earlier v1.1 run binding; retained for record history.

@@ -1,0 +1,7 @@
+{
+  "rootDirectory": "apps/web",
+  "buildCommand": "cd ../.. && pnpm turbo run build --filter=@evo/web",
+  "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
+  "framework": "nextjs",
+  "nodeVersion": "22.x"
+}

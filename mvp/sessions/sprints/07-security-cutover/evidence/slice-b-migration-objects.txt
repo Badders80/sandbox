@@ -1,0 +1,10 @@
+migration:00036
+migration:00037
+migration:00038
+column:accounts.first_name:text:NO
+column:accounts.full_name:text:YES
+column:accounts.kyc_verified_name:text:YES
+column:accounts.last_name:text:NO
+column:accounts.legal_name_confirmed_at:timestamp with time zone:YES
+function:confirm_account_name
+function:is_public_trainer

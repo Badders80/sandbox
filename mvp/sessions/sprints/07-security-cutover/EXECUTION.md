@@ -1,11 +1,11 @@
 # Sprint execution — 07-security-cutover — Slice B
 
-Status: blocked — preflight complete; Owner launch database/Stripe decision required
+Status: blocked — migration, Fly repoint and candidate PASS; cutover DNS and rollback rehearsal pending
 
 ## Baseline
 
 - Branch: `purchase-journey-visual`
-- Commit: `0f599339356435e9380a4b95e55d2011c0e2aa7b`
+- Commit: `b6cc97bc9ff58b118ab253353e786f958f88a036`
 - Worktree: preserve unrelated `.gitignore`, `.21st/`, banner PDFs,
   `website/.gitignore` and `website/.impeccable/` files.
 - Plan version: `PLAN.md` v1.4, approved 2026-12-03.
@@ -25,6 +25,8 @@ Status: blocked — preflight complete; Owner launch database/Stripe decision re
   the production candidate.
 - Current production deployment before 07B:
   `dpl_BWbb5WCLy3CwCxpNYNnH6VEqB28H`.
+- Candidate deployment: `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS` (READY).
+- Candidate deployment: `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS` (READY).
 - Current `www` and apex aliases point to that deployment and must not move
   during 07B.
 - Candidate must be deployed with `vercel deploy --prod --skip-domain`, or a

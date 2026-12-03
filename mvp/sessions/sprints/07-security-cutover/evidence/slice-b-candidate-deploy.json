@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS",
+    "url": "https://evolution-3-0-lu36g9p3h-baddeley0-2132s-projects.vercel.app",
+    "inspectorUrl": "https://vercel.com/baddeley0-2132s-projects/evolution-3-0/9Tsjh48FQNAvCcMPGB1uYD2KMpxS",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS"
+  },
+  "message": "Deployment evolution-3-0-lu36g9p3h-baddeley0-2132s-projects.vercel.app ready.",
+  "next": [
+    {
+      "command": "vercel inspect evolution-3-0-lu36g9p3h-baddeley0-2132s-projects.vercel.app",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod",
+      "when": "Promote to production"
+    }
+  ]
+}

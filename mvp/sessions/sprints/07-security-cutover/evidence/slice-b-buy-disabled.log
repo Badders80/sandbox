@@ -1,0 +1,5 @@
+quote_proxy_http=503
+documents_proxy_http=503
+identity_proxy_http=503
+checkout_proxy_http=503
+invest_purchase_state=disabled

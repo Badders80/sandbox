@@ -1,0 +1,8 @@
+(node:3) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[90m>[39m Assigning alias cutover.evolutionstables.nz to deployment evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app
+Fetching domain cutover.evolutionstables.nz under [1mbaddeley0-2132s-projects[22m
+Creating alias
+Generating a certificate…
+Issuing a certificate for [1mcutover.evolutionstables.nz[22m
+[31mError:[39m Response Error
