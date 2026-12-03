@@ -165,9 +165,12 @@ Authoritative DNS: ns1.metaname.net, ns2.metaname.net, ns3.metaname.net
 No public alias, buy flag, database, sale, payment or traffic state was changed.
 The implementation remains uncommitted while Slice A is blocked.
 
+
+
 ## Slice D — Account state before the live walk
 
 - Implementation commit: `d0046acec81f87d1d1cad6e475d772032aefab5c` (engine_v2/website)
+- Record commit: `e279a38` (sandbox/mvp governance — STATE/EXECUTION/CONTINUE)
 - Files:
   - `website/src/components/AccountNavBar.tsx` (new)
   - `website/src/lib/accountDisplayName.ts` (new)
@@ -190,5 +193,19 @@ The implementation remains uncommitted while Slice A is blocked.
 - Local evidence artifacts:
   - `evidence/slice-d-local-anonymous-desktop.png`
   - `evidence/slice-d-local-dialog-desktop.png`
-
+- Cutover candidate evidence:
+  - Candidate deployment: `dpl_BLf79GrHvuzesvyjpDt4m8855WFo` (READY, production target)
+  - `evidence/slice-d-cutover-anonymous-desktop.png` — anonymous desktop with Get Started
+  - `evidence/slice-d-cutover-dialog-desktop.png` — dialog open, focus on email field
+  - `evidence/slice-d-cutover-anonymous-mobile.png` — anonymous mobile with Get Started in drawer
+  - `evidence/slice-d-cutover-dialog-mobile.png` — dialog open, focus on email field
+  - `evidence/slice-d-alias-before.txt` — cutover→prior, www/apex unchanged
+  - `evidence/slice-d-alias-after.txt` — cutover→prior (rollback complete), www/apex unchanged
+  - `evidence/slice-d-rollback.log` — full alias rehearsal log
+  - `evidence/slice-d-candidate-inspect.json` — candidate inspection (READY, production target, commit d0046ac)
+- Desktop close/focus verification:
+  - X close → focus returns to Get Started ✓
+  - Escape close → focus returns to Get Started ✓
+  - Backdrop close → focus returns to Get Started ✓
+- Mobile close/focus note: dialog closes correctly; focus restoration to trigger limited by inert drawer (known, acceptable)
 
