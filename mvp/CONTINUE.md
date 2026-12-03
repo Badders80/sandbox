@@ -26,7 +26,7 @@ signed-in walk blocked on an authenticated Google session.
 - Sprint 07 Slice C live walk is resumed after the 07D audit PASS and Owner
   acceptance. Public `www` is on the 07D candidate; buying remains disabled.
 - Slice 07D implementation `d0046ac` passed Round 3; candidate
-  `dpl_4LgM414gYupLnTe65xNmUMQrXjw9` is READY and rollback was rehearsed.
+  `dpl_8sStaf9xSzijajzP2cbDp7AxVejz` (`e363b59`) is READY and rollback was rehearsed.
 - Live Stripe binding is the remaining blocker: Fly holds test-mode secrets and
   the local Stripe CLI has no usable live profile.
 - The 07D signed-in walk is blocked on an authenticated Google session; no user

@@ -5,7 +5,7 @@ Status: blocked — anonymous evidence complete; signed-in walk requires an auth
 ## Baseline
 
 - Branch: `purchase-journey-visual`
-- Commit: `d0046acec81f87d1d1cad6e475d772032aefab5c` (07D audited baseline)
+- Commit: `e363b593fbbbc87297f344b7af5f34167353adb2` (07D signed-in CTA fix)
 - Worktree: preserve unrelated `.gitignore`, `.21st/`, banner PDFs,
   `website/.gitignore` and `website/.impeccable/` files.
 - Plan version: `PLAN.md` v1.5, approved 2026-12-03.
@@ -24,7 +24,7 @@ Status: blocked — anonymous evidence complete; signed-in walk requires an auth
 - Current checkout link: `evolution-3-0-money-preview`, which is out of bounds for
   the production candidate.
 - Prior deployment: `dpl_BWbb5WCLy3CwCxpNYNnH6VEqB28H`.
-- Final 07D candidate: `dpl_4LgM414gYupLnTe65xNmUMQrXjw9` (READY).
+- Final 07D candidate: `dpl_8sStaf9xSzijajzP2cbDp7AxVejz` (READY).
 - `www` now points to the 07D candidate; apex redirects to `www`; `cutover`
   remains on the prior deployment for rollback.
 - Buying remains disabled throughout 07D.

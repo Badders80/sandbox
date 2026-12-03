@@ -24,10 +24,10 @@ walk with `baddeley0@gmail.com`.
   rollback rehearsal; the live purchase walk has not occurred.
 - Slice 07D was accepted from `ACCOUNT-UX-REFERENCE.md` commit `efe0585`: signed-in
   header state and reference account-dialog behaviour before the live walk.
-- 07D implementation: `d0046ac` (engine_v2/website branch `purchase-journey-visual`).
-- 07D implementation SHA: `d0046acec81f87d1d1cad6e475d772032aefab5c`.
+- 07D implementation: `e363b59` (engine_v2/website branch `purchase-journey-visual`).
+- 07D implementation SHA: `e363b593fbbbc87297f344b7af5f34167353adb2`.
 - 07D record SHA: `d09cf01`.
-- 07D final candidate: `dpl_4LgM414gYupLnTe65xNmUMQrXjw9` (READY, production target).
+- 07D final candidate: `dpl_8sStaf9xSzijajzP2cbDp7AxVejz` (READY, production target).
 - 07D independent audit: PASS Round 3; Owner resumed Slice C on 2026-12-03.
 - Slice 07E added by the Owner on 2026-12-03 and placed before the 07C resume:
   Google sign-in moves to the website origin so the consent screen names
@@ -38,7 +38,8 @@ walk with `baddeley0@gmail.com`.
 - Fresh pre-cutover backup: 489,492 bytes, mode `0600`, SHA-256
   `98b730135a35b23758b0d1412b61259bd7240f2c97bd7827c95b5a128387a299`.
 - Public `www.evolutionstables.nz` now points to the audited 07D candidate
-  `dpl_4LgM414gYupLnTe65xNmUMQrXjw9` at commit `d0046ac`.
+  `dpl_4LgM414gYupLnTe65xNmUMQrXjw9` at commit `d0046ac`; the `e363b59`
+  candidate is `dpl_8sStaf9xSzijajzP2cbDp7AxVejz`.
 - Public routes return `200`; invest state is disabled; all four purchase proxies
   return `503`; apex redirects `307` to `www`; `cutover` remains on the prior
   deployment for rollback.
@@ -81,7 +82,7 @@ walk with `baddeley0@gmail.com`.
 - Evidence: `EVIDENCE.md` — 07D account state artifacts (local)
 - Evidence: `EVIDENCE.md` — 07A/07B PASS and 07C pre-live evidence
 - Review: `REVIEW.md` — Rounds 1–3 PASS
-- Production candidate: `dpl_4LgM414gYupLnTe65xNmUMQrXjw9`
+- Production candidate: `dpl_8sStaf9xSzijajzP2cbDp7AxVejz`
 
 ## Blockers
 

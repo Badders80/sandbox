@@ -2,8 +2,8 @@
 
 Date: 2026-12-03
 
-Candidate: `dpl_4LgM414gYupLnTe65xNmUMQrXjw9`
-Implementation: `d0046acec81f87d1d1cad6e475d772032aefab5c`
+Candidate: `dpl_8sStaf9xSzijajzP2cbDp7AxVejz`
+Implementation: `e363b593fbbbc87297f344b7af5f34167353adb2`
 Alias: `cutover.evolutionstables.nz`
 
 ## Anonymous desktop
@@ -23,6 +23,8 @@ Alias: `cutover.evolutionstables.nz`
 ## Signed-in
 
 BLOCKED: the launch browser has no authenticated Google session. The synthetic email account is not present in the launch database, and creating or mutating a user is out of bounds for Slice D.
+
+The signed-in regression fix is present in `e363b59`: the offer CTA no longer hardcodes `/login` for signed-in visitors.
 
 ## Alias rehearsal
 

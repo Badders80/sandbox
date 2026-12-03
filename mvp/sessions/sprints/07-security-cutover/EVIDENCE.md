@@ -169,7 +169,7 @@ The implementation remains uncommitted while Slice A is blocked.
 
 ## Slice D — Account state before the live walk
 
-- Implementation commit: `d0046acec81f87d1d1cad6e475d772032aefab5c` (engine_v2/website)
+- Implementation commit: `e363b593fbbbc87297f344b7af5f34167353adb2` (engine_v2/website)
 - Record commit: pending final evidence record
 - Files:
   - `website/src/components/AccountNavBar.tsx` (new)
@@ -194,7 +194,7 @@ The implementation remains uncommitted while Slice A is blocked.
   - `evidence/slice-d-local-anonymous-desktop.png`
   - `evidence/slice-d-local-dialog-desktop.png`
 - Cutover candidate evidence:
-  - Candidate deployment: `dpl_4LgM414gYupLnTe65xNmUMQrXjw9` (READY, production target)
+  - Candidate deployment: `dpl_8sStaf9xSzijajzP2cbDp7AxVejz` (READY, production target)
   - `evidence/slice-d-cutover-anonymous-desktop.png` — anonymous desktop with Get Started
   - `evidence/slice-d-cutover-dialog-desktop.png` — dialog open, focus on email field
   - `evidence/slice-d-cutover-anonymous-mobile.png` — anonymous mobile with Get Started in drawer

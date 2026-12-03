@@ -1,5 +1,5 @@
-# Slice D — alias state before the final 07D candidate rehearsal
+# Slice D — alias state before the e363b59 candidate rehearsal
 # Captured: 2026-12-03
 # cutover.evolutionstables.nz -> evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app (prior)
-# www.evolutionstables.nz -> evolution-3-0-nti9rm48h-baddeley0-2132s-projects.vercel.app (07D candidate)
+# www.evolutionstables.nz -> evolution-3-0-nti9rm48h-baddeley0-2132s-projects.vercel.app (prior 07D candidate)
 # evolutionstables.nz -> evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app (prior)
