@@ -1,0 +1,30 @@
+Google sign-in diagnostic
+=========================
+Environment: https://www.evolutionstables.nz
+Supabase project: sjzhbssggonojtodcuzb
+Provider: Google
+
+Before configuration:
+HTTP 400
+{"code":400,"error_code":"validation_failed","msg":"Unsupported provider: provider is not enabled"}
+
+Supabase auth configuration applied:
+site_url=https://www.evolutionstables.nz
+external_google_enabled=true
+external_google_client_id_present=true
+external_google_secret_present=true
+uri_allow_list=hosted www + cutover + local development
+
+After configuration:
+Supabase returned HTTP 302 to Google with redirect_uri:
+https://sjzhbssggonojtodcuzb.supabase.co/auth/v1/callback
+
+Google returned:
+HTTP 200 at accounts.google.com/signin/oauth/error
+error=redirect_uri_mismatch
+
+Required action:
+Add the Supabase callback above to the existing Google OAuth 2.0 client:
+851430309148-9mt6anr93r7amtm1p0nb5p8kdhlo5ir3.apps.googleusercontent.com
+
+No client secret or OAuth token is recorded.

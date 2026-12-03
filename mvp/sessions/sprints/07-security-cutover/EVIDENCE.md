@@ -107,7 +107,8 @@ Status: BLOCKED — public cutover and rollback PASS; Owner-approved live walk p
 | Disabled purchase boundary | PASS — invest state disabled; four purchase proxies `503` | `evidence/slice-c-public-http.log` |
 | Public rollback rehearsal | PASS — candidate → prior → candidate; final `www` pointer is candidate | `evidence/slice-c-public-rollback.log` |
 | Live Access boundary | PASS — anonymous `302`, Access-only `401`, both auth `400` | `evidence/slice-c-access-matrix.log` |
-| Live sale/payment walk | PENDING — Owner-approved buyer required | — |
+| Google sign-in | BLOCKED — Supabase provider enabled; Google returns `redirect_uri_mismatch` until the hosted callback is registered | `evidence/slice-c-google-oauth.txt` |
+| Live sale/payment walk | PENDING — Google sign-in and Owner-approved buyer required | — |
 
 ## Historical Slice A — v1.1 run
 
