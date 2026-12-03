@@ -1,0 +1,10 @@
+Slice E — pre-walk capture
+Captured: 2026-12-03
+Candidate deployment: dpl_4ad1GeAMBVQ4gbgE4kQZk3o9cwyT
+Candidate status: READY
+Candidate target: production
+Candidate commit: 35e1f98dab6f449ccc2d48205c6d8da2391c6c32
+www pointer: evolution-3-0-nti9rm48h-baddeley0-2132s-projects.vercel.app (unchanged)
+apex pointer: evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app (unchanged)
+cutover pointer: evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app (prior)
+Production environment names: see slice-e-env-names.txt
