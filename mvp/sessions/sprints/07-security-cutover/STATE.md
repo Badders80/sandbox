@@ -38,6 +38,10 @@ Confirm the live cutover window and approved buyer for the final purchase walk.
 
 ## Decisions
 
+- **Minimum stake (2026-12-03):** Mulan `min_stake` and `step` set to 0.10% on
+  the launch database (`sjzh…`) and locally; listed stake 5.00%, remaining
+  5.00% on launch. The step change is required: the engine rejects a stake
+  that is not a multiple of the step.
 - Public traffic moved with buying disabled; this is intentional pre-live state.
 - Live Stripe keys and the buy flip are held until the Owner-approved buyer is
   ready for the walk.
