@@ -1,7 +1,7 @@
 # Sprint 07 — Security cutover evidence
 
-Status: EVIDENCE READY — Slice A v1.4 automated gates pass. Owner Access-login
-confirmation and the independent audit remain.
+Status: EVIDENCE READY — Slice A v1.4 automated gates and Owner Access login
+pass. The independent audit remains.
 
 Baseline: `purchase-journey-visual` at
 `88aeecfe969bc06b869c01c06d73024678d5df2c`.
@@ -30,7 +30,7 @@ Implementation commit: `0f59933`.
 | Unsigned direct webhook | PASS — HTTP 400 | `evidence/slice-a-access-matrix.log` |
 | Browser-bundle secret scan | PASS — 38 static files, zero values found | `evidence/slice-a-browser-bundle-scan.log` |
 | Production aliases | PASS — existing `www` and apex pointers unchanged | `evidence/slice-a-vercel-aliases.txt` |
-| Owner Access login | PENDING — manual Owner confirmation | — |
+| Owner Access login | PASS — One-time PIN, reached engine Basic Auth prompt; Basic Auth not entered | `evidence/slice-a-owner-login.txt` |
 
 ### Current position
 
@@ -38,6 +38,7 @@ Implementation commit: `0f59933`.
 - Access application ID: `846e918b-1e83-4999-80bc-a482b12c559e`.
 - Service token ID: `9671e63a-4cac-4cb2-95b4-bdc2c9545321`; duration `forever`.
 - Owner policy: allow `alex@evolutionstables.nz`.
+- Owner login: PASS through the One-time PIN identity provider added by the Owner.
 - Website policy: `non_identity`, restricted to the service token above.
 - Proxied CNAME: `engine.evolutionstables.nz` → `engine-curious-dew-5954.fly.dev`.
 - No public alias, buy flag, database, sale, payment or production traffic state
@@ -45,11 +46,10 @@ Implementation commit: `0f59933`.
 
 ### Remaining before the audit
 
-1. Owner opens `https://engine.evolutionstables.nz/`, authenticates with the
-   Owner email through Access, and confirms that the Access gate is passed.
-2. Revoke or rotate the exposed management API token. The Access service-token
-   secret was not exposed and remains only in the mode-0600 operator file.
-3. Run the independent `kimi-k2.7-code` audit against implementation commit
+1. Revoke the exposed management API token. It is not required by 07B or 07C;
+   the website Access service-token secret remains only in the mode-0600
+   operator file.
+2. Run the independent `kimi-k2.7-code` audit against implementation commit
    `0f59933`.
 
 ## Historical Slice A — v1.1 run

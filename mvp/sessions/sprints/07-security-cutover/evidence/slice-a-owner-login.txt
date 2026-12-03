@@ -1,0 +1,9 @@
+Owner Access-login confirmation: PASS
+Owner: Evo
+Date: 2026-12-03
+Host: https://engine.evolutionstables.nz/
+Access organization: green-flower-e054.cloudflareaccess.com
+Login method: One-time PIN identity provider (added by Owner because the organization initially had no login method)
+Result: reached the engine HTTP Basic Auth prompt through Cloudflare Access using alex@evolutionstables.nz
+Basic Auth credentials entered: no — outside Slice A scope
+Secret values recorded: none

@@ -25,7 +25,7 @@ controls have evidence.
 | C. Purchase-journey redesign | Complete — Sprint 01 Round 6 audit PASS |
 | D. Production money path | Complete — final Slice E audit PASS; Owner accepted |
 | E. Post-sale legal and recovery | Complete — Slices A–C audit PASS; Owner accepted |
-| F. Security cutover | EVIDENCE READY — Sprint 07 07A automated gates pass; Owner login confirmation and audit pending |
+| F. Security cutover | EVIDENCE READY — Sprint 07 07A automated gates and Owner Access login pass; audit pending |
 
 ## Sprint map
 
@@ -41,7 +41,7 @@ an evidence-backed state that the next sprint can build on.
 | **4. Production money path** | Complete — final audit PASS, Owner accepted | Prove payment, identity and inventory under production-equivalent configuration | One hosted sale, executed pack, exact refusal matrix, ledger invariants and rollback evidence all pass |
 | **5. Recovery and launch assurance** | Complete — Slices A–C audit PASS, Owner accepted | Make the sale, documents and ledger recoverable | Executed pack archive, contract ID, recorded delivery and receipt, offsite backup and isolated restore are verified |
 | **6. Investor entry and purchase surface** | Complete — Slices 0–E audit PASS, Owner accepted | Google/email gate, confirmed legal name, six-step purchase modal, trainer public read | A visitor signs up, confirms the document name and completes a test-mode purchase in the modal |
-| **7. Security cutover** | EVIDENCE READY — 07A implemented at 0f59933; live Access matrix passes; Owner login and audit pending | Move traffic safely to the protected production surface | Cloudflare Access, final launch walk and rollback evidence are recorded |
+| **7. Security cutover** | EVIDENCE READY — 07A implemented at 0f59933; live Access matrix and Owner login pass; audit pending | Move traffic safely to the protected production surface | Cloudflare Access, final launch walk and rollback evidence are recorded |
 
 ### Sprint 0 — Authority reset
 
@@ -169,7 +169,6 @@ sprint-scope decision.
 
 ## Next action
 
-Owner confirms Access login at `https://engine.evolutionstables.nz/`; then run
-the independent Slice 07A audit on implementation commit `0f59933`. Revoke or
-rotate the exposed management token after provisioning. Credential rotation
-remains a founder-managed post-MVP option and is not a launch gate.
+Revoke the exposed management token; it is not needed by 07B or 07C. Then run
+the independent Slice 07A audit on implementation commit `0f59933`. Credential
+rotation remains a founder-managed post-MVP option and is not a launch gate.

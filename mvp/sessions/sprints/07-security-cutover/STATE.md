@@ -1,12 +1,11 @@
 # Sprint 07 — Security cutover
 
-Status: EVIDENCE READY — 07A automated gates PASS at implementation commit 0f59933; Owner login confirmation and independent audit pending (2026-12-03)
+Status: EVIDENCE READY — 07A automated gates and Owner Access login PASS at implementation commit 0f59933; independent audit pending (2026-12-03)
 
 ## Next action
 
-Owner opens `https://engine.evolutionstables.nz/`, authenticates through Access
-and confirms the gate is passed. Then revoke or rotate the exposed management
-token and run the independent `kimi-k2.7-code` audit on `0f59933`.
+Revoke the exposed management API token, which is not needed by 07B or 07C,
+then run the independent `kimi-k2.7-code` audit on `0f59933`.
 
 ## Position in the build
 
@@ -28,6 +27,8 @@ token and run the independent `kimi-k2.7-code` audit on `0f59933`.
 - The proxied `engine` CNAME and Fly certificate are live. Anonymous requests
   receive Access `302`; Access-only receives engine `401`; both auth layers reach
   application validation `400`.
+- Owner Access login passed through a newly added One-time PIN identity provider
+  and reached the expected engine Basic Auth prompt. Basic Auth was not entered.
 - Direct Fly health remains `200` and unsigned webhook remains `400`.
 - No public alias, buy flag, database, sale, payment or production traffic state
   has changed.
@@ -40,9 +41,11 @@ token and run the independent `kimi-k2.7-code` audit on `0f59933`.
 - Cloudflare's API created the Access organization, one self-hosted application,
   separate Owner `allow` and service-token `non_identity` policies, the DNS
   records and the forever service token.
-- The management API token was exposed in chat and must be revoked or rotated
-  after provisioning. The service-token secret remains only in the mode-0600
+- The management API token was exposed in chat and must be revoked. It is not
+  required by 07B or 07C. The service-token secret remains only in the mode-0600
   operator file.
+- Owner login passed with One-time PIN and reached the engine Basic Auth prompt;
+  Basic Auth remains outside 07A.
 - Credential rotation remains founder-managed and outside Sprint 07.
 - Public traffic moves only after a production candidate and rollback path pass.
 - Buying stays disabled during the traffic cutover; enabled only for the
@@ -53,10 +56,10 @@ token and run the independent `kimi-k2.7-code` audit on `0f59933`.
 - Cast: `CAST.md` — current chat confirmed
 - Plan: `PLAN.md` v1.4 — accepted
 - Execution: `EXECUTION.md` — v1.4 07A run binding
-- Evidence: `EVIDENCE.md` — historical v1.1 section retained; 07A v1.4 run pending
+- Evidence: `EVIDENCE.md` — historical v1.1 section retained; 07A v1.4 EVIDENCE READY
 - Review: not yet created; independent audit follows execution
 
 ## Blockers
 
-- Owner Access-login confirmation and independent Slice A audit.
-- The exposed management token must be revoked or rotated after provisioning.
+- Independent Slice A audit.
+- The exposed management token must be revoked; it is not needed by 07B or 07C.

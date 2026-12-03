@@ -1,6 +1,6 @@
 # Sprint execution — 07-security-cutover — Slice A
 
-Status: evidence ready — automated gates PASS at implementation commit 0f59933; Owner login and audit pending
+Status: evidence ready — automated gates and Owner Access login PASS at implementation commit 0f59933; audit pending
 
 ## Baseline
 

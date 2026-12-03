@@ -5,6 +5,7 @@ Auth domain: green-flower-e054.cloudflareaccess.com
 Application ID: 846e918b-1e83-4999-80bc-a482b12c559e
 Application domain: engine.evolutionstables.nz
 Application type: self_hosted
+Identity provider: One-time PIN — added by Owner for the Owner login policy
 Policy 1: Owner email — allow — alex@evolutionstables.nz
 Policy 1 ID: 56178dd9-a7ac-4dca-a8ff-e978eec6da4a
 Policy 2: Website service token — non_identity
