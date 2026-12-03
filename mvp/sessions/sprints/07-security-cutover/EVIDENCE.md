@@ -50,6 +50,24 @@ Run the independent `kimi-k2.7-code` audit against implementation commit
 `0f59933`. The management API token is revoked and its local file is removed;
 the website Access service-token secret remains in the mode-0600 operator file.
 
+
+## Slice B — preflight
+
+Status: BLOCKED — Owner launch database/Stripe decision required.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Slice 07A audit | PASS Round 1 at `0f59933`; review commit `a705c7e` | `REVIEW.md` |
+| Production Vercel project | `evolution-3-0` / `prj_xxztNQporsqCJxd35MgrbaN7gqtB` | `evidence/slice-b-project-inventory.txt` |
+| Current checkout link | `evolution-3-0-money-preview`; not the 07B target | `evidence/slice-b-project-inventory.txt` |
+| Current production deployment | `dpl_BWbb5WCLy3CwCxpNYNnH6VEqB28H`; `www` and apex unchanged | `evidence/slice-b-alias-before.txt` |
+| Production env names | Legacy set present; approved Access/origin names missing | `evidence/slice-b-production-env-names.txt` |
+| Engine launch data source | Supabase `bnxytinikttypaxixemw`; Stripe `test` | `evidence/slice-b-engine-mode.txt` |
+
+The observed engine state conflicts with the planned launch database
+`sjzhbssggonojtodcuzb` and the live launch-walk requirement. No Vercel environment
+value, alias, database, buy flag, payment or traffic state was changed.
+
 ## Historical Slice A — v1.1 run
 
 Status: BLOCKED under the earlier v1.1 run binding; retained for record history.

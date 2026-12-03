@@ -25,7 +25,7 @@ controls have evidence.
 | C. Purchase-journey redesign | Complete — Sprint 01 Round 6 audit PASS |
 | D. Production money path | Complete — final Slice E audit PASS; Owner accepted |
 | E. Post-sale legal and recovery | Complete — Slices A–C audit PASS; Owner accepted |
-| F. Security cutover | EVIDENCE READY — Sprint 07 07A automated gates and Owner Access login pass; audit pending |
+| F. Security cutover | BLOCKED — 07A PASS Round 1; 07B awaits Owner launch database/Stripe confirmation |
 
 ## Sprint map
 
@@ -41,7 +41,7 @@ an evidence-backed state that the next sprint can build on.
 | **4. Production money path** | Complete — final audit PASS, Owner accepted | Prove payment, identity and inventory under production-equivalent configuration | One hosted sale, executed pack, exact refusal matrix, ledger invariants and rollback evidence all pass |
 | **5. Recovery and launch assurance** | Complete — Slices A–C audit PASS, Owner accepted | Make the sale, documents and ledger recoverable | Executed pack archive, contract ID, recorded delivery and receipt, offsite backup and isolated restore are verified |
 | **6. Investor entry and purchase surface** | Complete — Slices 0–E audit PASS, Owner accepted | Google/email gate, confirmed legal name, six-step purchase modal, trainer public read | A visitor signs up, confirms the document name and completes a test-mode purchase in the modal |
-| **7. Security cutover** | EVIDENCE READY — 07A implemented at 0f59933; live Access matrix and Owner login pass; audit pending | Move traffic safely to the protected production surface | Cloudflare Access, final launch walk and rollback evidence are recorded |
+| **7. Security cutover** | BLOCKED — 07A PASS at 0f59933; 07B preflight found engine on bnxytinikttypaxixemw + Stripe test, awaiting Owner decision | Move traffic safely to the protected production surface | Cloudflare Access, final launch walk and rollback evidence are recorded |
 
 ### Sprint 0 — Authority reset
 
@@ -169,6 +169,7 @@ sprint-scope decision.
 
 ## Next action
 
-Run the independent Slice 07A audit on implementation commit `0f59933`. The
-management token is revoked; credential rotation remains a founder-managed
-post-MVP option and is not a launch gate.
+Owner confirms the launch database and Stripe mode before 07B candidate work.
+The current engine uses `bnxytinikttypaxixemw` + Stripe test; the planned launch
+database is `sjzhbssggonojtodcuzb`. Public aliases remain unchanged. Credential
+rotation remains a founder-managed post-MVP option and is not a launch gate.

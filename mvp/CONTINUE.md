@@ -3,11 +3,12 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Run the independent Slice 07A audit against implementation
-commit `0f59933`.
+**Next action:** Owner confirms the launch database and Stripe mode. The engine
+currently uses `bnxytinikttypaxixemw` + Stripe test; the planned database is
+`sjzhbssggonojtodcuzb`.
 
-**Active sprint:** `07-security-cutover` — Slice 07A. Automated gates and Owner
-Access login pass; independent audit remains.
+**Active sprint:** `07-security-cutover` — Slice 07B preflight. 07A passed audit;
+07B is blocked before the candidate build.
 
 ## Completed
 
@@ -23,7 +24,8 @@ Access login pass; independent audit remains.
 
 ## Blockers
 
-- Sprint 07 Slice A is EVIDENCE READY at `0f59933`; independent audit remains.
+- Sprint 07 Slice B is BLOCKED on the Owner launch database/Stripe decision.
+  Public aliases and buying remain unchanged.
 
 ## Pointers
 

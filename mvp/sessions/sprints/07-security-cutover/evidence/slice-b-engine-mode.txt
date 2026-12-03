@@ -1,0 +1,4 @@
+Fly app: engine-curious-dew-5954
+Supabase project ref: bnxytinikttypaxixemw
+Stripe mode: test
+Source: live printenv inside the deployed Fly machine; keys and values not recorded.

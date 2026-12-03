@@ -1,9 +1,10 @@
 # Sprint cast — 07-security-cutover
 
-Chat: 2026-12-03 — Sprint 07 plan approved; execute Slice A
+Chat: 2026-12-03 — Sprint 07 plan approved; 07A PASS; prepare Slice B
 
 This cast covers Sprint 07 and was re-confirmed for the current execution chat.
-It authorises one slice at a time, beginning with 07A.
+It authorises one slice at a time; 07B may execute only after the Owner confirms
+the launch database and Stripe mode.
 
 ## Roles for this chat
 
@@ -17,10 +18,10 @@ It authorises one slice at a time, beginning with 07A.
 Rules:
 
 - The Owner confirmed this cast and accepted `PLAN.md` v1.4 on 2026-12-03.
-- Codex may execute 07A only. It may create or configure the Cloudflare Access
-  resources required by the Slice A contract, but may not rotate credentials,
-  change public Vercel aliases, deploy traffic, write the database or enable
-  purchasing.
+- Codex may prepare and execute 07B only after the Owner confirms the launch
+  database and Stripe mode. It may configure the Production `evolution-3-0`
+  environment and deploy a no-alias candidate; it may not change public aliases,
+  write the database, enable purchasing or start live payment.
 - Every executed slice gets an independent `kimi-k2.7-code` audit before the next
   slice begins. The Executor and Auditor are separate runs.
 - The Auditor does not modify code, cloud state, secrets or evidence.
@@ -28,7 +29,8 @@ Rules:
 
 ## Owner sign-off
 
-- [x] Cast confirmed — `PLAN.md` v1.4 accepted; 07A may execute.
+- [x] Cast confirmed — `PLAN.md` v1.4 accepted; 07A PASS; 07B gated on Owner
+  database/Stripe confirmation.
 - Owner: Evo
 - Date: 2026-12-03
 

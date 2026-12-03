@@ -1,9 +1,8 @@
 # Sprint 07 — Security cutover execution plan
 
 Plan version: 1.4 (2026-12-02 — renumbered to Sprint 07; process review incorporated)
-Plan status: IN REVIEW — v1.4 awaits Owner acceptance; Cloudflare DNS is
-delegated and serving, Sprint 06 is COMPLETE, and the Access application/service
-token remains pending for Slice A
+Plan status: APPROVED — v1.4 accepted 2026-12-03; 07A PASS; 07B blocked on the
+Owner launch database/Stripe decision
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: Owner-managed independent `kimi-k2.7-code` auditor; assigned per executed slice

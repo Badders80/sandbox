@@ -1,0 +1,13 @@
+(node:3) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Fetching projects in [1mbaddeley0-2132s-projects[22m
+[90m>[39m Projects found under [1mbaddeley0-2132s-projects[22m  [90m[1s][39m
+
+  [1m[36mProject Name[39m[22m                  [1m[36mLatest Production URL[39m[22m                             [1m[36mUpdated[39m[22m   [1m[36mNode Version[39m[22m   
+  [1mevolution-3-0-money-preview[22m   https://evolution-3-0-money-preview.vercel.app    [90m22h[39m       22.x           
+  [1mevolution-3-0-preview[22m         --                                                [90m2d[39m        22.x           
+  [1mevolution-3-0[22m                 https://www.evolutionstables.nz                   [90m55d[39m       22.x           
+  [1mevolution-2.2[22m                 https://evolution-22.vercel.app                   [90m78d[39m       22.x           
+  [1m02_website_main[22m               https://02websitemain.vercel.app                  [90m104d[39m      24.x           
+  [1mv0-image-to-ascii[22m             https://v0-image-to-ascii-five-hazel.vercel.app   [90m201d[39m      22.x           
+
