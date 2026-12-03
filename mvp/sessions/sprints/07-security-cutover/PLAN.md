@@ -1,8 +1,8 @@
 # Sprint 07 — Security cutover execution plan
 
-Plan version: 1.5 (2026-12-03 — adds accepted Slice 07D account state)
-Plan status: APPROVED — v1.5 accepted 2026-12-03; 07A/07B PASS; 07C paused
-before the live walk; 07D active
+Plan version: 1.6 (2026-12-03 — adds Slice 07E branded Google sign-in)
+Plan status: APPROVED — v1.5 accepted 2026-12-03; v1.6 adds 07E at the Owner's
+direction; 07A/07B/07D PASS; 07C public cutover done, live walk pending
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: Owner-managed independent `kimi-k2.7-code` auditor; assigned per executed slice
@@ -44,8 +44,8 @@ agreeing ledger record and tested rollback evidence.
   runbook. Slices B and C additionally depend on **Sprint 06 COMPLETE**.
 - **Feeds:** production launch acceptance and the operating handoff.
 - **Execution order:** Sprint 06 (0–E) → activate Sprint 07 → A → B →
-  C pre-live cutover → D → C live-walk resume. One active sprint at a time; no
-  parallel sprint execution.
+  C pre-live cutover → D → E → C live-walk resume. One active sprint at a time;
+  no parallel sprint execution.
 
 ## Scope lock
 
@@ -60,6 +60,8 @@ In:
   evidence package;
 - signed-in account state and account-dialog behaviour required before the live
   walk;
+- branded Google sign-in served from the website origin, so the consent screen
+  names `evolutionstables.nz` rather than the Supabase project host;
 - redacted command output, screenshots, deployment IDs and raw evidence artifacts.
 
 Out:
@@ -360,6 +362,65 @@ Stripe secret, internal bearer or Access client secret.
   07D audit. Only after that PASS and Owner acceptance may `www` move to the
   candidate and Slice C resume.
 
+### Slice E — Branded Google sign-in before the live walk
+
+- **Serves:** the pre-live trust gate. The live walk must cross the Google consent
+  screen, and that screen must name `evolutionstables.nz`, not
+  `sjzhbssggonojtodcuzb.supabase.co`.
+- **Entry state:** Slice 07D audited PASS and Owner-accepted; the legacy
+  app-mediated route is available at
+  `/home/evo/evolution/engine/website/apps/web` (`src/lib/google-oauth.ts`,
+  `src/app/api/auth/google/route.ts`, `src/app/api/auth/google/callback/route.ts`
+  and their two tests). Production Vercel currently has no
+  `GOOGLE_OAUTH_CLIENT_ID`/`GOOGLE_OAUTH_CLIENT_SECRET`; they exist only on Preview
+  and Development. Buying remains disabled and no public alias moves in this slice.
+- **Build:**
+  1. Port the three legacy files and their two tests into `website/src`,
+     adapting imports to V2's Supabase server client and safe-next helper. Keep
+     the flow as written: authorize → Google consent → callback → code exchange →
+     `signInWithIdToken`. Do not rebuild it.
+  2. Repoint the Google button to `/api/auth/google`. Email and password sign-in,
+     recovery and the Supabase `/auth/callback` route are unchanged.
+  3. Add `GOOGLE_OAUTH_CLIENT_ID` and `GOOGLE_OAUTH_CLIENT_SECRET` to the Vercel
+     Production environment, server-only and without a `NEXT_PUBLIC_` prefix; add
+     both names to `website/.env.example`.
+  4. Register `https://www.evolutionstables.nz/api/auth/google/callback`,
+     `https://cutover.evolutionstables.nz/api/auth/google/callback` and
+     `http://127.0.0.1:3000/api/auth/google/callback` as authorised redirect URIs
+     on the existing Google client in project `evolution-engine`.
+  5. Preserve the internal `next` path through the round-trip and map Google
+     denial, CSRF mismatch, token-exchange failure and `signInWithIdToken` failure
+     to the existing inline auth error copy.
+- **Pass condition:** Google sign-in completes without Google ever calling
+  `*.supabase.co`; the consent screen shows `evolutionstables.nz`; the buyer
+  returns to the same page and stake; the header shows `Hi, <FirstName>` and
+  `Sign Out`; a cancelled or failed consent shows an inline error with the return
+  path intact; email sign-in is unchanged.
+- **Gates:**
+  - `pnpm verify` → exit 0.
+  - `pnpm --dir website exec vitest run tests/google-oauth.test.ts tests/google-start-next.test.ts`
+    → all ported tests pass.
+  - Browser walk at desktop and mobile widths on `cutover.evolutionstables.nz`:
+    the consent screen screenshot shows `evolutionstables.nz`; the return lands on
+    the originating page and stake; the signed-in header renders; a cancelled
+    consent shows the inline error and preserves `next`.
+  - The Google authorization request and page/HAR output contain neither
+    `*.supabase.co` nor `GOOGLE_OAUTH_CLIENT_SECRET`.
+  - Email sign-in and the entry-gate tests still pass.
+  - `just -f sessions/sprints/justfile check-sprint 07-security-cutover` → PASS.
+  - Evidence artifact: `evidence/slice-e-consent-desktop.png`,
+    `evidence/slice-e-consent-mobile.png`, `evidence/slice-e-return-path.log`,
+    `evidence/slice-e-denied.png`, `evidence/slice-e-env-names.txt` and
+    `evidence/slice-e-candidate-inspect.json`.
+- **Manual or external step:** Owner adds the two Production environment values and
+  registers the three redirect URIs, or explicitly authorises the executor to do
+  both. Missing credentials or a redirect-URI mismatch stops the slice BLOCKED.
+- **Out of bounds:** Supabase Google provider configuration, email/password auth,
+  database migrations or mutation, custom domains, OAuth consent-screen branding or
+  verification, the purchase flow and any `www`/apex alias change.
+- **Hands to next slice:** Google sign-in completes through the website origin, and
+  Slice C's live walk resumes unchanged.
+
 ## Cross-slice hard stops
 
 - Sprint 05 is not COMPLETE or its recovery handoff is incomplete.
@@ -373,7 +434,7 @@ Stripe secret, internal bearer or Access client secret.
 
 ## Sprint close gate
 
-Slices A–D must pass their independent audits and be accepted by the Owner.
+Slices A–E must pass their independent audits and be accepted by the Owner.
 `EVIDENCE.md`, cloud policy, candidate/rollback evidence, the launch sale, ledger,
 pack hash, recovery pointer and final deployment pointers must all exist.
 `pnpm verify`, `git diff --check` and the Sprint 07 freshness gate must pass in

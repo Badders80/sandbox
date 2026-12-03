@@ -1,11 +1,12 @@
 # Sprint 07 — Security cutover
 
-Status: BLOCKED — 07D anonymous evidence captured; signed-in walk requires an authenticated Google session (2026-12-03)
+Status: EXECUTING — 07D audited PASS; public cutover live with buying disabled;
+07E queued before the 07C live walk (2026-12-03)
 
 ## Next action
 
-Complete the signed-in desktop/mobile walk for `baddeley0@gmail.com`, then record
-the final evidence and request the independent audit.
+Execute Slice 07E — branded Google sign-in — then resume the 07C live purchase
+walk with `baddeley0@gmail.com`.
 
 ## Position in the build
 
@@ -28,6 +29,9 @@ the final evidence and request the independent audit.
 - 07D record SHA: `d09cf01`.
 - 07D final candidate: `dpl_4LgM414gYupLnTe65xNmUMQrXjw9` (READY, production target).
 - 07D independent audit: PASS Round 3; Owner resumed Slice C on 2026-12-03.
+- Slice 07E added by the Owner on 2026-12-03 and placed before the 07C resume:
+  Google sign-in moves to the website origin so the consent screen names
+  `evolutionstables.nz`. Plan v1.6.
 - Launch database `sjzhbssggonojtodcuzb` is at schema `00039`; launch baseline is
   4 accounts (2 synthetic + 2 approved Google), 6 horses, 1 DSL, 5.00 inventory,
   0 sales and 0 checkouts.
@@ -54,6 +58,10 @@ the final evidence and request the independent audit.
   `accounts.full_name`; it never renders the email address as the display name.
 - Cosmetic sign-up polish remains post-launch. The live-walk buyer is
   `baddeley0@gmail.com`.
+- **Branded Google sign-in (2026-12-03):** 07E runs before 07C resumes. Port the
+  legacy app-mediated route rather than rewriting it in the browser, and do not
+  adopt a Supabase custom domain. The live walk must cross the branded consent
+  screen.
 - **Minimum stake (2026-12-03):** Mulan `min_stake` and `step` set to 0.10% on
   the launch database (`sjzh…`) and locally; listed stake 5.00%, remaining
   5.00% on launch. The step change is required: the engine rejects a stake
@@ -68,7 +76,7 @@ the final evidence and request the independent audit.
 
 ## Artifacts
 
-- Plan: `PLAN.md` v1.5 — 07D accepted
+- Plan: `PLAN.md` v1.6 — 07E branded Google sign-in added
 - Execution: `EXECUTION.md` — 07D run binding
 - Evidence: `EVIDENCE.md` — 07D account state artifacts (local)
 - Evidence: `EVIDENCE.md` — 07A/07B PASS and 07C pre-live evidence
@@ -81,5 +89,8 @@ the final evidence and request the independent audit.
   `baddeley0@gmail.com`.
 - The local Stripe CLI has no usable live profile; Fly still holds test-mode
   Stripe secrets.
+- No live Stripe secret key exists in any repository env file. The only live key
+  on disk is a restricted key ending `wNku` with unverified permissions; the Owner
+  deferred its rotation until the launch work is complete.
 - The launch browser has no authenticated Google session; the synthetic email
   account is not present in the launch database and user creation is out of bounds.
