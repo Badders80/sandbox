@@ -26,7 +26,7 @@ walk with `baddeley0@gmail.com`.
   header state and reference account-dialog behaviour before the live walk.
 - 07D implementation: `e363b59` (engine_v2/website branch `purchase-journey-visual`).
 - 07D implementation SHA: `e363b593fbbbc87297f344b7af5f34167353adb2`.
-- 07D record SHA: `d09cf01`.
+- 07D record SHA: `bd8e0d6`.
 - 07D final candidate: `dpl_8sStaf9xSzijajzP2cbDp7AxVejz` (READY, production target).
 - 07D independent audit: PASS Round 3; Owner resumed Slice C on 2026-12-03.
 - Slice 07E added by the Owner on 2026-12-03 and placed before the 07C resume:
