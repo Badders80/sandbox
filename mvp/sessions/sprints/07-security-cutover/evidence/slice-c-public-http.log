@@ -1,0 +1,11 @@
+home_http=200
+marketplace_http=200
+mulan_http=200
+login_http=200
+invest_http=200
+invest_purchase_state=disabled
+quote_proxy_http=503
+documents_proxy_http=503
+identity_proxy_http=503
+checkout_proxy_http=503
+apex_http=307 redirect=https://www.evolutionstables.nz/

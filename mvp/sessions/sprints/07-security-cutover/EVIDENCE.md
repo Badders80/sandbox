@@ -93,6 +93,22 @@ The raw Vercel deployment URL uses SSO protection for all non-custom-domain
 deployments; app-level checks used the Vercel protection bypass. The public
 `cutover.evolutionstables.nz` rehearsal independently passed.
 
+## Slice C — pre-live cutover
+
+Status: BLOCKED — public cutover and rollback PASS; Owner-approved live walk pending.
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Slice 07B audit | PASS Round 2 at `b6cc97b`; review record `5e22d6f` | `REVIEW.md` |
+| Pre-cutover backup | PASS — 489,492 bytes, mode 0600, SHA-256 `98b730135a35b23758b0d1412b61259bd7240f2c97bd7827c95b5a128387a299` | `evidence/slice-c-pre-cutover-backup.txt` |
+| Launch baseline | PASS — schema `00039`, 0 sales, 0 checkouts, inventory 5.00 | `evidence/slice-c-launch-baseline.tsv` |
+| Public cutover | PASS — `www` → candidate `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS`; apex redirect `307` to `www` | `evidence/slice-c-release-pointers.txt` |
+| Public routes | PASS — `/`, `/marketplace`, Mulan and `/login` return `200` | `evidence/slice-c-public-http.log` |
+| Disabled purchase boundary | PASS — invest state disabled; four purchase proxies `503` | `evidence/slice-c-public-http.log` |
+| Public rollback rehearsal | PASS — candidate → prior → candidate; final `www` pointer is candidate | `evidence/slice-c-public-rollback.log` |
+| Live Access boundary | PASS — anonymous `302`, Access-only `401`, both auth `400` | `evidence/slice-c-access-matrix.log` |
+| Live sale/payment walk | PENDING — Owner-approved buyer required | — |
+
 ## Historical Slice A — v1.1 run
 
 Status: BLOCKED under the earlier v1.1 run binding; retained for record history.

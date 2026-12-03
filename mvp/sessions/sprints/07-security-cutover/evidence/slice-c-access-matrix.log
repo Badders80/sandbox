@@ -1,0 +1,8 @@
+anonymous_root_http=302
+anonymous_root_body='<html>\r\n<head><title>302 Found</title></head>\r\n<body>\r\n<center><h1>302 Found</h1></center>\r\n<hr><cen'
+anonymous_quote_http=302
+anonymous_quote_body='<html>\r\n<head><title>302 Found</title></head>\r\n<body>\r\n<center><h1>302 Found</h1></center>\r\n<hr><cen'
+access_only_quote_http=401
+access_only_quote_body='Engine service authentication required.'
+both_auth_quote_http=400
+both_auth_quote_body='{"ok":false,"reason":"dslId is required"}'

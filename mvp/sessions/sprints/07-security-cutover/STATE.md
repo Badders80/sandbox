@@ -1,61 +1,57 @@
 # Sprint 07 — Security cutover
 
-Status: EVIDENCE READY — 07B all gates PASS at implementation commit b6cc97b; independent audit pending (2026-12-03)
+Status: BLOCKED — 07C public cutover and rollback PASS; Owner-approved live purchase walk pending (2026-12-03)
 
 ## Next action
 
-Run the independent Slice 07B audit against implementation commit `b6cc97b`.
-The candidate is `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS`; the cutover alias was
-rehearsed prior → candidate → prior and now points back to the prior deployment.
+Owner confirms the live cutover window and the approved buyer account, then
+authorises the final purchase. Only after that: switch the Fly engine to live
+Stripe secrets, set `WEBSITE_BUY_ENABLED=true`, redeploy the candidate, and run
+the DOD walk.
 
 ## Position in the build
 
-- **LAUNCH-DOD step:** F. Security and cutover, step 18 precondition.
-- **Depends on:** Sprint 05, Sprint 06 and Slice 07A, all complete and accepted.
-- **Feeds:** Slice 07C, production launch acceptance and the operating handoff.
+- **LAUNCH-DOD step:** F. Security and cutover, step 18.
+- **Depends on:** Sprint 05, Sprint 06, Slice 07A and Slice 07B, all complete and
+  accepted.
+- **Feeds:** production launch acceptance and the operating handoff.
 
 ## Current position
 
-- Slice 07A passed audit Round 1 at `0f59933`; audit record `a705c7e`.
-- The launch database `sjzhbssggonojtodcuzb` was backed up before migration:
-  `ccdd63ad76d0c713b64dd4b4738506bf1191f243ad54ac579908f5e2a04c2cfe`.
-- Migrations `00036–00038` were applied, then source migration `00039` hardened
-  inherited broad grants. Schema is `00039`; both `probe-00038` and `probe-00039`
-  pass remotely. Sales/checkouts remain `0/0`, inventory remains `5.00`, and the
-  two synthetic `example.com` users remain as directed.
-- Fly now points to `sjzhbssggonojtodcuzb`; Stripe remains in `test` mode. Direct
-  health is `200`, anonymous Access probes redirect, Access-only returns `401`,
-  and both auth layers reach application validation `400`.
-- Production Vercel project `evolution-3-0` now has exactly the nine approved
-  Production env names. Its root/build settings match the working preview.
-- Candidate `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS` is READY at implementation commit
-  `b6cc97b`. Candidate routes return `200` through Vercel protection; the invest
-  page is `data-purchase-state="disabled"` and all four purchase proxies return
-  `503`.
-- HAR capture covers 88 requests. Service-role, Stripe secret, engine bearer and
-  Access client secret values are absent.
-- `www` and apex still point to prior deployment
-  `dpl_BWbb5WCLy3CwCxpNYNnH6VEqB28H`.
-- `cutover.evolutionstables.nz` resolves to Vercel; the alias rehearsal passed
-  prior → candidate → prior and final pointer is back on the prior deployment.
+- Slice 07A audit PASS Round 1 (`0f59933`, record `a705c7e`).
+- Slice 07B audit PASS Round 2 (`b6cc97b`, record `5e22d6f`); Owner accepted the
+  handoff.
+- Launch database `sjzhbssggonojtodcuzb` is at schema `00039`; launch baseline is
+  2 synthetic users, 6 horses, 1 DSL, 5.00 inventory, 0 sales and 0 checkouts.
+- Fresh pre-cutover backup: 489,492 bytes, mode `0600`, SHA-256
+  `98b730135a35b23758b0d1412b61259bd7240f2c97bd7827c95b5a128387a299`.
+- Public `www.evolutionstables.nz` now points to candidate
+  `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS` at commit `b6cc97b`.
+- Public routes return `200`; invest state is disabled; all four purchase proxies
+  return `503`; apex redirects `307` to `www`; `cutover` remains on the prior
+  deployment for rollback.
+- Public rollback rehearsal passed candidate → prior → candidate.
+- Engine uses `sjzhbssggonojtodcuzb` and Stripe `test`; Access boundary probes pass.
+- No sale, ledger row, purchase attempt, live payment or Identity walk has occurred
+  in this slice.
 
 ## Decisions
 
-- Use `sjzhbssggonojtodcuzb` as launch; keep `bnx…` as test.
-- 07B remains Stripe test mode and buying disabled; live Stripe is 07C only.
-- Keep the two synthetic `example.com` accounts until after the 07C launch walk.
-- Add `00039` because `sjzh` inherited legacy broad grants that exposed private
-  party columns despite RLS.
-- Public cutover has not occurred; `www`/apex remain on the prior deployment.
+- Public traffic moved with buying disabled; this is intentional pre-live state.
+- Live Stripe keys and the buy flip are held until the Owner-approved buyer is
+  ready for the walk.
+- Keep the two synthetic `example.com` accounts until after the live walk.
+- `cutover.evolutionstables.nz` remains available as the rollback alias.
 
 ## Artifacts
 
 - Plan: `PLAN.md` v1.4 — approved
-- Execution: `EXECUTION.md` — 07B run binding
-- Evidence: `EVIDENCE.md` — 07A PASS and 07B candidate evidence
-- Review: `REVIEW.md` — Round 1 PASS
-- Candidate: `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS`
+- Execution: `EXECUTION.md` — 07C run binding
+- Evidence: `EVIDENCE.md` — 07A/07B PASS and 07C pre-live evidence
+- Review: `REVIEW.md` — Round 1 and Round 2 PASS
+- Production candidate: `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS`
 
 ## Blockers
 
-- Independent Slice 07B audit.
+- Owner-approved live buyer and cutover-window go-ahead.
+- Then live Stripe key/webhook configuration and the buy-enabled walk.

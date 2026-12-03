@@ -1,6 +1,6 @@
-# Sprint execution — 07-security-cutover — Slice B
+# Sprint execution — 07-security-cutover — Slice C
 
-Status: evidence ready — all 07B gates PASS at implementation commit b6cc97b; audit pending
+Status: blocked — 07C pre-live cutover PASS; Owner-approved live purchase walk pending
 
 ## Baseline
 
@@ -9,13 +9,13 @@ Status: evidence ready — all 07B gates PASS at implementation commit b6cc97b; 
 - Worktree: preserve unrelated `.gitignore`, `.21st/`, banner PDFs,
   `website/.gitignore` and `website/.impeccable/` files.
 - Plan version: `PLAN.md` v1.4, approved 2026-12-03.
-- Review verdict: Slice 07A Round 1 PASS, record commit `a705c7e`.
+- Review verdict: Slice 07A Round 1 PASS (`a705c7e`); Slice 07B Round 2 PASS (`5e22d6f`).
 - Cast: executor = Codex current chat; independent audit per executed slice.
 
 ## Slice contract
 
-- Slice: `07B` — Production candidate and rollback rehearsal
-- Contract: `PLAN.md` § Slice B
+- Slice: `07C` — Public cutover, launch walk and handoff
+- Contract: `PLAN.md` § Slice C
 
 ## Run binding
 
@@ -25,8 +25,10 @@ Status: evidence ready — all 07B gates PASS at implementation commit b6cc97b; 
   the production candidate.
 - Current production deployment before 07B:
   `dpl_BWbb5WCLy3CwCxpNYNnH6VEqB28H`.
-- Candidate deployment: `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS` (READY).
-- Candidate deployment: `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS` (READY).
+- Candidate/live pre-purchase deployment: `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS` (READY).
+- `www` now points to the candidate; apex redirects to `www`; `cutover` remains rollbackable.
+- Candidate/live pre-purchase deployment: `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS` (READY).
+- `www` now points to the candidate; apex redirects to `www`; `cutover` remains rollbackable.
 - Current `www` and apex aliases point to that deployment and must not move
   during 07B.
 - Candidate must be deployed with `vercel deploy --prod --skip-domain`, or a

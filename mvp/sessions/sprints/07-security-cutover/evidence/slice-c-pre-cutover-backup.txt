@@ -1,0 +1,10 @@
+project_ref=sjzhbssggonojtodcuzb
+backup=/home/evo/.supabase/pilots/backups/sjzhbssggonojtodcuzb-20261203T012615Z-sprint07c-pre-cutover.dump
+mode=0o600
+bytes=489492
+sha256=98b730135a35b23758b0d1412b61259bd7240f2c97bd7827c95b5a128387a299
+TABLE DATA auth users=true
+TABLE DATA public sales=true
+TABLE DATA public checkout_sessions=true
+TABLE DATA public dsls=true
+TABLE DATA public accounts=true

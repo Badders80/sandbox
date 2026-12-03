@@ -1,0 +1,27 @@
+(node:3) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Fetching aliases under [1mbaddeley0-2132s-projects[22m
+[90m>[39m aliases found under [1mbaddeley0-2132s-projects[22m [90m[1s][39m
+  [90msource[39m                                                                       [90murl[39m                                                                            [90mage[39m    
+  evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app                  cutover.evolutionstables.nz                                                    13m    
+  evolution-3-0-money-preview-5wmdll2tb-baddeley0-2132s-projects.vercel.app    evolution-3-0-money-preview.vercel.app                                          1d    
+  evolution-3-0-money-preview-5wmdll2tb-baddeley0-2132s-projects.vercel.app    evolution-3-0-money-preview-baddeley0-2132s-projects.vercel.app                 2d    
+  evolution-3-0-preview-b6clv8vp5-baddeley0-2132s-projects.vercel.app          evolution-3-0-preview-rollback.vercel.app                                       2d    
+  evolution-3-0-5bwdsd79y-baddeley0-2132s-projects.vercel.app                  evolution-3-0-git-ci-add-workflow-baddeley0-2132s-projects.vercel.app          55d    
+  [90m–[39m                                                                            evolution-3-0-git-fix-audit-chu-2e32a5-baddeley0-2132s-projects.vercel.app     61d    
+  [90m–[39m                                                                            evolution-3-0-git-docs-wrap-2026-10-02-baddeley0-2132s-projects.vercel.app     62d    
+  [90m–[39m                                                                            evolution-3-0-git-fix-horse-sti-1833ad-baddeley0-2132s-projects.vercel.app     62d    
+  [90m–[39m                                                                            evolution-3-0-git-fix-mystable-1b2396-baddeley0-2132s-projects.vercel.app      72d    
+  [90m–[39m                                                                            evolution-3-0-git-refactor-desi-0fee2d-baddeley0-2132s-projects.vercel.app     95d    
+  02websitemain-mhuwyp809-baddeley0-2132s-projects.vercel.app                  02websitemain.vercel.app                                                      104d    
+  02websitemain-mhuwyp809-baddeley0-2132s-projects.vercel.app                  02websitemain-baddeley0-2132s-projects.vercel.app                             104d    
+  [90m–[39m                                                                            evolution-3-0-git-feat-live-mar-b47998-baddeley0-2132s-projects.vercel.app    232d    
+  evolution-3-0-jx4crj7xq-baddeley0-2132s-projects.vercel.app                  evolution-3-0-git-jules-merge-1-6e112f-baddeley0-2132s-projects.vercel.app    293d    
+  evolution-3-0-lpu81l3zy-baddeley0-2132s-projects.vercel.app                  evolution-3-0-git-feature-runwa-f82b81-baddeley0-2132s-projects.vercel.app    313d    
+  evolution-3-0-2lpig7mqa-baddeley0-2132s-projects.vercel.app                  evolution-3-0-git-evolution-40-01c916-baddeley0-2132s-projects.vercel.app     314d    
+  evolution-3-0-4flz65d9k-baddeley0-2132s-projects.vercel.app                  evolution-3-0-git-vercel-react-2128ec-baddeley0-2132s-projects.vercel.app     357d    
+  evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app                  evolutionstables.nz                                                           418d    
+  evolution-3-0-lu36g9p3h-baddeley0-2132s-projects.vercel.app                  www.evolutionstables.nz                                                       418d    
+  evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app                  evolution-3-0-baddeley0-2132s-projects.vercel.app                             421d    
+
+[90m>[39m To display the next page run [90m`[39m[36mvercel alias ls --next 1759872073087[39m[90m`[39m
