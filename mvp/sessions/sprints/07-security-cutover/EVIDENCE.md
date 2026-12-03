@@ -95,13 +95,13 @@ deployments; app-level checks used the Vercel protection bypass. The public
 
 ## Slice C — pre-live cutover
 
-Status: BLOCKED — public cutover and rollback PASS; Owner-approved live walk pending.
+Status: BLOCKED — 07D candidate live on `www`; live Stripe binding required.
 
 | Gate | Result | Evidence |
 |---|---|---|
 | Slice 07B audit | PASS Round 2 at `b6cc97b`; review record `5e22d6f` | `REVIEW.md` |
 | Pre-cutover backup | PASS — 489,492 bytes, mode 0600, SHA-256 `98b730135a35b23758b0d1412b61259bd7240f2c97bd7827c95b5a128387a299` | `evidence/slice-c-pre-cutover-backup.txt` |
-| Launch baseline | PASS — schema `00039`, 0 sales, 0 checkouts, inventory 5.00 | `evidence/slice-c-launch-baseline.tsv` |
+| Launch baseline | PASS — schema `00039`, 4 accounts (2 synthetic + 2 approved Google), 0 sales, 0 checkouts, inventory 5.00 | `evidence/slice-c-launch-baseline.tsv` |
 | Public cutover | PASS — `www` → candidate `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS`; apex redirect `307` to `www` | `evidence/slice-c-release-pointers.txt` |
 | Public routes | PASS — `/`, `/marketplace`, Mulan and `/login` return `200` | `evidence/slice-c-public-http.log` |
 | Disabled purchase boundary | PASS — invest state disabled; four purchase proxies `503` | `evidence/slice-c-public-http.log` |
@@ -170,7 +170,7 @@ The implementation remains uncommitted while Slice A is blocked.
 ## Slice D — Account state before the live walk
 
 - Implementation commit: `d0046acec81f87d1d1cad6e475d772032aefab5c` (engine_v2/website)
-- Record commit: `e279a38` (sandbox/mvp governance — STATE/EXECUTION/CONTINUE)
+- Record commit: pending final evidence record
 - Files:
   - `website/src/components/AccountNavBar.tsx` (new)
   - `website/src/lib/accountDisplayName.ts` (new)
@@ -194,7 +194,7 @@ The implementation remains uncommitted while Slice A is blocked.
   - `evidence/slice-d-local-anonymous-desktop.png`
   - `evidence/slice-d-local-dialog-desktop.png`
 - Cutover candidate evidence:
-  - Candidate deployment: `dpl_BLf79GrHvuzesvyjpDt4m8855WFo` (READY, production target)
+  - Candidate deployment: `dpl_4LgM414gYupLnTe65xNmUMQrXjw9` (READY, production target)
   - `evidence/slice-d-cutover-anonymous-desktop.png` — anonymous desktop with Get Started
   - `evidence/slice-d-cutover-dialog-desktop.png` — dialog open, focus on email field
   - `evidence/slice-d-cutover-anonymous-mobile.png` — anonymous mobile with Get Started in drawer
@@ -203,9 +203,11 @@ The implementation remains uncommitted while Slice A is blocked.
   - `evidence/slice-d-alias-after.txt` — cutover→prior (rollback complete), www/apex unchanged
   - `evidence/slice-d-rollback.log` — full alias rehearsal log
   - `evidence/slice-d-candidate-inspect.json` — candidate inspection (READY, production target, commit d0046ac)
+  - `evidence/slice-d-account-state.md` — final account-state walk summary and blocker
 - Desktop close/focus verification:
   - X close → focus returns to Get Started ✓
   - Escape close → focus returns to Get Started ✓
   - Backdrop close → focus returns to Get Started ✓
 - Mobile close/focus note: dialog closes correctly; focus restoration to trigger limited by inert drawer (known, acceptable)
+- Signed-in desktop/mobile walk: BLOCKED — no authenticated Google session in the launch browser; the synthetic email account is not present in the launch database and database mutation is out of bounds.
 

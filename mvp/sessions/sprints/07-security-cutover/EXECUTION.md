@@ -1,23 +1,21 @@
 # Sprint execution — 07-security-cutover — Slice D
 
-Status: active — 07C paused before the live walk; 07D account state in progress
+Status: blocked — anonymous evidence complete; signed-in walk requires an authenticated Google session
 
 ## Baseline
 
 - Branch: `purchase-journey-visual`
-- Commit: `b6cc97bc9ff58b118ab253353e786f958f88a036` (07B baseline)
-- 07D implementation: `d0046acec81f87d1d1cad6e475d772032aefab5c` (engine_v2/website)
+- Commit: `d0046acec81f87d1d1cad6e475d772032aefab5c` (07D audited baseline)
 - Worktree: preserve unrelated `.gitignore`, `.21st/`, banner PDFs,
   `website/.gitignore` and `website/.impeccable/` files.
 - Plan version: `PLAN.md` v1.5, approved 2026-12-03.
-- Review verdict: Slice 07A Round 1 PASS (`a705c7e`); Slice 07B Round 2 PASS (`5e22d6f`).
+- Review verdict: Slice 07A Round 1 PASS (`a705c7e`); Slice 07B Round 2 PASS (`5e22d6f`); Slice 07D Round 3 PASS.
 - Cast: executor = Codex current chat; independent audit per executed slice.
 
 ## Slice contract
 
 - Slice: `07D` — Account state before the live walk
 - Contract: `PLAN.md` § Slice D
-- Reference: `ACCOUNT-UX-REFERENCE.md` at commit `efe0585`.
 
 ## Run binding
 
@@ -25,22 +23,16 @@ Status: active — 07C paused before the live walk; 07D account state in progres
 - Production project: `evolution-3-0`, `prj_xxztNQporsqCJxd35MgrbaN7gqtB`.
 - Current checkout link: `evolution-3-0-money-preview`, which is out of bounds for
   the production candidate.
-- Current production deployment before 07B:
-  `dpl_BWbb5WCLy3CwCxpNYNnH6VEqB28H`.
-- Candidate/live pre-purchase deployment: `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS` (READY).
-- `www` now points to the candidate; apex redirects to `www`; `cutover` remains rollbackable.
-- Candidate/live pre-purchase deployment: `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS` (READY).
-- `www` now points to the candidate; apex redirects to `www`; `cutover` remains rollbackable.
-- Current `www` and apex aliases point to that deployment and must not move
-  during 07D.
-- Candidate must be deployed with `vercel deploy --prod --skip-domain`, or a
-  dedicated no-alias project only if that flag is unavailable.
+- Prior deployment: `dpl_BWbb5WCLy3CwCxpNYNnH6VEqB28H`.
+- Final 07D candidate: `dpl_4LgM414gYupLnTe65xNmUMQrXjw9` (READY).
+- `www` now points to the 07D candidate; apex redirects to `www`; `cutover`
+  remains on the prior deployment for rollback.
 - Buying remains disabled throughout 07D.
 
 ## Bounds
 
-- Allowed: account-state source, focused tests, no-domain Vercel candidate, staging
-  alias rehearsal, browser evidence and governance records.
+- Allowed: account-state source, focused tests, no-domain Vercel candidate,
+  staging alias rehearsal, browser evidence and governance records.
 - Out of bounds: `www`/apex changes, buy enabled, live payment, Identity start,
   database migration or mutation, account deletion, auth-provider configuration,
   launch inventory edit and deletion of the prior deployment.
@@ -57,7 +49,8 @@ Status: active — 07C paused before the live walk; 07D account state in progres
 - `cutover` alias current → candidate → current rehearsal → pass; final pointer
   returns to the prior deployment.
 - `www` and apex pointers remain unchanged.
-- Evidence artifacts named in `PLAN.md` § Slice D.
+- `just -f sessions/sprints/justfile check-sprint 07-security-cutover` → PASS.
+- Evidence artifacts named in `PLAN.md` § Slice C.
 
 ## Audit binding
 
@@ -71,4 +64,4 @@ Status: active — 07C paused before the live walk; 07D account state in progres
 
 - Any `www`/apex alias movement or buy-flag change would occur.
 - Candidate needs database mutation, auth-provider configuration or live payment.
-- A required fix fails three times.
+- Any required gate fails after three focused fixes.

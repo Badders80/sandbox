@@ -3,12 +3,11 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Complete independent `kimi-k2.7-code` audit of Slice 07D account
-state, then resume Slice 07C live walk.
+**Next action:** Complete the 07D signed-in walk, then record evidence and request
+the independent audit.
 
-**Active sprint:** `07-security-cutover` — Slice 07D EVIDENCE READY (awaiting audit).
-Slice 07C paused before the live walk; Slice 07D implementation complete and
-verified on cutover; independent audit pending.
+**Active sprint:** `07-security-cutover` — Slice 07D anonymous evidence complete;
+signed-in walk blocked on an authenticated Google session.
 
 ## Completed
 
@@ -24,10 +23,14 @@ verified on cutover; independent audit pending.
 
 ## Blockers
 
-- Sprint 07 Slice C remains paused for the independent 07D account-state audit.
-  Public `www` is on the cutover candidate; buying remains disabled.
-- Slice 07D implementation `d0046ac` complete; candidate `dpl_BLf79GrHvuzesvyjpDt4m8855WFo`
-  verified on `cutover`; alias rollback rehearsed; `www`/apex unchanged.
+- Sprint 07 Slice C live walk is resumed after the 07D audit PASS and Owner
+  acceptance. Public `www` is on the 07D candidate; buying remains disabled.
+- Slice 07D implementation `d0046ac` passed Round 3; candidate
+  `dpl_4LgM414gYupLnTe65xNmUMQrXjw9` is READY and rollback was rehearsed.
+- Live Stripe binding is the remaining blocker: Fly holds test-mode secrets and
+  the local Stripe CLI has no usable live profile.
+- The 07D signed-in walk is blocked on an authenticated Google session; no user
+  creation or database mutation was performed.
 
 ## Pointers
 

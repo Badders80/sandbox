@@ -1,11 +1,11 @@
 # Sprint 07 — Security cutover
 
-Status: EVIDENCE READY — 07D implementation delivered; independent audit pending (2026-12-03)
+Status: BLOCKED — 07D anonymous evidence captured; signed-in walk requires an authenticated Google session (2026-12-03)
 
 ## Next action
 
-Deploy 07D no-domain candidate, verify on `cutover.evolutionstables.nz` desktop/mobile,
-rehearse alias rollback, then request independent `kimi-k2.7-code` audit.
+Complete the signed-in desktop/mobile walk for `baddeley0@gmail.com`, then record
+the final evidence and request the independent audit.
 
 ## Position in the build
 
@@ -19,17 +19,22 @@ rehearse alias rollback, then request independent `kimi-k2.7-code` audit.
 - Slice 07A audit PASS Round 1 (`0f59933`, record `a705c7e`).
 - Slice 07B audit PASS Round 2 (`b6cc97b`, record `5e22d6f`); Owner accepted the
   handoff.
-- Slice 07C is paused after public cutover, Google sign-in route verification and
+- Slice 07C resumed after public cutover, Google sign-in route verification and
   rollback rehearsal; the live purchase walk has not occurred.
 - Slice 07D was accepted from `ACCOUNT-UX-REFERENCE.md` commit `efe0585`: signed-in
   header state and reference account-dialog behaviour before the live walk.
 - 07D implementation: `d0046ac` (engine_v2/website branch `purchase-journey-visual`).
+- 07D implementation SHA: `d0046acec81f87d1d1cad6e475d772032aefab5c`.
+- 07D record SHA: pending final evidence record.
+- 07D final candidate: `dpl_4LgM414gYupLnTe65xNmUMQrXjw9` (READY, production target).
+- 07D independent audit: PASS Round 3; Owner resumed Slice C on 2026-12-03.
 - Launch database `sjzhbssggonojtodcuzb` is at schema `00039`; launch baseline is
-  2 synthetic users, 6 horses, 1 DSL, 5.00 inventory, 0 sales and 0 checkouts.
+  4 accounts (2 synthetic + 2 approved Google), 6 horses, 1 DSL, 5.00 inventory,
+  0 sales and 0 checkouts.
 - Fresh pre-cutover backup: 489,492 bytes, mode `0600`, SHA-256
   `98b730135a35b23758b0d1412b61259bd7240f2c97bd7827c95b5a128387a299`.
-- Public `www.evolutionstables.nz` now points to candidate
-  `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS` at commit `b6cc97b`.
+- Public `www.evolutionstables.nz` now points to the audited 07D candidate
+  `dpl_4LgM414gYupLnTe65xNmUMQrXjw9` at commit `d0046ac`.
 - Public routes return `200`; invest state is disabled; all four purchase proxies
   return `503`; apex redirects `307` to `www`; `cutover` remains on the prior
   deployment for rollback.
@@ -57,6 +62,8 @@ rehearse alias rollback, then request independent `kimi-k2.7-code` audit.
 - Live Stripe keys and the buy flip are held until the Owner-approved buyer is
   ready for the walk.
 - Keep the two synthetic `example.com` accounts until after the live walk.
+- Launch baseline reconciled to four accounts: the two synthetic accounts plus the
+  two approved Google identities created during the 07C sign-in check.
 - `cutover.evolutionstables.nz` remains available as the rollback alias.
 
 ## Artifacts
@@ -65,11 +72,14 @@ rehearse alias rollback, then request independent `kimi-k2.7-code` audit.
 - Execution: `EXECUTION.md` — 07D run binding
 - Evidence: `EVIDENCE.md` — 07D account state artifacts (local)
 - Evidence: `EVIDENCE.md` — 07A/07B PASS and 07C pre-live evidence
-- Review: `REVIEW.md` — Round 1 and Round 2 PASS
-- Production candidate: `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS`
+- Review: `REVIEW.md` — Rounds 1–3 PASS
+- Production candidate: `dpl_4LgM414gYupLnTe65xNmUMQrXjw9`
 
 ## Blockers
 
-- 07D independent `kimi-k2.7-code` audit and Owner acceptance.
-- Then live Stripe key/webhook configuration and the buy-enabled walk for
+- Live Stripe key/webhook configuration and the buy-enabled walk for
   `baddeley0@gmail.com`.
+- The local Stripe CLI has no usable live profile; Fly still holds test-mode
+  Stripe secrets.
+- The launch browser has no authenticated Google session; the synthetic email
+  account is not present in the launch database and user creation is out of bounds.
