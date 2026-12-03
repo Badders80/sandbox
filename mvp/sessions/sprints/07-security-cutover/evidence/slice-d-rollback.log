@@ -1,0 +1,26 @@
+# Slice D — alias rollback rehearsal
+# Date: 2026-12-03
+
+## Step 1: Point cutover to 07D candidate
+> vercel alias set evolution-3-0-nti9rm48h-baddeley0-2132s-projects.vercel.app cutover.evolutionstables.nz
+Success: https://cutover.evolutionstables.nz now points to 07D candidate (dpl_BLf79GrHvuzesvyjpDt4m8855WFo)
+
+## Step 2: Verify 07D candidate on cutover
+- Desktop: anonymous nav with Get Started ✓
+- Desktop: dialog opens, focus on email field ✓
+- Desktop: X close → focus returns to Get Started ✓
+- Desktop: Escape close → focus returns to Get Started ✓
+- Desktop: backdrop close → focus returns to Get Started ✓
+- Mobile: anonymous nav with Get Started in drawer ✓
+- Mobile: dialog opens, focus on email field ✓
+- Mobile: X/Escape close → dialog closes (focus to body due to inert drawer - known limitation) ✓
+
+## Step 3: Rollback cutover to prior deployment
+> vercel alias set evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app cutover.evolutionstables.nz
+Success: https://cutover.evolutionstables.nz now points to prior deployment
+
+## Step 4: Verify www and apex unchanged
+- www.evolutionstables.nz → evolution-3-0-lu36g9p3h-baddeley0-2132s-projects.vercel.app (unchanged) ✓
+- evolutionstables.nz → evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app (unchanged) ✓
+
+RESULT: PASS — alias rollback rehearsal complete; www/apex unchanged

@@ -1,0 +1,5 @@
+# Slice D — alias state before 07D candidate deployment
+# Captured before: 2026-12-03
+# cutover.evolutionstables.nz → evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app (prior deployment)
+# www.evolutionstables.nz → evolution-3-0-lu36g9p3h-baddeley0-2132s-projects.vercel.app (07B candidate)
+# evolutionstables.nz → evolution-3-0-pxlk9671v-baddeley0-2132s-projects.vercel.app (apex)
