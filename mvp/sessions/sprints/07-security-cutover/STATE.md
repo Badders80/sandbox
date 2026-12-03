@@ -1,12 +1,11 @@
 # Sprint 07 — Security cutover
 
-Status: EXECUTING — 07D audited PASS; public cutover live with buying disabled;
-07E queued before the 07C live walk (2026-12-03)
+Status: BLOCKED — 07E Google callback is not registered; redirect_uri_mismatch (2026-12-03)
 
 ## Next action
 
-Execute Slice 07E — branded Google sign-in — then resume the 07C live purchase
-walk with `baddeley0@gmail.com`.
+Register the Google OAuth redirect URIs, then rerun the 07E consent walk and
+resume the 07C live purchase walk with `baddeley0@gmail.com`.
 
 ## Position in the build
 
@@ -32,6 +31,8 @@ walk with `baddeley0@gmail.com`.
 - Slice 07E added by the Owner on 2026-12-03 and placed before the 07C resume:
   Google sign-in moves to the website origin so the consent screen names
   `evolutionstables.nz`. Plan v1.6.
+- 07E implementation: `35e1f98dab6f449ccc2d48205c6d8da2391c6c32`.
+- 07E candidate: `dpl_4ad1GeAMBVQ4gbgE4kQZk3o9cwyT`.
 - Launch database `sjzhbssggonojtodcuzb` is at schema `00039`; launch baseline is
   4 accounts (2 synthetic + 2 approved Google), 6 horses, 1 DSL, 5.00 inventory,
   0 sales and 0 checkouts.
@@ -95,3 +96,5 @@ walk with `baddeley0@gmail.com`.
   deferred its rotation until the launch work is complete.
 - The launch browser has no authenticated Google session; the synthetic email
   account is not present in the launch database and user creation is out of bounds.
+- Google rejects `https://cutover.evolutionstables.nz/api/auth/google/callback`
+  with `redirect_uri_mismatch`; the redirect URIs are not registered.

@@ -3,11 +3,11 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Complete the 07D signed-in walk, then record evidence and request
-the independent audit.
+**Next action:** Register the 07E Google redirect URIs, then resume the Slice 07C
+live walk.
 
-**Active sprint:** `07-security-cutover` — Slice 07D anonymous evidence complete;
-signed-in walk blocked on an authenticated Google session.
+**Active sprint:** `07-security-cutover` — 07E blocked on Google redirect-URI
+registration; Slice 07C live walk remains paused.
 
 ## Completed
 

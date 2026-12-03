@@ -1,0 +1,8 @@
+Slice E — Google return-path probe
+Captured: 2026-12-03
+Requested next=/marketplace/mulan-the-brave?stake=1
+Observed Google host=accounts.google.com
+Observed Google path=/signin/oauth/error
+Observed error=redirect_uri_mismatch
+Configured callback=https://cutover.evolutionstables.nz/api/auth/google/callback
+Result=BLOCKED — register the callback URI on the existing Google client

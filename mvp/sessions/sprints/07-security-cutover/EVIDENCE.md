@@ -211,3 +211,17 @@ The implementation remains uncommitted while Slice A is blocked.
 - Mobile close/focus note: dialog closes correctly; focus restoration to trigger limited by inert drawer (known, acceptable)
 - Signed-in desktop/mobile walk: BLOCKED — no authenticated Google session in the launch browser; the synthetic email account is not present in the launch database and database mutation is out of bounds.
 
+## Slice E — Branded Google sign-in before the live walk
+
+Status: BLOCKED — Google rejects the cutover callback with `redirect_uri_mismatch`.
+
+- Implementation commit: `35e1f98dab6f449ccc2d48205c6d8da2391c6c32`
+- Candidate: `dpl_4ad1GeAMBVQ4gbgE4kQZk3o9cwyT`
+- Production env names: `evidence/slice-e-env-names.txt`
+- Candidate inspection: `evidence/slice-e-candidate-inspect.json`
+- Return-path probe: `evidence/slice-e-return-path.log`
+- Error screenshots: `evidence/slice-e-consent-desktop.png`, `evidence/slice-e-consent-mobile.png`
+- `pnpm verify` → exit 0
+- Focused Google tests → 17 passed
+- Blocker: register `https://cutover.evolutionstables.nz/api/auth/google/callback` (plus the `www` and localhost callbacks) on the existing Google client.
+
