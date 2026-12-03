@@ -25,7 +25,7 @@ the final evidence and request the independent audit.
   header state and reference account-dialog behaviour before the live walk.
 - 07D implementation: `d0046ac` (engine_v2/website branch `purchase-journey-visual`).
 - 07D implementation SHA: `d0046acec81f87d1d1cad6e475d772032aefab5c`.
-- 07D record SHA: pending final evidence record.
+- 07D record SHA: `d09cf01`.
 - 07D final candidate: `dpl_4LgM414gYupLnTe65xNmUMQrXjw9` (READY, production target).
 - 07D independent audit: PASS Round 3; Owner resumed Slice C on 2026-12-03.
 - Launch database `sjzhbssggonojtodcuzb` is at schema `00039`; launch baseline is
