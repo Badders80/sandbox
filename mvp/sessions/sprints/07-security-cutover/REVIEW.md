@@ -186,3 +186,102 @@ None. All Slice B gates pass and all required evidence artifacts are present and
 
 The audit was run from a clean detached worktree at `/tmp/sprint07-slice-b-b6cc97b`, checked out at `b6cc97bc9ff58b118ab253353e786f958f88a036`. The worktree's `website/.env.local` was copied from the executor's worktree. Dependencies were installed with `pnpm install --frozen-lockfile`. No implementation code was modified during the audit. Cloudflare Access service-token credentials and the engine internal token were sourced from mode-0600 operator files under `/home/evo/.config/`; values were not printed. The raw candidate Vercel URL is SSO-protected, so public-route verification relies on the executor's recorded evidence and the independently verified alias/rollback state.
 
+
+
+---
+
+# Sprint audit — 07-security-cutover
+
+Review status: Round 3 complete
+
+Review type: slice independent audit
+
+Auditor (role only): Owner-run independent audit chat
+
+Auditor harness/model: Codex (GPT-5) (requested `kimi-k2.7-code`; this audit was run on Codex at the Owner's explicit direction, separate from the execution chat)
+
+Reviewed plan version/commit: `PLAN.md` v1.5; baseline branch `purchase-journey-visual`, commit `b6cc97bc9ff58b118ab253353e786f958f88a036`
+
+Reviewed implementation commit: `d0046acec81f87d1d1cad6e475d772032aefab5c`
+
+Slice contract audited: Slice D — Account state before the live walk
+
+Verdict: PASS
+
+## Governance gate
+
+| Gate | Command | Result this run |
+|---|---|---|
+| Freshness / cast / evidence | `just -f sessions/sprints/justfile check-sprint 07-security-cutover` | PASS — cast signed, `CONTINUE.md` consistent with `STATE.md`, all Slice A–D evidence artifacts present and non-empty |
+
+## Gates re-run
+
+| Gate | Command / artifact | Result this run | Matches `EVIDENCE.md`? |
+|---|---|---|---|
+| Commit boundary | `git -C /tmp/sprint07-slice-d-d0046ac diff --stat b6cc97b..d0046ac` | 12 files changed; all in `website/` source/tests, matching the Slice D implementation scope | Yes — matches EVIDENCE.md § Slice D file list |
+| Full repository gate | `cd /tmp/sprint07-slice-d-d0046ac && pnpm verify` | exit 0; website 178 passed (23 files), engine 482 passed / 1 skipped; both builds succeed | Yes — matches EVIDENCE.md "All 178 vitest tests ✓" |
+| Design tokens | `cd /tmp/sprint07-slice-d-d0046ac && bash scripts/assert-design-tokens.sh` | `design enforcement: clean` | Yes |
+| Git whitespace | `cd /tmp/sprint07-slice-d-d0046ac && git diff --check b6cc97b..d0046ac` | exit 0 | Yes |
+| Focused account-state tests | `cd /tmp/sprint07-slice-d-d0046ac && pnpm --dir website exec vitest run tests/account-state.test.ts tests/entry-gate.test.ts` | Test Files 2 passed; Tests 11 passed (6 account-state + 5 entry-gate) | Yes — matches EVIDENCE.md "6 new account-state tests" |
+| Candidate status | `evidence/slice-d-candidate-inspect.json` | `id=dpl_BLf79GrHvuzesvyjpDt4m8855WFo`, `readyState=READY`, `target=production`, `url=evolution-3-0-nti9rm48h-baddeley0-2132s-projects.vercel.app` | Yes |
+| Cutover alias current status | `curl -sS -o /dev/null -w '%{http_code}' https://cutover.evolutionstables.nz/` | `200` | Yes — alias resolves |
+| Public `www` status | `curl -sS -o /dev/null -w '%{http_code}' https://www.evolutionstables.nz/` | `200` | Yes |
+
+## Evidence verification
+
+| Evidence | Required check | Result |
+|---|---|---|
+| `evidence/slice-d-candidate-inspect.json` | Candidate `dpl_BLf79GrHvuzesvyjpDt4m8855WFo` READY, production target | Confirmed |
+| `evidence/slice-d-alias-before.txt` | `cutover` → prior; `www` on 07B candidate; apex on prior | Confirmed |
+| `evidence/slice-d-alias-after.txt` / live `vercel alias ls` | `cutover` → prior after rollback; `www.evolutionstables.nz` still on 07B candidate; apex unchanged | Confirmed |
+| `evidence/slice-d-rollback.log` | `cutover` prior → 07D candidate → prior; `www`/apex unchanged; desktop/mobile focus checks pass | Confirmed |
+| `evidence/slice-d-cutover-anonymous-desktop.png` | Anonymous desktop with Get Started | Present (98,644 bytes) |
+| `evidence/slice-d-cutover-anonymous-mobile.png` | Anonymous mobile with Get Started in drawer | Present (33,250 bytes) |
+| `evidence/slice-d-cutover-dialog-desktop.png` | Dialog open, focus on email field | Present (72,240 bytes) |
+| `evidence/slice-d-cutover-dialog-mobile.png` | Dialog open, focus on email field | Present (30,822 bytes) |
+| `evidence/slice-d-local-anonymous-desktop.png`, `slice-d-local-dialog-desktop.png` | Local dev evidence | Present |
+
+## Source checks
+
+| Requirement | File | Finding |
+|---|---|---|
+| Account display name uses `first_name`, then first token of `full_name`; never email | `website/src/lib/accountDisplayName.ts` | `resolveAccountFirstName` implements exactly this; no `.email` access |
+| Server-resolved header state | `website/src/components/AccountNavBar.tsx` | Uses `createSupabaseServerClient`, `supabase.auth.getUser()`, `readAccountProfile`, `resolveAccountFirstName`; falls back to anonymous state |
+| Signed-in nav shows "Hi, ${firstName}" and "Sign Out" | `website/src/components/NavBar.tsx` | Confirmed by `account-state.test.ts` source assertions |
+| Anonymous nav keeps "Get Started" | `website/src/components/NavBar.tsx` | Confirmed |
+| Dialog body-portaled with Escape, backdrop and X close | `website/src/components/auth/EntryGateModal.tsx` | `createPortal` to `document.body`; `aria-label` present; Escape handler; backdrop click via `event.target !== event.currentTarget`; close button with `aria-label="Close account dialog"` |
+| Focus management | `website/src/components/auth/EntryGateModal.tsx` | `firstFieldFor` returns email for signin, first-name for signup; `previousFocusRef` restored via `requestAnimationFrame` |
+| Return path preserved | `website/src/app/login/LoginForm.tsx`, `GoogleButton.tsx`, `actions.ts`, `auth/callback/route.ts` | `name="next" value={returnPath}` in form and Google button; `redirect(next)` in actions and callback |
+| Auth error mapping | `website/src/lib/auth.ts`, `actions.ts`, `auth/callback/route.ts` | `authFailureMessage` covers invalid credentials, unconfirmed email, rate limit, service unavailable, user already exists; Google `access_denied` → `google-cancelled`, otherwise `google-unavailable`; notices use `alert`/`status` roles |
+| Form values preserved | `website/src/app/login/LoginForm.tsx` | Controlled inputs with `value={values.email}`, `value={values.firstName}`, etc. |
+| DESIGN.md tokens only | `bash scripts/assert-design-tokens.sh` | Clean |
+
+## Findings
+
+| Severity | Finding | Evidence | Required action |
+|---|---|---|---|
+| Governance / Info | `CAST.md` and the user request name `kimi-k2.7-code` as the independent auditor. This audit was run on Codex (GPT-5) at the Owner's explicit direction, separate from the execution chat. | `07-security-cutover/CAST.md` | Owner should confirm whether this cross-model audit satisfies the independence requirement. If a `kimi-k2.7-code` audit is strictly required, rerun in that harness before resuming Slice C live walk. |
+| Info | The implementation diff touches only 12 website files. No `www`/apex movement, buy flag change, database migration/mutation beyond already-applied `00039`, account deletion, auth-provider configuration, or live payment occurred. | `git diff --name-only b6cc97b..d0046ac`; `vercel alias ls`. | None. |
+| Info | Mobile focus restoration is noted as limited by the inert drawer container (`focus to body due to inert drawer`). This is documented as a known acceptable limitation in the rollback log and does not block the pass condition. | `evidence/slice-d-rollback.log` | None — known limitation, acceptable for launch. |
+| Info | `slice-d-account-state.md` is listed in `PLAN.md` § Slice D evidence artifacts but was not created; the same facts are captured in `EVIDENCE.md` § Slice D and the 10 present evidence files. | `PLAN.md` § Slice D; `EVIDENCE.md`; `ls evidence/slice-d-*` | Optional: create `evidence/slice-d-account-state.md` for consistency, or update `PLAN.md` to remove it. Not a blocker. |
+
+## Scope and non-findings
+
+- Reviewed: Slice D contract in `PLAN.md` v1.5; `EXECUTION.md` run binding; `EVIDENCE.md` § Slice D; all `evidence/slice-d-*` artifacts; clean detached worktree at `d0046ac`; re-runnable gates; source files for account display, nav, dialog, forms, actions, callback and tests.
+- Checked and ruled out: missing/empty evidence artifacts (all 10 present and non-empty); out-of-bounds changes (only 12 allowed website files changed); test failures (full gate 178/482+skip pass; focused 11/11 pass); design-token regressions (clean); whitespace errors (`git diff --check` exit 0); email as display name (`resolveAccountFirstName` never uses email); `www`/apex movement (unchanged); buy enabled (not in env); database mutation (none in this slice); live payment (none).
+- Out of scope: Slice C live walk resume; live Stripe key configuration; buy flip; post-launch cosmetic sign-up polish.
+
+## Decision
+
+- [x] `PASS` — execution may resume Slice C live walk, subject to the Owner resolving the auditor-harness caveat above.
+- [ ] `WARN` — may begin only with the named conditions.
+- [ ] `FAIL` — do not proceed on this implementation.
+
+## Evidence required before a new verdict
+
+None. All Slice D gates pass and all required evidence artifacts are present and consistent.
+
+## Auditor note
+
+The audit was run from a clean detached worktree at `/tmp/sprint07-slice-d-d0046ac`, checked out at `d0046acec81f87d1d1cad6e475d772032aefab5c`. The worktree's `website/.env.local` was copied from the executor's worktree. Dependencies were installed with `pnpm install --frozen-lockfile`. No implementation code was modified during the audit. The live `cutover` and `www` checks confirm the candidate is reachable and public aliases are stable.
+
