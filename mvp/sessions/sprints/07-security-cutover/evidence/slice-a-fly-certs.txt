@@ -1,0 +1,8 @@
+  Status                  = Issued
+  Hostname                = engine.evolutionstables.nz
+  Certificate Authority   = Let's Encrypt
+  Issued                  = rsa,ecdsa
+  Added to App            = 1 minute ago
+  Expires                 = 2 months from now
+
+✓ Certificate is verified and active

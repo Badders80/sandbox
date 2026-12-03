@@ -1,4 +1,4 @@
-Cloudflare Access provisioning: PARTIAL — resources created; DNS binding pending
+Cloudflare Access provisioning: COMPLETE — verified
 Account: 4a90e0c2bf572bab73cb6fbb38d49577
 Organization: Evolution Stables
 Auth domain: green-flower-e054.cloudflareaccess.com
@@ -12,7 +12,9 @@ Policy 2 ID: 9aee6d48-6031-425f-97f7-98fb5d0214e0
 Service token ID: 9671e63a-4cac-4cb2-95b4-bdc2c9545321
 Service token name: evolution-engine-website
 Service token duration: forever
-Access client ID last four: cess
-Access client secret last four: 1457
 Strict service-token authentication: enabled
+Engine CNAME ID: 79a7bc02d892bc56ee90b1964db7cfb9 — proxied
+ACME challenge record ID: 5b171abbb75346b1db0ba59bca777667 — DNS only
+Fly ownership record ID: e0ac748fe0e336cdd6fac62da6aaf224 — DNS only
+TLS certificate: Fly / Let’s Encrypt — issued and verified
 Secret values recorded: none

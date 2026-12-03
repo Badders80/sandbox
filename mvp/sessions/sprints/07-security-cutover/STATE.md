@@ -1,13 +1,12 @@
 # Sprint 07 — Security cutover
 
-Status: BLOCKED — 07A Access resources provisioned; engine DNS record and live matrix pending (2026-12-03)
+Status: EVIDENCE READY — 07A automated gates PASS at implementation commit 0f59933; Owner login confirmation and independent audit pending (2026-12-03)
 
 ## Next action
 
-Add `Zone → DNS → Edit` for `evolutionstables.nz` to the scoped Cloudflare API
-token, then create the proxied `engine` CNAME to
-`engine-curious-dew-5954.fly.dev`. Run the live Access matrix and finish 07A.
-After provisioning, revoke or rotate the exposed management token.
+Owner opens `https://engine.evolutionstables.nz/`, authenticates through Access
+and confirms the gate is passed. Then revoke or rotate the exposed management
+token and run the independent `kimi-k2.7-code` audit on `0f59933`.
 
 ## Position in the build
 
@@ -19,17 +18,17 @@ After provisioning, revoke or rotate the exposed management token.
 ## Current position
 
 - `PLAN.md` v1.4 is accepted and the current-chat cast is confirmed.
-- 07A server-binding code exists uncommitted on `purchase-journey-visual` at
-  `88aeecf`. The four intended files are `website/.env.example`,
-  `website/src/lib/engineClient.ts` and the two Slice A test files.
+- 07A is implemented at `0f59933` on `purchase-journey-visual`: four intended
+  files only.
 - Targeted website auth tests, engine service-auth/webhook tests, full
-  `pnpm verify`, purchase fences and whitespace checks pass.
+  `pnpm verify`, purchase fences, bundle leak scan and whitespace checks pass.
 - Cloudflare Access organization, self-hosted application, Owner policy,
   service-token policy and forever service token are provisioned. Credentials
   are stored outside the repository at mode `0600`.
-- Cloudflare DNS is delegated and serving from `betty` and `ken`, but the
-  `engine` CNAME is absent. The management token lacks Zone DNS Edit, so the live
-  Access matrix cannot run yet.
+- The proxied `engine` CNAME and Fly certificate are live. Anonymous requests
+  receive Access `302`; Access-only receives engine `401`; both auth layers reach
+  application validation `400`.
+- Direct Fly health remains `200` and unsigned webhook remains `400`.
 - No public alias, buy flag, database, sale, payment or production traffic state
   has changed.
 
@@ -38,11 +37,11 @@ After provisioning, revoke or rotate the exposed management token.
 - Plan and cast accepted on 2026-12-03; Codex executes 07A in this chat, with an
   independent `kimi-k2.7-code` audit before 07B.
 - DNS cutover is complete; DNS is no longer a Sprint 07 blocker.
-- Cloudflare's API created the Access organization and one self-hosted
-  application. Cloudflare requires separate Owner `allow` and service-token
-  `non_identity` policies; both now exist.
+- Cloudflare's API created the Access organization, one self-hosted application,
+  separate Owner `allow` and service-token `non_identity` policies, the DNS
+  records and the forever service token.
 - The management API token was exposed in chat and must be revoked or rotated
-  after DNS provisioning. The service-token secret remains only in the mode-0600
+  after provisioning. The service-token secret remains only in the mode-0600
   operator file.
 - Credential rotation remains founder-managed and outside Sprint 07.
 - Public traffic moves only after a production candidate and rollback path pass.
@@ -59,7 +58,5 @@ After provisioning, revoke or rotate the exposed management token.
 
 ## Blockers
 
-- The management token needs `Zone → DNS → Edit` for `evolutionstables.nz`, or
-  the Owner must add the proxied `engine` CNAME manually.
-- After DNS resolves, the anonymous, Access-only and both-auth matrix must pass.
+- Owner Access-login confirmation and independent Slice A audit.
 - The exposed management token must be revoked or rotated after provisioning.

@@ -1,10 +1,15 @@
-curl: (6) Could not resolve host: engine.evolutionstables.nz
-anonymous_engine_root:
-http_status=000
-curl: (6) Could not resolve host: engine.evolutionstables.nz
-anonymous_purchase_quote:
-http_status=000
-direct_fly_health:
-http_status=200
-direct_fly_unsigned_webhook:
-http_status=400
+anonymous_engine_root: http_status=302
+anonymous_engine_root_location=https://green-flower-e054.cloudflareaccess.com/cdn-cgi/access/login/engine.evolutionstables.nz
+anonymous_engine_root_body='<html>\r\n<head><title>302 Found</title></head>\r\n<body>\r\n<center><h1>302 Found</h1></center>\r\n<hr><center>cloudflare</cent'
+anonymous_purchase_quote: http_status=302
+anonymous_purchase_quote_location=https://green-flower-e054.cloudflareaccess.com/cdn-cgi/access/login/engine.evolutionstables.nz
+anonymous_purchase_quote_body='<html>\r\n<head><title>302 Found</title></head>\r\n<body>\r\n<center><h1>302 Found</h1></center>\r\n<hr><center>cloudflare</cent'
+access_only_quote: http_status=401
+access_only_quote_body='Engine service authentication required.'
+both_auth_quote: http_status=400
+both_auth_quote_body='{"ok":false,"reason":"dslId is required"}'
+bearer_without_access: http_status=302
+bearer_without_access_location=https://green-flower-e054.cloudflareaccess.com/cdn-cgi/access/login/engine.evolutionstables.nz
+bearer_without_access_body='<html>\r\n<head><title>302 Found</title></head>\r\n<body>\r\n<center><h1>302 Found</h1></center>\r\n<hr><center>cloudflare</cent'
+direct_fly_health: http_status=200
+direct_fly_unsigned_webhook: http_status=400

@@ -1,12 +1,11 @@
 # Sprint 07 — Security cutover evidence
 
-Status: BLOCKED — Slice A v1.4 is partially executed. Cloudflare Access
-organization, application, policies and service token exist; the protected
-hostname is unresolved because the management token lacks Zone DNS Edit. All
-local gates pass.
+Status: EVIDENCE READY — Slice A v1.4 automated gates pass. Owner Access-login
+confirmation and the independent audit remain.
 
 Baseline: `purchase-journey-visual` at
 `88aeecfe969bc06b869c01c06d73024678d5df2c`.
+Implementation commit: `0f59933`.
 
 ## Slice A — v1.4 run
 
@@ -17,47 +16,41 @@ Baseline: `purchase-journey-visual` at
 | Full repository verify | PASS — website 172, engine 482 passed / 1 skipped; both builds | `evidence/slice-a-verify.log` |
 | Purchase fences | PASS | `evidence/slice-a-purchase-fences.log` |
 | Whitespace | PASS — exit 0 | `evidence/slice-a-diff-check.log` |
-| Cloudflare account token | PASS — active | `evidence/slice-a-cloudflare-auth.txt` |
+| Cloudflare account token | PASS — active with Zero Trust and Zone DNS access | `evidence/slice-a-cloudflare-auth.txt` |
 | Access organization, application and policies | PASS — Owner allow policy plus service-token Service Auth policy | `evidence/slice-a-cloudflare-policy.redacted.txt` |
 | Website Access credential | PASS — mode-0600 file; values not recorded | `evidence/slice-a-cloudflare-policy.redacted.txt` |
+| Proxied engine CNAME | PASS — `engine` → Fly, orange cloud | `evidence/slice-a-dns.txt`, `evidence/slice-a-cloudflare-policy.redacted.txt` |
+| Fly TLS certificate | PASS — issued and verified | `evidence/slice-a-fly-certs.txt` |
+| Anonymous engine root | PASS — HTTP 302 to Access login | `evidence/slice-a-access-matrix.log` |
+| Anonymous quote | PASS — HTTP 302 to Access login | `evidence/slice-a-access-matrix.log` |
+| Access only, no internal bearer | PASS — HTTP 401 | `evidence/slice-a-access-matrix.log` |
+| Both auth layers with `{}` | PASS — HTTP 400 application validation | `evidence/slice-a-access-matrix.log` |
+| Internal bearer without Access | PASS — HTTP 302 to Access login | `evidence/slice-a-access-matrix.log` |
 | Direct Fly health | PASS — HTTP 200 | `evidence/slice-a-access-matrix.log`, `evidence/slice-a-fly-status.json` |
 | Unsigned direct webhook | PASS — HTTP 400 | `evidence/slice-a-access-matrix.log` |
-| Protected engine hostname | BLOCKED — no `engine` DNS record; `000` | `evidence/slice-a-dns.txt`, `evidence/slice-a-access-matrix.log` |
-| DNS write access | BLOCKED — management token returns HTTP 403 for zone DNS records | `evidence/slice-a-cloudflare-auth.txt` |
+| Browser-bundle secret scan | PASS — 38 static files, zero values found | `evidence/slice-a-browser-bundle-scan.log` |
 | Production aliases | PASS — existing `www` and apex pointers unchanged | `evidence/slice-a-vercel-aliases.txt` |
+| Owner Access login | PENDING — manual Owner confirmation | — |
 
 ### Current position
 
 - Cloudflare organization auth domain: `green-flower-e054.cloudflareaccess.com`.
 - Access application ID: `846e918b-1e83-4999-80bc-a482b12c559e`.
-- Service token ID: `9671e63a-4cac-4cb2-95b4-bdc2c9545321`.
+- Service token ID: `9671e63a-4cac-4cb2-95b4-bdc2c9545321`; duration `forever`.
 - Owner policy: allow `alex@evolutionstables.nz`.
 - Website policy: `non_identity`, restricted to the service token above.
-- Service token duration: `forever`.
+- Proxied CNAME: `engine.evolutionstables.nz` → `engine-curious-dew-5954.fly.dev`.
 - No public alias, buy flag, database, sale, payment or production traffic state
   changed.
 
-### Blocked path
+### Remaining before the audit
 
-Add `Zone → DNS → Edit` for `evolutionstables.nz` to the management token, or
-create this proxied record manually:
-
-```text
-Type: CNAME
-Name: engine
-Target: engine-curious-dew-5954.fly.dev
-Proxy: enabled
-TTL: Auto
-```
-
-After DNS resolves, run the anonymous, Access-only and both-auth probes and
-replace `evidence/slice-a-access-matrix.log` with the complete matrix.
-
-### Security note
-
-The management API token was exposed in chat. It must be revoked or rotated
-after DNS provisioning. The Access service-token client secret was not exposed
-and remains only in the mode-0600 operator file.
+1. Owner opens `https://engine.evolutionstables.nz/`, authenticates with the
+   Owner email through Access, and confirms that the Access gate is passed.
+2. Revoke or rotate the exposed management API token. The Access service-token
+   secret was not exposed and remains only in the mode-0600 operator file.
+3. Run the independent `kimi-k2.7-code` audit against implementation commit
+   `0f59933`.
 
 ## Historical Slice A — v1.1 run
 
