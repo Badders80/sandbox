@@ -251,3 +251,31 @@ Not in launch scope. A menu to pick from later, in rough value order:
 9. **Logpush** — request-level logs to R2 for launch forensics.
 
 Rule: adopt only when a real need appears; each one adds a dependency.
+
+## Post-launch UX candidates — legacy purchase flow (2026-12-03)
+
+Source: `/home/evo/audit/website/GAP-ANALYSIS.md` and `SUMMARY.md`, an external
+audit dated 2026-12-03. Every claim was checked against V2 source; two hold.
+
+1. **Beat system.** Legacy paints each purchase stage before the network call
+   (`MIN_BEAT_MS = 1400`, `holdBeat()` with a double rAF). V2 has none, so a stage
+   change can read as a skipped step. The founder walk on 2026-09-14 recorded
+   exactly that ("Step 4 looked skipped"). Legacy source:
+   `engine/website/apps/web/src/components/horse/purchase-flow-modal.tsx`.
+2. **Redirect grace timer.** Legacy returns the buyer to the consent gate if
+   Stripe Checkout has not navigated after 8 seconds (`REDIRECT_GRACE_MS`). V2 has
+   no fallback, so a stalled session leaves the buyer on a spinner. Same file.
+
+Checked and rejected — do not re-open without new evidence:
+
+- Checkout retry: `checkoutBusy` resets in `finally`
+  (`website/src/components/purchase/PurchaseJourney.tsx:1203`), so Pay works again.
+- Raw error codes: the engine already returns plain sentences
+  (`engine/src/lib/purchase.ts:151`).
+- MyStable missing: it exists (`website/src/app/mystable/page.tsx`, 212 lines).
+- `localStorage` acceptance: `sessionStorage` is stake- and hash-keyed and survives
+  the KYC redirect; persisting legal acceptance across visits is a legal decision.
+- Collapsible page intro: covered by the deferred visual alignment above.
+
+Rule: both land behind the post-launch visual pass. Neither is launch scope, and
+neither justifies a new slice inside Sprint 07.
