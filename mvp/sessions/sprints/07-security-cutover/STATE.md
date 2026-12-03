@@ -27,8 +27,10 @@ Confirm the live cutover window and approved buyer for the final purchase walk.
 - Public routes return `200`; invest state is disabled; all four purchase proxies
   return `503`; apex redirects `307` to `www`; `cutover` remains on the prior
   deployment for rollback.
-- Google sign-in reaches Google’s account chooser through the hosted Supabase
-  callback; `redirect_uri_mismatch` is resolved.
+- Google sign-in completes through the hosted Supabase callback; PKCE token
+  exchange returns `200` and `/mystable` loads. Two Google identities exist with
+  distinct emails; no duplicate-email identity. Reopening the raw callback URL
+  without fresh state/code correctly falls back to `/login`.
 - Public rollback rehearsal passed candidate → prior → candidate.
 - Engine uses `sjzhbssggonojtodcuzb` and Stripe `test`; Access boundary probes pass.
 - No sale, ledger row, purchase attempt, live payment or Identity walk has occurred

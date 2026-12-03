@@ -38,3 +38,16 @@ Google accepted redirect_uri=https://sjzhbssggonojtodcuzb.supabase.co/auth/v1/ca
 No redirect_uri_mismatch.
 Screenshot: evidence/slice-c-google-signin.png
 The final callback is proven when the approved buyer completes sign-in.
+
+Post-retry verification
+-----------------------
+Fresh Google sign-ins completed successfully:
+- Supabase auth log: GET /callback returned 302
+- Supabase auth log: POST /token with grant_type=pkce returned 200
+- Website requests to /mystable returned 200
+- Google identities: 2, with 2 distinct email addresses; no duplicate-email identity
+- Accounts total: 4 (2 synthetic email users retained + 2 Google sign-ins)
+
+The raw /auth/v1/callback URL is not a destination to open or refresh directly.
+It requires the fresh state and one-time code from a new Google sign-in. Reusing
+it, or opening it without those parameters, correctly falls back to /login.

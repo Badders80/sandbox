@@ -107,7 +107,7 @@ Status: BLOCKED — public cutover and rollback PASS; Owner-approved live walk p
 | Disabled purchase boundary | PASS — invest state disabled; four purchase proxies `503` | `evidence/slice-c-public-http.log` |
 | Public rollback rehearsal | PASS — candidate → prior → candidate; final `www` pointer is candidate | `evidence/slice-c-public-rollback.log` |
 | Live Access boundary | PASS — anonymous `302`, Access-only `401`, both auth `400` | `evidence/slice-c-access-matrix.log` |
-| Google sign-in | PASS — live browser reached Google account chooser through the hosted callback; no redirect mismatch | `evidence/slice-c-google-oauth.txt`, `evidence/slice-c-google-signin.png` |
+| Google sign-in | PASS — fresh Google sign-in completed PKCE exchange `200` and `/mystable` `200`; direct callback reuse correctly falls back to login | `evidence/slice-c-google-oauth.txt`, `evidence/slice-c-google-signin.png` |
 | Live sale/payment walk | PENDING — Owner-approved buyer required | — |
 
 ## Historical Slice A — v1.1 run
