@@ -3,16 +3,16 @@
 Retrieving project…
 [90m>[39m Environment Variables found for [1mbaddeley0-2132s-projects/evolution-3-0[22m [90m[90m[249ms][39m[90m[39m
 
- [2mname[22m                                       [2mvalue[22m               [2menvironments[22m        [2mcreated[22m    
- [1mWEBSITE_SUPABASE_URL[22m                       [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
- [1mWEBSITE_SUPABASE_ANON_KEY[22m                  [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
- [1mWEBSITE_R2_PUBLIC_URL[22m                      [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
- [1mWEBSITE_PURCHASE_ALLOWED_ORIGINS[22m           [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
- [1mWEBSITE_ENGINE_URL[22m                         [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
- [1mWEBSITE_ENGINE_INTERNAL_TOKEN[22m              [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
- [1mWEBSITE_ENGINE_ACCESS_CLIENT_SECRET[22m        [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
- [1mWEBSITE_ENGINE_ACCESS_CLIENT_ID[22m            [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
- [1mWEBSITE_BUY_ENABLED[22m                        [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago     
+ [2mname[22m                                       [2mvalue[22m               [2menvironments[22m        [2mcreated[22m
+ [1mWEBSITE_SUPABASE_URL[22m                       [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago
+ [1mWEBSITE_SUPABASE_ANON_KEY[22m                  [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago
+ [1mWEBSITE_R2_PUBLIC_URL[22m                      [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago
+ [1mWEBSITE_PURCHASE_ALLOWED_ORIGINS[22m           [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago
+ [1mWEBSITE_ENGINE_URL[22m                         [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago
+ [1mWEBSITE_ENGINE_INTERNAL_TOKEN[22m              [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago
+ [1mWEBSITE_ENGINE_ACCESS_CLIENT_SECRET[22m        [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago
+ [1mWEBSITE_ENGINE_ACCESS_CLIENT_ID[22m            [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago
+ [1mWEBSITE_BUY_ENABLED[22m                        [90m[3mEncrypted[23m[39m           [1mProduction[22m          2m ago
 
 [2mCommon next commands:[22m
 [2m- [90m`[39m[36mvercel env add[39m[90m`[39m[22m

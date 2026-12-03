@@ -6,7 +6,7 @@ SET
 RESET
 INSERT 0 1
 INSERT 0 1
- n |                 check_name                  | passed |                            detail                            
+ n |                 check_name                  | passed |                            detail
 ---+---------------------------------------------+--------+--------------------------------------------------------------
  1 | trainer-only policy and helper exist        | t      | parties_read_public_trainer + public.is_public_trainer(uuid)
  2 | anon receives safe columns only             | t      | safe columns granted; contact and other refused

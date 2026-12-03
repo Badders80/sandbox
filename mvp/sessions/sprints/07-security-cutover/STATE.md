@@ -1,21 +1,12 @@
 # Sprint 07 — Security cutover
 
-Status: BLOCKED — 07B migration, engine repoint and candidate PASS; cutover DNS and rollback rehearsal pending (2026-12-03)
+Status: EVIDENCE READY — 07B all gates PASS at implementation commit b6cc97b; independent audit pending (2026-12-03)
 
 ## Next action
 
-Owner adds the staging DNS record:
-
-```text
-Type: A
-Name: cutover
-Target: 76.76.21.21
-Proxy: DNS only
-```
-
-Then run the `cutover.evolutionstables.nz` alias rehearsal:
-prior production → candidate `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS` → prior
-production, and verify `www` and apex never move.
+Run the independent Slice 07B audit against implementation commit `b6cc97b`.
+The candidate is `dpl_9Tsjh48FQNAvCcMPGB1uYD2KMpxS`; the cutover alias was
+rehearsed prior → candidate → prior and now points back to the prior deployment.
 
 ## Position in the build
 
@@ -45,8 +36,8 @@ production, and verify `www` and apex never move.
   Access client secret values are absent.
 - `www` and apex still point to prior deployment
   `dpl_BWbb5WCLy3CwCxpNYNnH6VEqB28H`.
-- `cutover.evolutionstables.nz` is NXDOMAIN, so the staging alias and rollback
-  rehearsal cannot run yet.
+- `cutover.evolutionstables.nz` resolves to Vercel; the alias rehearsal passed
+  prior → candidate → prior and final pointer is back on the prior deployment.
 
 ## Decisions
 
@@ -67,5 +58,4 @@ production, and verify `www` and apex never move.
 
 ## Blockers
 
-- Owner adds `cutover` A record `76.76.21.21`, DNS only.
-- Alias current → candidate → current rehearsal remains.
+- Independent Slice 07B audit.

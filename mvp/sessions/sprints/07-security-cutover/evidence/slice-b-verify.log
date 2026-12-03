@@ -395,9 +395,9 @@ Scope: 2 of 3 workspace projects
 [35mwebsite[39m [96mbuild[39m:    Generating static pages (0/13) ...
 [35mwebsite[39m [96mbuild[39m: [90m(node:3119) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
 [35mwebsite[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
-[35mwebsite[39m [96mbuild[39m:    Generating static pages (3/13) 
-[35mwebsite[39m [96mbuild[39m:    Generating static pages (6/13) 
-[35mwebsite[39m [96mbuild[39m:    Generating static pages (9/13) 
+[35mwebsite[39m [96mbuild[39m:    Generating static pages (3/13)
+[35mwebsite[39m [96mbuild[39m:    Generating static pages (6/13)
+[35mwebsite[39m [96mbuild[39m:    Generating static pages (9/13)
 [35mwebsite[39m [96mbuild[39m:  ✓ Generating static pages (13/13)
 [36mengine[39m [96mbuild[39m:    Collecting page data ...
 [36mengine[39m [96mbuild[39m: [90m(node:3188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
@@ -423,9 +423,9 @@ Scope: 2 of 3 workspace projects
 [36mengine[39m [96mbuild[39m:    Generating static pages (0/11) ...
 [36mengine[39m [96mbuild[39m: [90m(node:3259) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m
 [36mengine[39m [96mbuild[39m: [90m(Use `node --trace-warnings ...` to show where the warning was created)[39m
-[36mengine[39m [96mbuild[39m:    Generating static pages (2/11) 
-[36mengine[39m [96mbuild[39m:    Generating static pages (5/11) 
-[36mengine[39m [96mbuild[39m:    Generating static pages (8/11) 
+[36mengine[39m [96mbuild[39m:    Generating static pages (2/11)
+[36mengine[39m [96mbuild[39m:    Generating static pages (5/11)
+[36mengine[39m [96mbuild[39m:    Generating static pages (8/11)
 [36mengine[39m [96mbuild[39m:  ✓ Generating static pages (11/11)
 [36mengine[39m [96mbuild[39m:    Finalizing page optimization ...
 [36mengine[39m [96mbuild[39m:    Collecting build traces ...

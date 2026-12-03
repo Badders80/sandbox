@@ -1,6 +1,6 @@
 # Sprint execution — 07-security-cutover — Slice B
 
-Status: blocked — migration, Fly repoint and candidate PASS; cutover DNS and rollback rehearsal pending
+Status: evidence ready — all 07B gates PASS at implementation commit b6cc97b; audit pending
 
 ## Baseline
 

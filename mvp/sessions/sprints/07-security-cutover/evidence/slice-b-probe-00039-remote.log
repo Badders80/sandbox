@@ -5,7 +5,7 @@ INSERT 0 1
 INSERT 0 1
 INSERT 0 1
 INSERT 0 1
- n |                 check_name                  | passed |                            detail                            
+ n |                 check_name                  | passed |                            detail
 ---+---------------------------------------------+--------+--------------------------------------------------------------
  1 | anon can read published catalog tables      | t      | dsls/horses SELECT only
  2 | anon cannot read private account tables     | t      | accounts/sales/followups/checkouts not granted to anon

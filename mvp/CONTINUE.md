@@ -3,11 +3,11 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Add DNS-only `A cutover.evolutionstables.nz → 76.76.21.21`,
-then run the staging alias rollback rehearsal.
+**Next action:** Run the independent Slice 07B audit against implementation
+commit `b6cc97b`.
 
-**Active sprint:** `07-security-cutover` — Slice 07B. Migration, Fly repoint and
-candidate pass; alias rehearsal remains blocked on cutover DNS.
+**Active sprint:** `07-security-cutover` — Slice 07B EVIDENCE READY. Migration,
+engine repoint, candidate and rollback rehearsal pass.
 
 ## Completed
 
@@ -23,8 +23,8 @@ candidate pass; alias rehearsal remains blocked on cutover DNS.
 
 ## Blockers
 
-- Sprint 07 Slice B is BLOCKED on `cutover.evolutionstables.nz` DNS. `www` and
-  apex remain unchanged; buying remains disabled.
+- Sprint 07 Slice B is EVIDENCE READY at `b6cc97b`; independent audit remains.
+  `www` and apex remain unchanged; buying remains disabled.
 
 ## Pointers
 

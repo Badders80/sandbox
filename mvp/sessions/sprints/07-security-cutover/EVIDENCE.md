@@ -70,7 +70,7 @@ value, alias, database, buy flag, payment or traffic state was changed.
 
 ## Slice B — execution
 
-Status: BLOCKED — cutover DNS and staging rollback rehearsal pending.
+Status: EVIDENCE READY — all 07B gates pass; independent audit pending.
 
 | Gate | Result | Evidence |
 |---|---|---|
@@ -86,12 +86,12 @@ Status: BLOCKED — cutover DNS and staging rollback rehearsal pending.
 | Buying disabled | PASS — invest state disabled; four purchase proxies `503` | `evidence/slice-b-buy-disabled.log` |
 | Browser HAR/secret scan | PASS — 88 requests; no service-role, Stripe, internal-token or Access-secret value | `evidence/slice-b-har.har`, `evidence/slice-b-secret-scan.log` |
 | Production aliases | PASS — `www` and apex unchanged | `evidence/slice-b-alias-before.txt`, `evidence/slice-b-alias-after.txt` |
-| Cutover DNS | BLOCKED — NXDOMAIN; required DNS-only A `cutover → 76.76.21.21` | `evidence/slice-b-cutover-dns.txt` |
-| Alias rehearsal | BLOCKED until DNS exists | `evidence/slice-b-cutover-alias-attempt.log` |
+| Cutover DNS | PASS — `cutover` resolves to `76.76.21.21` | `evidence/slice-b-cutover-dns.txt` |
+| Alias rehearsal | PASS — prior → candidate → prior; final pointer restored to prior | `evidence/slice-b-rollback.log`, `evidence/slice-b-alias-after.txt` |
 
 The raw Vercel deployment URL uses SSO protection for all non-custom-domain
-deployments; app-level checks used the Vercel protection bypass. Public custom-
-domain checks remain part of the blocked alias rehearsal.
+deployments; app-level checks used the Vercel protection bypass. The public
+`cutover.evolutionstables.nz` rehearsal independently passed.
 
 ## Historical Slice A — v1.1 run
 
