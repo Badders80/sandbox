@@ -3,11 +3,12 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Owner confirms the live cutover window and approved buyer for
-the Slice 07C purchase walk.
+**Next action:** Complete and independently audit Slice 07D account state, then
+verify its no-domain candidate without moving `www` or the apex.
 
-**Active sprint:** `07-security-cutover` — Slice 07C. Public cutover and Google
-sign-in route pass with buying disabled; live walk remains gated on the Owner.
+**Active sprint:** `07-security-cutover` — Slice 07D. Public cutover and Google
+sign-in route pass, but Slice 07C is paused before the live walk until account
+state passes its independent audit.
 
 ## Completed
 
@@ -23,8 +24,8 @@ sign-in route pass with buying disabled; live walk remains gated on the Owner.
 
 ## Blockers
 
-- Sprint 07 Slice C is BLOCKED on the Owner-approved live buyer. Public `www` is
-  on the candidate; buying remains disabled.
+- Sprint 07 Slice C remains paused for the independent 07D account-state audit.
+  Public `www` is on the cutover candidate; buying remains disabled.
 
 ## Pointers
 

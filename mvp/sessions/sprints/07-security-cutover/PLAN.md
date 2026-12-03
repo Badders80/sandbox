@@ -1,8 +1,8 @@
 # Sprint 07 — Security cutover execution plan
 
-Plan version: 1.4 (2026-12-02 — renumbered to Sprint 07; process review incorporated)
-Plan status: APPROVED — v1.4 accepted 2026-12-03; 07A PASS; 07B EVIDENCE READY,
-awaiting independent audit
+Plan version: 1.5 (2026-12-03 — adds accepted Slice 07D account state)
+Plan status: APPROVED — v1.5 accepted 2026-12-03; 07A/07B PASS; 07C paused
+before the live walk; 07D active
 Owner: Evo
 Planner / Executor: Codex in the current chat
 Auditor: Owner-managed independent `kimi-k2.7-code` auditor; assigned per executed slice
@@ -43,8 +43,9 @@ agreeing ledger record and tested rollback evidence.
 - **Depends on:** accepted Sprint 05 archive, offsite restore and term-freeze
   runbook. Slices B and C additionally depend on **Sprint 06 COMPLETE**.
 - **Feeds:** production launch acceptance and the operating handoff.
-- **Execution order:** Sprint 06 (0–E) → activate Sprint 07 → A → B → C. One
-  active sprint at a time; no parallel sprint execution.
+- **Execution order:** Sprint 06 (0–E) → activate Sprint 07 → A → B →
+  C pre-live cutover → D → C live-walk resume. One active sprint at a time; no
+  parallel sprint execution.
 
 ## Scope lock
 
@@ -57,6 +58,8 @@ In:
 - public traffic switch with purchasing disabled;
 - one Owner-approved final purchase walk, archive/recovery check and launch
   evidence package;
+- signed-in account state and account-dialog behaviour required before the live
+  walk;
 - redacted command output, screenshots, deployment IDs and raw evidence artifacts.
 
 Out:
@@ -300,6 +303,63 @@ Stripe secret, internal bearer or Access client secret.
 - **Hands to next slice:** none. Slice C closes Sprint 07 or records a precise
   BLOCKED/FAIL condition and rollback state.
 
+### Slice D — Account state before the live walk
+
+- **Serves:** the Owner-approved pre-live account readiness gate. Slice C pauses
+  after its public cutover and rollback rehearsal; Slice D must pass before the
+  live walk resumes.
+- **Entry state:** Slice B audited PASS and accepted; Slice C public cutover,
+  Google sign-in route and rollback rehearsal PASS with buying disabled; the
+  account-flow reference is captured at
+  `ACCOUNT-UX-REFERENCE.md` commit `efe0585`.
+- **Build:**
+  1. Resolve the signed-in account on the server and show `Hi, <FirstName>` plus
+     `Sign Out` in desktop and mobile navigation. Use `accounts.first_name`,
+     falling back to the first token of `accounts.full_name`; never render the
+     email address as the display name.
+  2. Keep `Get Started` for anonymous visitors. Open the shared account dialog on
+     Sign In without changing route, with Escape, backdrop and top-right X close
+     paths.
+  3. Move initial focus to the email field on Sign In and first-name field on Sign
+     Up; restore focus to the opening control on close. Preserve the originating
+     internal `next` path through email and Google authentication.
+  4. Map inline auth failures to plain copy for invalid credentials, unconfirmed
+     email, rate limiting, unavailable service and unavailable/cancelled Google
+     sign-in. Keep submitted non-secret form values filled after an error.
+  5. Use the existing `DESIGN.md` tokens and current components. Cosmetic sign-up
+     redesign, provider configuration, database changes, purchase changes and the
+     live walk remain outside this slice.
+- **Pass condition:** desktop and mobile show the correct anonymous or signed-in
+  header state; dialog close, focus, return-path and inline-error behaviour match
+  the accepted reference; the code passes the design-token and account-state
+  tests; a no-domain candidate is verified through the cutover alias without
+  moving `www` or the apex.
+- **Gates:**
+  - `pnpm verify` → exit 0.
+  - `bash scripts/assert-design-tokens.sh` → exit 0.
+  - Focused Vitest coverage for header state, modal keyboard/focus behaviour and
+    auth error copy → pass.
+  - Browser checks at desktop and mobile widths for anonymous, signed-in, modal
+    close paths, focus restoration and return path → pass with screenshots.
+  - `cutover.evolutionstables.nz` prior → candidate → prior rehearsal → pass;
+    `www` and apex pointers remain unchanged.
+  - `just -f sessions/sprints/justfile check-sprint 07-security-cutover` → PASS.
+  - Evidence artifact: `evidence/slice-d-account-state.md`,
+    `evidence/slice-d-candidate-inspect.json`,
+    `evidence/slice-d-account-state-desktop.png`,
+    `evidence/slice-d-account-state-mobile.png`,
+    `evidence/slice-d-alias-before.txt`, `evidence/slice-d-rollback.log` and
+    `evidence/slice-d-alias-after.txt`.
+- **Manual or external step:** Owner supplies the approved live-walk buyer for
+  Slice C resume. The buyer remains `baddeley0@gmail.com`; no sign-in action or
+  payment belongs to Slice D.
+- **Out of bounds:** moving `www` or the apex to the 07D candidate, buying enabled,
+  live payment, database migration or mutation, account deletion, Access or
+  Supabase provider configuration and the live walk.
+- **Hands to next slice:** a reviewed account state ready for the independent
+  07D audit. Only after that PASS and Owner acceptance may `www` move to the
+  candidate and Slice C resume.
+
 ## Cross-slice hard stops
 
 - Sprint 05 is not COMPLETE or its recovery handoff is incomplete.
@@ -313,7 +373,7 @@ Stripe secret, internal bearer or Access client secret.
 
 ## Sprint close gate
 
-Slices A–C must pass their independent audits and be accepted by the Owner.
+Slices A–D must pass their independent audits and be accepted by the Owner.
 `EVIDENCE.md`, cloud policy, candidate/rollback evidence, the launch sale, ledger,
 pack hash, recovery pointer and final deployment pointers must all exist.
 `pnpm verify`, `git diff --check` and the Sprint 07 freshness gate must pass in
