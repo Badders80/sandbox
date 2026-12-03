@@ -254,8 +254,9 @@ Rule: adopt only when a real need appears; each one adds a dependency.
 
 ## Post-launch UX candidates — legacy purchase flow (2026-12-03)
 
-Source: `/home/evo/audit/website/GAP-ANALYSIS.md` and `SUMMARY.md`, an external
-audit dated 2026-12-03. Every claim was checked against V2 source; two hold.
+Source: `/home/evo/audit/website/GAP-ANALYSIS.md` and
+`GAP-ANALYSIS-SUMMARY.md`, an external audit dated 2026-12-03. Every claim was
+checked against V2 source; two hold.
 
 1. **Beat system.** Legacy paints each purchase stage before the network call
    (`MIN_BEAT_MS = 1400`, `holdBeat()` with a double rAF). V2 has none, so a stage
