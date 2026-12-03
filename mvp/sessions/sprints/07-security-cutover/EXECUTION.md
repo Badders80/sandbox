@@ -1,6 +1,6 @@
 # Sprint execution — 07-security-cutover — Slice C
 
-Status: blocked — 07C public cutover PASS; Google OAuth callback and Owner-approved live walk pending
+Status: blocked — 07C public cutover and Google sign-in route PASS; Owner-approved live walk pending
 
 ## Baseline
 

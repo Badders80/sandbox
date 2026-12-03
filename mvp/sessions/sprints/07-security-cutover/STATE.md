@@ -1,14 +1,10 @@
 # Sprint 07 — Security cutover
 
-Status: BLOCKED — 07C public cutover PASS; Google OAuth callback and Owner-approved live walk pending (2026-12-03)
+Status: BLOCKED — 07C public cutover and Google sign-in route PASS; Owner-approved live walk pending (2026-12-03)
 
 ## Next action
 
-Add `https://sjzhbssggonojtodcuzb.supabase.co/auth/v1/callback` to the
-authorised redirect URIs for Google OAuth client
-`851430309148-9mt6anr93r7amtm1p0nb5p8kdhlo5ir3.apps.googleusercontent.com`,
-then retry Google sign-in. After that, confirm the live cutover window and
-approved buyer for the final purchase walk.
+Confirm the live cutover window and approved buyer for the final purchase walk.
 
 ## Position in the build
 
@@ -31,8 +27,8 @@ approved buyer for the final purchase walk.
 - Public routes return `200`; invest state is disabled; all four purchase proxies
   return `503`; apex redirects `307` to `www`; `cutover` remains on the prior
   deployment for rollback.
-- Supabase Google provider is enabled. Google rejects the hosted callback with
-  `redirect_uri_mismatch` until the callback is added to the Google OAuth client.
+- Google sign-in reaches Google’s account chooser through the hosted Supabase
+  callback; `redirect_uri_mismatch` is resolved.
 - Public rollback rehearsal passed candidate → prior → candidate.
 - Engine uses `sjzhbssggonojtodcuzb` and Stripe `test`; Access boundary probes pass.
 - No sale, ledger row, purchase attempt, live payment or Identity walk has occurred
@@ -56,6 +52,5 @@ approved buyer for the final purchase walk.
 
 ## Blockers
 
-- Add the Supabase callback to the Google OAuth client redirect URIs.
 - Owner-approved live buyer and cutover-window go-ahead.
 - Then live Stripe key/webhook configuration and the buy-enabled walk.

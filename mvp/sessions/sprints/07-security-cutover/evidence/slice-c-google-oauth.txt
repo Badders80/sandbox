@@ -28,3 +28,13 @@ Add the Supabase callback above to the existing Google OAuth 2.0 client:
 851430309148-9mt6anr93r7amtm1p0nb5p8kdhlo5ir3.apps.googleusercontent.com
 
 No client secret or OAuth token is recorded.
+
+Resolution
+----------
+Live browser review: PASS
+Clicked CONTINUE WITH GOOGLE on https://www.evolutionstables.nz/login.
+Browser reached https://accounts.google.com/v3/signin/identifier.
+Google accepted redirect_uri=https://sjzhbssggonojtodcuzb.supabase.co/auth/v1/callback.
+No redirect_uri_mismatch.
+Screenshot: evidence/slice-c-google-signin.png
+The final callback is proven when the approved buyer completes sign-in.

@@ -25,7 +25,7 @@ controls have evidence.
 | C. Purchase-journey redesign | Complete — Sprint 01 Round 6 audit PASS |
 | D. Production money path | Complete — final Slice E audit PASS; Owner accepted |
 | E. Post-sale legal and recovery | Complete — Slices A–C audit PASS; Owner accepted |
-| F. Security cutover | IN PROGRESS — public site on 07C candidate; Google OAuth callback and live walk pending |
+| F. Security cutover | IN PROGRESS — public site and Google sign-in route pass; live walk pending |
 
 ## Sprint map
 
@@ -41,7 +41,7 @@ an evidence-backed state that the next sprint can build on.
 | **4. Production money path** | Complete — final audit PASS, Owner accepted | Prove payment, identity and inventory under production-equivalent configuration | One hosted sale, executed pack, exact refusal matrix, ledger invariants and rollback evidence all pass |
 | **5. Recovery and launch assurance** | Complete — Slices A–C audit PASS, Owner accepted | Make the sale, documents and ledger recoverable | Executed pack archive, contract ID, recorded delivery and receipt, offsite backup and isolated restore are verified |
 | **6. Investor entry and purchase surface** | Complete — Slices 0–E audit PASS, Owner accepted | Google/email gate, confirmed legal name, six-step purchase modal, trainer public read | A visitor signs up, confirms the document name and completes a test-mode purchase in the modal |
-| **7. Security cutover** | IN PROGRESS — 07A/07B PASS; 07C public cutover and rollback pass; Google OAuth callback and live walk pending | Move traffic safely to the protected production surface | Cloudflare Access, final launch walk and rollback evidence are recorded |
+| **7. Security cutover** | IN PROGRESS — 07A/07B PASS; 07C public cutover, rollback and Google sign-in route pass; live walk pending | Move traffic safely to the protected production surface | Cloudflare Access, final launch walk and rollback evidence are recorded |
 
 ### Sprint 0 — Authority reset
 
