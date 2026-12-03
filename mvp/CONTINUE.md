@@ -3,8 +3,8 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Revoke the exposed management token, then run the independent
-Slice 07A audit against implementation commit `0f59933`.
+**Next action:** Run the independent Slice 07A audit against implementation
+commit `0f59933`.
 
 **Active sprint:** `07-security-cutover` — Slice 07A. Automated gates and Owner
 Access login pass; independent audit remains.
@@ -23,8 +23,7 @@ Access login pass; independent audit remains.
 
 ## Blockers
 
-- Sprint 07 Slice A is EVIDENCE READY at `0f59933`. The exposed management token
-  must be revoked; it is not required by 07B or 07C.
+- Sprint 07 Slice A is EVIDENCE READY at `0f59933`; independent audit remains.
 
 ## Pointers
 

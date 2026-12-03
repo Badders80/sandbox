@@ -16,7 +16,7 @@ Implementation commit: `0f59933`.
 | Full repository verify | PASS — website 172, engine 482 passed / 1 skipped; both builds | `evidence/slice-a-verify.log` |
 | Purchase fences | PASS | `evidence/slice-a-purchase-fences.log` |
 | Whitespace | PASS — exit 0 | `evidence/slice-a-diff-check.log` |
-| Cloudflare account token | PASS — active with Zero Trust and Zone DNS access | `evidence/slice-a-cloudflare-auth.txt` |
+| Cloudflare account token | PASS — provisioned Access and DNS resources, then was revoked and removed locally | `evidence/slice-a-cloudflare-auth.txt` |
 | Access organization, application and policies | PASS — Owner allow policy plus service-token Service Auth policy | `evidence/slice-a-cloudflare-policy.redacted.txt` |
 | Website Access credential | PASS — mode-0600 file; values not recorded | `evidence/slice-a-cloudflare-policy.redacted.txt` |
 | Proxied engine CNAME | PASS — `engine` → Fly, orange cloud | `evidence/slice-a-dns.txt`, `evidence/slice-a-cloudflare-policy.redacted.txt` |
@@ -46,11 +46,9 @@ Implementation commit: `0f59933`.
 
 ### Remaining before the audit
 
-1. Revoke the exposed management API token. It is not required by 07B or 07C;
-   the website Access service-token secret remains only in the mode-0600
-   operator file.
-2. Run the independent `kimi-k2.7-code` audit against implementation commit
-   `0f59933`.
+Run the independent `kimi-k2.7-code` audit against implementation commit
+`0f59933`. The management API token is revoked and its local file is removed;
+the website Access service-token secret remains in the mode-0600 operator file.
 
 ## Historical Slice A — v1.1 run
 

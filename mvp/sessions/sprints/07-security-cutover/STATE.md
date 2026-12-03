@@ -4,8 +4,7 @@ Status: EVIDENCE READY — 07A automated gates and Owner Access login PASS at im
 
 ## Next action
 
-Revoke the exposed management API token, which is not needed by 07B or 07C,
-then run the independent `kimi-k2.7-code` audit on `0f59933`.
+Run the independent `kimi-k2.7-code` audit on implementation commit `0f59933`.
 
 ## Position in the build
 
@@ -41,9 +40,8 @@ then run the independent `kimi-k2.7-code` audit on `0f59933`.
 - Cloudflare's API created the Access organization, one self-hosted application,
   separate Owner `allow` and service-token `non_identity` policies, the DNS
   records and the forever service token.
-- The management API token was exposed in chat and must be revoked. It is not
-  required by 07B or 07C. The service-token secret remains only in the mode-0600
-  operator file.
+- The exposed management API token was revoked by the Owner and its local file
+  removed. It is not required by 07B or 07C.
 - Owner login passed with One-time PIN and reached the engine Basic Auth prompt;
   Basic Auth remains outside 07A.
 - Credential rotation remains founder-managed and outside Sprint 07.
@@ -62,4 +60,3 @@ then run the independent `kimi-k2.7-code` audit on `0f59933`.
 ## Blockers
 
 - Independent Slice A audit.
-- The exposed management token must be revoked; it is not needed by 07B or 07C.

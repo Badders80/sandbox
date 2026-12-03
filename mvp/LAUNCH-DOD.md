@@ -169,6 +169,6 @@ sprint-scope decision.
 
 ## Next action
 
-Revoke the exposed management token; it is not needed by 07B or 07C. Then run
-the independent Slice 07A audit on implementation commit `0f59933`. Credential
-rotation remains a founder-managed post-MVP option and is not a launch gate.
+Run the independent Slice 07A audit on implementation commit `0f59933`. The
+management token is revoked; credential rotation remains a founder-managed
+post-MVP option and is not a launch gate.
