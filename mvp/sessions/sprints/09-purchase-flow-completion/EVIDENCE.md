@@ -403,7 +403,7 @@ Executed: 2026-12-07
 - Plan version: `PLAN.md` v2.3
 - Implementation commit: `7651948`
 - Record branch: `sprint-09-planning`
-- Record commit: reported in the Slice 09E handoff after this record is committed
+- Record commit: `914e21f` (09E PASS block + raw evidence and screenshot); the follow-up record commit is reported in the handoff
 - Raw verification: `evidence/09E-verify.txt`
 - Browser walk transcript and return-path proof: `evidence/09E-return-path.txt`
 - Desktop screenshot: `evidence/09E-kyc-states.png` (1440×900)
