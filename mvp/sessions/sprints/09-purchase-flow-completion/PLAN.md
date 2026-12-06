@@ -1,7 +1,7 @@
 # Sprint 09 — Purchase Flow Completion (6 Beats, Steps 0–5)
 
-**Plan version:** 2.2 (2026-12-07)
-**Plan status:** EXECUTING — Slice 09A (v2.2: pre-09A legal corpus/4-declaration lock `a1c73aa` + Neon slice-contract fixes)
+**Plan version:** 2.3 (2026-12-07)
+**Plan status:** EXECUTING — Slice 09C (v2.3: single-column 512px shell + compact stepper + modal URL stake sync added to 09C after 09B screenshot review)
 **Owner:** Evo
 **Executor:** Codex — DeepSeek V4.1 Flash (Ollama Cloud) (bound in `CAST.md`)
 **Auditor:** Owner-managed independent `kimi-k2.7-code` auditor; assigned per audited slice in `CAST.md`
@@ -61,11 +61,16 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
    and `/marketplace/[slug]/invest?view=terms` on mobile). Inline
    `NameConfirmation` remains at the top of Step 2 before PDS/SA signing for
    Google OAuth accounts or KYC name mismatches.
-4. **Single mobile-first `512px` column & shell split:** One mobile-first,
-   single-column UI (`Step1Terms`–`Step5Confirm`) serves both mobile
-   full-screen (`/marketplace/[slug]/invest`) and desktop (`PurchaseModalHost`
-   centered `sm:max-w-[512px]` dialog over the horse page). `DevViewportToggle`
-   and the duplicated JSX tree are removed in Slice 09A.
+4. **Single mobile-first `512px` column & shell split:** Step 0 lives in the
+   horse-page rail (`HorseOfferRail` / `HorseMobileBar`). Steps 1–5 are
+   strictly **one single mobile-first `512px` column** (`Step1Terms`–`Step5Confirm`)
+   on BOTH mobile full-screen (`/marketplace/[slug]/invest`, centered
+   `max-w-[512px]`) and desktop (`PurchaseModalHost` centered `sm:max-w-[512px]`
+   dialog over the horse page) — zero `lg:grid-cols-[...]` two-column sidebar
+   splits, one sticky single-column footer CTA (no `lg:hidden` / desktop-sidebar
+   duplication), and a compact 5-segment progress track so Step 1 fits cleanly
+   above the fold on `390×844` and `1440×900`. `DevViewportToggle` and the
+   duplicated JSX tree were removed in Slice 09A.
 
 ## Scope lock
 
@@ -198,15 +203,29 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
 - **Serves:** `DOD.md` Act 2 (stake, price, split match engine) & `LAUNCH-DOD.md` C.
 - **Entry state:** Slice 09B committed and verified.
 - **Build:**
-  1. Extract/render pure Step 1 Terms view (`Step1Terms`) with engine-authoritative
-     quote (`/api/purchase/quote`), stake stepper, 4-row summary (`font-mono`
-     figures via `DESIGN.md` tokens), and governance card.
-  2. Keep pricing exclusively engine-authoritative (never fixture pricing on live paths).
-  3. Preserve selected `stake` in URL state when advancing to Step 2 (`view=accept`)
-     with `duration-step` (`220ms`) transition and white primary CTA.
+  1. Remove the leftover `lg:grid-cols-[minmax(0,1fr)_340px]` two-column sidebar
+     and `lg:hidden` / `lg:block` CTA split in `PurchaseJourney.tsx` so Steps 1–5
+     render strictly in **one single `512px` column** on both desktop modal
+     (`sm:max-w-[512px]`) and mobile `/invest` (`max-w-[512px]` centered), with
+     one sticky single-column footer CTA and a compact 5-segment `StageProgress`
+     (keeping all five stage labels accessible) plus compact inline
+     `PurchaseSummary` outside Step 1 (`stage !== 'terms'`).
+  2. Extract/render pure Step 1 Terms view (`website/src/components/purchase/Step1Terms.tsx`)
+     with engine-authoritative quote (`/api/purchase/quote`), stake stepper,
+     4-row summary (`font-mono` figures via `DESIGN.md` tokens), and governance card.
+  3. Keep pricing exclusively engine-authoritative (never fixture pricing on live paths).
+  4. Preserve selected `stake` in URL state on BOTH desktop modal
+     (`?buy=1&view=...&stake=...` without leaving the horse route) and mobile
+     (`/marketplace/[slug]/invest?view=...&stake=...`) across stake changes,
+     refresh, and advancing to Step 2 (`view=accept`) with `duration-step`
+     (`220ms`) transition and white primary CTA.
 - **Pass condition:**
+  - Desktop `1440×900` modal (`512px`) and mobile `390×844` `/invest` both
+    render cleanly as one single column with zero clipping/squishing and Step 1
+    above the fold.
   - Stake stepper updates live quote and 4-row summary accurately.
-  - URL preserves `stake` across refresh and step transition into Step 2.
+  - URL preserves `stake` across refresh and step transition into Step 2 on both
+    desktop modal and mobile route.
 - **Gates:**
   - `pnpm --filter website test` → all pass
   - `pnpm verify` → exit 0

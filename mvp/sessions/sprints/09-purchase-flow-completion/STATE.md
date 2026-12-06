@@ -4,10 +4,12 @@ Status: EXECUTING — Slice 09C (Executor: Codex / DeepSeek V4.1 Flash)
 
 ## Next action
 
-Execute Slice 09C from `PLAN.md` v2.2 against implementation commit
-`8917776`: extract the pure Step 1 Terms view, keep the engine quote as the
-only price authority, and preserve the selected stake across refresh and the
-Step 1 → Step 2 (`view=accept`) transition.
+Execute Slice 09C from `PLAN.md` v2.3 against implementation commit
+`8917776`: remove the leftover two-column `lg:` sidebar split so Steps 1–5
+render strictly in one `512px` column (compact 5-segment progress track + single
+sticky footer CTA), extract pure `Step1Terms.tsx`, keep the engine quote as the
+only price authority, and preserve selected `stake` across refresh and the
+Step 1 → Step 2 (`view=accept`) transition on both desktop modal and mobile `/invest`.
 
 ## Position in the build
 
@@ -53,7 +55,7 @@ Step 1 → Step 2 (`view=accept`) transition.
 ## Artifacts
 
 - Cast: `CAST.md`
-- Plan: `PLAN.md` (v2.2 — EXECUTING Slice 09C)
+- Plan: `PLAN.md` (v2.3 — EXECUTING Slice 09C)
 - Execution: `EXECUTION.md` (prepared for Slice 09C)
 - Review: `REVIEW.md` (used when independent audit is triggered)
 - Evidence: `EVIDENCE.md` (09A and 09B PASS blocks + raw artifacts)
