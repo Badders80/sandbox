@@ -294,7 +294,7 @@ Executed: 2026-12-07
 - Plan version: `PLAN.md` v2.3
 - Implementation commit: `3417451`
 - Record branch: `sprint-09-planning`
-- Record commit: reported in the Slice 09D handoff after this record is committed
+- Record commit: `ef4d4a3` (09D PASS block + raw evidence and screenshot); the follow-up record commit is reported in the handoff
 - Raw verification: `evidence/09D-verify.txt`
 - Browser walk transcript: `evidence/09D-signing.txt`
 - Desktop screenshot: `evidence/09D-documents.png` (1440×900)
