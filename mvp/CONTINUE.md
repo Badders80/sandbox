@@ -48,7 +48,7 @@ awaiting `CAST.md` sign-off to begin Slice 09A execution.
 - Sprint law: `sessions/sprints/README.md`.
 - Reusable pattern: `sessions/sprints/BUILD-PATTERN.md`.
 - Launch order and sprint map: `LAUNCH-DOD.md`.
-- Next resume point: `sessions/sprints/08-purchase-flow-alignment/BASELINE.md`.
+- Next resume point: `sessions/sprints/09-purchase-flow-completion/STATE.md`.
 - Founder decisions: `sessions/sprints/founder-review/README.md`.
 - Commercial trust floor: `DOD.md`.
 - Historical state log (pre-2026-12-02 CONTINUE, ledger and work queue):

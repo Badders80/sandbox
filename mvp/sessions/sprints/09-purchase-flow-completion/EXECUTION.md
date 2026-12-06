@@ -45,7 +45,7 @@ external step, Out of bounds, Hands to next slice.
 - Executor harness/model (from `CAST.md`): <bind at execution start>
 - Worktree and baseline commit: `/home/evo/evolution/engine_v2/website` @ `3838edfa9794d727ca6104c7d6fc32fc30dc2460`
 - Environment flips this run: none required for typecheck/build/verify
-- Commands to reproduce: `pnpm test --filter website`, `pnpm verify`, `just verify-db`
+- Commands to reproduce: `pnpm --filter website test`, `pnpm verify`, `just verify-db`
 
 ## Bounds
 
@@ -53,7 +53,7 @@ external step, Out of bounds, Hands to next slice.
   - `website/src/components/purchase/PurchaseJourney.tsx`
   - `website/src/lib/purchasePreview.ts`
 - Tests allowed:
-  - existing purchase-flow tests in `website/src/**` (aligning types/state vocabulary)
+  - existing purchase-flow tests in `website/tests/**` (aligning types/state vocabulary)
 - Files explicitly out of bounds:
   - `PurchaseModalTrigger.tsx` (Slice 09B), `HorseConversion.tsx` (Slice 09B),
     `EntryGateModal.tsx` (Slice 09B), `invest/page.tsx` (Slice 09B), API proxies,
@@ -70,7 +70,7 @@ external step, Out of bounds, Hands to next slice.
 
 ## Gates
 
-- Targeted tests (command → required result): `pnpm test --filter website` → all pass
+- Targeted tests (command → required result): `pnpm --filter website test` → all pass
 - Production build + token lint + typecheck: `pnpm verify` → exit 0
 - Database gate: `just verify-db` → PASS
 - Grep check: zero `DevViewportToggle` or `view=verify` references in purchase flow
@@ -80,7 +80,7 @@ external step, Out of bounds, Hands to next slice.
 The auditor (or gate re-run) will re-run the commands above and check `EVIDENCE.md`.
 
 - Environment/preconditions: clean checkout of implementation commit on `sprint-09-purchase-flow`
-- Commands the auditor must reproduce: `pnpm test --filter website`, `pnpm verify`, `just verify-db`
+- Commands the auditor must reproduce: `pnpm --filter website test`, `pnpm verify`, `just verify-db`
 
 ## Evidence
 

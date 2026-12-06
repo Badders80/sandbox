@@ -112,7 +112,7 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
   - `just verify-db` passes.
   - Zero `view=verify` or `DevViewportToggle` references remain in the purchase flow.
 - **Gates:**
-  - `pnpm test --filter website` → all pass
+  - `pnpm --filter website test` → all pass
   - `pnpm verify` → exit 0
   - `just verify-db` → PASS
 - **Evidence artifact:** `evidence/09A-verify.txt` and `evidence/09A-state-machine.txt`
@@ -153,7 +153,7 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
     to Step 1 with stake preserved.
   - All primary CTAs use white solid `DESIGN.md` styling (`bg-heading text-on-light`).
 - **Gates:**
-  - `pnpm test --filter website` → all pass
+  - `pnpm --filter website test` → all pass
   - `pnpm verify` → exit 0
   - `just verify-db` → PASS
   - Browser check: desktop (`1440×900`) and mobile (`390×844`) rail → auth → Step 1 walk
@@ -182,7 +182,7 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
   - Stake stepper updates live quote and 4-row summary accurately.
   - URL preserves `stake` across refresh and step transition into Step 2.
 - **Gates:**
-  - `pnpm test --filter website` → all pass
+  - `pnpm --filter website test` → all pass
   - `pnpm verify` → exit 0
   - `just verify-db` → PASS
   - Browser check: desktop & mobile quote update + refresh persistence
@@ -207,14 +207,16 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
      (`duration-collapse` 300ms) and white `.legal-doc` reader surface: PDS
      scroll-to-end + tick unlocks SA.
   4. Replace 7 legacy declarations with the exact **4 NZTR declarations** + select-all.
-  5. Bind typed signature to the confirmed account legal name and persist the
-     acceptance snapshot via `/api/purchase/documents` per stake and document hashes.
+  5. Compile documents via `/api/purchase/documents`, bind the typed signature
+     to the confirmed account legal name, and persist the acceptance snapshot in
+     `window.sessionStorage` (`purchase-acceptance:${dslId}`) keyed by stake and
+     document hashes (submitted to the engine at Step 4 via `/api/purchase/checkout`).
 - **Pass condition:**
   - SA remains locked until PDS is scrolled and ticked.
   - Submit CTA remains disabled (`opacity-45`) until legal name is confirmed, both
     documents accepted, all 4 NZTR declarations ticked, and signature matches name.
 - **Gates:**
-  - `pnpm test --filter website` → all pass
+  - `pnpm --filter website test` → all pass
   - `pnpm verify` → exit 0
   - `just verify-db` → PASS
   - Browser check: sequential PDS→SA unlock, 4-declaration select-all, name-bound sign
@@ -242,7 +244,7 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
   - No external redirect occurs before the buyer clicks the landing CTA.
   - Return-to-origin lands on `view=kyc` with `stake` intact.
 - **Gates:**
-  - `pnpm test --filter website` → all pass
+  - `pnpm --filter website test` → all pass
   - `pnpm verify` → exit 0
   - `just verify-db` → PASS
   - Browser/integration check: KYC states + return URL verification
@@ -273,7 +275,7 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
   - Cancel returns to `view=pay` / `payment-cancelled` with stake intact; stalled
     redirect surfaces the 8s retry fallback.
 - **Gates:**
-  - `pnpm test --filter website` → all pass
+  - `pnpm --filter website test` → all pass
   - `pnpm verify` → exit 0
   - `just verify-db` → PASS
   - Browser/test check: checkout gate, cancel return, and 8s stall fallback
@@ -296,10 +298,14 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
   1. Extract/render Step 5 confirmation (`Step5Confirm`) with `confirming`,
      `complete`, `pending`, and `exception` states, ownership record (`font-mono`),
      and two clear exits (`MyStable` + `Back to horse`).
-  2. Fix live Stripe Checkout `success_url` so successful return lands inside Step 5
-     in-flow confirmation (desktop `?buy=1&view=confirming&session_id=...` or
-     mobile `/marketplace/[slug]/invest?view=confirming&session_id=...`) rather
-     than bypassing Step 5 straight to `/mystable?session_id=...`.
+  2. Fix live Stripe Checkout `successUrl` (`api/purchase/checkout/route.ts`) so
+     successful return lands inside Step 5 in-flow confirmation (desktop
+     `?buy=1&view=confirming&session_id={CHECKOUT_SESSION_ID}` or mobile
+     `/marketplace/[slug]/invest?view=confirming&session_id={CHECKOUT_SESSION_ID}`),
+     and wire both `PurchaseModalHost` (`PurchaseModalTrigger.tsx`) and
+     `/marketplace/[slug]/invest/page.tsx` to read `view`, `stake`, and
+     `session_id` from URL search params (removing `initialView="terms"`
+     hard-coding) so Step 5 opens directly and checks settlement for that session.
   3. Ensure `pending` never claims ownership until webhook/ledger settlement, and
      confirm MyStable (`readMyStable`) + operator ledger + executed Investor Pack
      agree with the sale.
@@ -308,7 +314,7 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
   - Pending state never asserts ownership; completed sale, MyStable holding,
     ledger totals, and Investor Pack hash all match.
 - **Gates:**
-  - `pnpm test --filter website` → all pass
+  - `pnpm --filter website test` → all pass
   - `pnpm verify` → exit 0
   - `just verify-db` → PASS
   - Integration/test-mode check: checkout return → Step 5 → MyStable & ledger check
