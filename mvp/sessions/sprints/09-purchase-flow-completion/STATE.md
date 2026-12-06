@@ -1,15 +1,14 @@
 # Sprint 09 — Purchase flow completion (6 beats, steps 0–5)
 
-Status: EXECUTING — Slice 09C (Executor: Codex / DeepSeek V4.1 Flash)
+Status: EXECUTING — Slice 09D (Executor: Codex / DeepSeek V4.1 Flash)
 
 ## Next action
 
-Execute Slice 09C from `PLAN.md` v2.3 against implementation commit
-`8917776`: remove the leftover two-column `lg:` sidebar split so Steps 1–5
-render strictly in one `512px` column (compact 5-segment progress track + single
-sticky footer CTA), extract pure `Step1Terms.tsx`, keep the engine quote as the
-only price authority, and preserve selected `stake` across refresh and the
-Step 1 → Step 2 (`view=accept`) transition on both desktop modal and mobile `/invest`.
+Execute Slice 09D from `PLAN.md` v2.3 against implementation commit
+`0fc3a90`: extract the Step 2 documents view, keep inline `NameConfirmation`
+at the top of Step 2 with a presentation-aware `returnPath`, build the
+sequential PDS → SA accordion, render the 4 canonical NZTR declarations, and
+sign name-bound from the confirmed account name.
 
 ## Position in the build
 
@@ -19,13 +18,19 @@ Step 1 → Step 2 (`view=accept`) transition on both desktop modal and mobile `/
 
 ## Current position
 
-- Slice 09A and Slice 09B are complete and command-verified; the website build,
-  tests, design fences, DB gate, and the desktop/mobile browser walk are green.
-- Code branch `sprint-09-purchase-flow` is clean at `8917776` and is three
-  commits ahead of `origin/sprint-09-purchase-flow`.
+- Slices 09A, 09B and 09C are complete and command-verified; the website build,
+  tests, design fences, DB gate, and the desktop/mobile browser walks are green.
+- Code branch `sprint-09-purchase-flow` is clean at `0fc3a90` and is four commits
+  ahead of `origin/sprint-09-purchase-flow`.
 - The purchase journey has one five-stage single-column tree, a unified
   `terms / accept / kyc / pay / confirm` vocabulary, and no retired
   `DevViewportToggle` or `view=verify` references.
+- Steps 1–5 render in exactly one 512px column on both viewports, proved at
+  1440×900 (512px shell, no sidebar, nothing outside the column) and 390×844
+  (centred, no horizontal overflow), with Step 1 above the fold on both.
+- The selected stake and the current step live in the URL on both entry paths
+  and survive a refresh; Step 1 → Step 2 keeps the desktop buyer on the horse
+  route (`?buy=1&view=accept&stake=…`).
 - Step 0 → Step 1 is proved on both viewports: the desktop rail opens the
   `512px` modal over the horse page, the mobile bar routes to
   `/marketplace/[slug]/invest?view=terms`, and a signed-out buyer authenticates
@@ -50,19 +55,25 @@ Step 1 → Step 2 (`view=accept`) transition on both desktop modal and mobile `/
   with the rail label aligned to the live listing status and capacity.
 - Both entry paths read `view`, `stake` and `session_id` from the URL, so the
   later slices can redirect into the right step without hard-coding a view.
+- Steps 1–5 render in one single 512px column: no sidebar split, one sticky
+  footer CTA inside the column, a compact five-segment progress track that
+  keeps every stage label accessible, and a compact inline summary outside
+  Step 1.
+- The selected stake and the current step are written back to the URL on stake
+  changes and on the Step 1 → Step 2 transition, on both entry paths.
 - Visual polish (Impeccable pass) remains deferred to post-launch.
 
 ## Artifacts
 
 - Cast: `CAST.md`
-- Plan: `PLAN.md` (v2.3 — EXECUTING Slice 09C)
-- Execution: `EXECUTION.md` (prepared for Slice 09C)
+- Plan: `PLAN.md` (v2.3 — EXECUTING Slice 09D)
+- Execution: `EXECUTION.md` (prepared for Slice 09D)
 - Review: `REVIEW.md` (used when independent audit is triggered)
-- Evidence: `EVIDENCE.md` (09A and 09B PASS blocks + raw artifacts)
+- Evidence: `EVIDENCE.md` (09A, 09B and 09C PASS blocks + raw artifacts)
 
 ## Blockers
 
-- None for Slice 09C.
+- None for Slice 09D.
 - Environment note (not a code blocker): the local Supabase API gateway's
   published `54421` host mapping is missing, so `website/.env.local` does not
   resolve locally. The gateway container is reachable on its container IP

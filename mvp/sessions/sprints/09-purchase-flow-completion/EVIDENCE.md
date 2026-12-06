@@ -176,3 +176,109 @@ Executed: 2026-12-07
 - Next slice: `09C — Step 1: Terms and live quote`
 - Contract: `PLAN.md` § Slice 09C
 - Execution brief: `EXECUTION.md`
+
+---
+
+## Slice 09C — PASS
+
+Executed: 2026-12-07
+
+- Code branch: `sprint-09-purchase-flow`
+- Baseline: `89177769903abc1cffbee7429351a12f0596ca3d` (Slice 09B PASS)
+- Plan version: `PLAN.md` v2.3 (single-column 512px shell, compact stepper and
+  modal stake URL sync added to 09C after the 09B screenshot review)
+- Implementation commit: `0fc3a90`
+- Record branch: `sprint-09-planning`
+- Record commit: reported in the Slice 09C handoff after this record is committed
+- Raw verification: `evidence/09C-verify.txt`
+- Browser walk transcript: `evidence/09C-terms-walk.txt`
+- Desktop screenshot: `evidence/09C-terms-desktop.png` (1440×900)
+- Mobile screenshot: `evidence/09C-terms-mobile.png` (390×844 @3x)
+
+### Implemented
+
+- Removed the leftover two-column split: the `lg:grid-cols-[minmax(0,1fr)_340px]`
+  grid, the `lg:block` sidebar `<aside>` and the `lg:hidden` mobile-only CTA
+  split are gone. Steps 1–5 now render in one single column — `max-w-[512px]`
+  centred on the mobile `/invest` route, inside the `sm:max-w-[512px]` shell on
+  the desktop modal.
+- Replaced the viewport-wide `fixed inset-x-0` mobile bar with one sticky
+  single-column footer CTA (`sticky bottom-0`, `data-purchase-footer`) that
+  lives inside the 512px column and never bleeds outside the modal.
+- Extracted the pure Step 1 Terms view into
+  `website/src/components/purchase/Step1Terms.tsx`: the stake stepper, the
+  four engine-quoted rows (initial payment, monthly thereafter, lease period,
+  distribution share) in `font-mono`, and the syndicate governance card with
+  the verbatim refund sentence and the NZTR-authorised-syndicator line.
+- Compacted the progress track to five segments with every stage label kept in
+  the accessibility tree (`sr-only`) and the active step stated in the caption.
+- Made `PurchaseSummary` a compact inline strip rendered outside Step 1 only
+  (`stage !== 'terms'`), with the horse thumbnail and the three key figures.
+- Synced the selected stake and the current step into the URL on both entry
+  paths: the desktop modal keeps the horse route (`?buy=1&view=…&stake=…`) and
+  never jumps to `/invest`; the mobile route writes
+  `/marketplace/[slug]/invest?view=…&stake=…`. A refresh or a redirect restores
+  the same stake.
+- Moved the shared `formatStake`, `formatMoney` and `stakeEquals` helpers into
+  `website/src/lib/purchasePreview.ts` so the step view and the journey format
+  figures the same way.
+
+### Verified
+
+- `pnpm --filter website test` → 25 files passed, 194 tests passed (189 from 09B
+  plus 5 new 09C Step 1 contract assertions).
+- `pnpm verify` → exit 0; typecheck, lint, all fence scripts (design
+  enforcement clean, purchase fences clean), website 194 tests, engine 482 passed
+  / 1 skipped, and both production builds.
+- `just verify-db` → `verify-db: PASS`.
+- Layout greps → no `lg:grid-cols-[minmax(0,1fr)_340px]`, no `lg:hidden`, no
+  `fixed inset-x-0 bottom-0`, no `<aside>` in the journey; `max-w-[512px]`,
+  `sticky bottom-0`, `duration-step` and the footer hook all present; no gold
+  CTA fill; `BuyFlowModal.tsx` present, refund sentence wired, untouched.
+- Browser walk (Playwright 1.65.2, chromium, local stack):
+  - desktop 1440×900 — one 512px shell (512px panel, 510px content column),
+    **0** elements outside the column, **0** sidebars, Step 1 heading at
+    y=363–385 (above the fold), footer CTA inside the column.
+  - mobile 390×844 — one 390px column in a 390px viewport, **0** elements
+    outside the column, no horizontal overflow (`scrollWidth` 390 = viewport),
+    Step 1 heading at y=459–504 (above the fold).
+  - 768×900 — column 512px at left 128px, i.e. centred, not stretched.
+  - the stake stepper re-quoted the engine: initial payment `$33 → $65` and
+    monthly `$7 → $13` for stake 0.1 → 0.2, with the four rows moving together.
+  - the stake survived a refresh on both paths (`?buy=1&view=terms&stake=0.2`
+    and `/invest?view=terms&stake=0.2`), and Step 1 → Step 2 produced
+    `?buy=1&view=accept&stake=0.2` on the horse route and
+    `/invest?view=accept&stake=0.2` on mobile.
+  - server log confirms the refresh was server-rendered with the stake:
+    `GET /marketplace/mulan-the-brave?buy=1&view=terms&stake=0.2 200`.
+
+### Mocked / configured / blocked
+
+- Mocked: none added. The Mulan fixture survives only on the explicit
+  `?preview=1` visual-review path.
+- Configured (local dev only, never leaves the machine): the local Supabase API
+  gateway reachable on its container IP `172.23.0.12:8000`; a local
+  engine↔website service token and placeholder CF-Access id/secret;
+  `WEBSITE_BUY_ENABLED=true`; the local test investor `09b.walk@example.co.nz`
+  from the 09B walk.
+- Blocked: none for 09C.
+
+### Remaining risk
+
+- The desktop modal column measures 510px rather than 512px because it sits
+  inside the panel's 1px border; the shell itself is exactly 512px.
+- `verifyReturnPath()` still returns the mobile `/invest?view=accept&stake=…`
+  path for `NameConfirmation`. PLAN §09D item 2 owns making that
+  presentation-aware so confirming a name never ejects a desktop buyer out of
+  the modal.
+- The four summary rows and the governance card are engine-quoted text; the
+  campaign end still comes from the listing rather than the compiled pack, so
+  09D's pack work may restate the lease period from the compiled documents.
+- The 09B rail fallback still points a signed-out visitor at `/login` when
+  buying is disabled.
+
+### Handoff
+
+- Next slice: `09D — Step 2: Documents, 4 NZTR declarations, and name-bound signing`
+- Contract: `PLAN.md` § Slice 09D
+- Execution brief: `EXECUTION.md`

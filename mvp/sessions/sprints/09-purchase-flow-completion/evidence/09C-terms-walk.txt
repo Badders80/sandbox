@@ -1,0 +1,54 @@
+Slice 09C — single 512px column, live quote and stake persistence walk
+date: 2026-12-06T21:46:09.453Z
+tool: Playwright 1.65.2 / chromium (local stack, no external service)
+website: http://127.0.0.1:3000
+engine: http://127.0.0.1:3001
+supabase api: http://172.23.0.12:8000 (kong container IP)
+test investor: 09b.walk@example.co.nz (local stack only)
+
+--- DESKTOP 1440x900 (512px modal over the horse page) ---
+entry gate returnPath: /marketplace/mulan-the-brave?buy=1
+signed in through the inline entry gate
+url after sign-in: http://127.0.0.1:3000/marketplace/mulan-the-brave?buy=1&view=terms&stake=0.1
+column: {"columnWidth":510,"columnLeft":465,"shellWidth":512,"viewport":1440,"documentScrollWidth":1440,"headingTop":363,"headingBottom":386,"overflowingElements":0,"asideCount":0,"footerCtaWidth":478,"footerInColumn":true}
+single 512px shell: shell=512px column=510px (one column, no sidebar)
+Step 1 above the fold: yes
+summary rows: ["Initial payment=$33Five months upfront — three months deposit reserve plus two months prepaid","Monthly thereafter=$7Billed monthly on the 1st starting Month 3","Lease period=Jun 2027","Distribution share=75%of stakes won, from official NZTR results"]
+stake in URL before change: 0.1
+url after stake change: http://127.0.0.1:3000/marketplace/mulan-the-brave?buy=1&view=terms&stake=0.2
+summary rows: ["Initial payment=$65Five months upfront — three months deposit reserve plus two months prepaid","Monthly thereafter=$13Billed monthly on the 1st starting Month 3","Lease period=Jun 2027","Distribution share=75%of stakes won, from official NZTR results"]
+summary changed with the live quote: true
+screenshot written: /home/evo/sandbox/mvp/sessions/sprints/09-purchase-flow-completion/evidence/09C-terms-desktop.png
+url after refresh: http://127.0.0.1:3000/marketplace/mulan-the-brave?buy=1&view=terms&stake=0.2
+summary rows: ["Initial payment=$65Five months upfront — three months deposit reserve plus two months prepaid","Monthly thereafter=$13Billed monthly on the 1st starting Month 3","Lease period=Jun 2027","Distribution share=75%of stakes won, from official NZTR results"]
+stake survived refresh: true
+url after Step 1 -> Step 2: http://127.0.0.1:3000/marketplace/mulan-the-brave?buy=1&view=accept&stake=0.2
+stays on the horse route: true
+column: {"columnWidth":512,"columnLeft":128,"shellWidth":null,"viewport":768,"documentScrollWidth":768,"headingTop":434,"headingBottom":456,"overflowingElements":0,"asideCount":0,"footerCtaWidth":480,"footerInColumn":true}
+768px viewport: column=512px left=128px (centred, max-w-512)
+
+--- MOBILE 390x844 (/marketplace/mulan-the-brave/invest) ---
+entry gate returnPath: /marketplace/mulan-the-brave/invest?view=terms
+signed in through the inline entry gate
+url after sign-in: http://127.0.0.1:3000/marketplace/mulan-the-brave/invest?view=terms&stake=0.1
+column: {"columnWidth":390,"columnLeft":0,"shellWidth":null,"viewport":390,"documentScrollWidth":390,"headingTop":459,"headingBottom":504,"overflowingElements":0,"asideCount":0,"footerCtaWidth":358,"footerInColumn":true}
+single column width 390px in a 390px viewport
+no horizontal overflow: true
+Step 1 above the fold: yes
+summary rows: ["Initial payment=$33Five months upfront — three months deposit reserve plus two months prepaid","Monthly thereafter=$7Billed monthly on the 1st starting Month 3","Lease period=Jun 2027","Distribution share=75%of stakes won, from official NZTR results"]
+url after stake change: http://127.0.0.1:3000/marketplace/mulan-the-brave/invest?view=terms&stake=0.2
+summary rows: ["Initial payment=$65Five months upfront — three months deposit reserve plus two months prepaid","Monthly thereafter=$13Billed monthly on the 1st starting Month 3","Lease period=Jun 2027","Distribution share=75%of stakes won, from official NZTR results"]
+summary changed with the live quote: true
+screenshot written: /home/evo/sandbox/mvp/sessions/sprints/09-purchase-flow-completion/evidence/09C-terms-mobile.png
+url after refresh: http://127.0.0.1:3000/marketplace/mulan-the-brave/invest?view=terms&stake=0.2
+summary rows: ["Initial payment=$65Five months upfront — three months deposit reserve plus two months prepaid","Monthly thereafter=$13Billed monthly on the 1st starting Month 3","Lease period=Jun 2027","Distribution share=75%of stakes won, from official NZTR results"]
+stake survived refresh: true
+url after Step 1 -> Step 2: http://127.0.0.1:3000/marketplace/mulan-the-brave/invest?view=accept&stake=0.2
+
+--- RESULT ---
+desktop: one 512px column, no overflow, Step 1 above the fold;
+         the stake stepper re-quoted the engine and the four summary rows moved;
+         the stake survived a refresh and travelled into Step 2 (view=accept)
+         while the buyer stayed on the horse route.
+mobile:  one centred column, no horizontal overflow, Step 1 above the fold;
+         the stake survived a refresh and travelled into Step 2 (view=accept).

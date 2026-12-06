@@ -1,11 +1,11 @@
-# Sprint execution — 09-purchase-flow-completion — Slice 09C
+# Sprint execution — 09-purchase-flow-completion — Slice 09D
 
-Status: PREPARED — Slice 09C (not executed)
+Status: PREPARED — Slice 09D (not executed)
 
 ## Baseline
 
 - Branch: `sprint-09-purchase-flow` (code) / `sprint-09-planning` (record)
-- Commit: `8917776` (Slice 09B PASS; built on 09A `d0aa295`)
+- Commit: `0fc3a90` (Slice 09C PASS; built on 09B `8917776` and 09A `d0aa295`)
 - Worktree: clean
 - Plan version/commit: `PLAN.md` v2.3
 - Review verdict: N/A (command-gated slice)
@@ -22,10 +22,10 @@ Always:
 
 This slice only:
 
-- This sprint's `PLAN.md` (`§ Slice 09C`) and `EXECUTION.md`
+- This sprint's `PLAN.md` (`§ Slice 09D`) and `EXECUTION.md`
 - Every target source and test file in full
-- `website/DESIGN.md` sections needed for the step transitions, stake stepper,
-  figures, and CTA primitives
+- `website/DESIGN.md` sections needed for the collapse, legal-document surface,
+  declarations, and the CTA primitives
 
 On demand — cite, do not re-read:
 
@@ -34,95 +34,92 @@ On demand — cite, do not re-read:
 
 ## Slice contract
 
-- Slice: `09C` — Step 1: Terms and live quote
-- Contract: `PLAN.md` § Slice 09C
+- Slice: `09D` — Step 2: Documents, 4 NZTR declarations, and name-bound signing
+- Contract: `PLAN.md` § Slice 09D
 
 ## Run binding
 
 - Worktree and baseline commit:
-  `/home/evo/evolution/engine_v2/website` @ `8917776`
-- Environment: the local stack as configured for the 09B walk — the Supabase API
+  `/home/evo/evolution/engine_v2/website` @ `0fc3a90`
+- Environment: the local stack as configured for the 09C walk — the Supabase API
   gateway on its container IP, the engine on `127.0.0.1:3001`, and
   `WEBSITE_BUY_ENABLED=true`. No new schema, credential, or provider setup.
 - Commands to reproduce:
   - `pnpm --filter website test`
   - `pnpm verify`
   - `just verify-db`
-- Browser checks:
-  - Desktop `1440×900`: Step 1 quote updates with the stake stepper
-  - Mobile `390×844`: the same, on `/marketplace/[slug]/invest`
-  - Refresh and Step 1 → Step 2 keep the selected stake
+- Browser check: desktop `1440×900` and mobile `390×844` — sequential PDS → SA
+  unlock, 4-declaration select-all, and the name-bound sign
 
 ## Target boundaries
 
-Expected source surfaces, subject to the final 09C contract:
+Expected source surfaces, subject to the final 09D contract:
 
-- `website/src/components/purchase/PurchaseJourney.tsx` (enforce single `512px`
-  column by removing `lg:grid-cols-[minmax(0,1fr)_340px]` and `lg:block`/`lg:hidden`
-  CTA split, compact 5-segment `StageProgress`, single sticky footer CTA, compact
-  inline `PurchaseSummary` for `stage !== 'terms'`, and URL `stake` sync on both
-  desktop modal and mobile route)
-- `website/src/components/purchase/Step1Terms.tsx` (extracted pure Step 1 Terms
-  view: stake stepper, 4-row summary, governance card)
-- `website/src/lib/purchasePreview.ts` (only if the Step 1 preview shape needs to
-  move; the live seed builder is already shared by both entry paths)
-- `website/tests/**` for the affected 09C contracts, including
-  `purchase-journey-visual.test.ts` (re-add the Step 1 assertions and single-column
-  layout checks) and `purchase-flow.test.ts`
+- `website/src/components/purchase/PurchaseJourney.tsx` (extract and render
+  Step 2, `NameConfirmation` return path, the PDS → SA accordion, the 4 NZTR
+  declarations, and the name-bound attestation)
+- `website/src/components/purchase/Step2Documents.tsx` (extracted pure Step 2
+  documents view)
+- `website/src/components/purchase/NameConfirmation.tsx` (only if the confirmed
+  name needs to be published to the journey)
+- `website/src/lib/purchasePreview.ts` (only if the Step 2 preview shape needs to
+  move; the live seed builder and shared formatters are already there)
+- `website/tests/**` for the affected 09D contracts, including
+  `purchase-journey-visual.test.ts` (re-add the Step 2 assertions) and
+  `purchase-flow.test.ts`
 
 Out of bounds:
 
-- Step 2–5 legal, KYC, Checkout, or confirmation logic
-- API proxies, `engine/`, database schema, and external Stripe/Identity calls
+- Step 3–5 KYC, Checkout, or confirmation logic
+- API proxies, `engine/`, `SHA256SUMS`, database schema, and external
+  Stripe/Identity calls
 - `website/src/components/BuyFlowModal.tsx`
-- The 09B Step 0 entry wiring, unless a Step 1 change requires it
+- The 09C single-column shell, except where Step 2 needs the same column
 
 ## Implementation contract
 
-- Enforce the single `512px` column contract across Steps 1–5 on BOTH desktop
-  modal (`sm:max-w-[512px]`) and mobile `/invest` (`max-w-[512px]` centered):
-  remove `lg:grid-cols-[minmax(0,1fr)_340px]`, the `lg:block` desktop sidebar
-  `<aside>`, and the `lg:hidden` mobile-only split; use one single-column sticky
-  footer CTA (`sticky bottom-0` inside the `512px` column, never full-viewport
-  `fixed inset-x-0` bleeding outside the modal), a compact 5-segment horizontal
-  `StageProgress` (preserving all 5 stage labels accessibly), and a compact
-  inline `PurchaseSummary` strip outside Step 1 (`stage !== 'terms'`).
-- Pricing is engine-authoritative. The Step 1 quote comes from
-  `/api/purchase/quote`; no client-side price math, no fixture ladder on a live
-  path, and no fallback to `preview.quotes`.
-- Extract a pure Step 1 Terms view (`Step1Terms.tsx`: stake stepper, 4-row summary,
-  governance card) so it can be asserted independently, following the Step 2–5
-  extraction pattern the later slices will reuse.
-- Figures use the `font-mono` role and `DESIGN.md` tokens; the primary CTA is
-  white solid (`bg-heading text-on-light`, `.label-action`, `min-h-11`).
-- Sync selected `stake` into the URL on BOTH desktop modal
-  (`?buy=1&view=...&stake=...` via `replaceState` on the horse route) and mobile
-  (`/marketplace/[slug]/invest?view=...&stake=...`) when changing stake and when
-  advancing Step 1 → Step 2 (`view=accept`), using the `duration-step` (220ms)
-  transition — no artificial hold.
-- A refresh or a redirect must restore the selected stake from the URL on both
-  desktop modal and mobile route.
-- Preserve the 09A state machine and the 09B entry contract: one five-stage
-  single-column tree, `view`/`stake`/`session_id` read from the URL, and the
-  inline `EntryGateModal` gating unsigned buyers.
+- Keep the one 512px column, the compact progress track, the single sticky
+  footer CTA, and the compact inline summary outside Step 1. Step 2 renders in
+  that column, never a second one.
+- Extract a pure `Step2Documents.tsx` (horse asset story, PDS → SA accordion,
+  acceptance checkboxes, the 4 NZTR declarations, and the acceptance CTA) so it
+  can be asserted independently.
+- `NameConfirmation` stays at the top of Step 2 and its `returnPath` becomes
+  presentation-aware: the desktop modal returns to
+  `/marketplace/[slug]?buy=1&view=accept&stake=…` (the buyer never leaves the
+  modal), the mobile route returns to `/marketplace/[slug]/invest?view=accept&stake=…`.
+- The PDS → SA accordion uses CSS `grid-template-rows` with `duration-collapse`
+  (300ms) and the white `.legal-doc` reader surface. The SA stays locked until
+  the PDS is scrolled to the end and ticked.
+- Render the 4 canonical NZTR declarations from the compiled pack
+  (`documents.declarations`), already locked in `a1c73aa`, with a select-all.
+  No `engine/` or `SHA256SUMS` edits.
+- Sign name-bound: once `NameConfirmation` is confirmed, use the confirmed
+  account name as the attestation, persist it with the acceptance snapshot
+  (`purchase-acceptance:${dslId}`) keyed by stake and document hashes, and submit
+  it at Step 4. No separate re-type-name input.
+- The acceptance CTA stays disabled (`opacity-45`) until the legal name is
+  confirmed, both documents are accepted, and all 4 declarations are ticked.
+- Preserve the 09A state machine, the 09B entry contract, and the 09C URL state
+  (`view`, `stake`, `session_id` on both entry paths).
 
 ## Gates
 
 - `pnpm --filter website test` → all pass
 - `pnpm verify` → exit 0
 - `just verify-db` → PASS
-- Browser check: desktop and mobile quote update, refresh persistence, and the
-  Step 1 → Step 2 transition
+- Browser check: desktop and mobile sequential PDS → SA unlock, 4-declaration
+  select-all, and the name-bound sign
 - Token/fence check: no `bg-gold` primary CTA, no raw colours, no arbitrary
-  modal `z-[...]`, and no non-token motion values in the touched purchase UI
+  `z-[...]`, and no non-token motion values in the touched purchase UI
 
 ## Evidence
 
 Create and record:
 
-- `evidence/09C-verify.txt`
-- `evidence/09C-terms-desktop.png`
-- `evidence/09C-terms-mobile.png`
+- `evidence/09D-verify.txt`
+- `evidence/09D-documents.png`
+- `evidence/09D-signing.txt`
 
 `EVIDENCE.md` must include:
 
@@ -136,8 +133,8 @@ Create and record:
 
 - Any required gate cannot pass after three focused fixes.
 - A missing credential or external provider would require fake production state.
-- The requested change would cross into 09D+ legal/KYC/Checkout behaviour.
-- A target file materially diverges from `8917776` without an explained branch
+- The requested change would cross into 09E+ KYC or Checkout behaviour.
+- A target file materially diverges from `0fc3a90` without an explained branch
   state.
 
 ## Completion response
@@ -148,12 +145,12 @@ Report only:
 - what was verified, with commands;
 - what remains mocked/configured/blocked;
 - implementation commit SHA and record commit SHA(s);
-- exact next slice: `09D`.
+- exact next slice: `09E`.
 
 Do not claim the sprint complete. A slice is not a sprint.
 
 ## Handoff
 
-After 09C gates pass: update `EVIDENCE.md`, rewrite `STATE.md`, prepare
-`EXECUTION.md` for Slice 09D, commit implementation and record paths separately,
-and stop at the Slice 09C boundary.
+After 09D gates pass: update `EVIDENCE.md`, rewrite `STATE.md`, prepare
+`EXECUTION.md` for Slice 09E, commit implementation and record paths separately,
+and stop at the Slice 09D boundary.
