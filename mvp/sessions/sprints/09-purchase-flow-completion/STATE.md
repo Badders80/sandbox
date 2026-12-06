@@ -1,13 +1,13 @@
 # Sprint 09 — Purchase flow completion (6 beats, steps 0–5)
 
-Status: EXECUTING — Slice 09B (Executor: Codex / DeepSeek V4.1 Flash)
+Status: EXECUTING — Slice 09C (Executor: Codex / DeepSeek V4.1 Flash)
 
 ## Next action
 
-Execute Slice 09B from `PLAN.md` v2.2 against implementation commit
-`d0aa2952969556406692a44f17e6c79231e719e1`: wire the Step 0 rail, desktop modal
-shell, mobile `/invest` route, inline auth return, URL state, and remove the
-remaining artificial beat hold.
+Execute Slice 09C from `PLAN.md` v2.2 against implementation commit
+`8917776`: extract the pure Step 1 Terms view, keep the engine quote as the
+only price authority, and preserve the selected stake across refresh and the
+Step 1 → Step 2 (`view=accept`) transition.
 
 ## Position in the build
 
@@ -17,13 +17,19 @@ remaining artificial beat hold.
 
 ## Current position
 
-- Slice 09A is complete and command-verified; the website build, tests, design
-  fences, and DB gate are green.
-- Code branch `sprint-09-purchase-flow` is clean at `d0aa295` and is two commits
-  ahead of `origin/sprint-09-purchase-flow`.
-- The purchase journey now has one five-stage single-column tree, a unified
+- Slice 09A and Slice 09B are complete and command-verified; the website build,
+  tests, design fences, DB gate, and the desktop/mobile browser walk are green.
+- Code branch `sprint-09-purchase-flow` is clean at `8917776` and is three
+  commits ahead of `origin/sprint-09-purchase-flow`.
+- The purchase journey has one five-stage single-column tree, a unified
   `terms / accept / kyc / pay / confirm` vocabulary, and no retired
   `DevViewportToggle` or `view=verify` references.
+- Step 0 → Step 1 is proved on both viewports: the desktop rail opens the
+  `512px` modal over the horse page, the mobile bar routes to
+  `/marketplace/[slug]/invest?view=terms`, and a signed-out buyer authenticates
+  through the inline `EntryGateModal` and returns straight to Step 1.
+- Every live entry path is seeded from the published listing; the fixture
+  survives only on the explicit `?preview=1` route.
 - Legacy reference: `/home/evo/evolution/engine/website` (4 NZTR declarations,
   sequential PDS→SA, asset story).
 - Visual prototype: `/home/evo/sandbox/rebuild/purchase-flow-v2-with-deck.html`.
@@ -35,17 +41,27 @@ remaining artificial beat hold.
 - Mobile (`<1024px`): full-screen `/marketplace/[slug]/invest` route rendering the same step components.
 - Auth is gated between Step 0 → Step 1 via inline `EntryGateModal` (`open-entry-gate`), keeping `/marketplace` public and returning straight to Step 1 with stake preserved; inline `NameConfirmation` sits at Step 2 before PDS/SA signing.
 - Primary CTAs are white solid (`bg-heading text-on-light`, `.label-action`, never `bg-gold`), integrating `DESIGN.md` tokens/primitives throughout.
-- No artificial `MIN_BEAT_MS=1400` step hold; `REDIRECT_GRACE_MS=8000` remains a Step 4-only stalled-navigation fallback.
+- No artificial `MIN_BEAT_MS=1400` step hold — the modal host no longer calls
+  `holdBeat`; `REDIRECT_GRACE_MS=8000` remains a Step 4-only stalled-navigation
+  fallback.
+- White solid primary CTAs on every purchase entry (`bg-heading text-on-light`),
+  with the rail label aligned to the live listing status and capacity.
+- Both entry paths read `view`, `stake` and `session_id` from the URL, so the
+  later slices can redirect into the right step without hard-coding a view.
 - Visual polish (Impeccable pass) remains deferred to post-launch.
 
 ## Artifacts
 
 - Cast: `CAST.md`
-- Plan: `PLAN.md` (v2.2 — EXECUTING Slice 09B)
-- Execution: `EXECUTION.md` (prepared for Slice 09B)
+- Plan: `PLAN.md` (v2.2 — EXECUTING Slice 09C)
+- Execution: `EXECUTION.md` (prepared for Slice 09C)
 - Review: `REVIEW.md` (used when independent audit is triggered)
-- Evidence: `EVIDENCE.md` (09A PASS block + raw artifacts)
+- Evidence: `EVIDENCE.md` (09A and 09B PASS blocks + raw artifacts)
 
 ## Blockers
 
-- None. Slice 09B waits only on explicit execution.
+- None for Slice 09C.
+- Environment note (not a code blocker): the local Supabase API gateway's
+  published `54421` host mapping is missing, so `website/.env.local` does not
+  resolve locally. The gateway container is reachable on its container IP
+  (`172.23.0.12:8000`) and the 09B walk used that.

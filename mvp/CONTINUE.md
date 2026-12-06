@@ -3,13 +3,12 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Confirm `CAST.md` seats in
-`sessions/sprints/09-purchase-flow-completion/CAST.md`, flip
-`sessions/sprints/09-purchase-flow-completion/STATE.md` to `EXECUTING`, and
-start Slice 09A.
+**Next action:** Execute Slice 09C from
+`sessions/sprints/09-purchase-flow-completion/PLAN.md` v2.2 (§ Slice 09C)
+against implementation commit `8917776`: Step 1 Terms and the live engine quote.
 
-**Active sprint:** `09-purchase-flow-completion` — APPROVED (`PLAN.md` v2.1);
-awaiting `CAST.md` sign-off to begin Slice 09A execution.
+**Active sprint:** `09-purchase-flow-completion` — EXECUTING (`PLAN.md` v2.2);
+Slices 09A and 09B PASS, Slice 09C next.
 
 ## Completed
 

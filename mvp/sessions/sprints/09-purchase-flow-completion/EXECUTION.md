@@ -1,11 +1,11 @@
-# Sprint execution — 09-purchase-flow-completion — Slice 09B
+# Sprint execution — 09-purchase-flow-completion — Slice 09C
 
-Status: PREPARED — Slice 09B (not executed)
+Status: PREPARED — Slice 09C (not executed)
 
 ## Baseline
 
 - Branch: `sprint-09-purchase-flow` (code) / `sprint-09-planning` (record)
-- Commit: `d0aa2952969556406692a44f17e6c79231e719e1` (Slice 09A PASS)
+- Commit: `8917776` (Slice 09B PASS; built on 09A `d0aa295`)
 - Worktree: clean
 - Plan version/commit: `PLAN.md` v2.2
 - Review verdict: N/A (command-gated slice)
@@ -22,9 +22,10 @@ Always:
 
 This slice only:
 
-- This sprint's `PLAN.md` (`§ Slice 09B`) and `EXECUTION.md`
+- This sprint's `PLAN.md` (`§ Slice 09C`) and `EXECUTION.md`
 - Every target source and test file in full
-- `website/DESIGN.md` sections needed for the modal, focus, motion, and CTA primitives
+- `website/DESIGN.md` sections needed for the step transitions, stake stepper,
+  figures, and CTA primitives
 
 On demand — cite, do not re-read:
 
@@ -33,74 +34,79 @@ On demand — cite, do not re-read:
 
 ## Slice contract
 
-- Slice: `09B` — Step 0: rail, modal shell, mobile route, inline auth
-- Contract: `PLAN.md` § Slice 09B
+- Slice: `09C` — Step 1: Terms and live quote
+- Contract: `PLAN.md` § Slice 09C
 
 ## Run binding
 
 - Worktree and baseline commit:
-  `/home/evo/evolution/engine_v2/website` @
-  `d0aa2952969556406692a44f17e6c79231e719e1`
-- Environment: existing local test Supabase credentials for browser verification;
-  no new schema or external provider configuration
+  `/home/evo/evolution/engine_v2/website` @ `8917776`
+- Environment: the local stack as configured for the 09B walk — the Supabase API
+  gateway on its container IP, the engine on `127.0.0.1:3001`, and
+  `WEBSITE_BUY_ENABLED=true`. No new schema, credential, or provider setup.
 - Commands to reproduce:
   - `pnpm --filter website test`
   - `pnpm verify`
   - `just verify-db`
 - Browser checks:
-  - Desktop `1440×900`: rail → auth → Step 1 in the `512px` modal
-  - Mobile `390×844`: rail → auth → Step 1 on `/marketplace/[slug]/invest`
+  - Desktop `1440×900`: Step 1 quote updates with the stake stepper
+  - Mobile `390×844`: the same, on `/marketplace/[slug]/invest`
+  - Refresh and Step 1 → Step 2 keep the selected stake
 
 ## Target boundaries
 
-Expected source surfaces, subject to the final 09B contract:
+Expected source surfaces, subject to the final 09C contract:
 
-- `website/src/components/HorseConversion.tsx`
-- `website/src/components/purchase/PurchaseModalTrigger.tsx` (`PurchaseModalTrigger` and `PurchaseModalHost`)
-- `website/src/components/auth/EntryGateModal.tsx` (only if CTA/focus/return adjustments are needed)
-- `website/src/app/marketplace/[slug]/page.tsx`
-- `website/src/app/marketplace/[slug]/invest/page.tsx`
-- `website/src/lib/purchasePreview.ts` (shared live-listing seed helper replacing hardcoded `MULAN_PURCHASE_PREVIEW` pricing on both live entry paths)
-- `website/src/components/purchase/PurchaseJourney.tsx` (only if needed to pass `initialSessionId` / clamp single-entry quote index)
-- `website/tests/**` for the affected 09B contracts (including `purchase-modal.test.ts`, `entry-gate.test.ts`, `horse-cta.test.ts`, `purchase-flow.test.ts`)
+- `website/src/components/purchase/PurchaseJourney.tsx` (extract and render the
+  pure Step 1 Terms view; step transition into `view=accept`)
+- `website/src/lib/purchasePreview.ts` (only if the Step 1 preview shape needs to
+  move; the live seed builder is already shared by both entry paths)
+- `website/tests/**` for the affected 09C contracts, including
+  `purchase-journey-visual.test.ts` (re-add the Step 1 assertions) and
+  `purchase-flow.test.ts`
 
 Out of bounds:
 
 - Step 2–5 legal, KYC, Checkout, or confirmation logic
-- API proxies, `engine/`, database schema, or external Stripe/Identity submission
-- `website/src/components/BuyFlowModal.tsx` deletion or refund-copy changes
+- API proxies, `engine/`, database schema, and external Stripe/Identity calls
+- `website/src/components/BuyFlowModal.tsx`
+- The 09B Step 0 entry wiring, unless a Step 1 change requires it
 
 ## Implementation contract
 
-- Keep `/marketplace` and horse pages public and searchable.
-- Unsigned Step 0 → Step 1 clicks dispatch the existing `open-entry-gate` with a
-  valid return path and selected stake:
-  - desktop return: `/marketplace/[slug]?buy=1`
-  - mobile return: `/marketplace/[slug]/invest?view=terms`
-- Both desktop modal (`marketplace/[slug]/page.tsx` → `PurchaseModalHost`) and mobile route (`invest/page.tsx`) must read `view`, `stake`, and `session_id` from URL search params (and wire `duration-modal-enter` on `PurchaseModalHost` + clean `useEffect` dependency array on `open-purchase-modal`). Remove default-only view/stake behavior that would break later redirects.
-- Remove fixture trainer/pricing from live paths (including `MULAN_PURCHASE_PREVIEW` spread in `purchasePreviewForListing` and `invest/page.tsx`'s `slug !== MULAN_PURCHASE_PREVIEW.horse.slug` gate); use one shared live listing seed via `getListingsBySlug(slug)` while keeping `preview=1` mode explicit.
-- Use white solid primary CTAs (`bg-heading text-on-light`, `.label-action`,
-  `min-h-11`) and `DESIGN.md` modal/motion/focus primitives.
-- Remove unused `holdBeat` / `MIN_BEAT_MS=1400`; no artificial step hold.
-- Preserve the existing engine proxy calls and the Slice 09A state machine.
+- Pricing is engine-authoritative. The Step 1 quote comes from
+  `/api/purchase/quote`; no client-side price math, no fixture ladder on a live
+  path, and no fallback to `preview.quotes`.
+- Extract a pure Step 1 Terms view (stake stepper, 4-row summary, governance
+  card) so it can be asserted independently, following the Step 2–5 extraction
+  pattern the later slices will reuse.
+- Figures use the `font-mono` role and `DESIGN.md` tokens; the primary CTA is
+  white solid (`bg-heading text-on-light`, `.label-action`, `min-h-11`).
+- The Step 1 → Step 2 transition advances to `view=accept`, keeps the selected
+  stake in the URL, and uses the `duration-step` (220ms) transition — no
+  artificial hold.
+- A refresh or a redirect must restore the selected stake from the URL.
+- Preserve the 09A state machine and the 09B entry contract: one five-stage
+  single-column tree, `view`/`stake`/`session_id` read from the URL, and the
+  inline `EntryGateModal` gating unsigned buyers.
 
 ## Gates
 
 - `pnpm --filter website test` → all pass
 - `pnpm verify` → exit 0
 - `just verify-db` → PASS
-- Browser check: desktop and mobile rail → auth → Step 1
-- Token/fence check: no `bg-gold` primary CTA, raw colours, arbitrary modal
-  `z-[...]`, or non-token motion values in touched purchase UI
+- Browser check: desktop and mobile quote update, refresh persistence, and the
+  Step 1 → Step 2 transition
+- Token/fence check: no `bg-gold` primary CTA, no raw colours, no arbitrary
+  modal `z-[...]`, and no non-token motion values in the touched purchase UI
 
 ## Evidence
 
 Create and record:
 
-- `evidence/09B-verify.txt`
-- `evidence/09B-desktop-modal.png`
-- `evidence/09B-mobile-invest.png`
-- `evidence/09B-auth-return.txt`
+- `evidence/09C-verify.txt`
+- `evidence/09C-terms-desktop.png`
+- `evidence/09C-terms-mobile.png`
 
 `EVIDENCE.md` must include:
 
@@ -114,8 +120,9 @@ Create and record:
 
 - Any required gate cannot pass after three focused fixes.
 - A missing credential or external provider would require fake production state.
-- The requested change would cross into 09C+ legal/KYC/Checkout behavior.
-- A target file materially diverges from `d0aa295` without an explained branch state.
+- The requested change would cross into 09D+ legal/KYC/Checkout behaviour.
+- A target file materially diverges from `8917776` without an explained branch
+  state.
 
 ## Completion response
 
@@ -125,12 +132,12 @@ Report only:
 - what was verified, with commands;
 - what remains mocked/configured/blocked;
 - implementation commit SHA and record commit SHA(s);
-- exact next slice: `09C`.
+- exact next slice: `09D`.
 
 Do not claim the sprint complete. A slice is not a sprint.
 
 ## Handoff
 
-After 09B gates pass: update `EVIDENCE.md`, rewrite `STATE.md`, prepare
-`EXECUTION.md` for Slice 09C, commit implementation and record paths separately,
-and stop at the Slice 09B boundary.
+After 09C gates pass: update `EVIDENCE.md`, rewrite `STATE.md`, prepare
+`EXECUTION.md` for Slice 09D, commit implementation and record paths separately,
+and stop at the Slice 09C boundary.

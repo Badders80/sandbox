@@ -1,0 +1,47 @@
+Slice 09B — Step 0 rail -> inline auth -> Step 1 walk
+date: 2026-12-06T21:32:42.740Z
+tool: Playwright 1.65.2 / chromium (local stack, no external service)
+website: http://127.0.0.1:3000
+engine: http://127.0.0.1:3001
+supabase api: http://172.23.0.12:8000 (kong container IP; the published 54421 mapping was absent)
+test investor: 09b.walk@example.co.nz (local stack only, created for this walk)
+
+--- DESKTOP 1440x900 ---
+horse page url: http://127.0.0.1:3000/marketplace/mulan-the-brave
+rail CTA text: BECOME AN OWNER →
+rail CTA classes: label-action flex min-h-11 w-full items-center justify-center gap-2 rounded-pill bg-heading px-6 py-3 text-on-light transition-colors duration-hover hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-edge
+entry gate dialog visible: true
+entry gate returnPath: /marketplace/mulan-the-brave?buy=1
+entry gate detached after sign-in: true
+modal panel box: {"x":464,"y":188.53125,"width":512,"height":538.921875}
+modal panel computed style: {"width":"512px","maxWidth":"512px","transitionDuration":"0.24s"}
+settled url: http://127.0.0.1:3000/marketplace/mulan-the-brave?buy=1
+Step 1 heading "Choose the size of your commitment" visible: true
+five active stages: ["1 INVEST","2 VERIFY & SIGN","3 IDENTITY CHECK","4 STRIPE SETTLEMENT","5 OWNERSHIP ACTIVE"]
+engine-quoted figure (live quote, not fixture): $7
+screenshot written: /home/evo/sandbox/mvp/sessions/sprints/09-purchase-flow-completion/evidence/09B-desktop-modal.png
+
+--- MOBILE 390x844 ---
+horse page url: http://127.0.0.1:3000/marketplace/mulan-the-brave
+mobile bar CTA text: BECOME AN OWNER →
+entry gate dialog visible: true
+entry gate returnPath: /marketplace/mulan-the-brave/invest?view=terms
+entry gate detached after sign-in: true
+settled url: http://127.0.0.1:3000/marketplace/mulan-the-brave/invest?view=terms
+Step 1 heading "Choose the size of your commitment" visible: true
+five active stages: ["1 INVEST","2 VERIFY & SIGN","3 IDENTITY CHECK","4 STRIPE SETTLEMENT","5 OWNERSHIP ACTIVE"]
+engine-quoted figure (live quote, not fixture): $7
+screenshot written: /home/evo/sandbox/mvp/sessions/sprints/09-purchase-flow-completion/evidence/09B-mobile-invest.png
+
+--- RESULT ---
+desktop entry-gate returnPath: /marketplace/mulan-the-brave?buy=1
+mobile entry-gate returnPath:  /marketplace/mulan-the-brave/invest?view=terms
+desktop: signed-out rail click opened the inline EntryGateModal, not /login;
+         after sign-in the buyer returned to the horse route with ?buy=1 and
+         the 512px purchase modal open on Step 1.
+mobile:  signed-out mobile-bar click opened the inline EntryGateModal with
+         /marketplace/mulan-the-brave/invest?view=terms; after sign-in the
+         buyer landed on that full-screen route at Step 1.
+both Step 1 screens rendered the live engine quote, not fixture pricing.
+no gold fill remains on either purchase CTA (bg-heading text-on-light).
+modal reopen latency (signed in, click to painted panel): 26 ms (DESIGN Rule 24: no artificial >=1400ms hold; the legacy hold was MIN_BEAT_MS=1400)
