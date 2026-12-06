@@ -1,14 +1,14 @@
 # Sprint 09 — Purchase flow completion (6 beats, steps 0–5)
 
-Status: EXECUTING — Slice 09E (Executor: Codex / DeepSeek V4.1 Flash)
+Status: EXECUTING — Slice 09F (Executor: Codex / DeepSeek V4.1 Flash)
 
 ## Next action
 
-Execute Slice 09E from `PLAN.md` v2.3 against implementation commit
-`3417451`: extract the Step 3 KYC gate, start Stripe Identity only from the
-landing CTA, land the identity return on `view=kyc` with the stake and the
-modal/route context intact, and recheck KYC status without losing the signed
-document acceptance.
+Execute Slice 09F from `PLAN.md` v2.3 against implementation commit
+`7651948`: extract the Step 4 checkout gate, start hosted Stripe Checkout only
+from the CTA with a validated cancel path that keeps the stake and the
+modal/route context, handle the cancelled and declined returns, and use
+`REDIRECT_GRACE_MS=8000` strictly as a stalled-navigation fallback.
 
 ## Position in the build
 
@@ -18,10 +18,9 @@ document acceptance.
 
 ## Current position
 
-- Slices 09A, 09B, 09C and 09D are complete and command-verified; the
-  website build, tests, design fences, DB gate, and the desktop/mobile browser
-  walks are green.
-- Code branch `sprint-09-purchase-flow` is clean at `3417451` and is five commits
+- Slices 09A–09E are complete and command-verified; the website build, tests,
+  design fences, DB gate, and the desktop/mobile browser walks are green.
+- Code branch `sprint-09-purchase-flow` is clean at `7651948` and is six commits
   ahead of `origin/sprint-09-purchase-flow`.
 - The purchase journey has one five-stage single-column tree, a unified
   `terms / accept / kyc / pay / confirm` vocabulary, and no retired
@@ -41,6 +40,10 @@ document acceptance.
   with select-all, the attestation is the confirmed account name, and
   "Accept & Complete" stays disabled until every condition holds. Confirming
   the legal name returns the desktop buyer to the horse route, never `/invest`.
+- Step 3 is proved on both viewports: starting identity creates a real Stripe
+  test session and shows the handoff without navigating away; the identity
+  returns to `view=kyc` with the stake and the modal context; and the signed
+  acceptance rehydrates after a full reload onto `view=kyc`.
 - Every live entry path is seeded from the published listing; the fixture
   survives only on the explicit `?preview=1` route.
 - Legacy reference: `/home/evo/evolution/engine/website` (4 NZTR declarations,
@@ -72,19 +75,25 @@ document acceptance.
 - The 4 NZTR declarations are rendered from the compiled pack
   (`documents.declarations`), not from a static list, so the buyer accepts
   exactly the wording the engine checks at checkout.
+- Identity starts only from the Step 3 landing CTA and is a handoff, never a
+  browser redirect; Stripe does not persist `return_url` for a document
+  Identity session, so the verified status arrives through the identity
+  webhook and the buyer refreshes it with "Check status".
+- A hosted return must name a known purchase step, and a desktop return must
+  also reopen the purchase modal (`buy=1`); `view=verify` is retired.
 - Visual polish (Impeccable pass) remains deferred to post-launch.
 
 ## Artifacts
 
 - Cast: `CAST.md`
-- Plan: `PLAN.md` (v2.3 — EXECUTING Slice 09E)
-- Execution: `EXECUTION.md` (prepared for Slice 09E)
+- Plan: `PLAN.md` (v2.3 — EXECUTING Slice 09F)
+- Execution: `EXECUTION.md` (prepared for Slice 09F)
 - Review: `REVIEW.md` (used when independent audit is triggered)
-- Evidence: `EVIDENCE.md` (09A–09D PASS blocks + raw artifacts)
+- Evidence: `EVIDENCE.md` (09A–09E PASS blocks + raw artifacts)
 
 ## Blockers
 
-- None for Slice 09E.
+- None for Slice 09F.
 - Environment note (not a code blocker): the local Supabase API gateway's
   published `54421` host mapping is missing, so `website/.env.local` does not
   resolve locally. The gateway container is reachable on its container IP

@@ -3,13 +3,13 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Execute Slice 09E from
-`sessions/sprints/09-purchase-flow-completion/PLAN.md` v2.3 (§ Slice 09E)
-against implementation commit `3417451`: the Step 3 KYC gate, the Stripe
-Identity return on `view=kyc`, and a status recheck that keeps the signed pack.
+**Next action:** Execute Slice 09F from
+`sessions/sprints/09-purchase-flow-completion/PLAN.md` v2.3 (§ Slice 09F)
+against implementation commit `7651948`: the Step 4 checkout gate, the validated
+cancel return, and the 8-second stalled-redirect fallback.
 
 **Active sprint:** `09-purchase-flow-completion` — EXECUTING (`PLAN.md` v2.3);
-Slices 09A–09D PASS, Slice 09E next.
+Slices 09A–09E PASS, Slice 09F next.
 
 ## Completed
 

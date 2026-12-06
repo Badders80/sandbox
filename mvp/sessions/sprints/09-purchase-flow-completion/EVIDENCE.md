@@ -391,3 +391,130 @@ Executed: 2026-12-07
 - Next slice: `09E — Step 3: KYC identity gate`
 - Contract: `PLAN.md` § Slice 09E
 - Execution brief: `EXECUTION.md`
+
+---
+
+## Slice 09E — PASS
+
+Executed: 2026-12-07
+
+- Code branch: `sprint-09-purchase-flow`
+- Baseline: `3417451b0114d89f134e7fb6d07c661421bf3424` (Slice 09D PASS)
+- Plan version: `PLAN.md` v2.3
+- Implementation commit: `7651948`
+- Record branch: `sprint-09-planning`
+- Record commit: reported in the Slice 09E handoff after this record is committed
+- Raw verification: `evidence/09E-verify.txt`
+- Browser walk transcript and return-path proof: `evidence/09E-return-path.txt`
+- Desktop screenshot: `evidence/09E-kyc-states.png` (1440×900)
+
+### Implemented
+
+- Extracted Step 3 into `website/src/components/purchase/Step3Kyc.tsx` with the
+  four states: landing (nothing has left the page), the Stripe Identity handoff,
+  the returning investor (already verified), and a failure an operator resolves.
+  The step view renders state only — the single action for each state lives in
+  the journey's sticky footer, so no step adds a second control for the same
+  state.
+- Starting identity is a handoff, not a redirect. The journey POSTs
+  `/api/purchase/identity` and then shows the Stripe session id and its hosted
+  link ("Open Stripe Identity ↗", new tab). The browser no longer navigates
+  away to Stripe: the journey tab keeps `?buy=1&view=kyc&stake=…` and the
+  acceptance alive.
+- The identity return path is presentation-aware and lands on `view=kyc` with
+  the stake: the desktop modal sends
+  `/marketplace/[slug]?buy=1&view=kyc&stake=…` and the mobile route sends
+  `/marketplace/[slug]/invest?view=kyc&stake=…`. `view=verify` is gone.
+- `resolvePurchaseReturnPath` now accepts both return shapes — the mobile
+  `/invest` route and the desktop horse route with `buy=1` — and refuses
+  anything else: a return must name a known purchase step, and a desktop return
+  must reopen the purchase modal.
+- The signed acceptance hydrates on the identity and payment steps. The
+  document-load effect now runs for `accept`, `kyc` and `pay`, so a full reload
+  onto `view=kyc` restores the persisted `purchase-acceptance:${dslId}` snapshot
+  (stake, both document hashes, the 4 declarations and the confirmed-name
+  attestation) instead of losing it.
+- Moved the purchase surface's two button treatments into
+  `website/src/components/purchase/purchaseStyles.ts` so the journey shell and
+  the extracted step views cannot drift apart.
+
+### Verified
+
+- `pnpm --filter website test` → 25 files passed, 208 tests passed (200 from 09D
+  plus 8 new 09E Step 3 assertions).
+- `pnpm verify` → exit 0; typecheck, lint, all fence scripts (design
+  enforcement clean, purchase fences clean), website 208 tests, engine 482 passed
+  / 1 skipped, and both production builds.
+- `just verify-db` → `verify-db: PASS`.
+- Fence greps → no `window.location.assign(data.outcome…)` (the identity never
+  redirects the browser) and no `view=verify`; the only remaining
+  `window.location.assign` is the Step 4 checkout navigation, which is 09F
+  territory. **0** changes under `engine/`, **0** to `SHA256SUMS`, **0** to the
+  API proxies; `BuyFlowModal.tsx` present and unmodified.
+- Browser walk (Playwright 1.65.2, chromium, local stack):
+  - desktop 1440×900 — Step 3 opened at `?buy=1&view=kyc&stake=0.1` with the
+    landing state and an enabled "Start identity verification".
+  - **after a full reload onto `view=kyc`** the CTA was still enabled and the
+    snapshot still held 4 declarations, both accepts and
+    `"signature":"Aroha Williams"` — the signed acceptance survives the reload.
+  - starting the identity created a real Stripe test session
+    (`vs_1UjnhSJ2fl0Q0SxYnQzzlDhT`) and showed its hosted link, **without the
+    browser navigating away** (`POST /api/purchase/identity 200`).
+  - after the status flip a webhook would make, "Check status" returned the
+    returning-investor state: badge COMPLETED, copy "Your identity is verified
+    on this account", and the footer advanced to "Continue to payment".
+  - mobile 390×844 — Step 3 at `/marketplace/mulan-the-brave/invest?view=kyc&stake=0.1`
+    with the acceptance hydrated.
+
+### Stripe platform note (read before 09F)
+
+Stripe does not persist `return_url` for a document Identity session. Probed
+directly against the Stripe API in test mode: a session created with
+`return_url=https://example.com/…?buy=1&view=kyc&stake=0.1` comes back with
+`"return_url": null`, while the engine's own `return_url` form field is sent
+correctly. So the buyer's verified status arrives through the identity webhook
+(`identity.verification_session.verified`), not through a Stripe redirect. The
+handoff opens Stripe in a new tab and the journey tab stays on
+`?buy=1&view=kyc&stake=…`; "Check status" reads the account's `kyc_status` and
+advances to Step 4. This is Stripe behaviour, not a website defect, and no
+`engine/` code was changed.
+
+### Mocked / configured / blocked
+
+- Mocked: none added. The Mulan fixture survives only on the explicit
+  `?preview=1` visual-review path.
+- Configured (local dev only, never leaves the machine): the local Supabase API
+  gateway on its container IP `172.23.0.12:8000`; a local engine↔website
+  service token and placeholder CF-Access id/secret; `WEBSITE_BUY_ENABLED=true`;
+  the local test investor `09b.walk@example.co.nz`; the local Stripe test key.
+- The identity proxy requires an HTTPS request origin, so the local walk ran
+  behind a small edge-emulation proxy on `127.0.0.1:3100` that sets
+  `x-forwarded-proto: https` and `x-forwarded-host`, exactly as Vercel/Cloudflare
+  do. Over plain HTTP the proxy correctly refuses with "purchase redirects
+  require an HTTPS request origin".
+- Local test-account state changed during the walk: `kyc_status` was set to
+  `verified` on `09b.walk@example.co.nz` to stand in for the Stripe webhook.
+- Blocked: none for 09E.
+
+### Remaining risk
+
+- The handoff shows the Stripe session link and id; **no QR image is rendered**
+  (there is no QR dependency in the website, and adding one is a product
+  decision). The link is what a QR would encode.
+- The identity status is refreshed only when the buyer presses "Check status";
+  nothing polls in the background.
+- Stripe not honouring `return_url` means a buyer who completes the document
+  check on another device must come back to the journey tab and refresh the
+  status. 09F and 09G should treat the webhook as the source of truth.
+- `StatusBadge`'s ruled map has no KYC vocabulary, so the badge is used only
+  where it maps truthfully (`available` on landing, `completed` when verified);
+  pending and failed are carried by the card copy. Adding KYC rows to the
+  ruled map would be a DESIGN/PLAN ruling, not a slice change.
+- The 09B rail fallback still points a signed-out visitor at `/login` when
+  buying is disabled.
+
+### Handoff
+
+- Next slice: `09F — Step 4: Checkout gate`
+- Contract: `PLAN.md` § Slice 09F
+- Execution brief: `EXECUTION.md`

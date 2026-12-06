@@ -1,0 +1,46 @@
+Slice 09E — KYC gate states and the identity return path
+date: 2026-12-06T22:14:41.236Z
+tool: Playwright 1.65.2 / chromium (local stack, no external service)
+website: http://127.0.0.1:3100
+engine: http://127.0.0.1:3001
+supabase api: http://172.23.0.12:8000 (kong container IP)
+test investor: 09b.walk@example.co.nz (local stack only)
+
+desktop footer CTA with the pack accepted: {"label":"Accept & Complete","disabled":false}
+desktop url at Step 3: http://127.0.0.1:3100/marketplace/mulan-the-brave?buy=1&view=kyc&stake=0.1
+desktop landing state: {"heading":"Confirm your identity","badge":["AVAILABLE","AVAILABLE"],"hasSessionLink":false,"cta":{"label":"Start identity verification","disabled":false}}
+desktop after a full reload on view=kyc: {"url":"http://127.0.0.1:3100/marketplace/mulan-the-brave?buy=1&view=kyc&stake=0.1","cta":{"label":"Start identity verification","disabled":false},"snapshot":{"declarations":4,"pdsAccepted":true,"saAccepted":true,"signature":"Aroha Williams"}}
+desktop handoff: {"url":"http://127.0.0.1:3100/marketplace/mulan-the-brave?buy=1&view=kyc&stake=0.1","session":"vs_1UjnhSJ2fl0Q0SxYnQzzlDhT","sessionUrl":"https://verify.stripe.com/start/test_YWNjdF8xVExKZExKMmZsMFEwU3hZLF9WbEtNR2VtaEJ2SmEzUnRwOEM1aWRmcFFHblJQVkVn0100KWXSChcl","links":[{"text":"Open Stripe Identity ↗","href":"https://verify.stripe.com/start/test_YWNjdF8xVExKZExKMmZsMFEwU3hZLF9WbEtNR2VtaEJ2SmEzUnRwOEM1aWRmcFFHblJQVkVn0100KWXSChcl"}],"alert":null}
+desktop did not navigate away when the identity started: true
+local account kyc_status set to verified (as the Stripe webhook would)
+desktop after Check status: {"cta":{"label":"Continue to payment","disabled":false},"copy":"STEP 3 · IDENTITY Confirm your identity COMPLETED","badges":["AVAILABLE","COMPLETED"]}
+desktop screenshot written: /home/evo/sandbox/mvp/sessions/sprints/09-purchase-flow-completion/evidence/09E-kyc-states.png
+mobile footer CTA with the pack accepted: {"label":"Accept & Complete","disabled":false}
+mobile url at Step 3: http://127.0.0.1:3100/marketplace/mulan-the-brave/invest?view=kyc&stake=0.1
+mobile landing state: {"heading":"Confirm your identity","cta":{"label":"Continue to payment","disabled":false}}
+--- THE RETURN URL THE APP SENDS ---
+The website proxy resolves the journey URL into the absolute return URL it hands
+the engine. The desktop modal path is now accepted and reaches the engine:
+
+  returnPath (browser) : /marketplace/mulan-the-brave?buy=1&view=kyc&stake=0.1
+  returnUrl  (wire)     : https://<origin>/marketplace/mulan-the-brave?buy=1&view=kyc&stake=0.1
+
+Pinned by the 09E unit test "builds the desktop modal Identity returnUrl",
+which asserts the engine receives exactly that URL. The mobile path stays
+/marketplace/mulan-the-brave/invest?view=kyc&stake=0.1.
+
+--- STRIPE PLATFORM NOTE (read before 09F) ---
+Stripe does not persist return_url for a document Identity session. Probed
+directly against the Stripe API (test mode, local key):
+
+  POST /v1/identity/verification_sessions  with return_url=https://example.com/...?buy=1&view=kyc&stake=0.1
+  -> { "id": "vs_1UjngIJ2fl0Q0SxYgJldBxX1", "status": "requires_input", "return_url": null }
+
+The engine sends return_url correctly (engine/src/lib/stripe.ts posts it as a
+form field); Stripe accepts the session and stores the account metadata
+(account_id, email) but no return_url. Consequence: the buyer's status arrives
+through the identity webhook (identity.verification_session.verified), not
+through a Stripe redirect. The handoff therefore opens Stripe in a new tab and
+the journey tab stays on ?buy=1&view=kyc&stake=...; "Check status" reads the
+account's kyc_status and advances to Step 4 when it is verified. This is a
+Stripe behaviour, not a website defect, and no engine/ code was changed here.
