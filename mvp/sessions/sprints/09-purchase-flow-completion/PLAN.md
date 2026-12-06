@@ -104,9 +104,15 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
      collapse the duplicated `Shell`/JSX render branches into one single-column
      render tree.
   3. Align `PurchasePreviewState`, `currentStage`, `currentKyc`, and
-     `resolvedOffer` on one vocabulary (eliminating `view=verify`).
-  4. Align the progress indicator with the five active purchase stages (Steps 1–5).
-  5. Keep existing engine proxies and auth contracts unchanged.
+     `resolvedOffer` on one vocabulary, and eliminate all `view=verify`
+     references (including `investVerifyPath` in `website/src/app/login/actions.ts`
+     and test fixtures in `website/tests/auth-entry.test.ts` and
+     `website/tests/purchase-origin.test.ts`).
+  4. Align the progress indicator with the five active purchase stages (Steps 1–5)
+     and scope `website/tests/purchase-journey-visual.test.ts` to the `09A`
+     foundation surface (later step assertions are re-added slice-by-slice in
+     `09C`–`09G` against the extracted step components).
+  5. Keep existing engine proxies and auth flow behaviour unchanged.
 - **Pass condition:**
   - `pnpm verify` exits 0 (including website typecheck and `assert-design-tokens.sh`).
   - `just verify-db` passes.
@@ -118,8 +124,9 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
 - **Evidence artifact:** `evidence/09A-verify.txt` and `evidence/09A-state-machine.txt`
   recorded in `EVIDENCE.md` with implementation commit SHA.
 - **Manual or external step:** None.
-- **Out of bounds:** No rail, modal host, auth gate, KYC, checkout, or copy/visual
-  restyle changes outside `PurchaseJourney.tsx` / `purchasePreview.ts` / purchase tests.
+- **Out of bounds:** No rail, modal host, auth-gate UI, KYC, checkout, or
+  copy/visual restyle changes outside `PurchaseJourney.tsx`, `purchasePreview.ts`,
+  `website/src/app/login/actions.ts` (`investVerifyPath` only), and `website/tests/**`.
 - **Hands to next slice:** 09B assumes a green `pnpm verify` build and a single
   clean `PurchaseJourney` render tree with unified view/stage types.
 
@@ -201,20 +208,24 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
 - **Entry state:** Slice 09C committed and verified.
 - **Build:**
   1. Extract/render Step 2 Documents (`Step2Documents`) with the horse asset story.
-  2. Keep inline `NameConfirmation` at the top of Step 2 (pre-confirmed from
-     signup or editable inline for Google OAuth / mismatch) before signing.
+  2. Keep inline `NameConfirmation` at the top of Step 2 showing the logged-in
+     investor's signup name (Google or email) so they can approve or edit their
+     legal name before it populates the PDS/SA.
   3. Build sequential PDS → SA accordion using CSS `grid-template-rows`
      (`duration-collapse` 300ms) and white `.legal-doc` reader surface: PDS
      scroll-to-end + tick unlocks SA.
   4. Replace 7 legacy declarations with the exact **4 NZTR declarations** + select-all.
-  5. Compile documents via `/api/purchase/documents`, bind the typed signature
-     to the confirmed account legal name, and persist the acceptance snapshot in
-     `window.sessionStorage` (`purchase-acceptance:${dslId}`) keyed by stake and
-     document hashes (submitted to the engine at Step 4 via `/api/purchase/checkout`).
+  5. Compile documents via `/api/purchase/documents`, use confirmed-account
+     name-bound attestation on **Accept & Complete** (no separate re-type-name
+     input — once `NameConfirmation` is confirmed, persist `account.fullName` as
+     `typedSignature` in `window.sessionStorage` (`purchase-acceptance:${dslId}`)
+     keyed by stake and document hashes, and submit it to `/api/purchase/checkout`
+     at Step 4).
 - **Pass condition:**
   - SA remains locked until PDS is scrolled and ticked.
-  - Submit CTA remains disabled (`opacity-45`) until legal name is confirmed, both
-    documents accepted, all 4 NZTR declarations ticked, and signature matches name.
+  - Submit CTA remains disabled (`opacity-45`) until legal name is confirmed via
+    `NameConfirmation`, both documents are accepted, and all 4 NZTR declarations
+    are ticked.
 - **Gates:**
   - `pnpm --filter website test` → all pass
   - `pnpm verify` → exit 0
@@ -238,7 +249,10 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
      returning-investor, and failed states using `StatusBadge` and `DESIGN.md` tokens.
   2. Start Stripe Identity exclusively via `/api/purchase/identity`.
   3. Fix identity return path to land on `view=kyc` (never `view=verify`) with
-     selected `stake` and modal/route context preserved.
+     selected `stake` and modal/route context preserved, updating
+     `website/src/lib/purchaseOrigins.ts` (`resolvePurchaseReturnPath`) to allow
+     safe desktop modal return (`/marketplace/${slug}?buy=1&view=kyc...`) in
+     addition to mobile `/marketplace/${slug}/invest?view=kyc...`.
   4. Recheck KYC status without losing document acceptance.
 - **Pass condition:**
   - No external redirect occurs before the buyer clicks the landing CTA.
@@ -306,9 +320,14 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
      `/marketplace/[slug]/invest/page.tsx` to read `view`, `stake`, and
      `session_id` from URL search params (removing `initialView="terms"`
      hard-coding) so Step 5 opens directly and checks settlement for that session.
-  3. Ensure `pending` never claims ownership until webhook/ledger settlement, and
-     confirm MyStable (`readMyStable`) + operator ledger + executed Investor Pack
-     agree with the sale.
+  3. Read live settlement for `session_id` via `website/src/lib/mystable.ts`
+     (`readMyStable`) — either server-passed into `PurchaseJourney` with
+     `router.refresh()` for **Refresh status** and/or via a thin authenticated
+     `GET /api/purchase/status?session_id=...` delegating exclusively to
+     `readMyStable` (keeping `assert-purchase-fences.sh` green) — ensuring
+     `pending` never claims ownership until webhook/ledger settlement, and
+     confirming MyStable + operator ledger + executed Investor Pack agree with
+     the sale.
 - **Pass condition:**
   - Live Stripe test-mode success reaches Step 5 confirmation without dead ends.
   - Pending state never asserts ownership; completed sale, MyStable holding,

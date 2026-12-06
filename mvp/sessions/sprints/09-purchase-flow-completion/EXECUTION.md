@@ -52,8 +52,9 @@ external step, Out of bounds, Hands to next slice.
 - Source files allowed:
   - `website/src/components/purchase/PurchaseJourney.tsx`
   - `website/src/lib/purchasePreview.ts`
+  - `website/src/app/login/actions.ts` (`investVerifyPath` `view=verify` → `view=accept` only)
 - Tests allowed:
-  - existing purchase-flow tests in `website/tests/**` (aligning types/state vocabulary)
+  - `website/tests/**` (align `purchase-journey-visual.test.ts` to the `09A` foundation surface; update `view=verify` fixtures in `auth-entry.test.ts` and `purchase-origin.test.ts`)
 - Files explicitly out of bounds:
   - `PurchaseModalTrigger.tsx` (Slice 09B), `HorseConversion.tsx` (Slice 09B),
     `EntryGateModal.tsx` (Slice 09B), `invest/page.tsx` (Slice 09B), API proxies,
@@ -79,7 +80,7 @@ external step, Out of bounds, Hands to next slice.
 
 The auditor (or gate re-run) will re-run the commands above and check `EVIDENCE.md`.
 
-- Environment/preconditions: clean checkout of implementation commit on `sprint-09-purchase-flow`
+- Environment/preconditions: clean checkout of implementation commit on `sprint-09-purchase-flow`; run `just verify-db` from `/home/evo/evolution/engine_v2/website` (`Justfile`) with `VERIFY_DB_URL` pointing at the active Postgres target (e.g. local Supabase `postgresql://postgres:postgres@127.0.0.1:54422/postgres`)
 - Commands the auditor must reproduce: `pnpm --filter website test`, `pnpm verify`, `just verify-db`
 
 ## Evidence
