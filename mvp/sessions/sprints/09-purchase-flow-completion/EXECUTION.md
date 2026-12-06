@@ -58,9 +58,15 @@ On demand — cite, do not re-read:
 
 Expected source surfaces, subject to the final 09F contract:
 
+- `website/src/app/api/purchase/checkout/route.ts` (accept and validate
+  `cancelPath` via `resolvePurchaseReturnPath` so Stripe Checkout cancel lands
+  on `view=payment-cancelled` with desktop modal or mobile route preserved;
+  leave `successUrl` untouched until Slice 09G)
 - `website/src/components/purchase/PurchaseJourney.tsx` (extract and render
-  Step 4, start hosted Checkout from the CTA only, the cancelled and declined
-  return states, and the stalled-redirect fallback)
+  Step 4, start hosted Checkout from the CTA only, pass `cancelPath`, handle
+  cancelled/declined return states and stalled-redirect fallback; also restrict
+  `NameConfirmation` rendering to `stage === 'accept' || !nameReady` so a
+  confirmed Step 2 name card does not push Step 3 `Step3Kyc` below the fold)
 - `website/src/components/purchase/Step4Checkout.tsx` (extracted Step 4
   checkout gate: commitment card, `font-mono` figures, Stripe trust badge, and
   the white primary CTA)
@@ -77,9 +83,9 @@ Expected source surfaces, subject to the final 09F contract:
 
 Out of bounds:
 
-- Step 5 confirmation and MyStable behaviour
-- API proxies, `engine/`, `SHA256SUMS`, database schema, and any real payment by
-  the agent
+- Step 5 confirmation, `checkout/route.ts` `successUrl` (09G), and MyStable behaviour
+- Other API proxies (`/quote`, `/documents`, `/identity`), `engine/`, `SHA256SUMS`,
+  database schema, and any real payment by the agent
 - `website/src/components/BuyFlowModal.tsx`
 - The 09E identity handoff and the 09D acceptance gate
 
