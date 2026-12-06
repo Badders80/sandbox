@@ -19,7 +19,7 @@ Executed: 2026-12-07
 - Baseline: `a1c73aae3a7db90f7cd953e8fa82665865c31a2c`
 - Implementation commit: `d0aa2952969556406692a44f17e6c79231e719e1`
 - Record branch: `sprint-09-planning`
-- Record commit: reported in the Slice 09A handoff after this record is committed
+- Record commit: `0083934` (09A PASS block + raw evidence); follow-up record commit is reported in the handoff
 - Raw verification: `evidence/09A-verify.txt`
 - Raw state/reference proof: `evidence/09A-state-machine.txt`
 
