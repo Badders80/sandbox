@@ -189,7 +189,7 @@ Executed: 2026-12-07
   modal stake URL sync added to 09C after the 09B screenshot review)
 - Implementation commit: `0fc3a90`
 - Record branch: `sprint-09-planning`
-- Record commit: reported in the Slice 09C handoff after this record is committed
+- Record commit: `33e5a9c` (09C PASS block + raw evidence and screenshots); the follow-up record commit is reported in the handoff
 - Raw verification: `evidence/09C-verify.txt`
 - Browser walk transcript: `evidence/09C-terms-walk.txt`
 - Desktop screenshot: `evidence/09C-terms-desktop.png` (1440×900)
