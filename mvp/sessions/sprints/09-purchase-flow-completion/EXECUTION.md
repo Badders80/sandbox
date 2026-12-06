@@ -80,7 +80,7 @@ external step, Out of bounds, Hands to next slice.
 
 The auditor (or gate re-run) will re-run the commands above and check `EVIDENCE.md`.
 
-- Environment/preconditions: clean checkout of implementation commit on `sprint-09-purchase-flow`; run `just verify-db` from `/home/evo/evolution/engine_v2/website` (`Justfile`) with `VERIFY_DB_URL` pointing at the active Postgres target (e.g. local Supabase `postgresql://postgres:postgres@127.0.0.1:54422/postgres`)
+- Environment/preconditions: clean checkout of implementation commit on `sprint-09-purchase-flow`; run `just verify-db` from `/home/evo/evolution/engine_v2/website` (`Justfile`) with `VERIFY_DB_URL=<set-at-runtime>` pointing at the active Postgres target
 - Commands the auditor must reproduce: `pnpm --filter website test`, `pnpm verify`, `just verify-db`
 
 ## Evidence

@@ -19,8 +19,9 @@ execute Slice 09A.
 ## Current position
 
 - `PLAN.md` v2.1 is approved by Owner against `BASELINE.md`, `START.md`, and `DESIGN.md`.
-- Code branch `sprint-09-purchase-flow` sits clean at `3838edf`; `pnpm verify` currently
-  fails website typecheck (repaired in Slice 09A).
+- Code branch `sprint-09-purchase-flow` sits clean at `3838edf`; baseline fails
+  `pnpm --filter website typecheck` (7 errors), `assert-design-tokens.sh` (2 errors),
+  and `pnpm --filter website test` (178 passed / 11 failed) — all repaired in Slice 09A.
 - `EXECUTION.md` is staged for Slice 09A; `EVIDENCE.md` is reset clean for `09A`–`09H`.
 - Legacy reference: `/home/evo/evolution/engine/website` (4 NZTR declarations, sequential PDS→SA, asset story).
 - Visual prototype: `/home/evo/sandbox/rebuild/purchase-flow-v2-with-deck.html`.
