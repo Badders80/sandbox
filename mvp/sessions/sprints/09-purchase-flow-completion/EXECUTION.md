@@ -88,10 +88,14 @@ Out of bounds:
 - The identity return path lands on `view=kyc` with the selected `stake` and the
   modal/route context preserved. Extend `resolvePurchaseReturnPath` to accept
   the desktop modal return; never reintroduce `view=verify`.
-- Rechecking KYC status must not clear the signed acceptance: the persisted
-  `purchase-acceptance:${dslId}` snapshot (stake, document hashes, the 4
-  declarations and the confirmed-name attestation) survives a status recheck
-  and a page return.
+- Rechecking KYC status AND returning via full-page reload onto `view=kyc` (or
+  `view=pay`) must not clear or fail to hydrate the signed acceptance: widen the
+  document-load effect in `PurchaseJourney.tsx` (currently `view !== 'accept'`)
+  to run on `stage === 'accept' || stage === 'kyc' || stage === 'pay'` so
+  `loadDocuments(stake)` compiles hashes and restores the persisted
+  `purchase-acceptance:${dslId}` snapshot (stake, document hashes, 4
+  declarations, and confirmed-name attestation) after a Stripe Identity redirect
+  or reload.
 - The acceptance evidence stays name-bound: the attestation submitted to the
   engine is the confirmed account name.
 - Preserve the 09A state machine, the 09B entry contract, the 09C URL state
