@@ -1,15 +1,15 @@
 # Sprint execution — 09-purchase-flow-completion — Slice 09A
 
-Status: ready for cast binding at execution start
+Status: EXECUTING — Slice 09A
 
 ## Baseline
 
 - Branch: `sprint-09-purchase-flow` (code) / `sprint-09-planning` (record)
-- Commit: `3838edfa9794d727ca6104c7d6fc32fc30dc2460` (`sprint-08-baseline`)
+- Commit: `a1c73aae3a7db90f7cd953e8fa82665865c31a2c` (`a1c73aa` — `sprint-08-baseline` `3838edf` + pre-09A legal/4-declaration lockstep)
 - Worktree: clean
-- Plan version/commit: `PLAN.md` v2.1
+- Plan version/commit: `PLAN.md` v2.2
 - Review verdict: N/A (first slice)
-- Cast (`CAST.md`): bind `executor` and `auditor` when execution starts
+- Cast (`CAST.md`): bound (`Executor`: Codex / DeepSeek V4.1 Flash; `Auditor`: bind if triggered)
 
 ## Read first
 
@@ -42,8 +42,8 @@ external step, Out of bounds, Hands to next slice.
 
 ## Run binding
 
-- Executor harness/model (from `CAST.md`): <bind at execution start>
-- Worktree and baseline commit: `/home/evo/evolution/engine_v2/website` @ `3838edfa9794d727ca6104c7d6fc32fc30dc2460`
+- Executor harness/model (from `CAST.md`): Codex — DeepSeek V4.1 Flash (Ollama Cloud)
+- Worktree and baseline commit: `/home/evo/evolution/engine_v2/website` @ `a1c73aae3a7db90f7cd953e8fa82665865c31a2c`
 - Environment flips this run: none required for typecheck/build/verify
 - Commands to reproduce: `pnpm --filter website test`, `pnpm verify`, `just verify-db`
 
@@ -63,7 +63,11 @@ external step, Out of bounds, Hands to next slice.
 ## Implementation contract
 
 - Existing behaviour to preserve: all existing Step 1–5 preview/live states continue
-  to render cleanly on a single-column tree; existing engine proxy calls stay intact.
+  to render cleanly on a single-column tree; existing engine proxy calls stay intact;
+  keep `website/src/components/BuyFlowModal.tsx` intact (`scripts/assert-purchase-fences.sh` checks it).
+- Exact `view=verify` migration split:
+  - Step 2 (`view=accept`): `PurchaseJourney.tsx` Step 1→2 transition (`verifyReturnPath`, `setView`, document-load effect, stage branches), `investVerifyPath` in `website/src/app/login/actions.ts`, and `website/tests/auth-entry.test.ts`. When `presentation === 'modal'`, do not overwrite the horse page URL with `/invest?view=accept` via `replaceState`.
+  - Step 3 (`view=kyc`): `startIdentity` returnPath in `PurchaseJourney.tsx` and fixtures in `website/tests/purchase-origin.test.ts`.
 - Framework/library constraints: React, TypeScript, Next.js, Tailwind + `DESIGN.md` tokens (zero raw hex/arbitrary `z-[...]` classes).
 - Data authority: existing website HTTP proxies (`fetchEngineQuote`, `fetchEngineDocuments`, `postEngineIdentity`, `postEngineCheckout`); no engine package imports.
 - Placeholder policy: do not introduce mockup placeholders; keep live/preview boundary explicit.
@@ -100,7 +104,7 @@ Evidence law: a claim without a command, commit or file from this run is not evi
 - Any required gate cannot pass after three focused fixes.
 - A missing credential or external provider would require fake production state.
 - The requested change would cross into Slice 09B+ (`PurchaseModalTrigger`, `EntryGateModal`, `/invest` route, KYC/Checkout wiring).
-- A target file is already corrupted or materially diverged from `3838edf`.
+- A target file is already corrupted or materially diverged from `a1c73aa`.
 
 ## Completion response
 

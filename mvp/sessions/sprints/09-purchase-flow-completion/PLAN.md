@@ -1,13 +1,13 @@
 # Sprint 09 — Purchase Flow Completion (6 Beats, Steps 0–5)
 
-**Plan version:** 2.1 (2026-12-06)
-**Plan status:** APPROVED — Owner-approved 2026-12-06; ready for CAST.md sign-off and Slice 09A execution
+**Plan version:** 2.2 (2026-12-07)
+**Plan status:** EXECUTING — Slice 09A (v2.2: pre-09A legal corpus/4-declaration lock `a1c73aa` + Neon slice-contract fixes)
 **Owner:** Evo
-**Executor:** Assigned in `CAST.md` when execution begins
+**Executor:** Codex — DeepSeek V4.1 Flash (Ollama Cloud) (bound in `CAST.md`)
 **Auditor:** Owner-managed independent `kimi-k2.7-code` auditor; assigned per audited slice in `CAST.md`
 
 **Code branch:** `sprint-09-purchase-flow`
-**Code baseline:** `sprint-08-baseline` / `3838edfa9794d727ca6104c7d6fc32fc30dc2460`
+**Code baseline:** `a1c73aae3a7db90f7cd953e8fa82665865c31a2c` (`sprint-08-baseline` `3838edf` + pre-09A legal/4-declaration lockstep commit `a1c73aa`)
 **Record branch:** `sprint-09-planning`
 **Record baseline:** `sessions/sprints/08-purchase-flow-alignment/BASELINE.md`
 **Starting pointer:** `sessions/sprints/09-purchase-flow-completion/START.md`
@@ -32,11 +32,11 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
 - `just verify-db` PASS.
 - No live walk occurred inside Sprint 08.
 - Historical Sprint 08 A–F PASS claims are not current proof.
-- The baseline source contains `DevViewportToggle` + a duplicated render branch
+- Pre-09A legal baseline `a1c73aa` already updated `SA.template.md`, `PDS.template.md`, `SHA256SUMS`, `engine/src/lib/purchase.ts`, `scripts/assert-investor-pack-layout.py`, and `website/src/lib/engineClient.ts` in lockstep (Clause 7.1 `Subject to Clause 6`, Clause 7.6 Authorised Representative, non-voting line, Regulatory Forfeiture in SA 8.2 / PDS 6.2, NZTR privacy consent in PDS 19.5, and the 4 canonical NZTR Schedule 2 declarations). `assert-legal-templates.sh`, `assert-purchase-fences.sh`, `pnpm --filter engine typecheck`, `pnpm --filter engine test` (482 pass / 1 skip), and `tests/purchase-flow.test.ts` (11/11) all PASS at `a1c73aa`.
+- The website baseline still contains `DevViewportToggle` + a duplicated render branch
   in `PurchaseJourney.tsx`, mixed `verify`/`accept`/`kyc` state vocabulary, an
-  incomplete resolved-offer shape, seven declarations instead of four NZTR
-  declarations, an invalid `view=verify` KYC return path, `bg-gold` primary
-  buttons, and an unused `REDIRECT_GRACE_MS` constant.
+  incomplete resolved-offer shape, an invalid `view=verify` KYC return path,
+  `bg-gold` primary buttons, and an unused `REDIRECT_GRACE_MS` constant.
 
 ## Design-authority & UX decisions (locked 2026-12-06)
 
@@ -96,23 +96,31 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
 
 - **Serves:** `LAUNCH-DOD.md` Phase C/F — restores a build-verified purchase
   foundation before functional slice work.
-- **Entry state:** Clean `sprint-09-purchase-flow` at `3838edfa9794d727ca6104c7d6fc32fc30dc2460`.
+- **Entry state:** Clean `sprint-09-purchase-flow` at `a1c73aae3a7db90f7cd953e8fa82665865c31a2c`.
 - **Build:**
   1. Fix the website typecheck failures in `website/src/components/purchase/PurchaseJourney.tsx`
      and related purchase helpers/tests (`website/src/lib/purchasePreview.ts`).
-  2. Remove `DevViewportToggle` (and its `z-[9999]` / raw colour classes) and
+  2. Remove `DevViewportToggle` (and its `z-[9999]` / raw colour / `shadow-[...]` classes) and
      collapse the duplicated `Shell`/JSX render branches into one single-column
      render tree.
   3. Align `PurchasePreviewState`, `currentStage`, `currentKyc`, and
      `resolvedOffer` on one vocabulary, and eliminate all `view=verify`
-     references (including `investVerifyPath` in `website/src/app/login/actions.ts`
-     and test fixtures in `website/tests/auth-entry.test.ts` and
-     `website/tests/purchase-origin.test.ts`).
+     references with the exact split:
+     - **Step 2 (`view=accept`):** `PurchaseJourney.tsx` Step 1→2 transition
+       (`verifyReturnPath`, `setView`, document-load effect, and stage branches),
+       `investVerifyPath` in `website/src/app/login/actions.ts`, and
+       `website/tests/auth-entry.test.ts`. When `presentation === 'modal'`,
+       `handleReviewAndSign` must not overwrite the horse page URL with
+       `/invest?view=accept` (update `?buy=1&view=accept&stake=...` or local
+       view state without leaving the horse route).
+     - **Step 3 (`view=kyc`):** `startIdentity` returnPath in
+       `PurchaseJourney.tsx` and fixtures in `website/tests/purchase-origin.test.ts`.
   4. Align the progress indicator with the five active purchase stages (Steps 1–5)
      and scope `website/tests/purchase-journey-visual.test.ts` to the `09A`
      foundation surface (later step assertions are re-added slice-by-slice in
      `09C`–`09G` against the extracted step components).
-  5. Keep existing engine proxies and auth flow behaviour unchanged.
+  5. Keep existing engine proxies, auth flow behaviour, and `BuyFlowModal.tsx`
+     (`assert-purchase-fences.sh` checks `BUY_FLOW_REFUND_SENTENCE` in it) unchanged.
 - **Pass condition:**
   - `pnpm verify` exits 0 (including website typecheck and `assert-design-tokens.sh`).
   - `just verify-db` passes.
@@ -138,21 +146,32 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
   entry-gate direction.
 - **Entry state:** Slice 09A committed and verified on `sprint-09-purchase-flow`.
 - **Build:**
-  1. Keep rail price, availability, and CTA aligned with the live engine listing;
+  1. Keep rail price, availability, and CTA aligned with the live engine listing
+     across `website/src/components/HorseConversion.tsx` AND
+     `website/src/app/marketplace/[slug]/page.tsx` (`renderPurchaseControl`);
      flip primary rail/modal trigger CTAs from `bg-gold` to white solid
      (`bg-heading text-on-light`, `.label-action`, `min-h-11`).
   2. Desktop (`≥1024px`) opens `PurchaseModalHost` (`sm:max-w-[512px]`, `z-modal`,
      `duration-modal-enter`/`duration-modal-exit`, `inert`, scroll lock, focus
      trap, Escape/backdrop close, focus restoration) over the horse page (`?buy=1`).
-  3. Mobile (`<1024px`) routes via `/marketplace/[slug]/invest` (fix hardcoded
-     Mulan preview dependency so `/invest` resolves engine listing state when
-     live, using the same single-column `PurchaseJourney`).
+     Wire BOTH `marketplace/[slug]/page.tsx` (`PurchaseModalHost`) and
+     `marketplace/[slug]/invest/page.tsx` to read `view`, `stake`, and
+     `session_id` from URL search params (removing `initialView="terms"` and
+     default-only `initialStakeValue` hard-coding so 09D–09G redirects return
+     to the right step and stake on desktop and mobile).
+  3. Mobile (`<1024px`) routes via `/marketplace/[slug]/invest`. Replace the
+     hardcoded `MULAN_PURCHASE_PREVIEW` spread in BOTH `marketplace/[slug]/page.tsx`
+     (`purchasePreviewForListing`) and `marketplace/[slug]/invest/page.tsx` with a
+     shared live engine-listing seed builder (no fixture trainer or client-computed
+     pricing on live paths), rendering the same single-column `PurchaseJourney`.
   4. Gate unsigned buyers between Step 0 and Step 1 through the existing
-     `EntryGateModal` (`open-entry-gate`) on both desktop and mobile, returning
-     to the exact horse, `view=terms`, and `stake` (`?buy=1` on desktop;
-     `/marketplace/[slug]/invest?view=terms` on mobile).
-  5. Remove unused `MIN_BEAT_MS=1400` step-hold call in `PurchaseModalHost` per
-     `DESIGN.md` Rule 24.
+     `EntryGateModal` (`open-entry-gate`) on BOTH desktop and mobile — update
+     `PurchaseModalTrigger` + `marketplace/[slug]/page.tsx` so unsigned mobile
+     clicks dispatch `open-entry-gate` with `returnPath: /marketplace/[slug]/invest?view=terms`
+     instead of pushing `/login?next=...` (returning to the exact horse,
+     `view=terms`, and `stake`: `?buy=1` on desktop; `/marketplace/[slug]/invest?view=terms` on mobile).
+  5. Remove unused `holdBeat` / `MIN_BEAT_MS=1400` step-hold call in
+     `PurchaseModalHost` per `DESIGN.md` Rule 24.
 - **Pass condition:**
   - Desktop and mobile both reach Step 1 from the rail (`512px` modal on desktop,
     full-screen `/invest` on mobile).
@@ -210,11 +229,18 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
   1. Extract/render Step 2 Documents (`Step2Documents`) with the horse asset story.
   2. Keep inline `NameConfirmation` at the top of Step 2 showing the logged-in
      investor's signup name (Google or email) so they can approve or edit their
-     legal name before it populates the PDS/SA.
+     legal name before it populates the PDS/SA, with `returnPath` preserving
+     desktop modal (`/marketplace/${slug}?buy=1&view=accept&stake=...`) vs
+     mobile `/invest` so confirming a name never ejects desktop buyers out of
+     the modal.
   3. Build sequential PDS → SA accordion using CSS `grid-template-rows`
      (`duration-collapse` 300ms) and white `.legal-doc` reader surface: PDS
      scroll-to-end + tick unlocks SA.
-  4. Replace 7 legacy declarations with the exact **4 NZTR declarations** + select-all.
+  4. Render the **4 canonical NZTR declarations** already locked in pre-09A
+     commit `a1c73aa` (`documents.declarations` / `NZTR_DECLARATIONS` in
+     `engineClient.ts`, in lockstep with `engine/src/lib/purchase.ts` and
+     `SA.template.md` Schedule 2) + select-all — no `engine/` or `SHA256SUMS`
+     edits needed in 09D.
   5. Compile documents via `/api/purchase/documents`, use confirmed-account
      name-bound attestation on **Accept & Complete** (no separate re-type-name
      input — once `NameConfirmation` is confirmed, persist `account.fullName` as
@@ -279,7 +305,11 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
 - **Build:**
   1. Extract/render Step 4 Checkout gate (`Step4Checkout`) with commitment card,
      `font-mono` figures, Stripe trust badge, and white primary CTA.
-  2. Start hosted Stripe Checkout exclusively through `/api/purchase/checkout`.
+  2. Start hosted Stripe Checkout exclusively through `/api/purchase/checkout`,
+     passing a validated `cancelPath` (via `resolvePurchaseReturnPath`) so
+     Stripe Checkout cancel lands on `view=payment-cancelled` with `stake` and
+     desktop modal (`?buy=1&view=payment-cancelled&stake=...`) vs mobile
+     (`/marketplace/[slug]/invest?view=payment-cancelled&stake=...`) preserved.
   3. Handle `payment-cancelled` and `payment-declined` return states without dead ends.
   4. Wire `REDIRECT_GRACE_MS=8000` strictly as a stalled-navigation timeout
      fallback (retry/fallback UI if Stripe redirect stalls past 8s), with zero
@@ -312,14 +342,13 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
   1. Extract/render Step 5 confirmation (`Step5Confirm`) with `confirming`,
      `complete`, `pending`, and `exception` states, ownership record (`font-mono`),
      and two clear exits (`MyStable` + `Back to horse`).
-  2. Fix live Stripe Checkout `successUrl` (`api/purchase/checkout/route.ts`) so
-     successful return lands inside Step 5 in-flow confirmation (desktop
+  2. Fix live Stripe Checkout `successUrl` (`api/purchase/checkout/route.ts`) using
+     a validated `successPath` (via `resolvePurchaseReturnPath`) so successful
+     return lands inside Step 5 in-flow confirmation (desktop
      `?buy=1&view=confirming&session_id={CHECKOUT_SESSION_ID}` or mobile
      `/marketplace/[slug]/invest?view=confirming&session_id={CHECKOUT_SESSION_ID}`),
-     and wire both `PurchaseModalHost` (`PurchaseModalTrigger.tsx`) and
-     `/marketplace/[slug]/invest/page.tsx` to read `view`, `stake`, and
-     `session_id` from URL search params (removing `initialView="terms"`
-     hard-coding) so Step 5 opens directly and checks settlement for that session.
+     reusing the `view`, `stake`, and `session_id` URL plumbing established in
+     Slice 09B so Step 5 opens directly and checks settlement for that session.
   3. Read live settlement for `session_id` via `website/src/lib/mystable.ts`
      (`readMyStable`) — either server-passed into `PurchaseJourney` with
      `router.refresh()` for **Refresh status** and/or via a thin authenticated
@@ -376,6 +405,7 @@ tokens/primitives, and is proved by current evidence against the unchanged DoDs.
 
 - Any use of fixture pricing in a live path.
 - Any return to `view=verify` or `DevViewportToggle`.
+- Deleting `website/src/components/BuyFlowModal.tsx` without updating `scripts/assert-purchase-fences.sh`.
 - Any gold primary CTA (`bg-gold`) or un-tokenized class failing `assert-design-tokens.sh`.
 - Any payment or KYC submission by the agent.
 - Any new DoD or design-authority amendment without Owner approval.

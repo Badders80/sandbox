@@ -1,6 +1,6 @@
 # Sprint 09 — Purchase flow completion (6 beats, steps 0–5)
 
-Status: APPROVED — PLAN.md v2.1 approved 2026-12-06; awaiting CAST.md sign-off to start Slice 09A
+Status: EXECUTING — Slice 09A (Executor: Codex / DeepSeek V4.1 Flash)
 
 ## Next action
 
@@ -18,10 +18,8 @@ execute Slice 09A.
 
 ## Current position
 
-- `PLAN.md` v2.1 is approved by Owner against `BASELINE.md`, `START.md`, and `DESIGN.md`.
-- Code branch `sprint-09-purchase-flow` sits clean at `3838edf`; baseline fails
-  `pnpm --filter website typecheck` (7 errors), `assert-design-tokens.sh` (2 errors),
-  and `pnpm --filter website test` (178 passed / 11 failed) — all repaired in Slice 09A.
+- `PLAN.md` v2.2 is approved and armed for Slice 09A (`a1c73aa` pre-09A legal/4-declaration lockstep commit landed on `sprint-09-purchase-flow`; Neon audit fixes folded into `09A`, `09B`, `09D`, `09F`, `09G`).
+- Code branch `sprint-09-purchase-flow` sits clean at `a1c73aa` (built on `3838edf`); remaining baseline failures (`pnpm --filter website typecheck` 7 errors, `assert-design-tokens.sh` 2 errors, `pnpm --filter website test` 11 fails) are all scoped to Slice 09A.
 - `EXECUTION.md` is staged for Slice 09A; `EVIDENCE.md` is reset clean for `09A`–`09H`.
 - Legacy reference: `/home/evo/evolution/engine/website` (4 NZTR declarations, sequential PDS→SA, asset story).
 - Visual prototype: `/home/evo/sandbox/rebuild/purchase-flow-v2-with-deck.html`.
@@ -40,7 +38,7 @@ execute Slice 09A.
 ## Artifacts
 
 - Cast: `CAST.md` (awaiting execution sign-off)
-- Plan: `PLAN.md` (v2.1 — APPROVED)
+- Plan: `PLAN.md` (v2.2 — EXECUTING Slice 09A)
 - Execution: `EXECUTION.md` (staged for Slice 09A)
 - Review: `REVIEW.md` (used when independent audit is triggered)
 - Evidence: `EVIDENCE.md` (clean log ready for Slice 09A)
