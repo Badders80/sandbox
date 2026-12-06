@@ -83,7 +83,7 @@ Executed: 2026-12-07
 - Baseline: `d0aa2952969556406692a44f17e6c79231e719e1` (Slice 09A PASS)
 - Implementation commit: `8917776`
 - Record branch: `sprint-09-planning`
-- Record commit: reported in the Slice 09B handoff after this record is committed
+- Record commit: `f76a490` (09B PASS block + raw evidence and screenshots); the follow-up record commit is reported in the handoff
 - Raw verification: `evidence/09B-verify.txt`
 - Browser walk transcript: `evidence/09B-auth-return.txt`
 - Desktop screenshot: `evidence/09B-desktop-modal.png` (1440×900)
