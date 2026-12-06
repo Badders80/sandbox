@@ -1,11 +1,11 @@
 # Sprint 09 — Purchase flow completion (6 beats, steps 0–5)
 
-Status: DRAFT — starting point locked; plan requires revision (2026-12-06)
+Status: DRAFT — plan revised against baseline; awaiting Owner approval (2026-12-06)
 
 ## Next action
 
-Revise the Sprint 09 slices from `BASELINE.md` and the existing DoDs. Do not
-activate Sprint 09 until the revised plan is approved.
+Owner approves PLAN.md v2.0, then activate Slice 09A. Do not activate Sprint 09
+before approval.
 
 ## Position in the build
 
@@ -16,9 +16,9 @@ activate Sprint 09 until the revised plan is approved.
 
 ## Current position
 
-- PLAN.md v1.0 is preserved as a draft but is superseded and requires revision.
+- PLAN.md v2.0 is revised from `BASELINE.md`; the prior draft is superseded.
 - DevViewportToggle added to `PurchaseJourney` for dual-viewport testing.
-- Engine APIs complete: `/api/purchase/quote`, `/api/purchase/documents`, `/api/purchase/identity`, `/api/purchase/checkout`.
+- Engine proxy routes exist; live behaviour remains unverified.
 - Legacy reference: `/home/evo/evolution/engine/website` (beat timing, modal shell, 4 NZTR declarations).
 - Visual prototype: `/home/evo/sandbox/rebuild/purchase-flow-v2-with-deck.html`.
 
@@ -28,8 +28,8 @@ activate Sprint 09 until the revised plan is approved.
 - Visual polish (Impeccable pass) deferred to post-launch per founder review.
 - Desktop: modal over horse page (`z-[10000]`, fixed 512×900, `inert` horse page).
 - Mobile: full-screen `/invest` route (same step components).
-- Beat machine: `MIN_BEAT_MS=1400`, `REDIRECT_GRACE_MS=8000ms` on every transition.
-- Auth inline via `AuthCardDialog` with `next` return path.
+- No artificial `MIN_BEAT_MS` hold by default; `DESIGN.md` Rule 24 governs.
+- Auth inline via `EntryGateModal` / `open-entry-gate` with `next` return path.
 
 ## Artifacts
 
@@ -41,5 +41,5 @@ activate Sprint 09 until the revised plan is approved.
 
 ## Blockers
 
-- None for plan revision. Sprint 09 remains inactive.
+- None for approval review. Sprint 09 remains inactive.
 

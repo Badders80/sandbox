@@ -1,360 +1,264 @@
 # Sprint 09 — Purchase Flow Completion (6 Beats, Steps 0–5)
 
-**Plan version:** 1.0 (2026-12-06)
-**Plan status:** DRAFT — awaiting Owner approval
+**Plan version:** 2.0 (2026-12-06)
+**Plan status:** DRAFT — revised against the Sprint 08 baseline; awaiting Owner approval
 **Owner:** Evo
 **Executor:** Codex in current chat
 **Auditor:** Owner-managed independent `kimi-k2.7-code` auditor; assigned per executed slice
 
-**Parent:** `/home/evo/sandbox/mvp/LAUNCH-DOD.md`, work plan G. Post-launch hardening.
-**Reference build:** `/home/evo/evolution/engine/website` (legacy production — source of truth for beats, timing, modal shell)
-**Visual prototype:** `/home/evo/sandbox/rebuild/purchase-flow-v2-with-deck.html` (design tokens, animations, step sequence)
-**V2 target:** `/home/evo/evolution/engine_v2/website`
-**Founder review:** `/home/evo/sandbox/mvp/sessions/sprints/founder-review/README.md` (functional requirements only; visual polish deferred)
+**Code branch:** `sprint-09-purchase-flow`
+**Code baseline:** `sprint-08-baseline` / `3838edfa9794d727ca6104c7d6fc32fc30dc2460`
+**Record branch:** `sprint-09-planning`
+**Record baseline:** `sessions/sprints/08-purchase-flow-alignment/BASELINE.md`
+**Starting pointer:** `sessions/sprints/09-purchase-flow-completion/START.md`
+
+**Unchanged authorities:**
+
+- Commercial trust floor: `/home/evo/sandbox/mvp/DOD.md`
+- Production handoff: `/home/evo/sandbox/mvp/LAUNCH-DOD.md`
+- Design authority: `/home/evo/evolution/engine_v2/website/website/DESIGN.md`
 
 ---
 
 ## One-sentence outcome
 
-The V2 purchase flow matches the legacy step-for-step, beat-for-beat: Step 0 rail hook → modal over horse page (desktop) / full-screen route (mobile) → Terms (Step 1) with stepper + 4-row + governance → Documents (Step 2) with asset story + PDS/SA accordion (scroll-to-end, in-doc tick, 4 NZTR declarations, select-all, name-bound) → KYC (Step 3) with landing gate + QR handoff + return-to-origin → Checkout (Step 4) with commitment card + Stripe badge + beat + redirect grace → Confirm (Step 5) celebration + 2 exits; every transition holds `MIN_BEAT_MS=1400`, Stripe handoffs respect `REDIRECT_GRACE_MS=8000ms`.
+One genuine six-beat purchase journey, Steps 0–5, works without dead ends on
+desktop and mobile, uses the existing V2 auth and engine contracts, and is
+proved by current evidence against the unchanged DoDs.
 
----
+## Baseline facts
 
-## Scope lock (from founder review)
+- `pnpm verify` FAIL at website typecheck.
+- `just verify-db` PASS.
+- No live walk occurred inside Sprint 08.
+- Historical Sprint 08 A–F PASS claims are not current proof.
+- The current source contains a duplicated render branch, mixed
+  `verify`/`accept`/`kyc` state vocabulary, an incomplete resolved-offer shape,
+  seven declarations instead of four NZTR declarations, an invalid KYC return
+  view, and an unused redirect-grace constant.
 
-**In (functional only — visual polish deferred to post-launch Impeccable pass):**
+## Design-authority decision
 
-- **Beat machine on EVERY transition:** `MIN_BEAT_MS=1400`, `holdBeat()` (paint + hold), beat status `gate` → `idle` → `pending` → `redirecting`.
-- **Stripe redirect grace:** `REDIRECT_GRACE_MS=8000ms` — if buyer still on page after 8s, show retry gate instead of spinner.
-- **Desktop:** Modal over horse page (`z-[10000]`, fixed inset, dark backdrop, horse page visible, `inert`, scroll-locked, focus trap, Escape/backdrop close, focus restoration). Same dialog system as entry gate.
-- **Mobile:** Full-screen `/invest` route — same step content, deep-linkable, refresh-safe (state in URL).
-- **Step 0 (Rail):** Sticky 300px desktop, conversion bar mobile; $65/mo per 1%, green "AVAILABLE" badge, "BECOME AN OWNER" CTA → `router.push('?open=1&units=X', { scroll: false })`.
-- **Step 1 (Terms):** "Your Investment Explained" eyebrow + horse name (22px), stake stepper (▲/▼, editable, 0.10% steps, live pricing via `/api/purchase/quote`), 4-row summary (Initial Payment / Monthly thereafter / Lease Term / **Distribution GREEN**), Governance trust card, CTA "Investment Terms & Conditions" → advances with beat.
-- **Step 2 (Documents):** Asset story (2 sentences + 3 icon facts) → PDS accordion (scroll-to-end enables in-doc tick "Accept & Complete" → auto-collapses to COMPLETE, opens SA) → SA accordion (locked until PDS done, scroll-to-end, 4 NZTR declarations + select-all, in-doc tick uses PDS name) → CTA "Next (KYC)" gated on both.
-- **Step 3 (KYC):** Landing gate (NZTR explanation, summary card, "Verify with Stripe Identity" CTA — nothing leaves until pressed) → QR handoff (desktop → mobile, face scan, return-to-origin) → returning investor "Confirm this is [Name]" active checkbox → failed amber (retry, contact compliance, back to marketplace) → beat on entry.
-- **Step 4 (Checkout):** Landing gate ("Next we'll take you to Stripe to pay") → commitment card (horse, stake, initial large, monthly, term end) → Stripe trust badge (256-bit encrypted) → CTA "Pay $XX with Stripe" (nothing leaves until pressed) → Stripe Checkout → beat on entry, `REDIRECT_GRACE_MS=8000ms`.
-- **Step 5 (Confirm):** Celebration halo + green checkmark, "Welcome to Ownership", ownership record (Contract Ref, Syndicate ID, Identity ✓, Payment ●, Status ● GREEN), two exits ("Return to marketplace" + "View MyStable →"), pending state (amber clock, Awaiting Webhook, refresh/contact).
-- **Auth gate inline:** `AuthCardDialog` opens over modal (desktop) / page (mobile); `next` return path preserved through sign-in/sign-up.
-- **Name flow:** Step 2 prefilled from signup; user approves/edits first+last; confirm sets `legal_name_confirmed_at`; typed signature must match. KYC mismatch loops back to Step 2.
-- **Engine APIs only:** Step components call website HTTP proxies (`fetchEngineQuote`, `fetchEngineDocuments`, `postEngineIdentity`, `postEngineCheckout`) — no engine imports, no business logic in UI.
+`DESIGN.md` Rule 24 forbids holding conversion steps behind artificial elapsed
+time. Sprint 09 therefore defaults to **no `MIN_BEAT_MS` hold**. The legacy
+1400 ms beat may be reintroduced only by an explicit Owner amendment to the
+design authority. This prevents Sprint 09 from inheriting the baseline's
+architecture conflict.
+
+## Scope lock
+
+**In:**
+
+- Repair the purchase-flow build and state machine.
+- Complete Steps 0–5 with the existing auth, modal, mobile route, and engine
+  proxies.
+- Use the existing `EntryGateModal` / `open-entry-gate` auth path.
+- Preserve refresh-safe URL state and inline return paths.
+- Produce current desktop/mobile and test-mode evidence.
 
 **Out:**
 
-- Visual restyle (Impeccable pass against `DESIGN.md` §7–§8) — deferred to post-launch.
-- Changing step sequence, beat timing, or content hierarchy.
-- Separate login page / side-quest auth.
-- New window / page on desktop for Steps 1–5.
-- 7 declarations (legacy has 4 NZTR).
-- Mockup placeholders — numbers from `pricingForUnits` only.
-- Auto-advance without beat hold.
-- Spinner-only Stripe handoff.
-- Vocabulary outside locked list (Stakes/Co-owners, Settlement/Distribution/Prize money, Evolution Stables).
+- Visual restyle or Impeccable polish.
+- A new DoD or any change to `DOD.md` / `LAUNCH-DOD.md`.
+- Real payment, KYC submission, rollback, or external transaction by the agent.
+- Reopening Sprint 08 implementation.
+- Activating Sprint 09 before Owner approval.
 
 ---
 
-## Command roots
+## Slice plan
 
-- Implementation root: `/home/evo/evolution/engine_v2/website`
-- Next.js app: `/home/evo/evolution/engine_v2/website/website`
-- Sprint root: `/home/evo/sandbox/mvp`
-- Sprint folder: `/home/evo/sandbox/mvp/sessions/sprints/09-purchase-flow-completion`
-- Evidence root: `/home/evo/sandbox/mvp/sessions/sprints/09-purchase-flow-completion/evidence`
+### Slice 09A — Build repair and state-machine consolidation
 
-Run `pnpm`, build, repository commands from implementation root. Governance/evidence commands from sprint root.
-
----
-
-## Legacy beat contracts (copied from `/home/evo/evolution/engine/website`)
-
-### Beat machine (from `purchase-flow-modal.tsx`)
-
-```ts
-type Beat = 'gate' | 'idle' | 'pending' | 'redirecting' | 'error'
-const MIN_BEAT_MS = 1400
-const REDIRECT_GRACE_MS = 8000
-
-async function holdBeat(startedAt: number): Promise<void> {
-  await nextPaint() // 2 rAF
-  const elapsed = Date.now() - startedAt
-  if (elapsed < MIN_BEAT_MS) await sleep(MIN_BEAT_MS - elapsed)
-}
-```
-
-**Every step transition:**
-1. Set beat = `gate` → paint → `holdBeat()` → beat = `idle`
-2. User action → beat = `pending` → network call
-3. On redirect: beat = `redirecting`, start `REDIRECT_GRACE_MS` timer
-4. If timer fires before navigation → beat = `error`, show retry gate
-
-### Modal shell (desktop)
-
-- `z-[10000]`, fixed inset, dark backdrop (`bg-black/85`)
-- Frame: `max-w-lg h-[900px] max-h-[calc(100dvh-2rem)]` — **never scrolls** (overflow-hidden flex-col)
-- Header row: Back (if any) + Close (✕, 44×44, right inset)
-- Step owns `flex-1` middle zone; footer pinned
-- Body scroll lock: `document.body.style.overflow = 'hidden'`
-- Horse page content: `inert` attribute set, visible behind backdrop
-
-### Mobile route
-
-- `/marketplace/[slug]/invest?view=terms&units=X` — full-screen, same step content
-- Deep-linkable, refresh-safe (state in URL)
-
-### Auth gate (inline, not side-quest)
-
-- `AuthCardDialog` opens over modal (desktop) / page (mobile)
-- `next` return path preserved through sign-in/sign-up
-- Server actions `signInWithEmailAction` / `signUpWithEmailAction` redirect to `next`
-
----
-
-## Slice plan (each slice = one functional piece + gates)
-
-### Slice 09A — Step Component Extraction
-
-**Entry state:**
-- V2 `PurchaseJourney.tsx` (2400+ lines) contains all step logic inline.
-- Engine APIs: `/api/purchase/quote`, `/api/purchase/documents`, `/api/purchase/identity`, `/api/purchase/checkout` — all implemented.
-- DevViewportToggle added for testing.
+**Entry state:** clean `sprint-09-purchase-flow` at `3838edf`.
 
 **Build steps:**
-1. Create `website/src/components/purchase/steps/` directory.
-2. Extract pure step components (viewport-agnostic, receive props only):
-   - `Step1Terms.tsx` — Terms + stepper + 4-row + governance + CTA
-   - `Step2Documents.tsx` — Asset story + PDS/SA accordion + declarations + name flow
-   - `Step3KYC.tsx` — Landing gate + QR handoff + returning + failed
-   - `Step4Checkout.tsx` — Landing gate + commitment card + Stripe badge + CTA
-   - `Step5Confirm.tsx` — Celebration + ownership record + exits + pending
-3. Each component: TypeScript, React, no engine imports, calls website HTTP proxies.
-4. `PurchaseJourney` imports and renders step components based on `view` state.
-5. DevViewportToggle verifies both desktop modal frame and mobile full-screen.
+
+1. Fix the website typecheck failures in `PurchaseJourney.tsx`.
+2. Remove the duplicated render branches and one of the duplicate JSX trees.
+3. Align `PurchasePreviewState`, `currentStage`, `currentKyc`, and
+   `resolvedOffer` on one vocabulary.
+4. Make the progress indicator match the actual five purchase stages.
+5. Keep the existing engine proxies and auth contracts unchanged.
 
 **Pass condition:**
-- Step components render correctly in both viewports.
-- `pnpm verify` exit 0. `just verify-db` PASS.
-- Visual: matches legacy step content (prototype + legacy reference).
 
-**Evidence artifacts:**
-- `evidence/09A-steps-desktop.png`, `evidence/09A-steps-mobile.png`, `evidence/09A-verify.txt`.
+- `pnpm verify` exit 0.
+- `just verify-db` PASS.
+- No `view=verify` state remains in the purchase flow.
 
-**Manual/external steps:** None.
+**Evidence:** `evidence/09A-verify.txt`, `evidence/09A-state-machine.txt`.
 
-**Out of bounds:** No modal shell, no beat machine, no rail, no auth gate.
+**Out of bounds:** no rail, modal, auth, KYC, checkout, or visual changes.
 
-**Hands to:** Slice 09B.
+**Hands to:** 09B.
 
 ---
 
-### Slice 09B — Beat Machine Hook + Redirect Grace Timer
-
-**Entry state:**
-- Slice 09A complete; step components extracted and wired in `PurchaseJourney`.
+### Slice 09B — Step 0: rail, modal shell, mobile route, inline auth
 
 **Build steps:**
-1. Create `website/src/lib/beatTiming.ts` (port from legacy):
-   - `MIN_BEAT_MS = 1400`
-   - `REDIRECT_GRACE_MS = 8000`
-   - `nextPaint()` (double rAF)
-   - `holdBeat(startedAt: number): Promise<void>`
-   - `useBeat()` hook returning `{ beat, setBeat, holdBeat }`
-2. Integrate `useBeat` into each step component:
-   - On mount: `beat = 'gate'` → paint → `holdBeat()` → `beat = 'idle'`
-   - On CTA click: `beat = 'pending'` → network call → on redirect: `beat = 'redirecting'`
-3. Stripe redirect grace timer in Step 4 (Checkout):
-   - On `window.location.assign(checkoutUrl)`, start `REDIRECT_GRACE_MS` timer
-   - If timer fires before navigation: `beat = 'error'`, show retry gate (not spinner)
-4. Visual indicator: beat status drives header progress segments (5 steps).
+
+1. Keep the rail price, availability, and ownership CTA aligned with the engine
+   listing.
+2. Desktop opens the modal over the horse page with `inert`, scroll lock, focus
+   trap, Escape/backdrop close, and focus restoration.
+3. Mobile uses `/marketplace/[slug]/invest`.
+4. Unsigned users enter through the existing `EntryGateModal` and return to the
+   same horse, view, and stake.
+5. Use the current URL vocabulary: `buy=1`, `view=...`, `stake=...`.
 
 **Pass condition:**
-- Every step transition shows `gate` state for ≥1400ms (visible paint).
-- Stripe redirect: retry gate appears at 8s if navigation hasn't occurred.
-- `pnpm verify` exit 0. `just verify-db` PASS.
-- Visual: beat timing matches legacy (prototype demonstrates).
 
-**Evidence artifacts:**
-- `evidence/09B-beat-entry.gif`, `evidence/09B-redirect-grace.gif`, `evidence/09B-verify.txt`.
+- Desktop and mobile both reach Step 1 from the rail.
+- Auth returns to the originating step without losing stake.
+- `pnpm verify` and `just verify-db` pass.
 
-**Manual/external steps:** None.
+**Evidence:** desktop/mobile screenshots and auth-return capture.
 
-**Out of bounds:** No modal shell, no rail, no auth gate.
+**Out of bounds:** no Terms/Documents/KYC/checkout changes.
 
-**Hands to:** Slice 09C.
+**Hands to:** 09C.
 
 ---
 
-### Slice 09C — Wire Steps into `/invest` Route (Deep-Link Fallback)
-
-**Entry state:**
-- Slices 09A–09B complete; step components + beat machine working in `PurchaseJourney`.
+### Slice 09C — Step 1: Terms and live quote
 
 **Build steps:**
-1. `PurchaseJourney` reads `searchParams` for `view`, `stake`, `preview` — drives initial state.
-2. URL updates on step advance (replace, not push): `?view=accept&stake=1.50` etc.
-3. Deep-linkable: pasted URL restores exact step + stake.
-4. Refresh-safe: no localStorage dependency for step state.
-5. Preview mode (existing) works for all steps.
-6. DevViewportToggle verifies mobile full-screen route works end-to-end.
+
+1. Render the live engine quote, stake stepper, 4-row summary, and governance
+   card.
+2. Keep pricing exclusively engine-authoritative.
+3. Advance to Documents with the selected stake preserved in URL state.
 
 **Pass condition:**
-- `/invest?view=terms&stake=2.0` opens at Step 1 with 2% stake.
-- Step advances update URL; browser back/forward works.
-- Full 6-beat walk completes on mobile viewport.
-- `pnpm verify` exit 0. `just verify-db` PASS.
 
-**Evidence artifacts:**
-- `evidence/09C-deep-link.gif`, `evidence/09C-full-walk-mobile.gif`, `evidence/09C-verify.txt`.
+- Stake changes update quote and summary.
+- No fixture pricing is used in the live path.
+- Gates pass.
 
-**Manual/external steps:** None.
+**Evidence:** desktop/mobile Terms captures and quote-change capture.
 
-**Out of bounds:** No desktop modal shell, no rail.
+**Out of bounds:** no document signing or payment changes.
 
-**Hands to:** Slice 09D.
+**Hands to:** 09D.
 
 ---
 
-### Slice 09D — Step 0: Right Rail + Modal Open Gate
-
-**Entry state:**
-- V2 horse page (`/marketplace/[slug]`) renders with existing `HorseOfferRail`.
-- Engine quote API returns live pricing.
-- `/invest` route complete (Slice 09C).
+### Slice 09D — Step 2: Documents and name-bound signing
 
 **Build steps:**
-1. Update `HorseOfferRail` → price per 1% ($65/mo), green "AVAILABLE" badge, "BECOME AN OWNER" CTA.
-2. Sticky 300px desktop, conversion bar mobile.
-3. CTA uses `usePurchaseFlowOpener` → `router.push('?open=1&units=X', { scroll: false })`.
-4. `PurchaseFlowHost` on horse page reads `?open=1`:
-   - Desktop: mounts `PurchaseFlowModal` in portal (modal over horse page)
-   - Mobile: redirects to `/invest?view=terms&units=X` (Slice 09C)
-5. Beat on modal open: `gate` → paint → `holdBeat()` → `idle`.
+
+1. Add the asset story.
+2. Make PDS and SA sequential: PDS scroll-to-end and tick unlock SA.
+3. Use exactly four NZTR declarations with select-all.
+4. Bind the typed signature to the confirmed account name.
+5. Persist the acceptance snapshot per stake and document hashes.
 
 **Pass condition:**
-- Rail shows $65/mo per 1%, green AVAILABLE, "BECOME AN OWNER" CTA.
-- CTA opens modal (desktop) / `/invest` route (mobile) with beat hold.
-- Horse page visible behind modal, scroll-locked, `inert`.
-- `pnpm verify` exit 0. `just verify-db` PASS.
 
-**Evidence artifacts:**
-- `evidence/09D-rail-desktop.png`, `evidence/09D-rail-mobile.png`, `evidence/09D-modal-open.gif`, `evidence/09D-verify.txt`.
+- SA remains locked until PDS is complete.
+- CTA remains disabled until both documents and declarations are complete.
+- Gates pass.
 
-**Manual/external steps:** None.
+**Evidence:** asset-story, PDS, SA, and signature captures.
 
-**Out of bounds:** No changes to Steps 1–5 components.
+**Out of bounds:** no KYC or checkout changes.
 
-**Hands to:** Slice 09E.
+**Hands to:** 09E.
 
 ---
 
-### Slice 09E — Desktop Modal Shell
-
-**Entry state:**
-- Slice 09D complete; `PurchaseFlowHost` opens modal on desktop.
-- Step components + beat machine ready.
+### Slice 09E — Step 3: KYC identity gate
 
 **Build steps:**
-1. Create `PurchaseFlowModal.tsx` (port from legacy `purchase-flow-modal.tsx` shell):
-   - `z-[10000]`, fixed inset, dark backdrop `bg-black/85`
-   - Frame: `max-w-lg h-[900px] max-h-[calc(100dvh-2rem)]` — **never scrolls** (overflow-hidden flex-col)
-   - Header row: Back (if any) + Close (✕, 44×44, right inset)
-   - Step owns `flex-1` middle zone; footer pinned
-   - Body scroll lock: `document.body.style.overflow = 'hidden'`
-   - Horse page content: `inert` attribute set, visible behind backdrop
-   - Focus trap, Escape/backdrop close, focus restoration on close
-2. Render step components (from Slice 09A) inside modal frame.
-3. Beat machine (Slice 09B) drives transitions inside modal.
-4. Close handler: `router.replace()` strips `open`, preserves `units`.
+
+1. Render landing, QR handoff, returning-investor, and failed states.
+2. Start Stripe Identity only through the existing identity proxy.
+3. Return to `view=kyc` with the selected stake.
+4. Recheck status without losing acceptance.
 
 **Pass condition:**
-- Modal opens over horse page, horse page visible + `inert` + scroll-locked.
-- Fixed frame size (never resizes between steps).
-- Header progress (5 segments) updates per step.
-- Close returns to horse page with `units` preserved.
-- `pnpm verify` exit 0. `just verify-db` PASS.
-- Visual: matches legacy modal shell (prototype + legacy reference).
 
-**Evidence artifacts:**
-- `evidence/09E-modal-shell.png`, `evidence/09E-focus-trap.gif`, `evidence/09E-verify.txt`.
+- No redirect occurs before the landing gate.
+- Return-to-origin lands on the KYC step.
+- Gates pass.
 
-**Manual/external steps:** None.
+**Evidence:** KYC state captures and return-path capture.
 
-**Out of bounds:** No changes to step components, no mobile changes.
+**Out of bounds:** no real KYC submission and no checkout changes.
 
-**Hands to:** Slice 09F.
+**Hands to:** 09F.
 
 ---
 
-### Slice 09F — Inline Auth Gate
-
-**Entry state:**
-- Slices 09D–09E complete; modal opens on desktop, route on mobile.
-- User may not be signed in when clicking "BECOME AN OWNER".
+### Slice 09F — Step 4: Checkout gate
 
 **Build steps:**
-1. `PurchaseFlowHost` detects unsigned user on `?open=1`:
-   - Opens `AuthCardDialog` over modal (desktop) / page (mobile)
-   - `next` return path = current horse + stake (`/marketplace/[slug]?open=1&units=X`)
-2. `AuthCardDialog` (port from legacy `auth-card.tsx`):
-   - Google OAuth (one click, scrapes given_name/family_name)
-   - Email signup (First name + Last name required, plus email/password)
-   - No name confirmation at signup — happens at Step 2
-   - On complete: redirects to `next` (returns to purchase flow at same step)
-3. If user signed in but first/last missing: Step 2 shows fields required, fill and confirm.
-4. `legal_name_confirmed_at` set at Step 2 confirm — **not at signup**.
+
+1. Render the commitment card and Stripe trust badge.
+2. Start hosted Stripe Checkout through the existing checkout proxy.
+3. Handle cancel and return states without dead ends.
+4. Add redirect-grace handling only if the Owner approves the design exception;
+   otherwise keep the existing navigation behavior.
 
 **Pass condition:**
-- Unsigned user: "BECOME AN OWNER" → auth dialog → returns to same step + stake.
-- Google signup: one click, name scraped, returns to purchase flow.
-- Email signup: First + Last required, returns to purchase flow.
-- No name confirmation at signup; Step 2 handles it.
-- `pnpm verify` exit 0. `just verify-db` PASS.
 
-**Evidence artifacts:**
-- `evidence/09F-auth-google.gif`, `evidence/09F-auth-email.gif`, `evidence/09F-return-path.gif`, `evidence/09F-verify.txt`.
+- No payment leaves before the CTA.
+- Cancel returns to the checkout gate.
+- Gates pass.
 
-**Manual/external steps:**
-- Owner: confirm Google OAuth works (Sprint 07 dependency).
+**Evidence:** checkout-gate, cancel, and return captures.
 
-**Out of bounds:** No changes to step components, beat machine, modal shell.
+**Out of bounds:** no real payment by the agent.
 
-**Hands to:** Slice 09G.
+**Hands to:** 09G.
 
 ---
 
-### Slice 09G — End-to-End Verification + Evidence Capture
-
-**Entry state:**
-- Slices 09A–09F complete; full 6-beat flow functional on both viewports.
+### Slice 09G — Step 5: confirmation and MyStable
 
 **Build steps:**
-1. Execute full 6-step walk on desktop (modal) and mobile (route):
-   - Step 0: Rail → "BECOME AN OWNER"
-   - Step 1: Terms → stepper → CTA
-   - Step 2: Documents → asset story → PDS/SA accordion → name-bound signing → declarations select-all → CTA
-   - Step 3: KYC → landing gate → Stripe Identity QR → return-to-origin → CTA
-   - Step 4: Checkout → commitment card → Stripe Checkout (test card) → CTA
-   - Step 5: Confirm → celebration → ownership record → exits
-2. Verify beat timing on every transition (`MIN_BEAT_MS=1400`).
-3. Verify redirect grace timer (`REDIRECT_GRACE_MS=8000ms`).
-4. Verify auth gate return path.
-5. Verify KYC mismatch loop (if testable).
-6. Capture evidence per slice + full walk.
+
+1. Render complete, pending, and exception confirmation states.
+2. Show the ownership record and two exits.
+3. Make live Stripe success reach the correct confirmation or MyStable pending
+   state.
+4. Prove MyStable and the operator ledger agree with the sale.
 
 **Pass condition:**
-- Full walk completes without error on both desktop and mobile.
-- All beat timings hold.
-- Redirect grace works.
-- Auth gate returns to correct step.
-- `pnpm verify` exit 0. `just verify-db` PASS.
-- Kimi audit 09G PASS.
 
-**Evidence artifacts:**
-- `evidence/09G-full-walk-desktop.gif`, `evidence/09G-full-walk-mobile.gif`, `evidence/09G-beat-timing.log`, `evidence/09G-redirect-grace.log`, `evidence/09G-verify.txt`.
+- Confirmation has no dead end.
+- Pending never claims ownership.
+- Gates pass.
 
-**Manual/external steps:**
-- Owner: execute test walk with test Stripe card.
-- Kimi: audit 09G.
+**Evidence:** confirmation, MyStable, ledger, and pack captures.
 
-**Out of bounds:** No code changes.
+**Out of bounds:** no visual polish and no schema changes.
+
+**Hands to:** 09H.
+
+---
+
+### Slice 09H — End-to-end evidence and Owner live walk
+
+**Build steps:**
+
+1. Run the full six-beat journey on desktop and mobile in test mode.
+2. Capture auth, quote, documents, KYC return, checkout return, confirmation,
+   MyStable, ledger, and executed pack evidence.
+3. Record exact commands, exit codes, and commit SHAs.
+4. Owner executes the final live walk only when explicitly authorised.
+
+**Pass condition:**
+
+- Current evidence matches the current commit.
+- Independent audit passes.
+- Owner accepts the live result.
+
+**Evidence:** `evidence/09H-*`.
+
+**Out of bounds:** no code changes in this slice.
 
 **Hands to:** Sprint 09 close.
 
@@ -362,33 +266,14 @@ async function holdBeat(startedAt: number): Promise<void> {
 
 ## Cross-slice hard stops
 
-- Any beat transition without `holdBeat()` `MIN_BEAT_MS=1400`.
-- Stripe redirect without `REDIRECT_GRACE_MS=8000ms` handling.
-- Desktop Steps 1–5 not in modal over horse page (horse page not visible/`inert`/scroll-locked).
-- Auth gate redirects to separate page (must be inline dialog).
-- Step content hierarchy changed from legacy spec.
-- 7 declarations (must be 4 NZTR with select-all).
-- Mockup placeholders in pricing.
-- Credential value in source, logs, evidence, or browser output.
-- Any required gate fails after three focused fixes.
-
----
+- Any use of fixture pricing in a live path.
+- Any return to `view=verify`.
+- Any payment or KYC submission by the agent.
+- Any new DoD or design-authority amendment without Owner approval.
+- Any required gate failure left unresolved after three focused fixes.
 
 ## Sprint close gate
 
-Slices 09A–09G pass independent audits and Owner acceptance.
-`EVIDENCE.md`, beat timing evidence, redirect grace evidence all exist.
-`pnpm verify`, `just verify-db`, Sprint 09 freshness gate pass.
-Only then may `STATE.md` become `COMPLETE`.
-
----
-
-## Notes for executor
-
-- **Work from V2 implementation root:** `/home/evo/evolution/engine_v2/website`
-- **Reference legacy code** in `/home/evo/evolution/engine/website` for exact beat timing, modal shell, declarations, asset story.
-- **Use DevViewportToggle** in `PurchaseJourney` to test both viewports during development.
-- **Engine APIs are complete** — step components call website HTTP proxies only.
-- **Visual polish is explicitly out of scope** — founder review defers Impeccable pass to post-launch.
-- **Each slice must pass `pnpm verify` and `just verify-db`** before handing to next.
-
+Slices 09A–09H pass independent audits and Owner acceptance. Current
+`pnpm verify`, `just verify-db`, and evidence checks pass. Only then may
+`STATE.md` become `COMPLETE`.
