@@ -1,0 +1,45 @@
+Sprint 08 — Slice D verification
+Date: 2026-12-04
+
+Command: pnpm verify
+Result: exit 0
+
+website test: Test Files 25 passed (25)
+website test: Tests 187 passed (187)
+engine test: Test Files 36 passed | 1 skipped (37)
+engine test: Tests 482 passed | 1 skipped (483)
+website build: Done
+engine build: Done
+
+Command: VERIFY_DB_URL='postgresql://postgres:postgres@127.0.0.1:54422/postgres' just verify-db
+Result: verify-db: PASS
+failures: 0
+
+Browser: KYC landing
+Investor Identity Gate rendered.
+Stripe Identity explanation, 2-minute estimate, no-charge copy and allocation summary rendered.
+No redirect occurred before the CTA was pressed.
+
+Browser: KYC in progress
+QR code rendered.
+Face scan and return-to-desktop copy rendered.
+Status: Awaiting Stripe verification.
+
+Browser: returning investor
+“You've already completed your identity check” rendered.
+Confirm-this-is checkbox was required.
+Continue to payment was disabled until the checkbox was checked.
+
+Browser: failed KYC
+Amber issue state rendered.
+“Someone from Evolution will be in touch” rendered.
+Retry, Contact compliance and Back to marketplace options rendered.
+
+Progress state:
+{"eyebrow":"STEP 3 OF 5 · IDENTITY CHECK","segments":5,"activeStep":"Step 3 of 5"}
+
+Evidence files:
+evidence/08D-kyc-landing.png (1440 x 1100)
+evidence/08D-kyc-qr.png (1440 x 1100)
+evidence/08D-kyc-returning.png (1440 x 1100)
+evidence/08D-kyc-failed.png (1440 x 1100)

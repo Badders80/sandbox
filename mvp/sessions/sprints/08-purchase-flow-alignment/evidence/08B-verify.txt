@@ -1,0 +1,50 @@
+Sprint 08 — Slice B verification
+Date: 2026-12-04
+
+Command: pnpm verify
+Result: exit 0
+
+website test: Test Files 25 passed (25)
+website test: Tests 184 passed (184)
+engine test: Test Files 36 passed | 1 skipped (37)
+engine test: Tests 482 passed | 1 skipped (483)
+website build: Done
+engine build: Done
+
+Command: VERIFY_DB_URL='postgresql://postgres:postgres@127.0.0.1:54422/postgres' just verify-db
+Result: verify-db: PASS
+failures: 0
+
+Browser: desktop 1440x1100
+Modal geometry and state:
+{"dialogWidth":512,"bodyOverflow":"hidden","horseInert":true,"progressSegments":5,"activeStep":"Step 1 of 5"}
+
+Desktop Terms content verified:
+Mulan The Brave (NZ)
+STEP 1 OF 5 · INVESTMENT TERMS
+Price $7 NZD
+Per month, for a 0.10% stake
+Your stake 0.10%
+Min 0.10% · Max 4.00%
+Initial Payment $35 NZD
+Monthly thereafter $7 NZD
+Lease Term Jun 2027
+Investor Return 75% Gross Stakes
+Syndicate Governance
+INVESTMENT TERMS & CONDITIONS
+
+Live stepper:
+0.10% -> 0.20%
+$7 NZD -> $13 NZD
+$35 NZD -> $65 NZD
+
+Browser: mobile 390x844
+Full-screen route:
+/marketplace/mulan-the-brave/invest?view=terms&preview=1
+Terms CTA advanced to:
+/marketplace/mulan-the-brave/invest?view=verify&stake=0.1
+
+Evidence files:
+evidence/08B-terms-desktop.png (1440 x 1100)
+evidence/08B-terms-mobile.png (390 x 844)
+evidence/08B-stepper-live.gif (512 x 1052)

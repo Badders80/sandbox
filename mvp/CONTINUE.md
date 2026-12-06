@@ -3,11 +3,12 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Register the 07E Google redirect URIs, then resume the Slice 07C
-live walk.
+**Next action:** Revise Sprint 09 against
+`sessions/sprints/08-purchase-flow-alignment/BASELINE.md`. Do not activate
+Sprint 09 yet.
 
-**Active sprint:** `07-security-cutover` — 07E blocked on Google redirect-URI
-registration; Slice 07C live walk remains paused.
+**Active sprint:** `08-purchase-flow-alignment` — baseline-locked; Slice G
+transferred to Sprint 09. No live walk occurred inside Sprint 08.
 
 ## Completed
 

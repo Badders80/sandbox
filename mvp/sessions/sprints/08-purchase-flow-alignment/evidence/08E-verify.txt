@@ -1,0 +1,40 @@
+Sprint 08 — Slice E verification
+Date: 2026-12-04
+
+Command: pnpm verify
+Result: exit 0
+
+website test: Test Files 25 passed (25)
+website test: Tests 188 passed (188)
+engine test: Test Files 36 passed | 1 skipped (37)
+engine test: Tests 482 passed | 1 skipped (483)
+website build: Done
+engine build: Done
+
+Command: VERIFY_DB_URL='postgresql://postgres:postgres@127.0.0.1:54422/postgres' just verify-db
+Result: verify-db: PASS
+failures: 0
+
+Browser: payment landing
+Complete Settlement rendered.
+“Next we’ll take you to Stripe to pay” rendered.
+Commitment card rendered with horse, 0.10% stake, $35 initial payment, $7 monthly and Jun 2027 term end.
+Secure Checkout by Stripe and 256-bit encrypted copy rendered.
+No redirect occurred before the CTA was pressed.
+CTA label: PAY $35 WITH STRIPE.
+
+Browser: declined payment
+Payment Failed rendered.
+“Nothing has been charged” rendered.
+Try again, Contact Evolution Stables and Back to marketplace options rendered.
+Try again restored the ready payment gate.
+
+Browser: cancelled payment
+Payment Cancelled rendered with the same three recovery paths.
+
+Browser: accepted payment
+Pay with Stripe advanced to “Confirming your purchase”.
+
+Evidence files:
+evidence/08E-payment-gate.png (1440 x 1100)
+evidence/08E-payment-declined.png (1440 x 1100)

@@ -1,0 +1,40 @@
+Sprint 08 — Slice F verification
+Date: 2026-12-04
+
+Command: pnpm verify
+Result: exit 0
+
+website test: Test Files 25 passed (25)
+website test: Tests 189 passed (189)
+engine test: Test Files 36 passed | 1 skipped (37)
+engine test: Tests 482 passed | 1 skipped (483)
+website build: Done
+engine build: Done
+
+Command: VERIFY_DB_URL='postgresql://postgres:postgres@127.0.0.1:54422/postgres' just verify-db
+Result: verify-db: PASS
+failures: 0
+
+Browser: confirmed ownership
+Welcome to Ownership. rendered.
+Registered-owner copy rendered for Mulan The Brave (NZ), 0.10% lease active.
+Ownership record rendered:
+Contract Ref ES-DSL-2026-900018
+Syndicate ID NZTR-SYN-2026-MULAN
+Identity Verification ✓ Stripe Identity Verified
+Payment Settlement ● Confirmed via Stripe
+Status ● Logged & Active
+Two exits rendered: Return to marketplace and View MyStable.
+Progress: 5 segments, 5 complete, no active segment.
+
+Browser: pending settlement
+Settlement Pending rendered.
+Stripe webhooks copy rendered.
+Ownership record showed Awaiting Webhook and Pending Confirmation.
+Refresh status and Contact support rendered.
+Progress: 5 segments, 5 complete.
+Eyebrow: STEP 5 OF 5 · AWAITING CONFIRMATION.
+
+Evidence files:
+evidence/08F-confirmation.png (1440 x 1100)
+evidence/08F-confirmation-pending.png (1440 x 1100)

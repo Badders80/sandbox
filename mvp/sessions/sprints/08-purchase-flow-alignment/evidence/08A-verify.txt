@@ -1,0 +1,52 @@
+Sprint 08 — Slice A verification
+Date: 2026-12-04
+
+Command: pnpm verify
+Result: exit 0
+
+website test: Test Files 25 passed (25)
+website test: Tests 185 passed (185)
+engine test: Test Files 36 passed | 1 skipped (37)
+engine test: Tests 482 passed | 1 skipped (483)
+website build: Done
+engine build: Done
+
+Command: VERIFY_DB_URL='postgresql://postgres:postgres@127.0.0.1:54422/postgres' just verify-db
+Result: verify-db: PASS
+failures: 0
+
+Browser: desktop 1440x1100
+#offer text:
+DIGITAL SYNDICATION
+AVAILABLE
+Own The Experience
+PRICE
+$65per month
+per 1.0%
+RETURN
+75%
+return on stake won*
+Stable Access
+Quarterly visits to the training facility and trackside privileges.
+Real-time Updates
+Weekly audio and video reports from trainer Stephen Gray.
+BECOME AN OWNER
+→
+* For full investment details, see the Product Disclosure Statement and Syndicate Agreement.
+
+Computed rail geometry:
+{"width":300,"position":"sticky","top":"112px"}
+
+Desktop CTA: opens the purchase dialog over the horse page.
+Mobile CTA: navigates to /marketplace/mulan-the-brave/invest?view=terms
+
+Browser: mobile 390x844
+Conversion bar text:
+$65
+PER MONTH PER 1.0%
+BECOME AN OWNER
+→
+
+Evidence images:
+evidence/08A-rail-desktop.png (300 x 777)
+evidence/08A-rail-mobile.png (390 x 69)

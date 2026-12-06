@@ -1,0 +1,35 @@
+Sprint 08 — Slice C verification
+Date: 2026-12-04
+
+Command: pnpm verify
+Result: exit 0
+
+website test: Test Files 25 passed (25)
+website test: Tests 186 passed (186)
+engine test: Test Files 36 passed | 1 skipped (37)
+engine test: Tests 482 passed | 1 skipped (483)
+website build: Done
+engine build: Done
+
+Command: VERIFY_DB_URL='postgresql://postgres:postgres@127.0.0.1:54422/postgres' just verify-db
+Result: verify-db: PASS
+failures: 0
+
+Browser: signed-in document flow
+PDS opened first; Syndicate Agreement was locked.
+PDS scrolled to end; Accept & Complete unlocked.
+PDS signed as 08A Verify; document closed and SA opened automatically.
+SA scrolled to end; Select all checked all 7 declarations.
+SA signed as 08A Verify; both documents showed Signed ✓.
+CONTINUE TO VERIFICATION enabled only after both signatures.
+CTA advanced the shell to STEP 3 OF 5 · IDENTITY CHECK.
+
+Browser: signed-out direct Step 2 visit
+Account gate opened.
+Return path preserved:
+/marketplace/mulan-the-brave/invest?view=verify&stake=0.1
+
+Evidence files:
+evidence/08C-pds-signing.png (316 x 1553)
+evidence/08C-sa-declarations.png (316 x 2510)
+evidence/08C-auth-redirect.png (1440 x 1100)
