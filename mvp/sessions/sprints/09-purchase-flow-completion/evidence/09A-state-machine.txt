@@ -1,0 +1,21 @@
+COMMAND: rg -n state-machine and exact view split references
+website/src/app/login/actions.ts:34:  return `/marketplace/${slug}/invest?view=accept&stake=${encodeURIComponent(String(stake))}`
+website/src/components/purchase/PurchaseJourney.tsx:244:function currentStage(view: PurchasePreviewState): PurchaseStage {
+website/src/components/purchase/PurchaseJourney.tsx:266:function currentKyc(view: PurchasePreviewState): PurchaseKycState {
+website/src/components/purchase/PurchaseJourney.tsx:288:const PURCHASE_STAGE_LABELS = [
+website/src/components/purchase/PurchaseJourney.tsx:324:              {PURCHASE_STAGE_LABELS[index]}
+website/src/components/purchase/PurchaseJourney.tsx:1156:          returnPath: `/marketplace/${preview.horse.slug}/invest?view=kyc&stake=${String(quote.stake)}`,
+website/src/components/purchase/PurchaseJourney.tsx:1319:  function verifyReturnPath(): string {
+website/src/components/purchase/PurchaseJourney.tsx:1321:    return `/marketplace/${preview.horse.slug}/invest?view=accept&stake=${encodeURIComponent(String(stake))}`
+website/src/components/purchase/PurchaseJourney.tsx:1324:  function handleReviewAndSign() {
+website/src/components/purchase/PurchaseJourney.tsx:1333:    setView('accept')
+website/src/components/purchase/PurchaseJourney.tsx:1562:      return { label: 'Continue to identity check', onClick: () => setView('kyc'), href: null, disabled: false }
+website/src/components/purchase/PurchaseJourney.tsx:1798:              <option value="accept">2 · Verify and sign</option>
+website/src/components/purchase/PurchaseJourney.tsx:1800:              <option value="kyc">3 · Identity check</option>
+website/src/components/purchase/PurchaseJourney.tsx:1802:              <option value="kyc-pending">3 · KYC pending</option>
+website/src/components/purchase/PurchaseJourney.tsx:1804:              <option value="kyc-verified">3 · KYC verified</option>
+website/src/components/purchase/PurchaseJourney.tsx:1806:              <option value="kyc-failed">3 · KYC failed</option>
+website/src/components/purchase/PurchaseJourney.tsx:1814:              <option value="confirming">5 · Confirming</option>
+website/src/components/purchase/PurchaseJourney.tsx:1884:                    showIdentity={stage === 'kyc'}
+COMMAND: rg -n \"DevViewportToggle|view=verify\" website/src website/tests
+PASS: no DevViewportToggle or view=verify references (rg exit 1 = no matches)

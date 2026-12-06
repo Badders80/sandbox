@@ -1,15 +1,15 @@
-# Sprint execution — 09-purchase-flow-completion — Slice 09A
+# Sprint execution — 09-purchase-flow-completion — Slice 09B
 
-Status: EXECUTING — Slice 09A
+Status: PREPARED — Slice 09B (not executed)
 
 ## Baseline
 
 - Branch: `sprint-09-purchase-flow` (code) / `sprint-09-planning` (record)
-- Commit: `a1c73aae3a7db90f7cd953e8fa82665865c31a2c` (`a1c73aa` — `sprint-08-baseline` `3838edf` + pre-09A legal/4-declaration lockstep)
+- Commit: `d0aa2952969556406692a44f17e6c79231e719e1` (Slice 09A PASS)
 - Worktree: clean
 - Plan version/commit: `PLAN.md` v2.2
-- Review verdict: N/A (first slice)
-- Cast (`CAST.md`): bound (`Executor`: Codex / DeepSeek V4.1 Flash; `Auditor`: bind if triggered)
+- Review verdict: N/A (command-gated slice)
+- Cast (`CAST.md`): Executor bound; Auditor bind only if triggered
 
 ## Read first
 
@@ -17,113 +17,124 @@ Always:
 
 - `/home/evo/sandbox/mvp/CONTINUE.md`
 - `../../../LAUNCH-DOD.md` (sprint boundary only)
-- This sprint's `CAST.md`, `STATE.md`, and `REVIEW.md` only when auditing or when the slice cites its latest round
+- This sprint's `CAST.md`, `STATE.md`, and the latest relevant `REVIEW.md` only
+  when auditing or when the slice cites its latest round
 
 This slice only:
 
-- This sprint's `PLAN.md` (`§ Slice 09A`) and `EXECUTION.md`
+- This sprint's `PLAN.md` (`§ Slice 09B`) and `EXECUTION.md`
 - Every target source and test file in full
+- `website/DESIGN.md` sections needed for the modal, focus, motion, and CTA primitives
 
 On demand — cite, do not re-read:
 
 - `DOD.md`, earlier `REVIEW.md` rounds, older `EVIDENCE.md` sections
 - `../README.md` when a protocol question arises
 
-The absolute entry path is `/home/evo/sandbox/mvp/CONTINUE.md` (paired with this sprint's `STATE.md`). Relative references resolve to that path.
-
 ## Slice contract
 
-Point to it; do not copy it. The contract lives in `PLAN.md` and contains:
-Serves, Entry state, Build, Pass condition, Gates, Evidence artifact, Manual or
-external step, Out of bounds, Hands to next slice.
-
-- Slice: `09A` — Build repair and state-machine consolidation
-- Contract: `PLAN.md` § Slice 09A
+- Slice: `09B` — Step 0: rail, modal shell, mobile route, inline auth
+- Contract: `PLAN.md` § Slice 09B
 
 ## Run binding
 
-- Executor harness/model (from `CAST.md`): Codex — DeepSeek V4.1 Flash (Ollama Cloud)
-- Worktree and baseline commit: `/home/evo/evolution/engine_v2/website` @ `a1c73aae3a7db90f7cd953e8fa82665865c31a2c`
-- Environment flips this run: none required for typecheck/build/verify
-- Commands to reproduce: `pnpm --filter website test`, `pnpm verify`, `just verify-db`
+- Worktree and baseline commit:
+  `/home/evo/evolution/engine_v2/website` @
+  `d0aa2952969556406692a44f17e6c79231e719e1`
+- Environment: existing local test Supabase credentials for browser verification;
+  no new schema or external provider configuration
+- Commands to reproduce:
+  - `pnpm --filter website test`
+  - `pnpm verify`
+  - `just verify-db`
+- Browser checks:
+  - Desktop `1440×900`: rail → auth → Step 1 in the `512px` modal
+  - Mobile `390×844`: rail → auth → Step 1 on `/marketplace/[slug]/invest`
 
-## Bounds
+## Target boundaries
 
-- Source files allowed:
-  - `website/src/components/purchase/PurchaseJourney.tsx`
-  - `website/src/lib/purchasePreview.ts`
-  - `website/src/app/login/actions.ts` (`investVerifyPath` `view=verify` → `view=accept` only)
-- Tests allowed:
-  - `website/tests/**` (align `purchase-journey-visual.test.ts` to the `09A` foundation surface; update `view=verify` fixtures in `auth-entry.test.ts` and `purchase-origin.test.ts`)
-- Files explicitly out of bounds:
-  - `PurchaseModalTrigger.tsx` (Slice 09B), `HorseConversion.tsx` (Slice 09B),
-    `EntryGateModal.tsx` (Slice 09B), `invest/page.tsx` (Slice 09B), API proxies,
-    database schema, and unrelated routes/pages.
+Expected source surfaces, subject to the final 09B contract:
+
+- `website/src/components/HorseConversion.tsx`
+- `website/src/components/purchase/PurchaseModalTrigger.tsx`
+- `website/src/components/purchase/PurchaseModalHost.tsx`
+- `website/src/components/purchase/EntryGateModal.tsx`
+- `website/src/app/marketplace/[slug]/page.tsx`
+- `website/src/app/marketplace/[slug]/invest/page.tsx`
+- The smallest shared live-listing seed/helper change required to remove hardcoded
+  `MULAN_PURCHASE_PREVIEW` pricing from both live entry paths
+- `website/tests/**` for the affected 09B contracts
+
+Out of bounds:
+
+- Step 2–5 legal, KYC, Checkout, or confirmation logic
+- API proxies, `engine/`, database schema, or external Stripe/Identity submission
+- `website/src/components/BuyFlowModal.tsx` deletion or refund-copy changes
 
 ## Implementation contract
 
-- Existing behaviour to preserve: all existing Step 1–5 preview/live states continue
-  to render cleanly on a single-column tree; existing engine proxy calls stay intact;
-  keep `website/src/components/BuyFlowModal.tsx` intact (`scripts/assert-purchase-fences.sh` checks it).
-- Exact `view=verify` migration split:
-  - Step 2 (`view=accept`): `PurchaseJourney.tsx` Step 1→2 transition (`verifyReturnPath`, `setView`, document-load effect, stage branches), `investVerifyPath` in `website/src/app/login/actions.ts`, and `website/tests/auth-entry.test.ts`. When `presentation === 'modal'`, do not overwrite the horse page URL with `/invest?view=accept` via `replaceState`.
-  - Step 3 (`view=kyc`): `startIdentity` returnPath in `PurchaseJourney.tsx` and fixtures in `website/tests/purchase-origin.test.ts`.
-- Framework/library constraints: React, TypeScript, Next.js, Tailwind + `DESIGN.md` tokens (zero raw hex/arbitrary `z-[...]` classes).
-- Data authority: existing website HTTP proxies (`fetchEngineQuote`, `fetchEngineDocuments`, `postEngineIdentity`, `postEngineCheckout`); no engine package imports.
-- Placeholder policy: do not introduce mockup placeholders; keep live/preview boundary explicit.
-- Prohibited shortcuts: do not suppress type errors with `any`/`@ts-ignore`; remove `DevViewportToggle` and the duplicated JSX tree cleanly; remove all `view=verify` references.
+- Keep `/marketplace` and horse pages public and searchable.
+- Unsigned Step 0 → Step 1 clicks dispatch the existing `open-entry-gate` with a
+  valid return path and selected stake:
+  - desktop return: `/marketplace/[slug]?buy=1`
+  - mobile return: `/marketplace/[slug]/invest?view=terms`
+- Both desktop modal and mobile route must read `view`, `stake`, and `session_id`
+  from URL search params. Remove default-only view/stake behavior that would break
+  later redirects.
+- Remove fixture trainer/pricing from live paths; use one shared live listing seed
+  while keeping preview mode explicit.
+- Use white solid primary CTAs (`bg-heading text-on-light`, `.label-action`,
+  `min-h-11`) and `DESIGN.md` modal/motion/focus primitives.
+- Remove unused `holdBeat` / `MIN_BEAT_MS=1400`; no artificial step hold.
+- Preserve the existing engine proxy calls and the Slice 09A state machine.
 
 ## Gates
 
-- Targeted tests (command → required result): `pnpm --filter website test` → all pass
-- Production build + token lint + typecheck: `pnpm verify` → exit 0
-- Database gate: `just verify-db` → PASS
-- Grep check: zero `DevViewportToggle` or `view=verify` references in purchase flow
-
-## Audit binding
-
-The auditor (or gate re-run) will re-run the commands above and check `EVIDENCE.md`.
-
-- Environment/preconditions: clean checkout of implementation commit on `sprint-09-purchase-flow`; run `just verify-db` from `/home/evo/evolution/engine_v2/website` (`Justfile`) with `VERIFY_DB_URL=<set-at-runtime>` pointing at the active Postgres target
-- Commands the auditor must reproduce: `pnpm --filter website test`, `pnpm verify`, `just verify-db`
+- `pnpm --filter website test` → all pass
+- `pnpm verify` → exit 0
+- `just verify-db` → PASS
+- Browser check: desktop and mobile rail → auth → Step 1
+- Token/fence check: no `bg-gold` primary CTA, raw colours, arbitrary modal
+  `z-[...]`, or non-token motion values in touched purchase UI
 
 ## Evidence
 
-Update `EVIDENCE.md` with:
+Create and record:
+
+- `evidence/09B-verify.txt`
+- `evidence/09B-desktop-modal.png`
+- `evidence/09B-mobile-invest.png`
+- `evidence/09B-auth-return.txt`
+
+`EVIDENCE.md` must include:
 
 - branch and implementation commit SHA;
 - record commit SHA(s);
-- exact commands and raw output (`evidence/09A-verify.txt`, `evidence/09A-state-machine.txt`);
+- exact commands and raw output;
 - mocked/configured/blocked distinctions;
 - any remaining risk.
-
-Evidence law: a claim without a command, commit or file from this run is not evidence.
 
 ## Stop conditions
 
 - Any required gate cannot pass after three focused fixes.
 - A missing credential or external provider would require fake production state.
-- The requested change would cross into Slice 09B+ (`PurchaseModalTrigger`, `EntryGateModal`, `/invest` route, KYC/Checkout wiring).
-- A target file is already corrupted or materially diverged from `a1c73aa`.
+- The requested change would cross into 09C+ legal/KYC/Checkout behavior.
+- A target file materially diverges from `d0aa295` without an explained branch state.
 
 ## Completion response
 
 Report only:
 
 - what was implemented;
-- what was verified, with the commands that verified it;
+- what was verified, with commands;
 - what remains mocked/configured/blocked;
-- the implementation commit SHA and record commit SHA(s);
-- the exact next slice (`09B`).
+- implementation commit SHA and record commit SHA(s);
+- exact next slice: `09C`.
 
 Do not claim the sprint complete. A slice is not a sprint.
 
 ## Handoff
 
-If the independent-audit trigger applies (a gate is not a pure command), end with:
-
-```
-Next: run the audit on Slice 09A from /home/evo/sandbox/mvp/sessions/sprints/09-purchase-flow-completion against commit <sha> (see AUDITOR-PROMPT.md).
-```
-
-Otherwise — the normal case for command-gated Slice 09A — update `EVIDENCE.md`, rewrite `STATE.md`, commit the implementation and record paths separately, prepare `EXECUTION.md` for `09B`, and stop at the slice boundary.
+After 09B gates pass: update `EVIDENCE.md`, rewrite `STATE.md`, prepare
+`EXECUTION.md` for Slice 09C, commit implementation and record paths separately,
+and stop at the Slice 09B boundary.
