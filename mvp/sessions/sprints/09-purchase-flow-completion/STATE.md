@@ -1,45 +1,49 @@
 # Sprint 09 — Purchase flow completion (6 beats, steps 0–5)
 
-Status: DRAFT — plan revised against baseline; awaiting Owner approval (2026-12-06)
+Status: APPROVED — PLAN.md v2.1 approved 2026-12-06; awaiting CAST.md sign-off to start Slice 09A
 
 ## Next action
 
-Owner approves PLAN.md v2.0, then activate Slice 09A. Do not activate Sprint 09
-before approval.
+Confirm `CAST.md` seats (`Owner / Planner`, `Executor`, `Auditor`) when the
+execution chat begins, set `Status:` to `EXECUTING`, run
+`just -f sessions/sprints/justfile check-sprint 09-purchase-flow-completion`, and
+execute Slice 09A.
 
 ## Position in the build
 
-- **LAUNCH-DOD step:** G. Post-launch hardening — purchase flow alignment.
-- **Depends on:** Sprint 08 baseline locked at `3838edf`; no live walk occurred
-  inside Sprint 08.
+- **LAUNCH-DOD step:** C/D/E/F purchase-flow completion (Sprint 08 Slice G transfer).
+- **Depends on:** Sprint 08 baseline locked at `3838edfa9794d727ca6104c7d6fc32fc30dc2460`;
+  no live walk occurred inside Sprint 08.
 - **Feeds:** Public launch readiness.
 
 ## Current position
 
-- PLAN.md v2.0 is revised from `BASELINE.md`; the prior draft is superseded.
-- DevViewportToggle added to `PurchaseJourney` for dual-viewport testing.
-- Engine proxy routes exist; live behaviour remains unverified.
-- Legacy reference: `/home/evo/evolution/engine/website` (beat timing, modal shell, 4 NZTR declarations).
+- `PLAN.md` v2.1 is approved by Owner against `BASELINE.md`, `START.md`, and `DESIGN.md`.
+- Code branch `sprint-09-purchase-flow` sits clean at `3838edf`; `pnpm verify` currently
+  fails website typecheck (repaired in Slice 09A).
+- `EXECUTION.md` is staged for Slice 09A; `EVIDENCE.md` is reset clean for `09A`–`09H`.
+- Legacy reference: `/home/evo/evolution/engine/website` (4 NZTR declarations, sequential PDS→SA, asset story).
 - Visual prototype: `/home/evo/sandbox/rebuild/purchase-flow-v2-with-deck.html`.
 
 ## Decisions
 
-- 6 beats, steps 0–5 (Step 0 = rail, Steps 1–5 = modal/route).
-- Visual polish (Impeccable pass) deferred to post-launch per founder review.
-- Desktop: modal over horse page (`z-[10000]`, fixed 512×900, `inert` horse page).
-- Mobile: full-screen `/invest` route (same step components).
-- No artificial `MIN_BEAT_MS` hold by default; `DESIGN.md` Rule 24 governs.
-- Auth inline via `EntryGateModal` / `open-entry-gate` with `next` return path.
+- 6 beats, steps 0–5 (Step 0 = offer rail, Steps 1–5 = single mobile-first `512px` column).
+- Desktop (`≥1024px`): `PurchaseModalHost` portals the `512px` column over the horse page (`?buy=1`, `z-modal`, `inert`, scroll lock, focus trap).
+- Mobile (`<1024px`): full-screen `/marketplace/[slug]/invest` route rendering the same step components.
+- `DevViewportToggle` and duplicated JSX render trees are removed in Slice 09A.
+- Auth is gated between Step 0 → Step 1 via inline `EntryGateModal` (`open-entry-gate`), keeping `/marketplace` public and returning straight to Step 1 with stake preserved; inline `NameConfirmation` sits at Step 2 before PDS/SA signing.
+- Primary CTAs are white solid (`bg-heading text-on-light`, `.label-action`, never `bg-gold`), integrating `DESIGN.md` tokens/primitives throughout so `assert-design-tokens.sh` passes without a separate polish pass.
+- No artificial `MIN_BEAT_MS=1400` step hold (`DESIGN.md` Rule 24; `duration-step` 220ms CSS transition + real API wait); `REDIRECT_GRACE_MS=8000` is kept solely as a stalled-Stripe timeout fallback in Step 4.
+- Visual polish (Impeccable pass) remains deferred to post-launch.
 
 ## Artifacts
 
-- Cast: `CAST.md`
-- Plan: `PLAN.md`
-- Execution: `EXECUTION.md` (to be created per slice)
-- Review: `REVIEW.md` (only when independent audit triggered)
-- Evidence: `EVIDENCE.md` (accumulates across slices)
+- Cast: `CAST.md` (awaiting execution sign-off)
+- Plan: `PLAN.md` (v2.1 — APPROVED)
+- Execution: `EXECUTION.md` (staged for Slice 09A)
+- Review: `REVIEW.md` (used when independent audit is triggered)
+- Evidence: `EVIDENCE.md` (clean log ready for Slice 09A)
 
 ## Blockers
 
-- None for approval review. Sprint 09 remains inactive.
-
+- None for starting Slice 09A once `CAST.md` is confirmed at execution start.

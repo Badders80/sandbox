@@ -6,9 +6,9 @@ Planning and plan review need no cast.
 
 | Seat | Chat | May write |
 |---|---|---|
-| Owner / Planner | | `PLAN.md`, `STATE.md`, scope and gate acceptance |
-| Executor | | Approved slice code, tests, `EXECUTION.md`, `EVIDENCE.md`, resume lines in `STATE.md` |
-| Auditor | | `REVIEW.md` only, and only when an audit is triggered |
+| Owner / Planner | Evo (current chat — planning locked 2026-12-06) | `PLAN.md`, `STATE.md`, scope and gate acceptance |
+| Executor | <bind when Slice 09A starts> | Approved slice code, tests, `EXECUTION.md`, `EVIDENCE.md`, resume lines in `STATE.md` |
+| Auditor | <bind when audit triggered> | `REVIEW.md` only, and only when an audit is triggered |
 
 Rules:
 
@@ -19,6 +19,5 @@ Rules:
 ## Owner sign-off
 
 - [ ] Cast confirmed — seats current.
-- Owner: <name>
-- Date: <date>
-
+- Owner: Evo
+- Date: <bind at execution start>

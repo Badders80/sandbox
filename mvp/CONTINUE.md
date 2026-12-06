@@ -3,12 +3,13 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Revise Sprint 09 against
-`sessions/sprints/08-purchase-flow-alignment/BASELINE.md`. Do not activate
-Sprint 09 yet.
+**Next action:** Confirm `CAST.md` seats in
+`sessions/sprints/09-purchase-flow-completion/CAST.md`, flip
+`sessions/sprints/09-purchase-flow-completion/STATE.md` to `EXECUTING`, and
+start Slice 09A.
 
-**Active sprint:** none — Sprint 08 is COMPLETE and baseline-locked. Sprint 09
-remains unactivated until it is revised against `BASELINE.md`.
+**Active sprint:** `09-purchase-flow-completion` — APPROVED (`PLAN.md` v2.1);
+awaiting `CAST.md` sign-off to begin Slice 09A execution.
 
 ## Completed
 

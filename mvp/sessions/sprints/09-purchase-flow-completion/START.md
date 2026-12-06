@@ -1,6 +1,6 @@
 # Sprint 09 — Starting Point
 
-**Status:** DRAFT — not approved and not active
+**Status:** APPROVED — ready for `CAST.md` sign-off and Slice 09A execution
 
 This file is a pointer only. It does not replace or amend the overall DoD.
 
@@ -18,11 +18,7 @@ This file is a pointer only. It does not replace or amend the overall DoD.
 - Production handoff: `LAUNCH-DOD.md`
 - Design authority: `engine_v2/website/website/DESIGN.md`
 
-## Planning rule
+## Execution rule
 
-Derive Sprint 09 slices only after approval, using:
-
-`BASELINE.md` → this pointer → the existing DoDs.
-
-Do not create a competing DoD. Do not activate Sprint 09 until the Owner
-approves the revised plan.
+Execute Sprint 09 slices in order (`09A` → `09H`) per `PLAN.md` v2.1 after
+confirming `CAST.md` and flipping `STATE.md` to `EXECUTING`.

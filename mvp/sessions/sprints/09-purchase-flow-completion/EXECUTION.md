@@ -1,15 +1,15 @@
-# Sprint 09 — Purchase flow completion — Slice 09A execution
+# Sprint execution — 09-purchase-flow-completion — Slice 09A
 
-Status: draft
+Status: ready for cast binding at execution start
 
 ## Baseline
 
-- Branch:
-- Commit:
-- Worktree: clean, or explicitly enumerate preserved unrelated hunks:
-- Plan version/commit: PLAN.md v1.0
-- Review verdict:
-- Cast (`CAST.md`): executor = ; auditor =
+- Branch: `sprint-09-purchase-flow` (code) / `sprint-09-planning` (record)
+- Commit: `3838edfa9794d727ca6104c7d6fc32fc30dc2460` (`sprint-08-baseline`)
+- Worktree: clean
+- Plan version/commit: `PLAN.md` v2.1
+- Review verdict: N/A (first slice)
+- Cast (`CAST.md`): bind `executor` and `auditor` when execution starts
 
 ## Read first
 
@@ -21,7 +21,7 @@ Always:
 
 This slice only:
 
-- This sprint's `PLAN.md` (the slice contract) and `EXECUTION.md`
+- This sprint's `PLAN.md` (`§ Slice 09A`) and `EXECUTION.md`
 - Every target source and test file in full
 
 On demand — cite, do not re-read:
@@ -33,56 +33,62 @@ The absolute entry path is `/home/evo/sandbox/mvp/CONTINUE.md` (paired with this
 
 ## Slice contract
 
-Point to it; do not copy it. The contract lives in `PLAN.md` and must already contain: Serves, Entry state, Build, Pass condition, Gates, Evidence artifact, Manual or external step (who performs it, acceptable blocked-path evidence, fallback), Out of bounds, Hands to next slice. If any field is missing, stop and send the planner back — do not invent it at run time.
+Point to it; do not copy it. The contract lives in `PLAN.md` and contains:
+Serves, Entry state, Build, Pass condition, Gates, Evidence artifact, Manual or
+external step, Out of bounds, Hands to next slice.
 
-- Slice: `09A` — Step Component Extraction
+- Slice: `09A` — Build repair and state-machine consolidation
 - Contract: `PLAN.md` § Slice 09A
 
 ## Run binding
 
-- Executor harness/model (from `CAST.md`):
-- Worktree and baseline commit:
-- Environment flips this run (e.g. `.env.local` target):
-- Commands to reproduce:
+- Executor harness/model (from `CAST.md`): <bind at execution start>
+- Worktree and baseline commit: `/home/evo/evolution/engine_v2/website` @ `3838edfa9794d727ca6104c7d6fc32fc30dc2460`
+- Environment flips this run: none required for typecheck/build/verify
+- Commands to reproduce: `pnpm test --filter website`, `pnpm verify`, `just verify-db`
 
 ## Bounds
 
-- Source files allowed: `website/src/components/purchase/steps/` (new), `website/src/components/purchase/PurchaseJourney.tsx`
-- Tests allowed: existing purchase flow tests, new step component tests
-- Files explicitly out of bounds: no modal shell, no beat machine, no rail, no auth gate
+- Source files allowed:
+  - `website/src/components/purchase/PurchaseJourney.tsx`
+  - `website/src/lib/purchasePreview.ts`
+- Tests allowed:
+  - existing purchase-flow tests in `website/src/**` (aligning types/state vocabulary)
+- Files explicitly out of bounds:
+  - `PurchaseModalTrigger.tsx` (Slice 09B), `HorseConversion.tsx` (Slice 09B),
+    `EntryGateModal.tsx` (Slice 09B), `invest/page.tsx` (Slice 09B), API proxies,
+    database schema, and unrelated routes/pages.
 
 ## Implementation contract
 
-- Existing behaviour to preserve: `PurchaseJourney` renders all 6 beats correctly on mobile viewport
-- Framework/library constraints: React, TypeScript, Next.js 14, Tailwind; no engine imports
-- Data authority: step components call website HTTP proxies (`fetchEngineQuote`, `fetchEngineDocuments`, `postEngineIdentity`, `postEngineCheckout`) — no engine imports
-- Placeholder policy: no mockup placeholders — numbers from `pricingForUnits` only
-- Prohibited shortcuts: no business logic in step components; they are pure presentational
+- Existing behaviour to preserve: all existing Step 1–5 preview/live states continue
+  to render cleanly on a single-column tree; existing engine proxy calls stay intact.
+- Framework/library constraints: React, TypeScript, Next.js, Tailwind + `DESIGN.md` tokens (zero raw hex/arbitrary `z-[...]` classes).
+- Data authority: existing website HTTP proxies (`fetchEngineQuote`, `fetchEngineDocuments`, `postEngineIdentity`, `postEngineCheckout`); no engine package imports.
+- Placeholder policy: do not introduce mockup placeholders; keep live/preview boundary explicit.
+- Prohibited shortcuts: do not suppress type errors with `any`/`@ts-ignore`; remove `DevViewportToggle` and the duplicated JSX tree cleanly; remove all `view=verify` references.
 
 ## Gates
 
 - Targeted tests (command → required result): `pnpm test --filter website` → all pass
-- Production build: `pnpm build` → exit 0
-- Full gate: `pnpm verify` → exit 0
+- Production build + token lint + typecheck: `pnpm verify` → exit 0
 - Database gate: `just verify-db` → PASS
-- Browser checks: DevViewportToggle — both desktop modal frame and mobile full-screen render step components correctly
+- Grep check: zero `DevViewportToggle` or `view=verify` references in purchase flow
 
 ## Audit binding
 
-The auditor will re-run the gates above and check `EVIDENCE.md`; it will not form an opinion on the diff. Record here anything the auditor must know to run them the same way.
+The auditor (or gate re-run) will re-run the commands above and check `EVIDENCE.md`.
 
-- Environment/preconditions:
-- Commands the auditor must reproduce:
+- Environment/preconditions: clean checkout of implementation commit on `sprint-09-purchase-flow`
+- Commands the auditor must reproduce: `pnpm test --filter website`, `pnpm verify`, `just verify-db`
 
 ## Evidence
 
 Update `EVIDENCE.md` with:
 
-- branch and implementation commit SHA the auditor will audit;
-- record commit SHA(s), when the record repository is separate;
-- commands and their current output (not a summary of it);
-- screenshots when UI changed;
-- tools or skills used, when they shaped the result;
+- branch and implementation commit SHA;
+- record commit SHA(s);
+- exact commands and raw output (`evidence/09A-verify.txt`, `evidence/09A-state-machine.txt`);
 - mocked/configured/blocked distinctions;
 - any remaining risk.
 
@@ -92,8 +98,8 @@ Evidence law: a claim without a command, commit or file from this run is not evi
 
 - Any required gate cannot pass after three focused fixes.
 - A missing credential or external provider would require fake production state.
-- The requested change would cross into another sprint or vertical slice.
-- A target file is already corrupted or materially diverged from the baseline.
+- The requested change would cross into Slice 09B+ (`PurchaseModalTrigger`, `EntryGateModal`, `/invest` route, KYC/Checkout wiring).
+- A target file is already corrupted or materially diverged from `3838edf`.
 
 ## Completion response
 
@@ -103,17 +109,16 @@ Report only:
 - what was verified, with the commands that verified it;
 - what remains mocked/configured/blocked;
 - the implementation commit SHA and record commit SHA(s);
-- the exact next slice.
+- the exact next slice (`09B`).
 
 Do not claim the sprint complete. A slice is not a sprint.
 
 ## Handoff
 
-If the independent-audit trigger applies (a gate is not a pure command), end with exactly one fenced code block containing:
+If the independent-audit trigger applies (a gate is not a pure command), end with:
 
 ```
 Next: run the audit on Slice 09A from /home/evo/sandbox/mvp/sessions/sprints/09-purchase-flow-completion against commit <sha> (see AUDITOR-PROMPT.md).
 ```
 
-Otherwise — the normal case — write no handoff line: update `EVIDENCE.md`, rewrite `STATE.md`, commit the implementation and record paths separately, and stop at the slice boundary.
-
+Otherwise — the normal case for command-gated Slice 09A — update `EVIDENCE.md`, rewrite `STATE.md`, commit the implementation and record paths separately, prepare `EXECUTION.md` for `09B`, and stop at the slice boundary.
