@@ -56,14 +56,13 @@ On demand — cite, do not re-read:
 Expected source surfaces, subject to the final 09B contract:
 
 - `website/src/components/HorseConversion.tsx`
-- `website/src/components/purchase/PurchaseModalTrigger.tsx`
-- `website/src/components/purchase/PurchaseModalHost.tsx`
-- `website/src/components/purchase/EntryGateModal.tsx`
+- `website/src/components/purchase/PurchaseModalTrigger.tsx` (`PurchaseModalTrigger` and `PurchaseModalHost`)
+- `website/src/components/auth/EntryGateModal.tsx` (only if CTA/focus/return adjustments are needed)
 - `website/src/app/marketplace/[slug]/page.tsx`
 - `website/src/app/marketplace/[slug]/invest/page.tsx`
-- The smallest shared live-listing seed/helper change required to remove hardcoded
-  `MULAN_PURCHASE_PREVIEW` pricing from both live entry paths
-- `website/tests/**` for the affected 09B contracts
+- `website/src/lib/purchasePreview.ts` (shared live-listing seed helper replacing hardcoded `MULAN_PURCHASE_PREVIEW` pricing on both live entry paths)
+- `website/src/components/purchase/PurchaseJourney.tsx` (only if needed to pass `initialSessionId` / clamp single-entry quote index)
+- `website/tests/**` for the affected 09B contracts (including `purchase-modal.test.ts`, `entry-gate.test.ts`, `horse-cta.test.ts`, `purchase-flow.test.ts`)
 
 Out of bounds:
 
@@ -78,11 +77,8 @@ Out of bounds:
   valid return path and selected stake:
   - desktop return: `/marketplace/[slug]?buy=1`
   - mobile return: `/marketplace/[slug]/invest?view=terms`
-- Both desktop modal and mobile route must read `view`, `stake`, and `session_id`
-  from URL search params. Remove default-only view/stake behavior that would break
-  later redirects.
-- Remove fixture trainer/pricing from live paths; use one shared live listing seed
-  while keeping preview mode explicit.
+- Both desktop modal (`marketplace/[slug]/page.tsx` → `PurchaseModalHost`) and mobile route (`invest/page.tsx`) must read `view`, `stake`, and `session_id` from URL search params (and wire `duration-modal-enter` on `PurchaseModalHost` + clean `useEffect` dependency array on `open-purchase-modal`). Remove default-only view/stake behavior that would break later redirects.
+- Remove fixture trainer/pricing from live paths (including `MULAN_PURCHASE_PREVIEW` spread in `purchasePreviewForListing` and `invest/page.tsx`'s `slug !== MULAN_PURCHASE_PREVIEW.horse.slug` gate); use one shared live listing seed via `getListingsBySlug(slug)` while keeping `preview=1` mode explicit.
 - Use white solid primary CTAs (`bg-heading text-on-light`, `.label-action`,
   `min-h-11`) and `DESIGN.md` modal/motion/focus primitives.
 - Remove unused `holdBeat` / `MIN_BEAT_MS=1400`; no artificial step hold.
