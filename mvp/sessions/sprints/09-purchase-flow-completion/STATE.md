@@ -1,14 +1,14 @@
 # Sprint 09 — Purchase flow completion (6 beats, steps 0–5)
 
-Status: EXECUTING — Slice 09D (Executor: Codex / DeepSeek V4.1 Flash)
+Status: EXECUTING — Slice 09E (Executor: Codex / DeepSeek V4.1 Flash)
 
 ## Next action
 
-Execute Slice 09D from `PLAN.md` v2.3 against implementation commit
-`0fc3a90`: extract the Step 2 documents view, keep inline `NameConfirmation`
-at the top of Step 2 with a presentation-aware `returnPath`, build the
-sequential PDS → SA accordion, render the 4 canonical NZTR declarations, and
-sign name-bound from the confirmed account name.
+Execute Slice 09E from `PLAN.md` v2.3 against implementation commit
+`3417451`: extract the Step 3 KYC gate, start Stripe Identity only from the
+landing CTA, land the identity return on `view=kyc` with the stake and the
+modal/route context intact, and recheck KYC status without losing the signed
+document acceptance.
 
 ## Position in the build
 
@@ -18,9 +18,10 @@ sign name-bound from the confirmed account name.
 
 ## Current position
 
-- Slices 09A, 09B and 09C are complete and command-verified; the website build,
-  tests, design fences, DB gate, and the desktop/mobile browser walks are green.
-- Code branch `sprint-09-purchase-flow` is clean at `0fc3a90` and is four commits
+- Slices 09A, 09B, 09C and 09D are complete and command-verified; the
+  website build, tests, design fences, DB gate, and the desktop/mobile browser
+  walks are green.
+- Code branch `sprint-09-purchase-flow` is clean at `3417451` and is five commits
   ahead of `origin/sprint-09-purchase-flow`.
 - The purchase journey has one five-stage single-column tree, a unified
   `terms / accept / kyc / pay / confirm` vocabulary, and no retired
@@ -35,6 +36,11 @@ sign name-bound from the confirmed account name.
   `512px` modal over the horse page, the mobile bar routes to
   `/marketplace/[slug]/invest?view=terms`, and a signed-out buyer authenticates
   through the inline `EntryGateModal` and returns straight to Step 1.
+- Step 2 is proved on both viewports: the SA stays locked until the PDS is read
+  and ticked, the 4 canonical declarations come from the compiled pack and tick
+  with select-all, the attestation is the confirmed account name, and
+  "Accept & Complete" stays disabled until every condition holds. Confirming
+  the legal name returns the desktop buyer to the horse route, never `/invest`.
 - Every live entry path is seeded from the published listing; the fixture
   survives only on the explicit `?preview=1` route.
 - Legacy reference: `/home/evo/evolution/engine/website` (4 NZTR declarations,
@@ -61,19 +67,24 @@ sign name-bound from the confirmed account name.
   Step 1.
 - The selected stake and the current step are written back to the URL on stake
   changes and on the Step 1 → Step 2 transition, on both entry paths.
+- The legal attestation is the confirmed account name; there is no second
+  re-typed signature to keep in step with it.
+- The 4 NZTR declarations are rendered from the compiled pack
+  (`documents.declarations`), not from a static list, so the buyer accepts
+  exactly the wording the engine checks at checkout.
 - Visual polish (Impeccable pass) remains deferred to post-launch.
 
 ## Artifacts
 
 - Cast: `CAST.md`
-- Plan: `PLAN.md` (v2.3 — EXECUTING Slice 09D)
-- Execution: `EXECUTION.md` (prepared for Slice 09D)
+- Plan: `PLAN.md` (v2.3 — EXECUTING Slice 09E)
+- Execution: `EXECUTION.md` (prepared for Slice 09E)
 - Review: `REVIEW.md` (used when independent audit is triggered)
-- Evidence: `EVIDENCE.md` (09A, 09B and 09C PASS blocks + raw artifacts)
+- Evidence: `EVIDENCE.md` (09A–09D PASS blocks + raw artifacts)
 
 ## Blockers
 
-- None for Slice 09D.
+- None for Slice 09E.
 - Environment note (not a code blocker): the local Supabase API gateway's
   published `54421` host mapping is missing, so `website/.env.local` does not
   resolve locally. The gateway container is reachable on its container IP

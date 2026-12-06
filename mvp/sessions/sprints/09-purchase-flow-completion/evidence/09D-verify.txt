@@ -1,0 +1,560 @@
+$ vitest run
+
+ RUN  v3.2.7 /home/evo/evolution/engine_v2/website/website
+
+ ✓ tests/search.test.ts (20 tests) 8ms
+ ✓ tests/engine-client-auth.test.ts (5 tests) 15ms
+ ✓ tests/auth-entry.test.ts (10 tests) 5ms
+ ✓ tests/marketplace-visual.test.ts (6 tests) 7ms
+ ✓ tests/listings.test.ts (16 tests) 31ms
+ ✓ tests/status.test.ts (9 tests) 26ms
+ ✓ tests/google-start-next.test.ts (3 tests) 8ms
+ ✓ tests/purchase-origin.test.ts (37 tests) 22ms
+ ✓ tests/purchase-flow.test.ts (11 tests) 17ms
+ ✓ tests/purchase-journey-visual.test.ts (16 tests) 12ms
+ ✓ tests/google-oauth.test.ts (3 tests) 5ms
+ ✓ tests/purchase-modal.test.ts (11 tests) 9ms
+ ✓ tests/name-confirm.test.ts (5 tests) 3ms
+ ✓ tests/entry-gate.test.ts (5 tests) 5ms
+ ✓ tests/page-foundation.test.ts (4 tests) 4ms
+ ✓ tests/purchase-disabled.test.ts (7 tests) 7ms
+ ✓ tests/trainer-profile.test.ts (4 tests) 6ms
+ ✓ tests/account-state.test.ts (6 tests) 11ms
+ ✓ tests/kyc-mismatch.test.ts (4 tests) 3ms
+ ✓ tests/name-model.test.ts (5 tests) 4ms
+ ✓ tests/scroll-reveal.test.ts (3 tests) 3ms
+ ✓ tests/nav-motion.test.ts (3 tests) 2ms
+ ✓ tests/auth-cookie-security.test.ts (3 tests) 4ms
+ ✓ tests/scaffold.test.ts (1 test) 2ms
+ ✓ tests/horse-cta.test.ts (3 tests) 2ms
+
+ Test Files  25 passed (25)
+      Tests  200 passed (200)
+   Start at  10:54:59
+   Duration  912ms (transform 846ms, setup 0ms, collect 2.14s, tests 219ms, environment 4ms, prepare 1.46s)
+
+$ pnpm run typecheck && pnpm run lint && pnpm run test && pnpm run build
+$ pnpm --recursive --if-present run typecheck
+Scope: 2 of 3 workspace projects
+engine typecheck$ next typegen && tsc --noEmit
+website typecheck$ next typegen && tsc --noEmit
+website typecheck: Generating route types...
+engine typecheck: Generating route types...
+website typecheck: ✓ Route types generated successfully
+engine typecheck: ✓ Route types generated successfully
+website typecheck: Done
+engine typecheck: Done
+$ pnpm --recursive --if-present run lint
+Scope: 2 of 3 workspace projects
+engine lint$ eslint . --max-warnings=0
+website lint$ eslint . --max-warnings=0
+website lint: Done
+engine lint: Done
+$ bash scripts/assert-no-anti-patterns.sh && bash scripts/assert-operations-doc.sh && bash scripts/assert-design-tokens.sh && bash scripts/assert-read-policies.sh && bash scripts/assert-search-layer.sh && bash scripts/assert-legal-templates.sh && bash scripts/assert-purchase-fences.sh && bash scripts/assert-email-fences.sh && pnpm --recursive --if-present run test
+OK: 0 of 10 banned legacy tokens across 488 files.
+OK: engine/OPERATIONS.md present (595 lines).
+[32mdesign enforcement: clean[0m [2m(153 files scanned, theme file exempt)[0m
+[32mread policy enforcement: clean[0m [2m(7 policies, 7 grants, no direct reads)[0m
+[2msearch layer — website/[0m
+  [32mok[0m   website/src/app/robots.ts exists
+  [32mok[0m   website/src/app/sitemap.ts exists
+  [32mok[0m   website/src/app/marketplace/page.tsx renders per request
+  [32mok[0m   website/src/app/marketplace/[slug]/page.tsx renders per request
+  [32mok[0m   website/src/app/sitemap.ts renders per request
+  [32mok[0m   website/src/app/robots.ts reads nothing and stays static
+  [32mok[0m   the canonical host is the www host
+  [32mok[0m   the apex host appears as a URL nowhere in the app
+  [32mok[0m   robots.txt disallows /mystable
+  [32mok[0m   robots.txt disallows /login
+  [32mok[0m   robots.txt disallows /checkout
+  [32mok[0m   the sitemap derives its set from the read layer
+  [32mok[0m   the retired /horses/ path appears nowhere
+  [32mok[0m   every asset path resolves (21 referenced)
+[32msearch layer: clean[0m [2m(5 rule groups)[0m
+[32mok[0m eight legal prose files present
+[32mok[0m SHA256SUMS verifies for all eight files
+[32mok[0m no banned term in the raw corpus
+[32mok[0m SA zero soft slots, PDS all four
+[32mok[0m token union exhaustive and matched, braces balanced
+[32mok[0m compiler wired to the preview and the tests
+[32mok[0m legal templates
+[2mpurchase fences — website/[0m
+  [32mok[0m   00012_accounts_signup.sql populates public.accounts from auth.users
+  [32mok[0m   website/src/ imports nothing from engine/ or sandbox/rebuild
+  [32mok[0m   website/src/ holds no Stripe or service-role secret
+  [32mok[0m   website/src/ performs no pricing math or template compilation
+  [32mok[0m   only website/src/lib/mystable.ts queries accounts/sales/sale_followups; all other reads target dsls
+  [32mok[0m   verbatim refund sentence wired into BuyFlowModal.tsx
+  [32mok[0m   zero day-count expressions in buy flow copy
+  [32mok[0m   no "NZTR-verified member" claim in website/src/
+  [32mok[0m   website/src/app/mystable/page.tsx renders per request (force-dynamic)
+  [32mok[0m   no Stripe secret literal in any tracked file
+[32mpurchase fences: clean[0m [2m(7 rule groups)[0m
+[2memail fences — engine/ & website/[0m
+  [32mok[0m   EMAIL_KINDS contains the exact four email kinds and no fifth kind
+  [32mok[0m   canonical MyStable URL https://www.evolutionstables.nz/mystable present in engine/src/lib/email.ts
+  [32mok[0m   zero bare apex URLs in engine/src/lib/email.ts
+  [32mok[0m   zero Gmail SMTP references (smtp.gmail.com / nodemailer) in engine/src/ and website/src/
+  [32mok[0m   website/src/ holds zero email imports and zero ENGINE_EMAIL_* / ENGINE_FOUNDER_EMAIL references
+[32memail fences: clean[0m [2m(4 rule groups)[0m
+Scope: 2 of 3 workspace projects
+website test$ vitest run
+engine test$ vitest run
+website test:  RUN  v3.2.7 /home/evo/evolution/engine_v2/website/website
+engine test:  RUN  v3.2.7 /home/evo/evolution/engine_v2/website/engine
+website test:  ✓ tests/purchase-journey-visual.test.ts (16 tests) 5ms
+website test:  ✓ tests/purchase-modal.test.ts (11 tests) 7ms
+website test:  ✓ tests/account-state.test.ts (6 tests) 13ms
+website test:  ✓ tests/search.test.ts (20 tests) 7ms
+website test:  ✓ tests/engine-client-auth.test.ts (5 tests) 21ms
+website test:  ✓ tests/listings.test.ts (16 tests) 39ms
+engine test:  ✓ tests/loveracing-fetch.test.ts (21 tests) 44ms
+website test:  ✓ tests/status.test.ts (9 tests) 22ms
+website test:  ✓ tests/purchase-flow.test.ts (11 tests) 20ms
+engine test:  ✓ tests/legal-package.test.ts (3 tests) 56ms
+engine test:  ✓ tests/legal-compile.test.ts (34 tests) 46ms
+website test:  ✓ tests/purchase-origin.test.ts (37 tests) 63ms
+website test:  ✓ tests/purchase-disabled.test.ts (7 tests) 3ms
+website test:  ✓ tests/marketplace-visual.test.ts (6 tests) 7ms
+website test:  ✓ tests/google-oauth.test.ts (3 tests) 18ms
+website test:  ✓ tests/google-start-next.test.ts (3 tests) 22ms
+website test:  ✓ tests/trainer-profile.test.ts (4 tests) 12ms
+website test:  ✓ tests/auth-entry.test.ts (10 tests) 4ms
+engine test:  ✓ tests/service-auth.test.ts (6 tests) 10ms
+website test:  ✓ tests/page-foundation.test.ts (4 tests) 9ms
+engine test:  ✓ tests/legal/archive.test.ts (13 tests) 25ms
+engine test:  ✓ tests/storage.test.ts (43 tests) 51ms
+website test:  ✓ tests/entry-gate.test.ts (5 tests) 23ms
+website test:  ✓ tests/name-model.test.ts (5 tests) 3ms
+website test:  ✓ tests/auth-cookie-security.test.ts (3 tests) 10ms
+engine test:  ✓ tests/email.test.ts (13 tests) 626ms
+engine test:    ✓ Step 9 — checkout email triggers and buyer-fault silence > sends founder_our_fault_failure (stage: checkout) and writes no sale row when stripe.createCheckoutSession throws  578ms
+engine test:  ✓ tests/pack-banner.test.ts (2 tests) 817ms
+engine test:    ✓ Investor Pack document status > draft packs keep the MOCK — NOT EXECUTED banner  313ms
+engine test:    ✓ Investor Pack document status > executed packs print EXECUTED with the contract id and no MOCK banner  502ms
+website test:  ✓ tests/scroll-reveal.test.ts (3 tests) 4ms
+website test:  ✓ tests/kyc-mismatch.test.ts (4 tests) 32ms
+website test:  ✓ tests/name-confirm.test.ts (5 tests) 41ms
+website test:  ✓ tests/scaffold.test.ts (1 test) 3ms
+engine test:  ✓ tests/operator-auth.test.ts (3 tests) 22ms
+website test:  ✓ tests/horse-cta.test.ts (3 tests) 2ms
+engine test:  ✓ tests/checkout-reservation.test.ts (7 tests) 799ms
+engine test:    ✓ B6 — reserve at Checkout > takes the stake out of the listing as soon as Checkout opens  790ms
+website test:  ✓ tests/nav-motion.test.ts (3 tests) 7ms
+website test:  Test Files  25 passed (25)
+website test:       Tests  200 passed (200)
+website test:    Start at  10:55:09
+website test:    Duration  1.68s (transform 1.07s, setup 0ms, collect 3.16s, tests 397ms, environment 3ms, prepare 2.47s)
+engine test:  ✓ tests/legal-templates.test.ts (15 tests) 62ms
+engine test:  ✓ tests/loveracing.test.ts (18 tests) 8ms
+engine test:  ✓ tests/chunk3.test.ts (17 tests) 26ms
+engine test:  ✓ tests/term.test.ts (15 tests) 8ms
+website test: Done
+engine test:  ✓ tests/pricing.test.ts (26 tests) 10ms
+engine test:  ✓ tests/dsl-save.test.ts (27 tests) 10ms
+engine test:  ✓ tests/structure.test.ts (9 tests) 14ms
+engine test:  ✓ tests/readiness.test.ts (18 tests) 8ms
+engine test:  ✓ tests/term-sheet.test.ts (11 tests) 4ms
+engine test:  ✓ tests/dsl-edit.test.ts (14 tests) 12ms
+engine test:  ✓ tests/nztr-disclosure.test.ts (29 tests) 6ms
+engine test:  ✓ tests/dsl-gate.test.ts (29 tests) 8ms
+engine test:  ✓ tests/recovery/backup.test.ts (14 tests) 6ms
+engine test:  ✓ tests/soft-content.test.ts (6 tests) 6ms
+engine test:  ✓ tests/image-order.test.ts (6 tests) 4ms
+engine test:  ✓ tests/recovery/term-freeze.test.ts (5 tests) 4ms
+engine test:  ✓ tests/dsl-images.test.ts (11 tests) 4ms
+engine test:  ✓ tests/dsl-lifecycle.test.ts (7 tests) 3ms
+engine test:  ✓ tests/social.test.ts (3 tests) 2ms
+engine test:  ✓ tests/scaffold.test.ts (1 test) 2ms
+engine test:  ✓ tests/narrative-parity.test.ts (7 tests) 3ms
+engine test:  ✓ tests/slug.test.ts (6 tests) 5ms
+engine test:  ✓ tests/postgrest-bytea.test.ts (2 tests) 2ms
+engine test:  ↓ tests/chunk4-local-fixture.test.ts (1 test | 1 skipped)
+engine test:  ✓ tests/purchase.test.ts (10 tests) 2085ms
+engine test:    ✓ Step 8a — Identity and Checkout gates > blocks Checkout unless kycStatus is verified, and writes no sale row on session creation  990ms
+engine test:    ✓ ruling 26 — checkout does not read the bucket > opens Checkout even when the horse holds no images  366ms
+engine test:    ✓ Step 8a — frozen sale documents survive later horse rename and DSL edits > keeps sold PDS/SA markdown and hashes untouched when the horse is renamed or re-priced  379ms
+engine test:    ✓ Step 8a — frozen sale documents survive later horse rename and DSL edits > B5 — writes the checkout-time quote and documents even when the DSL is re-priced and renamed in between  319ms
+engine test:  ✓ tests/stripe-webhook.test.ts (11 tests) 2500ms
+engine test:    ✓ Step 8a — recordWebhookEvent > writes the sale row from the bound checkout, decrements stake_remaining, flips to fully_allocated at 0, and is idempotent on replay  1305ms
+engine test:    ✓ Step 8a — recordWebhookEvent > B4 — records Stripe's charged amount and currency on the sale  376ms
+engine test:    ✓ Step 8a — recordWebhookEvent > B4 — refuses a sale when Stripe charged a different amount, keeps the hold, and alerts the founder  324ms
+engine test:  ✓ tests/chunk4.test.ts (20 tests) 4051ms
+engine test:    ✓ Chunk 4 — U21 sale-time start and remaining-month pricing > a dateless listing more than five months out is priced on the float  655ms
+engine test:    ✓ Chunk 4 — U21 sale-time start and remaining-month pricing > a dateless listing with five months or less left sells upfront  431ms
+engine test:    ✓ Chunk 4 — U21 sale-time start and remaining-month pricing > an upfront listing stays upfront for a long term  383ms
+engine test:    ✓ Chunk 4 — U21 sale-time start and remaining-month pricing > sells a dateless listing with the sale start and documents, never writing dsls.term_start  346ms
+engine test:  Test Files  36 passed | 1 skipped (37)
+engine test:       Tests  482 passed | 1 skipped (483)
+engine test:    Start at  10:55:09
+engine test:    Duration  4.78s (transform 1.40s, setup 0ms, collect 4.23s, tests 11.35s, environment 9ms, prepare 2.71s)
+engine test: Done
+$ pnpm --recursive --if-present run build
+Scope: 2 of 3 workspace projects
+engine build$ next build
+website build$ next build
+engine build:    ▲ Next.js 15.5.27
+engine build:    - Environments: .env.local
+engine build:    - Experiments (use with caution):
+engine build:      · serverActions
+website build:    ▲ Next.js 15.5.27
+website build:    - Environments: .env.local
+website build:    Creating an optimized production build ...
+engine build:    Creating an optimized production build ...
+website build:  ✓ Compiled successfully in 2.8s
+website build:    Linting and checking validity of types ...
+engine build:  ✓ Compiled successfully in 3.2s
+engine build:    Linting and checking validity of types ...
+website build:    Collecting page data ...
+website build:    Generating static pages (0/15) ...
+engine build:    Collecting page data ...
+website build:    Generating static pages (3/15) 
+website build:    Generating static pages (7/15) 
+website build:    Generating static pages (11/15) 
+website build:  ✓ Generating static pages (15/15)
+website build:    Finalizing page optimization ...
+website build:    Collecting build traces ...
+engine build:    Generating static pages (0/11) ...
+engine build:    Generating static pages (2/11) 
+engine build:    Generating static pages (5/11) 
+engine build:    Generating static pages (8/11) 
+engine build:  ✓ Generating static pages (11/11)
+engine build:    Finalizing page optimization ...
+engine build:    Collecting build traces ...
+website build: Route (app)                                 Size  First Load JS
+website build: ┌ ƒ /                                      921 B         112 kB
+website build: ├ ƒ /_not-found                            994 B         104 kB
+website build: ├ ƒ /api/auth/google                       148 B         103 kB
+website build: ├ ƒ /api/auth/google/callback              148 B         103 kB
+website build: ├ ƒ /api/mystable/pack                     148 B         103 kB
+website build: ├ ƒ /api/purchase/checkout                 148 B         103 kB
+website build: ├ ƒ /api/purchase/documents                148 B         103 kB
+website build: ├ ƒ /api/purchase/identity                 148 B         103 kB
+website build: ├ ƒ /api/purchase/quote                    148 B         103 kB
+website build: ├ ƒ /auth/callback                         148 B         103 kB
+website build: ├ ƒ /auth/recovery                         148 B         103 kB
+website build: ├ ƒ /login                               1.64 kB         108 kB
+website build: ├ ƒ /login/confirm-name                  1.21 kB         107 kB
+website build: ├ ƒ /login/forgot-password               1.17 kB         107 kB
+website build: ├ ƒ /login/reset-password                1.12 kB         104 kB
+website build: ├ ƒ /marketplace                         3.58 kB         115 kB
+website build: ├ ƒ /marketplace/[slug]                  8.05 kB         133 kB
+website build: ├ ƒ /marketplace/[slug]/invest             176 B         125 kB
+website build: ├ ƒ /mystable                              161 B         106 kB
+website build: ├ ○ /robots.txt                            148 B         103 kB
+website build: └ ƒ /sitemap.xml                           148 B         103 kB
+website build: + First Load JS shared by all             103 kB
+website build:   ├ chunks/180-3697e50c25bfe1a3.js       46.4 kB
+website build:   ├ chunks/3c63a50f-df0fb5ce01fda6fb.js  54.2 kB
+website build:   └ other shared chunks (total)          1.92 kB
+website build: ƒ Middleware                             94.6 kB
+website build: ○  (Static)   prerendered as static content
+website build: ƒ  (Dynamic)  server-rendered on demand
+website build: Done
+engine build: Route (app)                                 Size  First Load JS
+engine build: ┌ ƒ /                                      189 B         106 kB
+engine build: ├ ○ /_not-found                            994 B         104 kB
+engine build: ├ ƒ /api/dsl/[id]/legal-preview            142 B         103 kB
+engine build: ├ ƒ /api/health                            142 B         103 kB
+engine build: ├ ƒ /api/purchase/checkout                 142 B         103 kB
+engine build: ├ ƒ /api/purchase/documents                142 B         103 kB
+engine build: ├ ƒ /api/purchase/expire                   142 B         103 kB
+engine build: ├ ƒ /api/purchase/identity                 142 B         103 kB
+engine build: ├ ƒ /api/purchase/quote                    142 B         103 kB
+engine build: ├ ƒ /api/stripe/webhook                    142 B         103 kB
+engine build: ├ ƒ /dsl                                   189 B         106 kB
+engine build: ├ ƒ /dsl/[id]                              189 B         106 kB
+engine build: ├ ƒ /dsl/[id]/edit                         124 B         114 kB
+engine build: ├ ƒ /dsl/[id]/legal                       1.3 kB         107 kB
+engine build: ├ ƒ /dsl/new                               123 B         114 kB
+engine build: ├ ƒ /horses                                189 B         106 kB
+engine build: ├ ƒ /horses/[id]                         1.77 kB         108 kB
+engine build: ├ ƒ /horses/[id]/edit                      189 B         106 kB
+engine build: ├ ƒ /horses/new                            189 B         106 kB
+engine build: ├ ƒ /owners                                189 B         106 kB
+engine build: ├ ƒ /owners/[id]                           189 B         106 kB
+engine build: ├ ƒ /owners/[id]/edit                    1.39 kB         107 kB
+engine build: ├ ƒ /owners/new                          1.39 kB         107 kB
+engine build: ├ ƒ /sales                                 189 B         106 kB
+engine build: ├ ƒ /trainers                              189 B         106 kB
+engine build: ├ ƒ /trainers/[id]                         189 B         106 kB
+engine build: ├ ƒ /trainers/[id]/edit                  1.39 kB         107 kB
+engine build: └ ƒ /trainers/new                        1.39 kB         107 kB
+engine build: + First Load JS shared by all             103 kB
+engine build:   ├ chunks/180-3697e50c25bfe1a3.js       46.4 kB
+engine build:   ├ chunks/3c63a50f-df0fb5ce01fda6fb.js  54.2 kB
+engine build:   └ other shared chunks (total)          1.92 kB
+engine build: ƒ Middleware                               35 kB
+engine build: ○  (Static)   prerendered as static content
+engine build: ƒ  (Dynamic)  server-rendered on demand
+engine build: Done
+bash scripts/verify-db.sh
+== verify-db target: 127.0.0.1:54422 (credentials not printed) ==
+== probes ==
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+ release_checkout_stake 
+------------------------
+                      1
+(1 row)
+
+ expire_checkout_stakes 
+------------------------
+                      1
+(1 row)
+
+ release_checkout_stake 
+------------------------
+                      1
+(1 row)
+
+     outcome      | sale |                                                             reason                                                              
+------------------+------+---------------------------------------------------------------------------------------------------------------------------------
+ paid_unfulfilled |      | checkout 08e1d617-fb90-4ae4-98e7-d24779234665 is released: its stake was returned before the money arrived; no sale was written
+(1 row)
+
+ n  |                                  check_name                                  | result |                                                             detail                                                              
+----+------------------------------------------------------------------------------+--------+---------------------------------------------------------------------------------------------------------------------------------
+  1 | fixture: the retail rate is 76 and no listing stores a start                 | PASS   | retail_monthly_per_percent is generated from wholesale 70
+  2 | A1 reserve takes the stake out of the listing                                | PASS   | listed 10, stake 5, remaining 5
+  3 | A1 record_sale writes the sale                                               | PASS   | sale_written
+  4 | U21 sale-time start is the first of the executed month                       | PASS   | 2026-11-01
+  5 | U21 remaining months are inclusive to the expiry                             | PASS   | 8
+  6 | U21 a float listing with more than five months charges subscription_float    | PASS   | subscription_float
+  7 | 00035 the sale carries the contract id and the exact pack bytes              | PASS   | contract_id + pdf bytes + hash copied from the checkout row
+  8 | 00035 the delivery outbox seeds the three follow-up rows                     | PASS   | confirmation pending, pack pending with hash, proof-of-address manual
+  9 | U18 the snapshot copies every executed term                                  | PASS   | rates, split, stake shape, end, style, schedule, parties
+ 10 | H6 the hold is claimed and the checkout completed                            | PASS   | stake_returned_at stays null: the stake is in the sale
+ 11 | 00035 the replay does not duplicate the outbox rows                          | PASS   | unique(sale_id, kind) guards the rows
+ 12 | H6 a replayed webhook returns the same sale and writes no second row         | PASS   | idempotent by stripe_session_id
+ 13 | 00035 the replay does not duplicate the outbox rows                          | PASS   | unique(sale_id, kind) guards the rows
+ 14 | U20 identity: listed = sold + open holds + held paid_unfulfilled + remaining | PASS   | A: 10 = 5 sold + 0 open + 0 held + 5 remaining
+ 15 | U20 release records stake_returned_at and returns the stake                  | PASS   | released, returned, remaining 5
+ 16 | H6 a released hold writes no sale and marks paid_unfulfilled                 | PASS   | checkout aa4fc4e8-9097-4e6d-b288-9afc0308aa92 is released: its stake was returned before the money arrived; no sale was written
+ 17 | U20 a paid_unfulfilled whose stake was returned contributes no capacity      | PASS   | A: 10 = 5 sold + 0 open + 0 held + 5 remaining
+ 18 | H6 a non-NZD charge writes no sale and holds the stake                       | PASS   | checkout 88b2d51a-db76-4d9c-a361-30eff413a4fa was charged in usd, not nzd; no sale was written
+ 19 | U20 a held paid_unfulfilled contributes capacity                             | PASS   | A: 10 = 5 sold + 0 open + 5 held + 0 remaining
+ 20 | H6 an amount that disagrees with the bound quote writes no sale              | PASS   | checkout ca228fa3-0e13-4e58-ae3a-73274f1414c9: Stripe reports 1 cents but the bound quote is 114000 cents; no sale was written
+ 21 | U21 three remaining months force upfront on a float listing                  | PASS   | model upfront, 3 months, $1140.00
+ 22 | U19 close is refused while an open hold exists                               | PASS   | dsl 55555555-5555-4555-8555-555555555553 cannot be closed: 1 held and 0 returned unresolved checkout(s) exist
+ 23 | U20 expiry records stake_returned_at and returns the stake                   | PASS   | expired, returned, remaining restored to 10
+ 24 | U19 close succeeds once no open or paid_unfulfilled checkout remains         | PASS   | status completed, closed_at/reason/by set
+ 25 | U19 a second close is refused                                                | PASS   | dsl 55555555-5555-4555-8555-555555555553 is already closed
+ 26 | U19 close is refused while a held paid_unfulfilled exists                    | PASS   | dsl 55555555-5555-4555-8555-555555555551 cannot be closed: 1 held and 1 returned unresolved checkout(s) exist
+ 27 | U19 close is refused while a returned paid_unfulfilled exists                | PASS   | dsl 55555555-5555-4555-8555-555555555554 cannot be closed: 0 held and 1 returned unresolved checkout(s) exist
+ 28 | H6 UPDATE on sales is refused                                                | PASS   | sales is append-only: UPDATE is refused
+ 29 | H6 DELETE on sales is refused                                                | PASS   | sales is append-only: DELETE is refused
+ 30 | H6 TRUNCATE on sales is refused                                              | PASS   | sales is append-only: TRUNCATE is refused
+ 31 | H6 UPDATE, DELETE and TRUNCATE are revoked from every API role               | PASS   | none granted
+(31 rows)
+
+ failures 
+----------
+        0
+(1 row)
+
+                                                                                                                                                                                                                                                                                     resolve_paid_unfulfilled                                                                                                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ (a6666666-6666-4666-8666-666666666666,cs_probe_resolve,a5555555-5555-4555-8555-555555555555,a4444444-4444-4444-8444-444444444444,"Probe Buyer",probe-resolve@example.co.nz,"Probe Resolve Horse",5.00,1900.00,2026-11-15,"# PDS","# SA",aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,paid_unfulfilled,"2026-12-06 22:05:41.385567+00","2026-12-06 21:55:41.385567+00","2026-12-06 21:55:41.385567+00","2026-12-06 21:55:41.385567+00","2026-12-06 21:55:41.385567+00",operator,"refunded, no sale",,,,,,,,)
+(1 row)
+
+  status   |           closed_at           | closed_reason | closed_by 
+-----------+-------------------------------+---------------+-----------
+ completed | 2026-12-06 21:55:41.385567+00 | season ended  | operator
+(1 row)
+
+ n |                    check_name                     | result |                                                    detail                                                     
+---+---------------------------------------------------+--------+---------------------------------------------------------------------------------------------------------------
+ 1 | fixture: 5 held by an unresolved paid_unfulfilled | PASS   | remaining=5.00
+ 2 | close before resolve refused                      | PASS   | dsl a5555555-5555-4555-8555-555555555555 cannot be closed: 1 held and 0 returned unresolved checkout(s) exist
+ 3 | resolution records the operator, time and note    | PASS   | operator | refunded, no sale
+ 4 | resolution returns the held stake                 | PASS   | remaining=10.00
+ 5 | resolution stamps stake_returned_at               | PASS   | 2026-12-06 21:55:41.385567+00
+ 6 | second resolution refused                         | PASS   | checkout a6666666-6666-4666-8666-666666666666 is already resolved
+ 7 | close succeeds after resolution                   | PASS   | completed | season ended
+(7 rows)
+
+ failures 
+----------
+        0
+(1 row)
+
+   status    |           closed_at           |  closed_reason  | closed_by 
+-------------+-------------------------------+-----------------+-----------
+ coming_soon | 2026-12-06 21:55:41.397616+00 | draft abandoned | operator
+(1 row)
+
+ n |             check_name              | result |                           detail                           
+---+-------------------------------------+--------+------------------------------------------------------------
+ 1 | a coming_soon draft closes in place | PASS   | coming_soon | draft abandoned
+ 2 | a second draft close is refused     | PASS   | dsl b5555555-5555-4555-8555-555555555555 is already closed
+(2 rows)
+
+                                                                                                                             close_dsl                                                                                                                              
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ (c5555555-5555-4555-8555-555555555551,c3333333-3333-4333-8333-333333333333,,,,,coming_soon,f,,,,5.00,1.00,1.00,5.00,,c2222222-2222-4222-8222-222222222222,c1111111-1111-4111-8111-111111111111,,,,,,,,"2026-12-06 21:55:41.403043+00","draft abandoned",operator,)
+(1 row)
+
+ n |                           check_name                           | result |                                       detail                                       
+---+----------------------------------------------------------------+--------+------------------------------------------------------------------------------------
+ 1 | the archived draft is closed in place                          | PASS   | coming_soon | closed_at=2026-12-06 21:55:41.403043+00
+ 2 | a second dateless draft is allowed after the first is archived | PASS   | open dateless drafts=1
+ 3 | a second open dateless draft is refused                        | PASS   | duplicate key value violates unique constraint "dsls_one_dateless_draft_per_horse"
+(3 rows)
+
+                                                                                                                             close_dsl                                                                                                                              
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ (d5555555-5555-4555-8555-555555555551,d3333333-3333-4333-8333-333333333333,,,,,coming_soon,f,,,,5.00,1.00,1.00,5.00,,d2222222-2222-4222-8222-222222222222,d1111111-1111-4111-8111-111111111111,,,,,,,,"2026-12-06 21:55:41.410983+00","draft abandoned",operator,)
+(1 row)
+
+                                                                                                                                                                                                                                                                             close_dsl                                                                                                                                                                                                                                                                             
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ (d5555555-5555-4555-8555-555555555552,d3333333-3333-4333-8333-333333333333,2028-06-30,,subscription_float,fourteen_day,completed,t,70.00,7000.00,75.00,5.00,1.00,1.00,5.00,"Monthly within 14 days of NZTR settlement",d2222222-2222-4222-8222-222222222222,d1111111-1111-4111-8111-111111111111,"{""trainer.bio"": true, ""horse.about_horse"": true, ""horse.race_expectation"": true, ""horse.racing_outlook_and_pedigree"": true}","2026-12-06 21:55:41.410983+00",synthetic-approval-hash,,,,,"2026-12-06 21:55:41.410983+00","season ended",operator,76.00)
+(1 row)
+
+ n |                check_name                 | result |                                 detail                                  
+---+-------------------------------------------+--------+-------------------------------------------------------------------------
+ 1 | the draft closes in place                 | PASS   | coming_soon | closed_at=2026-12-06 21:55:41.410983+00
+ 2 | editing a closed draft is refused         | PASS   | dsl d5555555-5555-4555-8555-555555555551 is closed and cannot be edited
+ 3 | un-closing is refused                     | PASS   | dsl d5555555-5555-4555-8555-555555555551 is closed and cannot be edited
+ 4 | the listed DSL closes to completed        | PASS   | completed | closed_at=2026-12-06 21:55:41.410983+00
+ 5 | a closed listed DSL cannot be resurrected | PASS   | dsl d5555555-5555-4555-8555-555555555552 is closed and cannot be edited
+(5 rows)
+
+                  evidence                   
+---------------------------------------------
+ additive retail pricing is generated in SQL
+(1 row)
+
+ n |                        check_name                        | passed |                                                         detail                                                          
+---+----------------------------------------------------------+--------+-------------------------------------------------------------------------------------------------------------------------
+ 1 | acceptance evidence is stored with hashes and timestamps | t      | PDS/SA timestamps, declarations and typed signature present
+ 2 | a second acceptance is refused                           | t      | record_checkout_acceptance: checkout 16a08927-6c15-4481-8916-5e42c41ad99c is missing, already bound or already accepted
+ 3 | acceptance evidence is immutable                         | t      | checkout acceptance evidence is immutable
+ 4 | Stripe cannot bind before acceptance                     | t      | checkout acceptance must be recorded before Stripe binds the checkout
+ 5 | acceptance function is service-role only                 | t      | service_role execute; authenticated denied
+(5 rows)
+
+ n |                  check_name                  | passed |                               detail                                
+---+----------------------------------------------+--------+---------------------------------------------------------------------
+ 1 | horses.pedigree is jsonb                     | t      | jsonb
+ 2 | a Loveracing snapshot is stored on the horse | t      | https://loveracing.nz/stud-book/460867/Mulan-The-Brave-NZ-2023.aspx
+(2 rows)
+
+ n |                          check_name                          | passed |              detail              
+---+--------------------------------------------------------------+--------+----------------------------------
+ 1 | horses.image_order is a smallint array with an empty default | t      | ARRAY / _int2 / '{}'::smallint[]
+ 2 | the saved display order is stored unchanged                  | t      | {3,1,2}
+(2 rows)
+
+ n |                            check_name                             | passed |                               detail                               
+---+-------------------------------------------------------------------+--------+--------------------------------------------------------------------
+ 1 | name columns and nullable full_name are present                   | t      | first_name:NO:''::text, full_name:YES:null, last_name:NO:''::text
+ 2 | no-name signup creates an empty unconfirmed account               | t      | first='', last='', full=null, confirmed=f
+ 3 | Google display name is not used as a legal name                   | t      | first='', last='', full=null
+ 4 | Google given/family names compose full_name without confirming it | t      | first='Aroha', last='Williams', full='Aroha Williams', confirmed=f
+ 5 | explicit legacy full_name is preserved and unconfirmed            | t      | first='', last='', full='Legacy Person', confirmed=f
+(5 rows)
+
+              set_config              
+--------------------------------------
+ f1000000-0000-4000-8000-000000000001
+(1 row)
+
+                                                                                 confirm_account_name                                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ (f1000000-0000-4000-8000-000000000001,"Aroha Williams",verified-name-match@example.co.nz,unverified,"2026-12-06 21:55:41.450806+00","2026-12-06 21:55:41.450806+00",Aroha,Williams,)
+(1 row)
+
+              set_config              
+--------------------------------------
+ f1000000-0000-4000-8000-000000000002
+(1 row)
+
+ n |                       check_name                        | passed |                                detail                                
+---+---------------------------------------------------------+--------+----------------------------------------------------------------------
+ 1 | verified-name column and confirmation RPC are present   | t      | accounts.kyc_verified_name + public.confirm_account_name(text, text)
+ 2 | confirmation composes and confirms the full name        | t      | first=Aroha, last=Williams, full=Aroha Williams, confirmed=t
+ 3 | verified-name mismatch is refused and stays unconfirmed | t      | full=null, confirmed=f
+(3 rows)
+
+ n |                 check_name                  | passed |                            detail                            
+---+---------------------------------------------+--------+--------------------------------------------------------------
+ 1 | trainer-only policy and helper exist        | t      | parties_read_public_trainer + public.is_public_trainer(uuid)
+ 2 | anon receives safe columns only             | t      | safe columns granted; contact and other refused
+ 3 | anon can read the published trainer profile | t      | Stephen Gray Racing visible through a published DSL
+ 4 | helper refuses non-public parties           | t      | every exposed party has a published trainer DSL
+(4 rows)
+
+ n |                 check_name                  | passed |                            detail                            
+---+---------------------------------------------+--------+--------------------------------------------------------------
+ 1 | anon can read published catalog tables      | t      | dsls/horses SELECT only
+ 2 | anon cannot read private account tables     | t      | accounts/sales/followups/checkouts not granted to anon
+ 3 | authenticated can read own account surfaces | t      | read-own tables granted; checkout sessions stay service-only
+ 4 | no public write privileges remain           | t      | client roles have no direct table writes
+ 5 | trainer contact fields remain private       | t      | contacts and other are absent from column grants
+(5 rows)
+
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+== check-db ==
+== TS resolver vs the fixture set ==
+
+ RUN  v3.2.7 /home/evo/evolution/engine_v2/website/engine
+
+ ✓ tests/narrative-parity.test.ts (7 tests) 2ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  10:55:41
+   Duration  194ms (transform 42ms, setup 0ms, collect 43ms, tests 2ms, environment 0ms, prepare 49ms)
+
+== SQL function vs the same fixture set ==
+BEGIN
+CREATE TABLE
+INSERT 0 1
+INSERT 0 6
+INSERT 0 2
+INSERT 0 2
+INSERT 0 6
+psql:/home/evo/evolution/engine_v2/website/scripts/check-db-narrative.sql:111: NOTICE:  ok  records-only
+psql:/home/evo/evolution/engine_v2/website/scripts/check-db-narrative.sql:111: NOTICE:  ok  overrides-win
+psql:/home/evo/evolution/engine_v2/website/scripts/check-db-narrative.sql:111: NOTICE:  ok  partial-override-with-missing-record
+psql:/home/evo/evolution/engine_v2/website/scripts/check-db-narrative.sql:111: NOTICE:  ok  whitespace-is-trimmed-on-both-sides
+psql:/home/evo/evolution/engine_v2/website/scripts/check-db-narrative.sql:111: NOTICE:  ok  no-party-means-no-trainer-bio
+psql:/home/evo/evolution/engine_v2/website/scripts/check-db-narrative.sql:111: NOTICE:  ok  every-source-empty-resolves-to-null
+psql:/home/evo/evolution/engine_v2/website/scripts/check-db-narrative.sql:111: NOTICE:  narrative parity: 6/6 cases agree
+DO
+ROLLBACK
+check:db: TS and SQL agree on every fixture case
+verify-db: PASS
+
+=== 09D fence greps ===
+COMMAND: rg -n "Type your full legal name to sign|BUY_FLOW_SA_DECLARATIONS" website/src/components/purchase/PurchaseJourney.tsx website/src/components/purchase/Step2Documents.tsx
+PASS: the attestation is the confirmed account name and the declarations come from the compiled pack
+COMMAND: rg -n "duration-collapse|grid-rows-\[0fr\]|grid-rows-\[1fr\]|legal-doc|saLocked|Select all" website/src/components/purchase/Step2Documents.tsx
+71:      className="legal-doc mt-3 max-h-[22rem] overflow-y-auto rounded-sm border border-legal-border bg-legal-surface p-5 text-legal-ink"
+85: * CSS-first (`grid-template-rows` + `duration-collapse`), with no JavaScript
+107:  const saLocked = !(pdsRead && pdsAccepted)
+161:            className={`grid transition-[grid-template-rows,opacity] duration-collapse ease-enter ${
+162:              openDocument === 'pds' ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+191:            disabled={saLocked}
+200:                {saLocked ? ' · Locked until the PDS is read and accepted' : ' · Read to the end to accept'}
+211:            className={`grid transition-[grid-template-rows,opacity] duration-collapse ease-enter ${
+212:              openDocument === 'sa' ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+251:              Select all
+COMMAND: git status --porcelain (changed files in this slice)
+ M website/src/components/purchase/PurchaseJourney.tsx
+ M website/tests/purchase-journey-visual.test.ts
+?? website/src/components/purchase/Step2Documents.tsx
+COMMAND: out-of-bounds surfaces untouched
+engine/ changes: 0
+SHA256SUMS changes: 0
+BuyFlowModal.tsx present: yes refund-sentence hits: 3
+BuyFlowModal.tsx modified: 0

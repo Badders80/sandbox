@@ -282,3 +282,112 @@ Executed: 2026-12-07
 - Next slice: `09D — Step 2: Documents, 4 NZTR declarations, and name-bound signing`
 - Contract: `PLAN.md` § Slice 09D
 - Execution brief: `EXECUTION.md`
+
+---
+
+## Slice 09D — PASS
+
+Executed: 2026-12-07
+
+- Code branch: `sprint-09-purchase-flow`
+- Baseline: `0fc3a9023bf979d0b83b87bd240b12b8cd5c7ae1` (Slice 09C PASS)
+- Plan version: `PLAN.md` v2.3
+- Implementation commit: `3417451`
+- Record branch: `sprint-09-planning`
+- Record commit: reported in the Slice 09D handoff after this record is committed
+- Raw verification: `evidence/09D-verify.txt`
+- Browser walk transcript: `evidence/09D-signing.txt`
+- Desktop screenshot: `evidence/09D-documents.png` (1440×900)
+
+### Implemented
+
+- Extracted Step 2 into `website/src/components/purchase/Step2Documents.tsx`:
+  the horse asset story, the sequential PDS → SA accordion on the white
+  `.legal-doc` reader surface, the acceptance ticks, the statutory declarations
+  with a select-all, and the CSS-first collapse (`grid-template-rows`
+  `0fr ↔ 1fr` with `duration-collapse`, 300ms, no JavaScript measurement).
+- The SA stays locked until the PDS has been read to the end and ticked; the
+  lock is announced in the trigger ("Locked until the PDS is read and accepted")
+  and the control is disabled.
+- The 4 canonical NZTR declarations now come from the compiled pack
+  (`documents.declarations`), so the buyer accepts exactly the wording the
+  engine compiled and checks at checkout. The static list no longer drives the
+  Step 2 surface.
+- Removed the re-type-name input. The attestation is the confirmed account name
+  (`confirmedFullName`), persisted in the `purchase-acceptance:${dslId}` snapshot
+  with the stake and document hashes, and submitted to the engine at identity
+  and checkout.
+- `verifyReturnPath()` is now presentation-aware: the desktop modal returns to
+  `/marketplace/${slug}?buy=1&view=accept&stake=…` — the buyer never leaves the
+  modal — and the mobile route returns to
+  `/marketplace/${slug}/invest?view=accept&stake=…`.
+- The single-column shell is untouched: Step 2 renders in the same 512px
+  column, with the same sticky footer CTA. The acceptance CTA is now
+  "Accept & Complete" and stays disabled (`opacity-45`) until the legal name is
+  confirmed, both documents are accepted and all 4 declarations are ticked.
+- Split the identity gate out of the old combined `VerifyStep` into
+  `IdentityGate`, which Step 3 renders.
+
+### Verified
+
+- `pnpm --filter website test` → 25 files passed, 200 tests passed (194 from 09C
+  plus 6 new 09D Step 2 contract assertions).
+- `pnpm verify` → exit 0; typecheck, lint, all fence scripts (design
+  enforcement clean, purchase fences clean), website 200 tests, engine 482 passed
+  / 1 skipped, and both production builds.
+- `just verify-db` → `verify-db: PASS`.
+- Fence greps → no re-typed signature input and no static declaration list in
+  Step 2; `duration-collapse`, `grid-rows-[0fr]`, `grid-rows-[1fr]`, `legal-doc`,
+  `saLocked` and `Select all` all present; **0** changes under `engine/`, **0**
+  changes to `SHA256SUMS`; `BuyFlowModal.tsx` present, refund sentence wired,
+  untouched.
+- Browser walk (Playwright 1.65.2, chromium, local stack):
+  - desktop 1440×900 — Step 2 opened with the inline `NameConfirmation` on top
+    and the CTA reading "Confirm your legal name" (disabled). Confirming the
+    name returned to
+    `/marketplace/mulan-the-brave?view=accept&stake=0.1&buy=1` — the horse
+    route, never `/invest` — and the pack compiled
+    (`POST /api/purchase/documents 200`).
+  - the SA was locked before the PDS was read; reading the PDS to the end
+    enabled its tick, ticking it unlocked the SA, and the SA's own tick
+    unlocked the same way.
+  - "Select all" ticked the 4 canonical declarations; only then did
+    "Accept & Complete" enable. Clicking it advanced to
+    `?view=kyc&stake=0.1&buy=1` and the identity gate appeared.
+  - the persisted snapshot carried the compiled hashes, both documents read and
+    accepted, the 4 canonical declarations, and `"signature":"Aroha Williams"`
+    — the confirmed account name.
+  - mobile 390×844 — the same lock, unlock, select-all and enabled-CTA sequence
+    on `/marketplace/mulan-the-brave/invest?view=accept&stake=0.1`.
+
+### Mocked / configured / blocked
+
+- Mocked: none added. The Mulan fixture survives only on the explicit
+  `?preview=1` visual-review path.
+- Configured (local dev only, never leaves the machine): the local Supabase API
+  gateway on its container IP `172.23.0.12:8000`; a local engine↔website
+  service token and placeholder CF-Access id/secret; `WEBSITE_BUY_ENABLED=true`;
+  the local test investor `09b.walk@example.co.nz` from the 09B walk, whose
+  `legal_name_confirmed_at` was reset to null before this walk so the
+  unconfirmed → confirm → pack path could be captured end to end.
+- Blocked: none for 09D.
+
+### Remaining risk
+
+- The legal name confirmation writes through a server action and redirects, so
+  the buyer sees a full page reload at the return path; the modal re-opens from
+  `?buy=1`, which is correct but not a soft transition.
+- `NameConfirmation` still shows its own "Confirm name & continue" submit
+  button, so Step 2 has a secondary action next to the sticky footer CTA. The
+  footer remains the only solid primary.
+- The engine's compiled documents were fetched for stake 0.1 only in this walk;
+  the PDS → SA unlock path is stake-independent but was not re-walked at a
+  different stake.
+- The 09B rail fallback still points a signed-out visitor at `/login` when
+  buying is disabled.
+
+### Handoff
+
+- Next slice: `09E — Step 3: KYC identity gate`
+- Contract: `PLAN.md` § Slice 09E
+- Execution brief: `EXECUTION.md`

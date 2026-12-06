@@ -1,0 +1,41 @@
+Slice 09D — sequential PDS→SA unlock, 4 NZTR declarations and name-bound signing
+date: 2026-12-06T21:54:45.761Z
+tool: Playwright 1.65.2 / chromium (local stack, no external service)
+website: http://127.0.0.1:3000
+engine: http://127.0.0.1:3001
+supabase api: http://172.23.0.12:8000 (kong container IP)
+test investor: 09b.walk@example.co.nz (local stack only)
+
+desktop url at Step 1: http://127.0.0.1:3000/marketplace/mulan-the-brave?buy=1
+desktop url at Step 2: http://127.0.0.1:3000/marketplace/mulan-the-brave?buy=1&view=accept&stake=0.1
+desktop: inline NameConfirmation is at the top of Step 2
+desktop before name state: {"ctaLabel":"Confirm your legal name","ctaDisabled":true,"saLocked":null,"declarationCount":0,"declarationsTicked":0}
+desktop url after the name confirmation: http://127.0.0.1:3000/marketplace/mulan-the-brave?view=accept&stake=0.1&buy=1
+desktop stayed on the horse route: true
+desktop before reading state: {"ctaLabel":"Accept & Complete","ctaDisabled":true,"saLocked":true,"declarationCount":4,"declarationsTicked":0}
+desktop SA locked before the PDS is read: true
+desktop PDS tick enabled after reading to the end: true
+desktop after the PDS tick state: {"ctaLabel":"Accept & Complete","ctaDisabled":true,"saLocked":false,"declarationCount":4,"declarationsTicked":0}
+desktop SA unlocked after the PDS tick: true
+desktop after the declarations state: {"ctaLabel":"Accept & Complete","ctaDisabled":false,"saLocked":false,"declarationCount":4,"declarationsTicked":4}
+desktop all four declarations ticked: true
+desktop acceptance CTA enabled: true
+desktop acceptance snapshot: {"key":"purchase-acceptance:ff316bf4-dce2-4160-b502-c89b58adf632","value":{"dslId":"ff316bf4-dce2-4160-b502-c89b58adf632","stake":0.1,"pdsHash":"1d29e57914e5912ef2cb7ec243a272685828d81d6d7f1607bc33d3a01ab5452a","saHash":"ade32e46a0f35d582ca32e24898cdf52441c797f2073407bd5103695b741c685","pdsRead":true,"saRead":true,"pdsAccepted":true,"saAccepted":true,"declarations":["I am at least 18 years of age.","I am not disqualified or excluded under NZTR rules, and I agree to be bound by the NZTR Rules of Racing.","I understand participation is a fixed-term leasehold interest and confers no direct ownership.","I will provide proof of address when requested by the Syndicate Manager."],"signature":"Aroha Williams"}}
+desktop screenshot written: /home/evo/sandbox/mvp/sessions/sprints/09-purchase-flow-completion/evidence/09D-documents.png
+desktop url after Accept & Complete: http://127.0.0.1:3000/marketplace/mulan-the-brave?view=kyc&stake=0.1&buy=1
+desktop after accept state: {"ctaLabel":"Start identity verification","ctaDisabled":false,"saLocked":null,"declarationCount":0,"declarationsTicked":0}
+desktop moved to the identity gate: true
+mobile url at Step 1: http://127.0.0.1:3000/marketplace/mulan-the-brave/invest?view=terms
+mobile url at Step 2: http://127.0.0.1:3000/marketplace/mulan-the-brave/invest?view=accept&stake=0.1
+mobile before reading state: {"ctaLabel":"Accept & Complete","ctaDisabled":true,"saLocked":true,"declarationCount":4,"declarationsTicked":0}
+mobile SA locked before the PDS is read: true
+mobile after the declarations state: {"ctaLabel":"Accept & Complete","ctaDisabled":false,"saLocked":false,"declarationCount":4,"declarationsTicked":4}
+mobile all four declarations ticked: true
+mobile acceptance CTA enabled: true
+
+--- RESULT ---
+the SA stayed locked until the PDS was read to the end and ticked;
+the four canonical NZTR declarations from the compiled pack were ticked
+with Select all; the acceptance CTA enabled only then;
+the attestation is the confirmed account name, persisted in the
+purchase-acceptance snapshot and submitted to the engine.
