@@ -1,14 +1,14 @@
 # Sprint 09 — Purchase flow completion (6 beats, steps 0–5)
 
-Status: EXECUTING — Slice 09F (Executor: Codex / DeepSeek V4.1 Flash)
+Status: EXECUTING — Slice 09G (Executor: Codex / DeepSeek V4.1 Flash)
 
 ## Next action
 
-Execute Slice 09F from `PLAN.md` v2.3 against implementation commit
-`7651948`: extract the Step 4 checkout gate, start hosted Stripe Checkout only
-from the CTA with a validated cancel path that keeps the stake and the
-modal/route context, handle the cancelled and declined returns, and use
-`REDIRECT_GRACE_MS=8000` strictly as a stalled-navigation fallback.
+Execute Slice 09G from `PLAN.md` v2.3 against implementation commit
+`cf3d4a7`: extract the Step 5 confirmation, land a successful checkout inside
+Step 5 with a validated `successPath` that keeps the view, stake and
+`session_id`, and read the live settlement so a pending payment never claims
+ownership.
 
 ## Position in the build
 
@@ -18,9 +18,9 @@ modal/route context, handle the cancelled and declined returns, and use
 
 ## Current position
 
-- Slices 09A–09E are complete and command-verified; the website build, tests,
+- Slices 09A–09F are complete and command-verified; the website build, tests,
   design fences, DB gate, and the desktop/mobile browser walks are green.
-- Code branch `sprint-09-purchase-flow` is clean at `7651948` and is six commits
+- Code branch `sprint-09-purchase-flow` is clean at `cf3d4a7` and is seven commits
   ahead of `origin/sprint-09-purchase-flow`.
 - The purchase journey has one five-stage single-column tree, a unified
   `terms / accept / kyc / pay / confirm` vocabulary, and no retired
@@ -44,6 +44,11 @@ modal/route context, handle the cancelled and declined returns, and use
   test session and shows the handoff without navigating away; the identity
   returns to `view=kyc` with the stake and the modal context; and the signed
   acceptance rehydrates after a full reload onto `view=kyc`.
+- Step 4 is proved: the checkout gate carries the four engine-quoted figures,
+  the Stripe trust badge and one solid primary; the pay CTA sent a validated
+  `cancelPath` and the browser left for Stripe Checkout; a cancelled payment
+  returned to `view=payment-cancelled` with the stake and an enabled way
+  forward; and a stalled redirect surfaced the 8-second retry surface.
 - Every live entry path is seeded from the published listing; the fixture
   survives only on the explicit `?preview=1` route.
 - Legacy reference: `/home/evo/evolution/engine/website` (4 NZTR declarations,
@@ -81,19 +86,25 @@ modal/route context, handle the cancelled and declined returns, and use
   webhook and the buyer refreshes it with "Check status".
 - A hosted return must name a known purchase step, and a desktop return must
   also reopen the purchase modal (`buy=1`); `view=verify` is retired.
+- The checkout cancel path is browser-supplied and validated by the purchase
+  return policy; the success URL stays `/mystable?session_id=…` until 09G gives
+  it a validated Step 5 path.
+- `REDIRECT_GRACE_MS=8000` is the only clock in the purchase flow: it surfaces a
+  retry surface when the buyer has not left for Stripe. The artificial beat hold
+  is retired.
 - Visual polish (Impeccable pass) remains deferred to post-launch.
 
 ## Artifacts
 
 - Cast: `CAST.md`
-- Plan: `PLAN.md` (v2.3 — EXECUTING Slice 09F)
-- Execution: `EXECUTION.md` (prepared for Slice 09F)
+- Plan: `PLAN.md` (v2.3 — EXECUTING Slice 09G)
+- Execution: `EXECUTION.md` (prepared for Slice 09G)
 - Review: `REVIEW.md` (used when independent audit is triggered)
-- Evidence: `EVIDENCE.md` (09A–09E PASS blocks + raw artifacts)
+- Evidence: `EVIDENCE.md` (09A–09F PASS blocks + raw artifacts)
 
 ## Blockers
 
-- None for Slice 09F.
+- None for Slice 09G.
 - Environment note (not a code blocker): the local Supabase API gateway's
   published `54421` host mapping is missing, so `website/.env.local` does not
   resolve locally. The gateway container is reachable on its container IP

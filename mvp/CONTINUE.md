@@ -3,13 +3,13 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Execute Slice 09F from
-`sessions/sprints/09-purchase-flow-completion/PLAN.md` v2.3 (§ Slice 09F)
-against implementation commit `7651948`: the Step 4 checkout gate, the validated
-cancel return, and the 8-second stalled-redirect fallback.
+**Next action:** Execute Slice 09G from
+`sessions/sprints/09-purchase-flow-completion/PLAN.md` v2.3 (§ Slice 09G)
+against implementation commit `cf3d4a7`: the Step 5 in-flow confirmation, the
+validated checkout success path, and the live settlement read.
 
 **Active sprint:** `09-purchase-flow-completion` — EXECUTING (`PLAN.md` v2.3);
-Slices 09A–09E PASS, Slice 09F next.
+Slices 09A–09F PASS, Slice 09G next.
 
 ## Completed
 

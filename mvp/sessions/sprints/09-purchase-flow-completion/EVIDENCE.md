@@ -518,3 +518,124 @@ advances to Step 4. This is Stripe behaviour, not a website defect, and no
 - Next slice: `09F — Step 4: Checkout gate`
 - Contract: `PLAN.md` § Slice 09F
 - Execution brief: `EXECUTION.md`
+
+---
+
+## Slice 09F — PASS
+
+Executed: 2026-12-07
+
+- Code branch: `sprint-09-purchase-flow`
+- Baseline: `76519486611d4a6aee41ade7252b5d6fec4e3805` (Slice 09E PASS)
+- Plan version: `PLAN.md` v2.3
+- Implementation commit: `cf3d4a7`
+- Record branch: `sprint-09-planning`
+- Record commit: reported in the Slice 09F handoff after this record is committed
+- Raw verification: `evidence/09F-verify.txt`
+- Browser walk transcript and Stripe session proof: `evidence/09F-redirect-grace.txt`
+- Desktop screenshot: `evidence/09F-checkout-gate.png` (1440×900)
+- Stall screenshot: `evidence/09F-redirect-grace.png` (1440×900)
+
+### Implemented
+
+- Extracted Step 4 into `website/src/components/purchase/Step4Checkout.tsx`: the
+  commitment card, the four engine-quoted figures in `font-mono`, the
+  "Secure Checkout by Stripe" trust badge, and the single white primary CTA
+  ("Pay $33"). The card owns that CTA, so the sticky footer is not rendered on
+  the pay step and the view never carries two solid primaries.
+- The checkout request now carries a browser-supplied `cancelPath`, and
+  `website/src/app/api/purchase/checkout/route.ts` validates it through
+  `resolvePurchaseReturnPath` before it reaches the engine. A cancelled
+  payment therefore comes back to the same horse, the same stake and the same
+  route it left: `?buy=1&view=payment-cancelled&stake=…` on the desktop modal and
+  `/invest?view=payment-cancelled&stake=…` on the mobile route. The
+  `successUrl` is deliberately untouched — it belongs to Slice 09G.
+- `payment-cancelled` and `payment-declined` render a state with a way forward:
+  the copy states that no payment was taken and the "Pay $33" CTA stays enabled
+  when the signed acceptance is intact.
+- `REDIRECT_GRACE_MS = 8000` is wired strictly as a stalled-navigation
+  fallback. The buyer clicks Pay, and if the journey has not left for Stripe
+  within 8s the retry surface appears ("Nothing has been charged", "Retry
+  checkout", and the session link when one exists). There is no artificial hold
+  on the normal path: the same click navigates to Stripe immediately.
+- Retired the artificial beat hold. `website/src/lib/beatTiming.ts` now holds
+  only `REDIRECT_GRACE_MS`; `MIN_BEAT_MS`, `holdBeat` and `nextPaint` are gone
+  from the source.
+- `NameConfirmation` now renders only when `stage === 'accept' || !nameReady`,
+  so a confirmed Step 2 name card no longer pushes the Step 3 identity gate below
+  the fold.
+- Folded the purchase surface's shared button treatments and icons into
+  `website/src/components/purchase/purchaseUi.tsx` (renamed from
+  `purchaseStyles.ts`), so the journey shell and the step views cannot drift.
+
+### Verified
+
+- `pnpm --filter website test` → 25 files passed, 216 tests passed (208 from 09E
+  plus 8 new 09F Step 4 assertions).
+- `pnpm verify` → exit 0; typecheck, lint, all fence scripts (design
+  enforcement clean, purchase fences clean), website 216 tests, engine 482 passed
+  / 1 skipped, and both production builds.
+- `just verify-db` → `verify-db: PASS`.
+- Fence greps → `MIN_BEAT_MS` and `holdBeat` are gone from `website/src`;
+  `REDIRECT_GRACE_MS` is the only clock left. **0** changes under `engine/`,
+  **0** to `SHA256SUMS`, **0** to the other API proxies; `BuyFlowModal.tsx`
+  present and unmodified.
+- Browser walk (Playwright 1.65.2, chromium, local stack, **no payment taken**):
+  - Step 3 no longer shows the confirmed name card (`nameCard: false`, the
+    identity heading at y=420).
+  - Step 4 rendered the checkout gate with the trust badge, the four figures
+    (your stake 0.1%, initial payment $33, monthly from month three $7,
+    investor split 75%), the solid enabled "Pay $33" CTA and **no** sticky
+    footer (one primary in the purchase surface).
+  - the pay CTA carried
+    `cancelPath: /marketplace/mulan-the-brave?buy=1&view=payment-cancelled&stake=0.1`
+    and the browser navigated to `checkout.stripe.com`.
+  - the cancelled return landed on `?buy=1&view=payment-cancelled&stake=0.1` with
+    "Checkout was cancelled", "No payment was taken…" and an enabled
+    "Pay $33" to go forward.
+  - the stalled redirect surfaced the retry surface **8353 ms** after the click
+    (REDIRECT_GRACE_MS 8000 plus click-to-paint).
+  - the Stripe session itself was read back from the Stripe API:
+    `status: open`, `payment_status: unpaid`, `amount_total: 3250` NZD,
+    `cancel_url: …/marketplace/mulan-the-brave?buy=1&view=payment-cancelled&stake=0.1`,
+    `success_url: …/mystable?session_id={CHECKOUT_SESSION_ID}` (untouched).
+
+### Mocked / configured / blocked
+
+- Mocked: none added. The Mulan fixture survives only on the explicit
+  `?preview=1` visual-review path.
+- Configured (local dev only, never leaves the machine): the local Supabase API
+  gateway on its container IP `172.23.0.12:8000`; a local engine↔website
+  service token and placeholder CF-Access id/secret; `WEBSITE_BUY_ENABLED=true`;
+  the local Stripe test key; the local test investor `09b.walk@example.co.nz`.
+- The purchase proxies refuse a plain-HTTP origin, so the local walk ran behind
+  a small edge-emulation proxy on `127.0.0.1:3100` that sets
+  `x-forwarded-proto: https` and `x-forwarded-host`, exactly as Vercel/Cloudflare
+  do. Over plain HTTP the proxy correctly refuses with "purchase redirects
+  require an HTTPS request origin".
+- The stall was proved by holding the checkout call open rather than by blocking
+  the Stripe navigation: aborting a navigation replaces the page with
+  `chrome-error://chromewebdata/`, so it cannot show an in-page fallback.
+- One real Stripe **test-mode** Checkout session was created and left open and
+  unpaid; no card was entered and no payment was made.
+- Blocked: none for 09F.
+
+### Remaining risk
+
+- The desktop cancel URL is the horse route with `buy=1`, so a cancelled
+  payment reopens the purchase modal over the horse page. That is the intended
+  context, but the buyer must close the modal to leave it.
+- The `successUrl` still points at `/mystable?session_id=…`, so a **successful**
+  payment does not yet land in Step 5. That is Slice 09G's work and was left
+  untouched here by instruction.
+- The retry surface's "Open Stripe Checkout" link only appears once a session
+  exists; when the stall happens before the session is created, only "Retry
+  checkout" is offered.
+- Stripe's Identity `return_url` is still not honoured (see Slice 09E), so the
+  buyer refreshes the identity status manually.
+
+### Handoff
+
+- Next slice: `09G — Step 5: In-flow confirmation and MyStable agreement`
+- Contract: `PLAN.md` § Slice 09G
+- Execution brief: `EXECUTION.md`

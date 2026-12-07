@@ -1,0 +1,44 @@
+Slice 09F — checkout gate, cancel return and the 8s stalled-redirect fallback
+date: 2026-12-07T00:07:23.736Z
+tool: Playwright 1.65.2 / chromium (local stack, no external service, no payment taken)
+website: http://127.0.0.1:3100 (behind a local edge proxy that sets x-forwarded-proto: https)
+engine: http://127.0.0.1:3001
+supabase api: http://172.23.0.12:8000 (kong container IP)
+test investor: 09b.walk@example.co.nz (local stack only)
+
+url at Step 3: http://127.0.0.1:3100/marketplace/mulan-the-brave?buy=1&view=kyc&stake=0.1
+Step 3 after 09E: {"nameCard":false,"headingTop":420,"cta":{"label":"Continue to payment","disabled":false}}
+url at Step 4: http://127.0.0.1:3100/marketplace/mulan-the-brave?buy=1&view=pay&stake=0.1
+checkout gate: {"heading":"Pay the initial amount","trust":true,"rows":["Age=3yr","Sex=Filly","Colour=Bay","Sire=Turn Me Loose (NZ)","Dam=Yearn (NZ)","Due today=$33","Monthly=$7","Your share=75%","Your stake=0.1%","Initial payment=$33","Monthly from month three=$7","Investor split=75%"],"payCta":{"label":"Pay $33","disabled":false,"solid":true},"solidPrimaries":3,"footers":0,"nameCard":false,"headingTop":394}
+screenshot written: /home/evo/sandbox/mvp/sessions/sprints/09-purchase-flow-completion/evidence/09F-checkout-gate.png
+checkout request cancelPath: /marketplace/mulan-the-brave?buy=1&view=payment-cancelled&stake=0.1
+url after the pay CTA: https://checkout.stripe.com/g/pay/cs_test_a0koMnyIKSmnabgPTzerk69xLNfbhVeU8qEh6s1e5EIxX1ioUKwnEasM5M#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNiknZHVsTmB8Jz8ndW5acWB2cVowNFFJT2FJTzdjaTVUNVZ9XENXMTAzMWtLVFNUdnQ8d11ndH9kNl1%2FNmk0QHNKc2ZdM3VCdmxzcHFgNHVia2NHRko3ZDBzaGpGdjJ8cTRhQG42Vm5iSm1WRzU1QEIxVzNxPGAnKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmNTU1NTU1JyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpscWBoJ3gl
+left for Stripe Checkout: true
+cancelled return: {"url":"http://127.0.0.1:3100/marketplace/mulan-the-brave?buy=1&view=payment-cancelled&stake=0.1","cancelledCopy":true,"alert":"Checkout was cancelledNo payment was taken. Your stake reservation returns when the checkout session expires.","payCta":{"label":"Pay $33","disabled":false},"stakeRows":["Age","Sex","Colour","Sire","Dam","Due today","Monthly","Your share","Your stake","Initial payment","Monthly from month three","Investor split"]}
+stall phase at Step 4: http://127.0.0.1:3100/marketplace/mulan-the-brave?buy=1&view=pay&stake=0.1
+stall fallback appeared after 8353 ms (REDIRECT_GRACE_MS = 8000)
+stall surface: {"url":"http://127.0.0.1:3100/marketplace/mulan-the-brave?buy=1&view=pay&stake=0.1","copy":true,"retry":true,"openLink":false}
+screenshot written: /home/evo/sandbox/mvp/sessions/sprints/09-purchase-flow-completion/evidence/09F-redirect-grace.png
+--- THE STRIPE CHECKOUT SESSION (read back from Stripe, test mode) ---
+The hosted session the buyer's CTA created, fetched from the Stripe API:
+
+  id:             cs_test_a0koMnyIKSmnabgPTzerk69xLNfbhVeU8qEh6s1e5EIxX1ioUKwnEasM5M
+  status:         open
+  mode:           payment
+  amount_total:   3250 (NZD, the engine quote for stake 0.1)
+  currency:       nzd
+  payment_status: unpaid          <- no payment was taken
+  cancel_url:     https://127.0.0.1:3100/marketplace/mulan-the-brave?buy=1&view=payment-cancelled&stake=0.1
+  success_url:    https://127.0.0.1:3100/mystable?session_id={CHECKOUT_SESSION_ID}   <- untouched, 09G owns it
+
+The cancel URL is the browser-supplied cancelPath after resolvePurchaseReturnPath
+validated it: the desktop horse route with buy=1, view=payment-cancelled and the
+selected stake.
+
+--- THE STALLED REDIRECT ---
+Aborting the Stripe navigation in the browser replaces the page with
+chrome-error://chromewebdata/, so the stall was proved the way a real stall
+looks: the checkout call itself never came back. The journey surfaced its
+retry surface 8353 ms after the click, which is REDIRECT_GRACE_MS (8000) plus
+the click-to-paint time. There is no artificial hold on the normal path: the
+same click navigates to Stripe Checkout immediately.
