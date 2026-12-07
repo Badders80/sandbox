@@ -94,11 +94,12 @@ Out of bounds:
   `complete`, `pending` and `exception`. The ownership record uses `font-mono`,
   and the two exits (`MyStable` and back to the horse) are always available.
 - A successful Stripe Checkout returns into Step 5, not to a bare `/mystable`
-  page. The `successUrl` becomes a validated path through
-  `resolvePurchaseReturnPath`:
-  - desktop `?buy=1&view=confirming&session_id={CHECKOUT_SESSION_ID}`
-  - mobile `/marketplace/[slug]/invest?view=confirming&session_id={CHECKOUT_SESSION_ID}`
-  The `session_id` placeholder must survive validation.
+  page. The browser sends `successPath` (`?buy=1&view=confirming&stake=…` on
+  desktop or `/marketplace/[slug]/invest?view=confirming&stake=…` on mobile),
+  `checkout/route.ts` validates it through `resolvePurchaseReturnPath` (rejecting
+  any caller-supplied `session_id`), and appends literal
+  `&session_id={CHECKOUT_SESSION_ID}` on the server — never percent-encoded to
+  `%7BCHECKOUT_SESSION_ID%7D`, which Stripe will not substitute.
 - Read the live settlement for that `session_id` through `readMyStable` — either
   server-passed into the journey with `router.refresh()` for "Refresh status",
   or through a thin authenticated `GET /api/purchase/status?session_id=…` that
