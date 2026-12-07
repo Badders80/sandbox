@@ -3,13 +3,17 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Sprint 09 is COMPLETE (`40f3007` on `sprint-09-purchase-flow`,
-independent audit Round 1 PASS `05c4b34`, Owner accepted 2026-12-07). Push/merge
-`sprint-09-purchase-flow` and proceed to production cutover checks (Google
-callback URIs, prod Supabase email-confirm setting, live Stripe keys, and Owner
-live walk before enabling `WEBSITE_BUY_ENABLED=true`).
+**Next action:** Fix the corrupted `STRIPE_SECRET_KEY` on Fly (`engine-curious-dew-5954`
+currently holds an `https://` URL instead of `sk_live_…`) and set the matching
+live `STRIPE_WEBHOOK_SECRET` for `/api/stripe/webhook`, then test Google sign-in
+once and complete one live Owner purchase walk on `https://www.evolutionstables.nz`.
 
-**Active sprint:** None — last closed sprint is Sprint 09 (COMPLETE, 2026-12-07).
+**Active sprint:** None — Sprint 09 closed COMPLETE (2026-12-07). Both `main`
+(`039ef81`), Fly Engine (`v23`, rollback `v22`), and Vercel Production
+(`https://www.evolutionstables.nz` @ `evolution-3-0-qz67ulhs5`, rollback
+`evolution-3-0-82fbot8xi`, `WEBSITE_BUY_ENABLED=true`) are live and verified for
+public routes, live engine quote (`HTTP 200`), unauthenticated refusals (`401`),
+and desktop/mobile Playwright checks.
 
 ## Completed
 
@@ -27,7 +31,17 @@ live walk before enabling `WEBSITE_BUY_ENABLED=true`).
 
 ## Blockers
 
-- None. Sprint 08 is baseline-locked; no active sprint is blocked.
+- **Fly production `STRIPE_SECRET_KEY` malformed:** On `engine-curious-dew-5954`
+  (`v23`), `STRIPE_SECRET_KEY` currently starts with `https://` (92 chars, no
+  `sk_`/`rk_`), while `WEBSITE_BUY_ENABLED` is `true` on Vercel Production.
+  Step 3 Stripe Identity and Step 4 Stripe Checkout will fail on
+  `www.evolutionstables.nz` until Owner sets live `STRIPE_SECRET_KEY` and
+  `STRIPE_WEBHOOK_SECRET` (endpoint `/api/stripe/webhook`) on Fly.
+- **Unverified live Owner hops:** One interactive Google sign-in on
+  `https://www.evolutionstables.nz` (confirming Google Cloud Console callback
+  `/api/auth/google/callback`) and one live card/Identity walk remain Owner-only.
+  (`ENGINE_EMAIL_API_KEY` is intentionally unset on Fly; webhook writes the sale
+  cleanly with an email warning per `LAUNCH-DOD.md` manual-email launch plan.)
 
 ### Historical context — Sprint 07 (not active blockers)
 

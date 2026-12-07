@@ -25,7 +25,7 @@ controls have evidence.
 | C. Purchase-journey redesign | Complete — Sprint 01 Round 6 audit PASS |
 | D. Production money path | Complete — final Slice E audit PASS; Owner accepted |
 | E. Post-sale legal and recovery | Complete — Slices A–C audit PASS; Owner accepted |
-| F. Security cutover | IN PROGRESS — public site and Google sign-in route pass; 07D account state and live walk pending |
+| F. Security cutover | IN PROGRESS — `main` (`039ef81`), Fly Engine (`v23`), and Vercel Production (`www.evolutionstables.nz`, `evolution-3-0-qz67ulhs5`) are live and quote/route-verified; awaiting Fly live `STRIPE_SECRET_KEY`/`STRIPE_WEBHOOK_SECRET` rotation and Owner live Google + card walk |
 
 ## Sprint map
 
@@ -41,7 +41,9 @@ an evidence-backed state that the next sprint can build on.
 | **4. Production money path** | Complete — final audit PASS, Owner accepted | Prove payment, identity and inventory under production-equivalent configuration | One hosted sale, executed pack, exact refusal matrix, ledger invariants and rollback evidence all pass |
 | **5. Recovery and launch assurance** | Complete — Slices A–C audit PASS, Owner accepted | Make the sale, documents and ledger recoverable | Executed pack archive, contract ID, recorded delivery and receipt, offsite backup and isolated restore are verified |
 | **6. Investor entry and purchase surface** | Complete — Slices 0–E audit PASS, Owner accepted | Google/email gate, confirmed legal name, six-step purchase modal, trainer public read | A visitor signs up, confirms the document name and completes a test-mode purchase in the modal |
-| **7. Security cutover** | IN PROGRESS — 07A/07B PASS; 07C paused before the live walk; 07D account state active | Move traffic safely to the protected production surface | Cloudflare Access, 07D account state, final launch walk and rollback evidence are recorded |
+| **7. Security cutover** | IN PROGRESS — `www.evolutionstables.nz` (`039ef81`) & Fly Engine (`v23`) live; awaiting Fly live Stripe secret rotation and Owner live walk | Move traffic safely to the protected production surface | Cloudflare Access, live quote/refusal proof, rollback IDs (`v22`, `evolution-3-0-82fbot8xi`), and final Owner live walk |
+| **8. Purchase flow alignment** | Complete — baseline locked (`3838edf`) | Align purchase flow and transfer completion scope to Sprint 09 | Baseline locked; Slice G transferred to Sprint 09 |
+| **9. Purchase flow completion** | Complete — Round 1 audit PASS (`05c4b34`), Owner accepted (`40f3007`) | Six-beat single `512px` column purchase journey (Steps 0–5), 4 canonical NZTR declarations, in-flow Step 5 confirmation + MyStable/ledger hash parity | `pnpm verify` exit 0, `just verify-db` PASS, desktop/mobile E2E captures, Postgres ledger/pack hash match, Round 1 audit PASS |
 
 ### Sprint 0 — Authority reset
 
