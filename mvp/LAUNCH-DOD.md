@@ -25,7 +25,7 @@ controls have evidence.
 | C. Purchase-journey redesign | Complete — Sprint 01 Round 6 audit PASS |
 | D. Production money path | Complete — final Slice E audit PASS; Owner accepted |
 | E. Post-sale legal and recovery | Complete — Slices A–C audit PASS; Owner accepted |
-| F. Security cutover | IN PROGRESS — `main` (`039ef81`), Fly Engine (`v23`), and Vercel Production (`www.evolutionstables.nz`, `evolution-3-0-qz67ulhs5`) are live and quote/route-verified; awaiting Fly live `STRIPE_SECRET_KEY`/`STRIPE_WEBHOOK_SECRET` rotation and Owner live Google + card walk |
+| F. Security cutover | COMPLETE — `main` (`4c4537b`), prod Supabase (`sjzhbssggonojtodcuzb` @ `00040`), Fly Engine (`v30`), and Vercel Production (`www.evolutionstables.nz`, `evolution-3-0-d2x27q2i4`) live; live Owner Google + Stripe Identity + `$33` purchase walk (`ES-DSL-2026-900020`) verified through Step 5, `public.sales`, and MyStable PDF download (2026-12-07) |
 
 ## Sprint map
 
@@ -41,7 +41,7 @@ an evidence-backed state that the next sprint can build on.
 | **4. Production money path** | Complete — final audit PASS, Owner accepted | Prove payment, identity and inventory under production-equivalent configuration | One hosted sale, executed pack, exact refusal matrix, ledger invariants and rollback evidence all pass |
 | **5. Recovery and launch assurance** | Complete — Slices A–C audit PASS, Owner accepted | Make the sale, documents and ledger recoverable | Executed pack archive, contract ID, recorded delivery and receipt, offsite backup and isolated restore are verified |
 | **6. Investor entry and purchase surface** | Complete — Slices 0–E audit PASS, Owner accepted | Google/email gate, confirmed legal name, six-step purchase modal, trainer public read | A visitor signs up, confirms the document name and completes a test-mode purchase in the modal |
-| **7. Security cutover** | IN PROGRESS — `www.evolutionstables.nz` (`039ef81`) & Fly Engine (`v23`) live; awaiting Fly live Stripe secret rotation and Owner live walk | Move traffic safely to the protected production surface | Cloudflare Access, live quote/refusal proof, rollback IDs (`v22`, `evolution-3-0-82fbot8xi`), and final Owner live walk |
+| **7. Security cutover** | Complete — `www.evolutionstables.nz` (`4c4537b`) & Fly Engine (`v30`) live; live Owner walk (`ES-DSL-2026-900020`, `$33`) verified | Move traffic safely to the protected production surface | Cloudflare Access, live quote/refusal proof, rollback IDs (`v29`, `evolution-3-0-5z9sblmv5`), and live sale `ES-DSL-2026-900020` + MyStable PDF proof |
 | **8. Purchase flow alignment** | Complete — baseline locked (`3838edf`) | Align purchase flow and transfer completion scope to Sprint 09 | Baseline locked; Slice G transferred to Sprint 09 |
 | **9. Purchase flow completion** | Complete — Round 1 audit PASS (`05c4b34`), Owner accepted (`40f3007`) | Six-beat single `512px` column purchase journey (Steps 0–5), 4 canonical NZTR declarations, in-flow Step 5 confirmation + MyStable/ledger hash parity | `pnpm verify` exit 0, `just verify-db` PASS, desktop/mobile E2E captures, Postgres ledger/pack hash match, Round 1 audit PASS |
 
@@ -171,13 +171,5 @@ sprint-scope decision.
 
 ## Next action
 
-1. Rotate the malformed `STRIPE_SECRET_KEY` (currently an `https://` URL) and set
-   matching live `STRIPE_WEBHOOK_SECRET` (endpoint `/api/stripe/webhook`) on Fly
-   `engine-curious-dew-5954` (`v23`).
-2. Verify one interactive Google sign-in on `https://www.evolutionstables.nz`
-   (Google Cloud Console `/api/auth/google/callback` + prod Supabase
-   `/auth/callback`).
-3. Complete one live Owner purchase walk on `https://www.evolutionstables.nz`
-   (`039ef81` / `evolution-3-0-qz67ulhs5`, `WEBSITE_BUY_ENABLED=true`) through
-   Step 5 confirmation, MyStable PDF download, and operator ledger match, then
-   close Phase F.
+1. Archive pilot sale `ES-DSL-2026-900020` (`1.0.4`) to R2 via `engine/scripts/archive-executed-pack.ts` and record manual email / proof-of-address delivery per the launch manual boundary above.
+2. Confirm whether Mulan's public `min_stake` remains `0.1%` or moves to `1%` before external promotion (future checkouts allocate `ES-DSL-2026-900021+` under legal pack `1.0.5` with `Contract ID` propagated into PDS/SA headers and biometric Stripe Identity).

@@ -3,17 +3,16 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Fix the corrupted `STRIPE_SECRET_KEY` on Fly (`engine-curious-dew-5954`
-currently holds an `https://` URL instead of `sk_live_…`) and set the matching
-live `STRIPE_WEBHOOK_SECRET` for `/api/stripe/webhook`, then test Google sign-in
-once and complete one live Owner purchase walk on `https://www.evolutionstables.nz`.
+**Next action:** Archive pilot sale `ES-DSL-2026-900020` to R2
+(`engine/scripts/archive-executed-pack.ts`) and record manual email / proof-of-address
+follow-up per `LAUNCH-DOD.md` (or confirm Mulan's public `min_stake` before promotion).
 
-**Active sprint:** None — Sprint 09 closed COMPLETE (2026-12-07). Both `main`
-(`039ef81`), Fly Engine (`v23`, rollback `v22`), and Vercel Production
-(`https://www.evolutionstables.nz` @ `evolution-3-0-qz67ulhs5`, rollback
-`evolution-3-0-82fbot8xi`, `WEBSITE_BUY_ENABLED=true`) are live and verified for
-public routes, live engine quote (`HTTP 200`), unauthenticated refusals (`401`),
-and desktop/mobile Playwright checks.
+**Active sprint:** None — Sprint 09 and Launch Phase F live cutover walk are COMPLETE
+(2026-12-07). `main` (`4c4537b`), prod Supabase (`sjzhbssggonojtodcuzb` @ schema `00040`),
+Fly Engine (`v30`, rollback `v29`), and Vercel Production (`https://www.evolutionstables.nz`
+@ `evolution-3-0-d2x27q2i4`, rollback `evolution-3-0-5z9sblmv5`, `WEBSITE_BUY_ENABLED=true`)
+are live and verified end-to-end through Google sign-in, Stripe Identity, `$33` live
+Stripe Checkout (`ES-DSL-2026-900020`), `public.sales` hash parity, and MyStable PDF download.
 
 ## Completed
 
@@ -28,25 +27,21 @@ and desktop/mobile Playwright checks.
 | 06 Investor entry and purchase surface | Slices 0–E audit PASS, Owner accepted | 2026-12-03 |
 | 08 Purchase flow alignment | COMPLETE — baseline locked; Slice G transferred to Sprint 09 | 2026-12-06 |
 | 09 Purchase flow completion | Slices 09A–09H PASS, Round 1 audit PASS (`05c4b34`), Owner accepted (`40f3007`) | 2026-12-07 |
+| 07 / Phase F Security cutover & live walk | Live Stripe secrets + webhook (`we_1TsXDLJ2fl0Q0SxYipaLCLIR` → Fly `/api/stripe/webhook`), `00040` whole-dollar ceiling rounding, live Owner Google + Identity + `$33` sale (`ES-DSL-2026-900020`), biometric KYC, contract-ID header propagation & pack `1.0.5` (`4c4537b` / Fly `v30` / Vercel `evolution-3-0-d2x27q2i4`) | 2026-12-07 |
 
 ## Blockers
 
-- **Fly production `STRIPE_SECRET_KEY` malformed:** On `engine-curious-dew-5954`
-  (`v23`), `STRIPE_SECRET_KEY` currently starts with `https://` (92 chars, no
-  `sk_`/`rk_`), while `WEBSITE_BUY_ENABLED` is `true` on Vercel Production.
-  Step 3 Stripe Identity and Step 4 Stripe Checkout will fail on
-  `www.evolutionstables.nz` until Owner sets live `STRIPE_SECRET_KEY` and
-  `STRIPE_WEBHOOK_SECRET` (endpoint `/api/stripe/webhook`) on Fly.
-- **Unverified live Owner hops:** One interactive Google sign-in on
-  `https://www.evolutionstables.nz` (confirming Google Cloud Console callback
-  `/api/auth/google/callback`) and one live card/Identity walk remain Owner-only.
-  (`ENGINE_EMAIL_API_KEY` is intentionally unset on Fly; webhook writes the sale
-  cleanly with an email warning per `LAUNCH-DOD.md` manual-email launch plan.)
+- **None blocking launch.** Live Owner purchase `ES-DSL-2026-900020` (`0.1%`, `$33`,
+  `PDS 03d0d477…`, `SA cb041a51…`, `PDF 3e65c3fe…`, `107,365` bytes) settled cleanly via
+  Stripe webhook `evt_1UjxJ6J2fl0Q0SxYB9xg9gZq` and downloaded from MyStable.
+- **Operator follow-up on `ES-DSL-2026-900020` (manual per `LAUNCH-DOD.md`):**
+  Archive executed pack to R2 (`archive-executed-pack.ts`) and record manual email /
+  proof-of-address follow-up (`900020` remains immutable at pack `1.0.4`; next checkout
+  allocates `ES-DSL-2026-900021` on pack `1.0.5` with the contract ID printed in both
+  PDS/SA headers).
 
 ## Post-launch polish (non-blocking — optional Sprint 10 after live walk)
 
-- `Step4Checkout.tsx`: `Pay $33` button uses whole-dollar `formatMoney` for a
-  `NZ$32.50` charge while Step 5 / MyStable / ledger show exact `$32.50`.
 - `Step5Confirm.tsx` (390px mobile): contract ref `ES-DSL-2026-900036` wraps
   across two lines and card `VIEW MYSTABLE` sits directly above sticky
   `OPEN MYSTABLE →`.
