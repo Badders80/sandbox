@@ -62,14 +62,16 @@ create → publish → take down → close rehearsal runs on local Supabase only
   founder sale emails, Investor Pack PDF attachment and delivery record stay
   manual (`archive-executed-pack.ts`, `record-pack-delivery.ts`); separate
   `/horses`, `/owners`, `/trainers`, `/dsl`, `/sales` screens; the current
-  `available` readiness rule (three images, registered horse, split, narrative
-  approved); hold expiry via `expire-checkouts.yml`.
+  `available` readiness rule per `engine/src/lib/readiness.ts` and
+  `00023_images_never_block.sql` (owner and trainer attached, commercial terms
+  and distribution schedule set, registered horse, narrative approved — images
+  never block, so every "three images minimum" line is removed); hold expiry via `expire-checkouts.yml`.
 - Pass condition: every statement in the edited sections is either verified by a
-  gate below or traceable to a source path; no remaining "test mode" or "only
-  operator screen is the DSL page" text.
+  gate below or traceable to a source path; no remaining "test mode", "only
+  operator screen is the DSL page" or "three images" text.
 - Gates:
   - `pnpm verify` in `engine_v2/website` → exit 0.
-  - `grep -nE 'test mode|only operator screen' engine/OPERATIONS.md` → no match.
+  - `grep -niE 'test mode|only operator screen|three images|at least three' engine/OPERATIONS.md` → no match.
   - Read-only prod query: Mulan `status = available`, `stake_remaining = 4.90`,
     `min_stake = 0.10`, `step = 0.10`.
   - Public site `https://www.evolutionstables.nz/marketplace` → HTTP 200 and the

@@ -17,7 +17,7 @@ Owner scope decision.
 - `Step5Confirm.tsx` (390px): contract ref wraps; `VIEW MYSTABLE` stacks over `OPEN MYSTABLE →`.
 - `Step2Documents.tsx`: `.legal-doc` renders raw `|` pipe tables.
 - `Step1Terms.tsx`: caption branching on `paymentModel`.
-- `mystable/page.tsx:74`: legacy `bg-gold` on `DOWNLOAD INVESTOR PACK`.
+- `mystable/page.tsx:74`: legacy `bg-gold` on `Download Investor Pack`.
 - `EntryGateModal.tsx:53`: `GET STARTED` opens on `signin`; `NameConfirmation` hard-reloads.
 - Six purchase-review nuggets: amber (not red) failed-KYC state with Contact/Back; `settling` drops the MyStable exit; PDS acceptance reads "I, <confirmed name>, …"; optional QR on Identity handoff; declined-payment alert carries Try again; MyStable KYC-failed banner and post-purchase greeting.
 

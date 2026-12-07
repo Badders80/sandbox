@@ -61,7 +61,7 @@ input.
 - If a line does not block the first sale, it moves to the appendix or dies.
 - One item in progress at a time.
 - Closes on evidence, not on a merge.
-- Superseded planning records move to `../archive/`; they are not active input.
+- Superseded planning records move to `sessions/archive/` or `docs/archive/`; they are not active input.
 - Completed sprints and closed reviews move to `sessions/archive/` untouched
   with an index entry; the live surface holds only open work. Archive and audit
   files are never retro-edited.
