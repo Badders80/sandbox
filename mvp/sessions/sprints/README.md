@@ -1,8 +1,8 @@
 # Sprint records
 
 Each sprint has its own durable folder. A sprint folder is the working memory for
-that delivery chunk; `LAUNCH-DOD.md` remains the authority for sprint order and
-boundaries.
+that delivery chunk. `CONTINUE.md` carries live state, `DOD.md` the trust floor
+and `BACKLOG.md` deferred scope.
 
 ## Naming
 
@@ -141,7 +141,7 @@ the audit checklist.
 ```text
 ### Slice <letter> — <name>
 
-- Serves: the LAUNCH-DOD.md step this slice advances.
+- Serves: the sprint goal or `BACKLOG.md` row this slice advances.
 - Entry state: branch, commit and prior-slice evidence it assumes.
 - Build: what changes; allowed source and test paths.
 - Pass condition: the user-visible outcome that must be demonstrable.
@@ -195,8 +195,8 @@ The freshness gate is cheap (seconds) and stays mandatory.
 ## Required files
 
 - `STATE.md` — current status, next action, decisions, artifacts and blockers.
-  Carries a **Position in the build** block naming the `LAUNCH-DOD.md` step and
-  the sprints it depends on and feeds. Always update before ending a session.
+  Carries a **Position in the build** block naming the scope source (sprint or
+  `BACKLOG.md` row) and the sprints it depends on and feeds. Always update before ending a session.
   Use `STATE-TEMPLATE.md`; rewrite the file, never append dated history.
 - `CAST.md` — the roles and the harness/model filling each for this chat. Written
   once when execution begins; not needed for planning or plan review; use
@@ -262,7 +262,7 @@ Inside one chat, no handoff line is needed — just continue.
 
 | Role | Handoff line |
 |---|---|
-| Planner (plan ready) | `Next: (optional) review /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder>/PLAN.md against /home/evo/sandbox/mvp/LAUNCH-DOD.md.` |
+| Planner (plan ready) | `Next: (optional) review /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder>/PLAN.md against /home/evo/sandbox/mvp/DOD.md and /home/evo/sandbox/mvp/BACKLOG.md.` |
 | Executor (ready for slice audit) | `Next: follow /home/evo/sandbox/mvp/sessions/sprints/AUDITOR-PROMPT.md to audit Slice <sprint><slice> in /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> against commit <sha>.` |
 | Auditor - PASS | `Completed: The audit on Slice <sprint><slice> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and PASS; Next: you are clear to start Slice <next-sprint><next-slice> of <sprint-folder>.` |
 | Auditor - FAIL | `Completed: The audit on Slice <sprint><slice> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and FAIL; Next: resolve the findings in REVIEW.md Round <N> before advancing.` |
@@ -274,18 +274,17 @@ reference such as `../../../CONTINUE.md` resolves to that absolute path.
 Do not store the live project state here. `CONTINUE.md` points to the active
 sprint; the sprint's `STATE.md` carries its detailed resume point.
 
-Completed sprint folders stay in place. Do not archive them into a second folder
-tree unless the whole sprint system is being replaced.
+**Closed sprints move untouched to `sessions/archive/<date>-sprints/` with a
+one-line entry in that folder's `INDEX.md`. The live `sessions/sprints/` folder
+holds only open or queued work.** Archived files are history and are never
+edited to satisfy later rules.
 
 ## Index
 
-| Sprint | Folder |
-|---|---|
-| 00 Authority reset | `00-authority-reset/` |
-| 01 Purchase journey | `01-purchase-journey/` |
-| 02 Sale and MyStable | `02-sale-and-mystable/` |
-| 03 Persistent website | `03-persistent-website/` |
-| 04 Production money path | `04-production-money-path/` |
-| 05 Recovery and launch assurance | `05-recovery-and-launch-assurance/` |
-| 06 Investor entry and purchase surface | `06-investor-entry/` (runs first) |
-| 07 Security cutover | `07-security-cutover/` |
+| Sprint | Folder | Status |
+|---|---|---|
+| 10 Operator walk | `10-operator-walk/` | IN REVIEW |
+| 11 Visual alignment | `11-visual-alignment/` | DRAFT |
+
+Closed work: `../archive/2026-12-08-sprints/INDEX.md` (Sprints 00–09,
+founder-review, system-review).

@@ -1,0 +1,38 @@
+# BACKLOG — post-cutover parking lot
+
+Items deliberately outside the active sprint. Nothing enters a sprint without an
+Owner scope decision.
+
+## Queued candidates
+
+| Item | Current state / treatment | Promote when / prerequisites |
+|---|---|---|
+| **5-horse stable roster** | Mulan is the sole live offer (`available`). Prod holds 5 unpublished horse rows: **Lady Ketchikan** (target `coming_soon`), **Hottathanafantasy** (target `fully_allocated` / Sold Out), **First Gear** and **Prudentia** (target `completed` / Retired), **I Stole A Manolo** (hold; optional `coming_soon`). | Owner opens a roster sprint. Two code changes first: (1) non-`available` publish in `engine/src/app/dsl/actions.ts` — `publishDslAction` hardcodes `status: 'available'` plus full deal readiness; (2) non-buyable horse rail in `website/src/app/marketplace/[slug]/page.tsx` and `HorseConversion.tsx` — guard unpriced `$null`, replace the hardcoded `Stephen Gray` trainer line, and stop pointing `REGISTER INTEREST` / `NOTIFY ME` at `/invest?view=terms`. |
+| **`upfront` public copy** | Engine and DB support `upfront`; `Step1Terms.tsx` sub-captions are hardcoded to `subscription_float`. `MODEL.md` still says both models are required for the first sale; only `subscription_float` has run. | Before publishing any `upfront` (≤5-month) listing, or in Sprint 11 if the Owner rules on `MODEL.md`. |
+| **Promotion DoD, tracking, campaign assets** | Deferred until the operator walk and visual pass settle. | After Sprints 10–11. |
+| **Credential rotation** | Founder-managed; absolute last action. | Founder picks the window just before public promotion. |
+
+## Deferred to Sprint 11 (`11-visual-alignment`)
+
+- `Step5Confirm.tsx` (390px): contract ref wraps; `VIEW MYSTABLE` stacks over `OPEN MYSTABLE →`.
+- `Step2Documents.tsx`: `.legal-doc` renders raw `|` pipe tables.
+- `Step1Terms.tsx`: caption branching on `paymentModel`.
+- `mystable/page.tsx:74`: legacy `bg-gold` on `DOWNLOAD INVESTOR PACK`.
+- `EntryGateModal.tsx:53`: `GET STARTED` opens on `signin`; `NameConfirmation` hard-reloads.
+- Six purchase-review nuggets: amber (not red) failed-KYC state with Contact/Back; `settling` drops the MyStable exit; PDS acceptance reads "I, <confirmed name>, …"; optional QR on Identity handoff; declined-payment alert carries Try again; MyStable KYC-failed banner and post-purchase greeting.
+
+## Operational parking lot (manual by design)
+
+| Item | Treatment now | Promote when |
+|---|---|---|
+| Investor Pack PDF email | Buyer confirmation and founder sale emails automated via Resend (Fly `v31`); PDF attachment and `record-pack-delivery.ts` manual | Manual sending stops being reliable |
+| Proof-of-address requests | Manual request and verification; `proof_of_address` stays `pending` | Follow-up volume or missed evidence becomes material |
+| Billing portal, cancel, lookup APIs | Manual in Stripe Dashboard | Recurring collection or cancellations become risky |
+| Monthly billing, dunning, payouts, tax | Manual outside the app | Manual recurring ops become a control risk |
+| Content intake / operator script | Engine operator app (`/horses`, `/owners`, `/trainers`, `/dsl`, `/sales`) + loveracing.nz loader | Onboarding volume becomes the constraint |
+| Notifications and investor updates | Manual email | A regular update cadence begins |
+| Richer MyStable, cap table, data room | Minimal holding view + executed PDF download | Investors need broader portfolio features |
+| Owner-to-Evolution authority workflow | Recorded external check before publish | Evolution operates for third-party owners |
+| Design lab / component playground | None; `DESIGN.md` governs directly | Multiple frontend contributors need a gallery |
+| Video / Racing Weekly | Deferred | Content stream resumes |
+| Event claim and terms disclosure | Not required by current legal gates | Counsel requires them |

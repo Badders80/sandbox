@@ -441,7 +441,6 @@ These are decisions, not implementation choices:
 ## Sources
 
 - `sandbox/mvp/README.md`
-- `sandbox/mvp/SCOPE.md`
 - `sandbox/mvp/DOD.md`
 - `sandbox/rulebook/RULES.md`
 - `sandbox/rulebook/OPEN.md`

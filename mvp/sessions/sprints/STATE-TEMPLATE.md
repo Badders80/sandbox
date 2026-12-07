@@ -8,7 +8,7 @@ Status: <one lifecycle state> — <what just happened> (<date>)
 
 ## Position in the build
 
-- **LAUNCH-DOD step:**
+- **Scope source (sprint or BACKLOG row):**
 - **Depends on:**
 - **Feeds:**
 

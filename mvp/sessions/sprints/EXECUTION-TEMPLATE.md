@@ -16,7 +16,6 @@ Status: draft
 Always:
 
 - `/home/evo/sandbox/mvp/CONTINUE.md`
-- `../../../LAUNCH-DOD.md` (sprint boundary only)
 - This sprint's `CAST.md`, `STATE.md`, and `REVIEW.md` only when auditing or when
   the slice cites its latest round
 

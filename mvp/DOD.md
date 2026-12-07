@@ -2,8 +2,9 @@
 
 This is the one-sale trust floor. It deliberately stays narrow. Persistent
 website plumbing, deployment, production KYC/payment configuration, archive
-recovery and security cutover are governed by
-[`LAUNCH-DOD.md`](LAUNCH-DOD.md).
+recovery and security cutover were delivered through Sprints 00–09 and are
+recorded in [`CONTINUE.md`](CONTINUE.md) and
+`sessions/archive/2026-12-08-sprints/INDEX.md`.
 
 The MVP closes when a person who is not the founder can buy a stake on the public
 site, and the record agrees with the money.

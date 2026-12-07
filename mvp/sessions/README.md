@@ -1,19 +1,13 @@
 # Session records
 
-Session-specific DoDs and wrap notes live here, outside the durable project
-entry documents.
+Delivery work lives in `sprints/`, which holds only open or queued sprints.
+Closed sprints and retired plans live in `archive/` with an index entry.
 
-There are no active one-off session documents. Delivery work lives in `sprints/`.
-Sprint 06 is COMPLETE. No sprint is active; Sprint 07 remains blocked and resumes
-only after Owner activation.
-
-The checkout and marketplace session records were archived on 2026-11-27 when
-the purchase journey moved to the dedicated contract.
-
-- Create active records as `active/YYYY-MM-DD-topic.md`.
-- Move completed records to `archive/YYYY-MM-DD-topic.md`.
-- Keep `CONTINUE.md` as the live handoff and link to the relevant archived
-  session from its ledger.
+- `archive/2026-12-08-sprints/INDEX.md` — Sprints 00–09, founder-review,
+  system-review and the retired launch authorities.
+- Create one-off active records as `active/YYYY-MM-DD-topic.md`; move completed
+  records to `archive/YYYY-MM-DD-topic.md`.
+- `CONTINUE.md` is the live handoff.
 
 Root-level documents are for current project law and state. They are not a
 session archive.

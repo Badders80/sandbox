@@ -11,10 +11,17 @@ status sprint=default_sprint:
 	@grep -m1 '^Status:' {{SPRINTS}}/{{sprint}}/STATE.md
 
 cast-check sprint=default_sprint:
-	@echo "=== CAST.md check ({{sprint}}) ==="
-	@test -f {{SPRINTS}}/{{sprint}}/CAST.md && echo "CAST.md exists" || (echo "CAST.md missing" && exit 1)
-	@grep -q "Executor" {{SPRINTS}}/{{sprint}}/CAST.md && echo "Executor field present" || (echo "Executor field missing" && exit 1)
-	@grep -q "Auditor" {{SPRINTS}}/{{sprint}}/CAST.md && echo "Auditor field present" || (echo "Auditor field missing" && exit 1)
+	#!/usr/bin/env bash
+	set -euo pipefail
+	echo "=== CAST.md check ({{sprint}}) ==="
+	status="$(grep -m1 '^Status:' {{SPRINTS}}/{{sprint}}/STATE.md | sed 's/^Status:[[:space:]]*//')"
+	if ! grep -Eqi '^(executing|evidence ready|slice)' <<<"$status"; then
+	  echo "SKIP: CAST.md (planning stage: $status)"
+	  exit 0
+	fi
+	test -f {{SPRINTS}}/{{sprint}}/CAST.md && echo "CAST.md exists" || { echo "CAST.md missing"; exit 1; }
+	grep -q "Executor" {{SPRINTS}}/{{sprint}}/CAST.md && echo "Executor field present" || { echo "Executor field missing"; exit 1; }
+	grep -q "Auditor" {{SPRINTS}}/{{sprint}}/CAST.md && echo "Auditor field present" || { echo "Auditor field missing"; exit 1; }
 
 freshness sprint=default_sprint:
 	@bash {{SPRINTS}}/scripts/check-freshness.sh {{sprint}}

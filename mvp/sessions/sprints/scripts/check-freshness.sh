@@ -15,6 +15,8 @@ terminal=0
 grep -qi 'complete' <<<"$status" && terminal=1
 blocked=0
 grep -qi '^blocked' <<<"$status" && blocked=1
+planning=0
+grep -Eqi '^(draft|in review|approved)' <<<"$status" && planning=1
 
 echo "--- status: ${status}"
 
@@ -40,6 +42,8 @@ if [[ $terminal -eq 1 ]]; then
   fi
 elif [[ $blocked -eq 1 ]]; then
   echo "SKIP: blocked sprint; CONTINUE may name another"
+elif [[ $planning -eq 1 ]]; then
+  echo "SKIP: planning-stage sprint; CONTINUE pointer not required"
 else
   if grep -qF "$SPRINT" <<<"$active"; then
     echo "OK: CONTINUE names ${SPRINT} as active"

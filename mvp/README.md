@@ -46,15 +46,15 @@ they get treated as temporary. Cite rule IDs; do not restate them here.
 
 ## Reading order
 
-1. `CONTINUE.md` — current state, work queue and blockers.
-2. `LAUNCH-DOD.md` — the production handoff, sprint map and launch acceptance.
-3. `DOD.md` — the commercial trust floor and one-sale walk.
-4. `MODEL.md` — the locked commercial and legal model.
-5. `SCOPE.md` — the three buckets and remaining scope decisions.
-6. `appendix/` — the full-phase design, kept but explicitly not on the path.
+1. `CONTINUE.md` — live state, next action and the active sprint pointer.
+2. `DOD.md` — the commercial trust floor and one-sale walk.
+3. `MODEL.md` — the locked commercial and legal model.
+4. `BACKLOG.md` — deferred scope and the manual-by-design parking lot.
+5. `appendix/` — the full-phase design, kept but explicitly not on the path.
 
-Active focused plans live in `docs/plans/`; superseded plans live in
-`docs/archive/` and are not active input.
+Active delivery work lives only in `sessions/sprints/`. Closed sprints and
+retired plans live in `sessions/archive/` and `docs/archive/` and are not active
+input.
 
 ## Rules for this folder
 
@@ -62,3 +62,6 @@ Active focused plans live in `docs/plans/`; superseded plans live in
 - One item in progress at a time.
 - Closes on evidence, not on a merge.
 - Superseded planning records move to `../archive/`; they are not active input.
+- Completed sprints and closed reviews move to `sessions/archive/` untouched
+  with an index entry; the live surface holds only open work. Archive and audit
+  files are never retro-edited.
