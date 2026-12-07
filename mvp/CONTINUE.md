@@ -3,15 +3,15 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Execute Slice 09H from
-`sessions/sprints/09-purchase-flow-completion/PLAN.md` v2.3 (§ Slice 09H)
-against implementation commit `40f3007`: no code edits — capture the full
-Steps 0–5 journey on the desktop `1440×900` modal and the mobile `390×844`
-`/invest` route, verify the ledger and the executed Investor Pack SHA-256,
-then close the sprint with the independent audit and the Owner's acceptance.
+**Next action:** Bind the Auditor seat and run the independent
+`kimi-k2.7-code` audit against implementation commit `40f3007` (the verdict
+goes in `sessions/sprints/09-purchase-flow-completion/REVIEW.md`), then the
+Owner walks the live result and accepts it. Only then does `STATE.md` move to
+`COMPLETE` and Sprint 09 close.
 
-**Active sprint:** `09-purchase-flow-completion` — EXECUTING (`PLAN.md` v2.3);
-Slices 09A–09G PASS, Slice 09H next.
+**Active sprint:** `09-purchase-flow-completion` — EVIDENCE READY
+(`PLAN.md` v2.3); Slices 09A–09G PASS, Slice 09H evidence captured with zero
+code edits, awaiting the independent audit and the Owner's acceptance.
 
 ## Completed
 

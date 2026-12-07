@@ -1,0 +1,207 @@
+Slice 09H — end-to-end ledger and executed Investor Pack SHA-256 verification
+date: 2026-12-07 (local test-mode walk, New Zealand time)
+implementation under test: 40f3007 (sprint-09-purchase-flow) — zero code edits in 09H
+
+Two complete Steps 0-5 journeys were walked in test mode: the desktop 1440x900
+purchase modal over the horse page, and the mobile 390x844 /invest route.
+
+================================================================================
+THE LEDGER (public.sales — the table the engine writes and the operator reads)
+================================================================================
+  ledger totals: 6 sale rows, 1.40% stake, NZ$ 455.00
+  dsl row: id=ff316bf4-dce2-4160-b502-c89b58adf632 listed_stake=5.00 min_stake=0.10 stake_remaining=3.60 status=available
+
+================================================================================
+PER-JOURNEY AGREEMENT — Step 5 == MyStable == the ledger == the pack hashes
+================================================================================
+
+--- DESKTOP 1440x900 — purchase modal over the horse page ---
+  Stripe test session: cs_test_a0xhgSRxl7EqCLgrBsgIq1LmT3VHD2JCBDKhoyO3dkA3jcgM4Im4EWGbU7
+    amount_total:        3250 (nzd)
+    success_url:         https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=confirming&stake=0.1&session_id={CHECKOUT_SESSION_ID}
+    cancel_url:          https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=payment-cancelled&stake=0.1
+    metadata.checkout_id:7eecd13e-47d3-43f7-9677-110998b8257b
+  the success URL carries the literal {CHECKOUT_SESSION_ID} placeholder: the server
+  appended it; the browser sent only successPath and never a session id.
+  checkout_sessions row: id=7eecd13e-47d3-43f7-9677-110998b8257b stake=0.10 amount_nzd=32.50 status=completed
+
+  STEP 5 — the in-flow ownership record
+    Contract reference: ES-DSL-2026-900035
+    Your stake: 0.1%
+    Amount paid: $32.50
+    Investor Pack (PDS): 143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b
+    Investor Pack (SA): 175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd
+    Executed pack: b727875b0e90c2442a037f67a21b2da02306f0734b93c39789dab6786e770624
+    exits: View MyStable, Back to horse
+
+  MYSTABLE — the investor holding
+    CONTRACT ID:           ES-DSL-2026-900035
+    STAKE:                 0.1%
+    INITIAL AMOUNT PAID:   $32.50
+    RECORDED AT:           2026-12-07T00:46:46.91871+00:00
+    executed pack sha-256: b727875b0e90c2442a037f67a21b2da02306f0734b93c39789dab6786e770624
+    PDS sha-256:           143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b
+    SA sha-256:            175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd
+
+  THE LEDGER ROW (public.sales)
+    sale id:                2fe97983-9e19-4118-ad5e-98eff185e408
+    contract_id:            ES-DSL-2026-900035
+    stake:                  0.10
+    amount (NZD):           32.50
+    stripe_session_id:      cs_test_a0xhgSRxl7EqCLgrBsgIq1LmT3VHD2JCBDKhoyO3dkA3jcgM4Im4EWGbU7
+    pds_hash:               143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b
+    sa_hash:                175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd
+    executed_pack_pdf_hash: b727875b0e90c2442a037f67a21b2da02306f0734b93c39789dab6786e770624
+    recorded_at:            2026-12-07 00:46:46.91871+00
+    account_id:             c6c91304-0167-4f11-8913-dbfea1b615bd
+    dsl_id:                 ff316bf4-dce2-4160-b502-c89b58adf632
+    delivery follow-ups:
+      confirmation_email -> pending
+      investor_pack_delivery -> pending
+      proof_of_address -> requested-pending-manual
+
+  THE AGREEMENT
+    [MATCH] contract reference
+             Step 5   = ES-DSL-2026-900035
+             ledger  = ES-DSL-2026-900035
+             MyStable = ES-DSL-2026-900035
+    [MATCH] stake
+             Step 5   = 0.1%
+             ledger  = 0.10
+             MyStable = 0.1%
+    [MATCH] amount paid
+             Step 5   = $32.50
+             ledger  = 32.50
+             MyStable = $32.50
+    [MATCH] Investor Pack (PDS) sha-256
+             Step 5   = 143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b
+             ledger  = 143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b
+             MyStable = 143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b
+    [MATCH] Investor Pack (SA) sha-256
+             Step 5   = 175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd
+             ledger  = 175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd
+             MyStable = 175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd
+    [MATCH] executed Investor Pack sha-256
+             Step 5   = b727875b0e90c2442a037f67a21b2da02306f0734b93c39789dab6786e770624
+             ledger  = b727875b0e90c2442a037f67a21b2da02306f0734b93c39789dab6786e770624
+             MyStable = b727875b0e90c2442a037f67a21b2da02306f0734b93c39789dab6786e770624
+
+  THE PENDING STATE NEVER CLAIMED OWNERSHIP (before the settlement)
+    heading: Your payment is settling   badge: Pending
+    ownership rows rendered: 0 (0 = no contract, no stake, no amount, no hash)
+    body: PENDING | Your payment is settling | Payment confirmation is pending from Stripe. This stake is pending settlement and is not recorded until the sale row is written. | Session cs_test_a0xhgSRxl7EqCLgrBsgIq1LmT3VHD2JCBDKhoyO3dkA3jcgM4Im4EWGbU7 | REFRESH STATUS | VIEW MYSTABLE | BACK TO HORSE
+    exits: View MyStable, Back to horse   buttons: Refresh status
+
+
+--- MOBILE 390x844 — full-screen /invest route ---
+  Stripe test session: cs_test_a0kDBPEZ1Hwjkie7ImY1p67rvPhFNCgpwPofzT2GRR4JyU7s8XBGJAt2Lj
+    amount_total:        3250 (nzd)
+    success_url:         https://127.0.0.1:3443/marketplace/mulan-the-brave/invest?view=confirming&stake=0.1&session_id={CHECKOUT_SESSION_ID}
+    cancel_url:          https://127.0.0.1:3443/marketplace/mulan-the-brave/invest?view=payment-cancelled&stake=0.1
+    metadata.checkout_id:bd4f4342-6728-47b5-843a-77754e5e2b21
+  the success URL carries the literal {CHECKOUT_SESSION_ID} placeholder: the server
+  appended it; the browser sent only successPath and never a session id.
+  checkout_sessions row: id=bd4f4342-6728-47b5-843a-77754e5e2b21 stake=0.10 amount_nzd=32.50 status=completed
+
+  STEP 5 — the in-flow ownership record
+    Contract reference: ES-DSL-2026-900036
+    Your stake: 0.1%
+    Amount paid: $32.50
+    Investor Pack (PDS): 143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b
+    Investor Pack (SA): 175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd
+    Executed pack: 081eedee91a75c1cc767e4b4ba0fada7e50e2499a00330af9b6954ce5eae7ccf
+    exits: View MyStable, Back to horse
+
+  MYSTABLE — the investor holding
+    CONTRACT ID:           ES-DSL-2026-900036
+    STAKE:                 0.1%
+    INITIAL AMOUNT PAID:   $32.50
+    RECORDED AT:           2026-12-07T00:47:27.515155+00:00
+    executed pack sha-256: 081eedee91a75c1cc767e4b4ba0fada7e50e2499a00330af9b6954ce5eae7ccf
+    PDS sha-256:           143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b
+    SA sha-256:            175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd
+
+  THE LEDGER ROW (public.sales)
+    sale id:                3cb6b46d-b792-4e2d-9f44-3a68e665a55d
+    contract_id:            ES-DSL-2026-900036
+    stake:                  0.10
+    amount (NZD):           32.50
+    stripe_session_id:      cs_test_a0kDBPEZ1Hwjkie7ImY1p67rvPhFNCgpwPofzT2GRR4JyU7s8XBGJAt2Lj
+    pds_hash:               143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b
+    sa_hash:                175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd
+    executed_pack_pdf_hash: 081eedee91a75c1cc767e4b4ba0fada7e50e2499a00330af9b6954ce5eae7ccf
+    recorded_at:            2026-12-07 00:47:27.515155+00
+    account_id:             c6c91304-0167-4f11-8913-dbfea1b615bd
+    dsl_id:                 ff316bf4-dce2-4160-b502-c89b58adf632
+    delivery follow-ups:
+      confirmation_email -> pending
+      investor_pack_delivery -> pending
+      proof_of_address -> requested-pending-manual
+
+  THE AGREEMENT
+    [MATCH] contract reference
+             Step 5   = ES-DSL-2026-900036
+             ledger  = ES-DSL-2026-900036
+             MyStable = ES-DSL-2026-900036
+    [MATCH] stake
+             Step 5   = 0.1%
+             ledger  = 0.10
+             MyStable = 0.1%
+    [MATCH] amount paid
+             Step 5   = $32.50
+             ledger  = 32.50
+             MyStable = $32.50
+    [MATCH] Investor Pack (PDS) sha-256
+             Step 5   = 143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b
+             ledger  = 143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b
+             MyStable = 143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b
+    [MATCH] Investor Pack (SA) sha-256
+             Step 5   = 175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd
+             ledger  = 175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd
+             MyStable = 175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd
+    [MATCH] executed Investor Pack sha-256
+             Step 5   = 081eedee91a75c1cc767e4b4ba0fada7e50e2499a00330af9b6954ce5eae7ccf
+             ledger  = 081eedee91a75c1cc767e4b4ba0fada7e50e2499a00330af9b6954ce5eae7ccf
+             MyStable = 081eedee91a75c1cc767e4b4ba0fada7e50e2499a00330af9b6954ce5eae7ccf
+
+  THE PENDING STATE NEVER CLAIMED OWNERSHIP (before the settlement)
+    heading: Your payment is settling   badge: Pending
+    ownership rows rendered: 0 (0 = no contract, no stake, no amount, no hash)
+    body: PENDING | Your payment is settling | Payment confirmation is pending from Stripe. This stake is pending settlement and is not recorded until the sale row is written. | Session cs_test_a0kDBPEZ1Hwjkie7ImY1p67rvPhFNCgpwPofzT2GRR4JyU7s8XBGJAt2Lj | REFRESH STATUS | VIEW MYSTABLE | BACK TO HORSE
+    exits: View MyStable, Back to horse   buttons: Refresh status
+
+================================================================================
+THE EXECUTED INVESTOR PACK, VERIFIED BY HASH
+================================================================================
+  desktop: contract ES-DSL-2026-900035
+    executed pack (PDF) sha-256: b727875b0e90c2442a037f67a21b2da02306f0734b93c39789dab6786e770624
+    PDS sha-256:                 143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b
+    SA sha-256:                  175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd
+  mobile: contract ES-DSL-2026-900036
+    executed pack (PDF) sha-256: 081eedee91a75c1cc767e4b4ba0fada7e50e2499a00330af9b6954ce5eae7ccf
+    PDS sha-256:                 143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b
+    SA sha-256:                  175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd
+  The executed pack is frozen at settlement: the hash the engine wrote on the sale
+  row is the hash the buyer downloads from MyStable, and it is the hash Step 5 shows.
+
+================================================================================
+HOW THE SETTLEMENT WAS TRIGGERED (local test mode, identical to 09G)
+================================================================================
+  Stripe's hosted Checkout never mounts its card fields for an automated browser
+  (neither the new /g/pay nor the classic /c/pay surface exposes a card input to the
+  driver), so NO CARD WAS ENTERED AND NO CARD WAS CHARGED. Everything else is real:
+    - a real Stripe test-mode Checkout Session was created by the engine and read
+      back from the Stripe API;
+    - the browser was sent to that session's own success_url with
+      {CHECKOUT_SESSION_ID} substituted, exactly as Stripe would after a payment;
+    - the settlement was delivered to the engine's real webhook endpoint
+      (POST http://127.0.0.1:3001/api/stripe/webhook) as a
+      checkout.session.completed event carrying Stripe's own session object, signed
+      with the local Stripe CLI relay secret, so the engine's own signature
+      verification ran and the engine wrote the sale and froze the pack itself;
+    - the Stripe CLI relay (stripe listen --events checkout.session.completed
+      --forward-to http://127.0.0.1:3001/api/stripe/webhook) was running throughout;
+      it had no event to carry because no card was charged.
+  The only simulated value is payment_status ("paid") on that event.
+
+RESULT: every field agrees on both journeys — Step 5 == MyStable == ledger == Investor Pack hash

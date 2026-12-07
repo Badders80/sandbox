@@ -771,3 +771,144 @@ Executed: 2026-12-07
 - Next slice: `09H — End-to-end evidence and Owner live walk`
 - Contract: `PLAN.md` § Slice 09H
 - Execution brief: `EXECUTION.md`
+
+---
+
+## Slice 09H — EVIDENCE READY (evidence capture only)
+
+Executed: 2026-12-07
+
+- Code branch: `sprint-09-purchase-flow`
+- Baseline: `40f3007` (Slice 09G PASS) — **the branch did not move during 09H**
+- Plan version: `PLAN.md` v2.3
+- Implementation commit under test: `40f3007` (unchanged; 09H made zero code edits)
+- Record branch: `sprint-09-planning`
+- Record commit: reported in the Slice 09H handoff after this record is committed
+- Raw verification: `evidence/09H-verify.txt`
+- Browser walk transcript: `evidence/09H-walk.txt`
+- Ledger / executed Investor Pack verification: `evidence/09H-ledger-pack.txt`
+- Desktop journey screenshot: `evidence/09H-desktop-journey.png` (1440×900, Step 5 complete)
+- Mobile journey screenshot: `evidence/09H-mobile-journey.png` (390×844, Step 5 complete)
+- Desktop pending-state screenshot: `evidence/09H-desktop-pending.png`
+- Mobile pending-state screenshot: `evidence/09H-mobile-pending.png`
+- Desktop / mobile MyStable screenshots: `evidence/09H-desktop-mystable.png`,
+  `evidence/09H-mobile-mystable.png`
+
+### Scope of this block
+
+This is the **evidence capture** half of Slice 09H, as instructed. It does not
+close the sprint:
+
+- `REVIEW.md` was **not** written — `CAST.md` gives `REVIEW.md` to the
+  independent `kimi-k2.7-code` auditor only.
+- `STATE.md` was **not** flipped to `COMPLETE` — the sprint closes on the
+  auditor's PASS **and** the Owner's acceptance, neither of which exists yet.
+- **Zero code edits**: `git status --porcelain` was empty at capture time and
+  `git diff --name-only 40f3007..HEAD` is empty.
+
+### Verified
+
+- `pnpm verify` → exit 0; typecheck, lint, every fence script (design
+  enforcement clean, **purchase fences clean**), website 26 files / 232 tests,
+  engine 36 files / 482 passed + 1 skipped, and both production builds.
+- `just verify-db` → `verify-db: PASS`.
+- Boundary greps → `engine/` **0**, `SHA256SUMS` **0**, `supabase/` (schema)
+  **0**, `website/src` **0**, `website/tests` **0**,
+  `BuyFlowModal.tsx` **0** changes between `40f3007` and `HEAD`.
+- The served website build is the `40f3007` build (BUILD_ID
+  `k7NjsGDmsuNAoJmW17n5-`, and the Step 5 cents formatter from `40f3007` is
+  present in the served chunk).
+- **Desktop 1440×900 (purchase modal over the horse page)** — the full
+  Steps 0–5 journey:
+  - Step 0: the "BECOME AN OWNER" rail CTA opened the inline `EntryGateModal`;
+    the buyer signed in as `09b.walk@example.co.nz` and returned straight to
+    `?buy=1&view=terms&stake=0.1`.
+  - Step 1: the live quote rendered "Your stake in Mulan The Brave (NZ)"; the
+    footer CTA read "Review and sign".
+  - Step 2: `?buy=1&view=accept&stake=0.1`; the PDS→SA unlock ticked (2
+    ticks → 6 after select-all), the 4 canonical declarations came from the
+    compiled pack, and "Accept & Complete" enabled only then.
+  - Step 3: `?buy=1&view=kyc&stake=0.1`; the verified account advanced with
+    "Continue to payment".
+  - Step 4: `?buy=1&view=pay&stake=0.1`; the checkout request carried
+    `successPath: /marketplace/mulan-the-brave?buy=1&view=confirming&stake=0.1`
+    and `cancelPath: /marketplace/mulan-the-brave?buy=1&view=payment-cancelled&stake=0.1`,
+    and the browser left for Stripe Checkout.
+  - Step 5: the Stripe success URL (read back from the Stripe API with the
+    literal `{CHECKOUT_SESSION_ID}` placeholder) landed inside Step 5 with the
+    `Pending` badge and **0 ownership rows**; after the settlement, "Refresh
+    status" produced the complete record — `ES-DSL-2026-900035`, 0.1%, $32.50,
+    PDS `143f852f…67e9b`, SA `175db266…58dd`, executed pack
+    `b727875b…70624`.
+  - Layout: one **512px** column, `scrollWidth` 1440 = viewport (no horizontal
+    overflow), the sticky footer inside the viewport, the confirmation heading
+    at y=377.
+- **Mobile 390×844 (full-screen `/invest` route)** — the same journey:
+  - Step 0: the mobile CTA opened the inline gate with the `/invest` return
+    path; after sign-in the buyer was on
+    `/marketplace/mulan-the-brave/invest?view=terms&stake=0.1`.
+  - Steps 2–4 stayed on the `/invest` route at `view=accept`, `view=kyc` and
+    `view=pay`, and the checkout request carried the mobile
+    `successPath: /marketplace/mulan-the-brave/invest?view=confirming&stake=0.1`.
+  - Step 5: the mobile success URL landed inside Step 5 with `Pending` and
+    **0 ownership rows**, then `ES-DSL-2026-900036`, 0.1%, $32.50, executed
+    pack `081eedee…e7ccf`.
+  - Layout: one column at 375px inside a 390px viewport, `scrollWidth` 375 ≤
+    390 (no horizontal overflow), the sticky footer inside the viewport, the
+    confirmation heading at y=152.
+- **Ledger and executed Investor Pack SHA-256** (`evidence/09H-ledger-pack.txt`):
+  on both journeys the Step 5 ownership record, the MyStable holding and the
+  `public.sales` ledger row state the same contract id, the same stake, the
+  same NZ$32.50 and the same three SHA-256 hashes — the PDS, the SA and the
+  executed Investor Pack PDF. Every field matched on both viewports. The
+  executed pack hash the engine froze at settlement is the hash MyStable
+  serves for download and the hash Step 5 shows.
+- The pending state never claimed ownership on either viewport: the `Pending`
+  badge, the settling copy, **0** ownership rows, and both exits
+  ("View MyStable", "Back to horse") plus "Refresh status" always available.
+
+### Mocked / configured / blocked
+
+- Mocked: the settlement trigger only, identical to 09G. Stripe's hosted
+  Checkout never mounts its card fields for an automated browser, so **no card
+  was entered and no card was charged**. The checkout session, the success
+  URL, the return navigation and the engine's webhook handling are real; the
+  `checkout.session.completed` event was signed with the local Stripe CLI
+  relay secret and carried Stripe's own session object with
+  `payment_status: "paid"`. Recorded in `evidence/09H-ledger-pack.txt`.
+- Configured (local dev only, never leaves the machine): the local Supabase
+  stack on `127.0.0.1:54421`; the engine on `127.0.0.1:3001` with a local
+  engine↔website service token; `WEBSITE_BUY_ENABLED=true`; the local Stripe
+  test key; the Stripe CLI relay forwarding `checkout.session.completed` to
+  the engine; and a TLS edge-emulation proxy on `127.0.0.1:3443` (self-signed)
+  so the always-`https://` Stripe success URL could be followed by the
+  browser. `ENGINE_EMAIL_API_KEY` was blanked so no confirmation email was
+  sent.
+- Local fixtures only: the test investor `09b.walk@example.co.nz` and the two
+  sales this walk wrote (`ES-DSL-2026-900035`, `ES-DSL-2026-900036`).
+- Blocked: none for the evidence capture. Two items remain open by design and
+  are **not** the executor's to close:
+  1. the independent `kimi-k2.7-code` audit against `40f3007` (`REVIEW.md`),
+  2. the Owner's acceptance of the live result.
+
+### Remaining risk
+
+- The purchase surface quotes whole dollars (`formatMoney`,
+  `maximumFractionDigits: 0`), so Step 4 reads "Pay $33" for a NZ$32.50
+  charge. The Step 5 ownership record shows the exact amount, so the receipt
+  line, MyStable and the ledger agree.
+- The exception state ("Your payment needs review") is covered by the unit
+  contract only; no webhook failure was produced in the walk.
+- The Stripe success URL is `https://127.0.0.1:3443/...` in the local walk.
+  On a real deployment the origin is the public host and the same code path
+  applies unchanged.
+- A real card payment has still never been driven through Stripe's hosted
+  Checkout in this environment; that limitation is Stripe's, not the
+  website's, and it is the one part of the money path the Owner must walk
+  live.
+
+### Handoff
+
+- Next: the independent `kimi-k2.7-code` audit against `40f3007`
+  (`REVIEW.md`, Auditor seat) and the Owner's acceptance. Only after both does
+  `STATE.md` move to `COMPLETE` and the sprint close.

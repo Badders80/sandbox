@@ -1,14 +1,18 @@
 # Sprint 09 — Purchase flow completion (6 beats, steps 0–5)
 
-Status: EXECUTING — Slice 09H (Executor: Codex / DeepSeek V4.1 Flash)
+Status: EVIDENCE READY — Slice 09H evidence captured (Executor: Codex / DeepSeek V4.1 Flash); awaiting the independent `kimi-k2.7-code` audit and the Owner's acceptance
 
 ## Next action
 
-Execute Slice 09H from `PLAN.md` v2.3 against implementation commit
-`40f3007`: no code edits. Capture the full Steps 0–5 journey on the desktop
-`1440×900` modal and the mobile `390×844` `/invest` route in test mode, verify
-the ledger and the executed Investor Pack SHA-256, and close the sprint with an
-independent `kimi-k2.7-code` audit in `REVIEW.md` and the Owner's acceptance.
+Bind the Auditor seat (`CAST.md`) and run the independent `kimi-k2.7-code`
+audit against implementation commit `40f3007`; the verdict goes in `REVIEW.md`.
+Then the Owner walks the live result and accepts it. Only after both does
+`STATE.md` move to `COMPLETE` and the sprint close.
+
+Slice 09H's evidence half is done: `pnpm verify` exit 0, `just verify-db`
+PASS, and the full Steps 0–5 journey walked on the desktop `1440×900` modal
+and the mobile `390×844` `/invest` route with the ledger and the executed
+Investor Pack SHA-256 verified on both.
 
 ## Position in the build
 
@@ -20,6 +24,11 @@ independent `kimi-k2.7-code` audit in `REVIEW.md` and the Owner's acceptance.
 
 - Slices 09A–09G are complete and command-verified; the website build, tests,
   design fences, DB gate, and the desktop/mobile browser walks are green.
+- Slice 09H's evidence capture is done with **zero code edits**: the branch did
+  not move off `40f3007`, `pnpm verify` is exit 0, `just verify-db` is PASS, and
+  the full Steps 0–5 journey was walked on both viewports with the Step 5
+  record, the MyStable holding and the `public.sales` ledger row agreeing on
+  the contract id, the stake, the amount and all three SHA-256 hashes.
 - Code branch `sprint-09-purchase-flow` is clean at `40f3007` and is eight commits
   ahead of `origin/sprint-09-purchase-flow`.
 - The purchase journey has one five-stage single-column tree, a unified
@@ -105,14 +114,20 @@ independent `kimi-k2.7-code` audit in `REVIEW.md` and the Owner's acceptance.
 ## Artifacts
 
 - Cast: `CAST.md`
-- Plan: `PLAN.md` (v2.3 — EXECUTING Slice 09H)
+- Plan: `PLAN.md` (v2.3 — Slice 09H evidence captured, closing on the audit
+  and the Owner's acceptance)
 - Execution: `EXECUTION.md` (prepared for Slice 09H)
-- Review: `REVIEW.md` (used when independent audit is triggered)
-- Evidence: `EVIDENCE.md` (09A–09G PASS blocks + raw artifacts)
+- Review: `REVIEW.md` (Auditor seat only — not written by the executor)
+- Evidence: `EVIDENCE.md` (09A–09G PASS blocks, the 09H evidence block, and the
+  raw artifacts)
 
 ## Blockers
 
-- None for Slice 09H.
+- None for the executor. Two open items sit with other seats and are **not**
+  the executor's to close:
+  1. the independent `kimi-k2.7-code` audit against `40f3007` → `REVIEW.md`
+     (Auditor seat; `REVIEW.md` is that seat's file alone);
+  2. the Owner's acceptance of the live result.
 - Environment note (not a code blocker): the local Supabase API gateway's
   published `54421` host mapping was missing during the 09B–09F walks, so
   those walks used the gateway container IP (`172.23.0.12:8000`). The published

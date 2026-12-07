@@ -1,0 +1,51 @@
+--- desktop (1440x900) ---
+  step0 CTA: BECOME AN OWNER
+→
+  entry gate visible: true
+  after sign-in url: https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=terms&stake=0.1
+  entry gate detached: false
+  step1 footer: {"label":"Review and sign","disabled":false}
+  step1 heading: Mulan The Brave (NZ)
+  url at Step 2: https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=accept&stake=0.1
+  step2 declarations ticked: 2 -> after select-all: 6
+  step2 footer: {"label":"Accept & Complete","disabled":false}
+  url at Step 3: https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=kyc&stake=0.1
+  step3 footer: {"label":"Continue to payment","disabled":false}
+  url at Step 4: https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=pay&stake=0.1
+  checkout request body: {"slug":"mulan-the-brave","dslId":"ff316bf4-dce2-4160-b502-c89b58adf632","stake":0.1,"cancelPath":"/marketplace/mulan-the-brave?buy=1&view=payment-cancelled&stake=0.1","successPath":"/marketplace/mulan-the-brave?buy=1&view=confirming&stake=0.1","acceptance":{"pdsAccepted":true,"saAccepted":true,"declarationsAccepted":["I am at least 18 years of age.","I am not disqualified or excluded under NZTR rules, and I agree to be bound by the NZTR Rules of Racing.","I understand participation is a fixed-term leasehold interest and confers no direct ownership.","I will provide proof of address when requested by the Syndicate Manager."],"typedSignature":"Aroha Williams"}}
+  stripe hosted url: https://checkout.stripe.com/g/pay/cs_test_a0xhgSRxl7EqCLgrBsgIq1LmT3VHD2JCBDKhoyO3dkA3jcgM4Im4EWGbU7
+  stripe session id: cs_test_a0xhgSRxl7EqCLgrBsgIq1LmT3VHD2JCBDKhoyO3dkA3jcgM4Im4EWGbU7
+  stripe session read back: {"id":"cs_test_a0xhgSRxl7EqCLgrBsgIq1LmT3VHD2JCBDKhoyO3dkA3jcgM4Im4EWGbU7","status":"open","payment_status":"unpaid","amount_total":3250,"currency":"nzd","success_url":"https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=confirming&stake=0.1&session_id={CHECKOUT_SESSION_ID}","cancel_url":"https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=payment-cancelled&stake=0.1"}
+  success url with the session substituted: https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=confirming&stake=0.1&session_id=cs_test_a0xhgSRxl7EqCLgrBsgIq1LmT3VHD2JCBDKhoyO3dkA3jcgM4Im4EWGbU7
+  return url: https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=confirming&stake=0.1&session_id=cs_test_a0xhgSRxl7EqCLgrBsgIq1LmT3VHD2JCBDKhoyO3dkA3jcgM4Im4EWGbU7
+  step5 before settlement: {"present":true,"heading":"Your payment is settling","badge":"Pending","rows":[],"exits":["View MyStable","Back to horse"],"buttons":["Refresh status"],"body":"PENDING | Your payment is settling | Payment confirmation is pending from Stripe. This stake is pending settlement and is not recorded until the sale row is written. | Session cs_test_a0xhgSRxl7EqCLgrBsgIq1LmT3VHD2JCBDKhoyO3dkA3jcgM4Im4EWGbU7 | REFRESH STATUS | VIEW MYSTABLE | BACK TO HORSE"}
+  engine webhook response: 200 {"ok":true,"value":{"action":"sale_written","sale":{"id":"2fe97983-9e19-4118-ad5e-98eff185e408","dslId":"ff316bf4-dce2-4160-b502-c89b58adf632","userId":"c6c91304-0167-4f11-8913-dbfea1b615bd","printedName":"Aroha Williams","email":"09b.walk@example.co.nz","stake":0.1,"amount":32.5,"stripeSessionId":"cs_test_a0xhgSRxl7EqCLgrBsgIq1LmT3VHD2JCBDKhoyO3dkA3jcgM4Im4EWGbU7","stripeIdentityId":null,"checkou
+  step5 after settlement: {"present":true,"heading":"Your stake is recorded","badge":null,"rows":[["Contract reference","ES-DSL-2026-900035"],["Your stake","0.1%"],["Amount paid","$32.50"],["Investor Pack (PDS)","143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b"],["Investor Pack (SA)","175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd"],["Executed pack","b727875b0e90c2442a037f67a21b2da02306f0734b93c39789dab6786e770624"]],"exits":["View MyStable","Back to horse"],"buttons":[],"body":"Your stake is recorded | The holding and your executed Investor Pack are ready in MyStable. The same record is available to the operator ledger. | CONTRACT REFERENCE | ES-DSL-2026-900035 | YOUR STAKE | 0.1% | AMOUNT PAID | $32.50 | INVESTOR PACK (PDS) | 143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b | INVESTOR PACK (SA) | 175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd | EXECUTED PACK | b727875b0e90c2442a037f67a21b2da02306f0734b93c39789dab6786e770624 | VIEW MYSTABLE | BACK TO HORSE"}
+  step5 layout: {"viewport":{"w":1440,"h":900},"scrollWidth":1440,"shellWidth":512,"footerInsideViewport":true,"headingTop":377}
+  mystable session block present: true
+--- mobile (390x844) ---
+  step0 CTA: BECOME AN OWNER
+→
+  entry gate visible: true
+  after sign-in url: https://127.0.0.1:3443/marketplace/mulan-the-brave/invest?view=terms&stake=0.1
+  entry gate detached: true
+  step1 footer: {"label":"Review and sign","disabled":false}
+  step1 heading: Your stake in Mulan The Brave (NZ)
+  url at Step 2: https://127.0.0.1:3443/marketplace/mulan-the-brave/invest?view=accept&stake=0.1
+  step2 declarations ticked: 2 -> after select-all: 6
+  step2 footer: {"label":"Accept & Complete","disabled":false}
+  url at Step 3: https://127.0.0.1:3443/marketplace/mulan-the-brave/invest?view=kyc&stake=0.1
+  step3 footer: {"label":"Continue to payment","disabled":false}
+  url at Step 4: https://127.0.0.1:3443/marketplace/mulan-the-brave/invest?view=pay&stake=0.1
+  checkout request body: {"slug":"mulan-the-brave","dslId":"ff316bf4-dce2-4160-b502-c89b58adf632","stake":0.1,"cancelPath":"/marketplace/mulan-the-brave/invest?view=payment-cancelled&stake=0.1","successPath":"/marketplace/mulan-the-brave/invest?view=confirming&stake=0.1","acceptance":{"pdsAccepted":true,"saAccepted":true,"declarationsAccepted":["I am at least 18 years of age.","I am not disqualified or excluded under NZTR rules, and I agree to be bound by the NZTR Rules of Racing.","I understand participation is a fixed-term leasehold interest and confers no direct ownership.","I will provide proof of address when requested by the Syndicate Manager."],"typedSignature":"Aroha Williams"}}
+  stripe hosted url: https://checkout.stripe.com/g/pay/cs_test_a0kDBPEZ1Hwjkie7ImY1p67rvPhFNCgpwPofzT2GRR4JyU7s8XBGJAt2Lj
+  stripe session id: cs_test_a0kDBPEZ1Hwjkie7ImY1p67rvPhFNCgpwPofzT2GRR4JyU7s8XBGJAt2Lj
+  stripe session read back: {"id":"cs_test_a0kDBPEZ1Hwjkie7ImY1p67rvPhFNCgpwPofzT2GRR4JyU7s8XBGJAt2Lj","status":"open","payment_status":"unpaid","amount_total":3250,"currency":"nzd","success_url":"https://127.0.0.1:3443/marketplace/mulan-the-brave/invest?view=confirming&stake=0.1&session_id={CHECKOUT_SESSION_ID}","cancel_url":"https://127.0.0.1:3443/marketplace/mulan-the-brave/invest?view=payment-cancelled&stake=0.1"}
+  success url with the session substituted: https://127.0.0.1:3443/marketplace/mulan-the-brave/invest?view=confirming&stake=0.1&session_id=cs_test_a0kDBPEZ1Hwjkie7ImY1p67rvPhFNCgpwPofzT2GRR4JyU7s8XBGJAt2Lj
+  return url: https://127.0.0.1:3443/marketplace/mulan-the-brave/invest?view=confirming&stake=0.1&session_id=cs_test_a0kDBPEZ1Hwjkie7ImY1p67rvPhFNCgpwPofzT2GRR4JyU7s8XBGJAt2Lj
+  step5 before settlement: {"present":true,"heading":"Your payment is settling","badge":"Pending","rows":[],"exits":["View MyStable","Back to horse"],"buttons":["Refresh status"],"body":"PENDING | Your payment is settling | Payment confirmation is pending from Stripe. This stake is pending settlement and is not recorded until the sale row is written. | Session cs_test_a0kDBPEZ1Hwjkie7ImY1p67rvPhFNCgpwPofzT2GRR4JyU7s8XBGJAt2Lj | REFRESH STATUS | VIEW MYSTABLE | BACK TO HORSE"}
+  engine webhook response: 200 {"ok":true,"value":{"action":"sale_written","sale":{"id":"3cb6b46d-b792-4e2d-9f44-3a68e665a55d","dslId":"ff316bf4-dce2-4160-b502-c89b58adf632","userId":"c6c91304-0167-4f11-8913-dbfea1b615bd","printedName":"Aroha Williams","email":"09b.walk@example.co.nz","stake":0.1,"amount":32.5,"stripeSessionId":"cs_test_a0kDBPEZ1Hwjkie7ImY1p67rvPhFNCgpwPofzT2GRR4JyU7s8XBGJAt2Lj","stripeIdentityId":null,"checkou
+  step5 after settlement: {"present":true,"heading":"Your stake is recorded","badge":null,"rows":[["Contract reference","ES-DSL-2026-900036"],["Your stake","0.1%"],["Amount paid","$32.50"],["Investor Pack (PDS)","143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b"],["Investor Pack (SA)","175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd"],["Executed pack","081eedee91a75c1cc767e4b4ba0fada7e50e2499a00330af9b6954ce5eae7ccf"]],"exits":["View MyStable","Back to horse"],"buttons":[],"body":"Your stake is recorded | The holding and your executed Investor Pack are ready in MyStable. The same record is available to the operator ledger. | CONTRACT REFERENCE | ES-DSL-2026-900036 | YOUR STAKE | 0.1% | AMOUNT PAID | $32.50 | INVESTOR PACK (PDS) | 143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b | INVESTOR PACK (SA) | 175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd | EXECUTED PACK | 081eedee91a75c1cc767e4b4ba0fada7e50e2499a00330af9b6954ce5eae7ccf | VIEW MYSTABLE | BACK TO HORSE"}
+  step5 layout: {"viewport":{"w":390,"h":844},"scrollWidth":375,"shellWidth":375,"footerInsideViewport":true,"headingTop":152}
+  mystable session block present: true
+DONE
