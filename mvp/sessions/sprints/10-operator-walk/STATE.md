@@ -20,7 +20,7 @@ Owner reads `PLAN.md`, then says "approved" (or amends). Then the planner sets
 
 ## Decisions
 
-- Mulan is the sole live offer; the other 5 horses are parked in `BACKLOG.md` — Owner, 2026-12-08.
+- Mulan remains the only buyable offer and the go-live priority. Lady Ketchikan is approved for a later `coming_soon` listing; Prudentia and First Gear are approved for later `completed` listings. Actual creation of those 3 listings is deferred to a separate roster slice — Owner, 2026-12-08.
 - Listing rehearsal runs locally only, because a closed published prod DSL is permanent — planner, 2026-12-08.
 
 ## Artifacts

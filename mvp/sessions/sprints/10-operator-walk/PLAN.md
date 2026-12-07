@@ -7,7 +7,7 @@ Code repo: `/home/evo/evolution/engine_v2/website`. Record repo: `/home/evo/sand
 
 Prove the operator listing surface works and make its runbook true, **without
 adding a second public offer or a second sale in production.** Mulan stays the
-sole live offer (Owner decision, 2026-12-08).
+sole live and buyable offer (Owner decision, 2026-12-08).
 
 ## Why local, not production
 
@@ -22,8 +22,11 @@ create → publish → take down → close rehearsal runs on local Supabase only
 ## Out of scope
 
 - Publishing, editing or closing any production DSL; any new production sale.
-- The 5 parked horses (`BACKLOG.md`), visual polish (Sprint 11), promotion,
-  key rotation.
+- Creating or publishing the Owner-approved non-buyable roster entries
+  (Lady Ketchikan as `coming_soon`; Prudentia and First Gear as `completed`);
+  those wait for a separate roster slice after Mulan go-live.
+- Hottathanafantasy and I Stole A Manolo (`BACKLOG.md`), visual polish
+  (Sprint 11), promotion, key rotation.
 
 ### Slice A — Operator surface and local listing rehearsal
 

@@ -19,8 +19,10 @@ Sprints 00–09 and the production cutover are complete (archive index:
 - Prod Supabase: `sjzhbssggonojtodcuzb` @ schema `00040` (6 horses, 1 DSL,
   2 founder accounts, 1 sale).
 - Sole live offer: **Mulan The Brave** (`available`, `4.90%` remaining of
-  `5.00%`, `0.10%` min/step, expiry `2027-06-30`). The other 5 horses stay
-  unpublished per the 2026-12-08 Owner decision (see `BACKLOG.md`).
+  `5.00%`, `0.10%` min/step, expiry `2027-06-30`). The other 5 horses remain
+  unpublished. Owner-approved later non-buyable listings are **Lady Ketchikan**
+  (`coming_soon`) and **Prudentia** / **First Gear** (`completed`); they wait
+  until after Mulan go-live (`BACKLOG.md`).
 - Pilot sale: `ES-DSL-2026-900020` (`$33`, `0.10%`), archived in R2, pack and
   confirmation emails sent via Resend; `proof_of_address` pending manual
   follow-up.
