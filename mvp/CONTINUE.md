@@ -43,6 +43,23 @@ and desktop/mobile Playwright checks.
   (`ENGINE_EMAIL_API_KEY` is intentionally unset on Fly; webhook writes the sale
   cleanly with an email warning per `LAUNCH-DOD.md` manual-email launch plan.)
 
+## Post-launch polish (non-blocking — optional Sprint 10 after live walk)
+
+- `Step4Checkout.tsx`: `Pay $33` button uses whole-dollar `formatMoney` for a
+  `NZ$32.50` charge while Step 5 / MyStable / ledger show exact `$32.50`.
+- `Step5Confirm.tsx` (390px mobile): contract ref `ES-DSL-2026-900036` wraps
+  across two lines and card `VIEW MYSTABLE` sits directly above sticky
+  `OPEN MYSTABLE →`.
+- `Step2Documents.tsx`: `.legal-doc` renders compiled markdown signature tables
+  with raw `|` pipe characters (`whitespace-pre-wrap`).
+- `Step1Terms.tsx`: sub-captions ("Five months upfront…" / "Billed monthly on
+  the 1st starting Month 3") are hardcoded for `subscription_float` — branch on
+  `paymentModel` before launching an `upfront` listing.
+- `/mystable/page.tsx:73`: `DOWNLOAD INVESTOR PACK` CTA still uses legacy
+  `bg-gold` (outside Sprint 09 scope).
+- Optional UX tidy: `Get Started` opens on `Sign in` tab first (Google works on
+  both tabs); `NameConfirmation` reloads the page rather than soft transition.
+
 ### Historical context — Sprint 07 (not active blockers)
 
 - Sprint 07 Slice C live walk was resumed after the 07D audit PASS and Owner

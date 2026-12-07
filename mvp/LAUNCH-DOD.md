@@ -171,8 +171,13 @@ sprint-scope decision.
 
 ## Next action
 
-Complete and independently audit 07D account state, then verify the no-domain
-candidate through `cutover` and return the alias to the prior deployment. Public
-`www` stays on the current candidate with buying disabled until that audit is
-accepted. Credential rotation remains a founder-managed post-MVP option and is not
-a launch gate.
+1. Rotate the malformed `STRIPE_SECRET_KEY` (currently an `https://` URL) and set
+   matching live `STRIPE_WEBHOOK_SECRET` (endpoint `/api/stripe/webhook`) on Fly
+   `engine-curious-dew-5954` (`v23`).
+2. Verify one interactive Google sign-in on `https://www.evolutionstables.nz`
+   (Google Cloud Console `/api/auth/google/callback` + prod Supabase
+   `/auth/callback`).
+3. Complete one live Owner purchase walk on `https://www.evolutionstables.nz`
+   (`039ef81` / `evolution-3-0-qz67ulhs5`, `WEBSITE_BUY_ENABLED=true`) through
+   Step 5 confirmation, MyStable PDF download, and operator ledger match, then
+   close Phase F.
