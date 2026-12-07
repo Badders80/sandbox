@@ -651,6 +651,7 @@ Executed: 2026-12-07
 - Plan version: `PLAN.md` v2.3
 - Implementation commit: `40f3007`
 - Record branch: `sprint-09-planning`
+- Record commit: `936d921` (09G PASS block + raw evidence and screenshots); the follow-up record commit is reported in the handoff
 - Raw verification: `evidence/09G-verify.txt`
 - Browser walk transcript: `evidence/09G-walk.txt`
 - Ledger / Investor Pack agreement: `evidence/09G-ledger-pack.txt`
