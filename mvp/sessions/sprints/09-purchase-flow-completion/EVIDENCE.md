@@ -530,7 +530,7 @@ Executed: 2026-12-07
 - Plan version: `PLAN.md` v2.3
 - Implementation commit: `cf3d4a7`
 - Record branch: `sprint-09-planning`
-- Record commit: reported in the Slice 09F handoff after this record is committed
+- Record commit: `16fa0a4` (09F PASS block + raw evidence and screenshots); the follow-up record commit is reported in the handoff
 - Raw verification: `evidence/09F-verify.txt`
 - Browser walk transcript and Stripe session proof: `evidence/09F-redirect-grace.txt`
 - Desktop screenshot: `evidence/09F-checkout-gate.png` (1440×900)
