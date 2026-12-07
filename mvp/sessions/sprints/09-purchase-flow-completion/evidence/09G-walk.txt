@@ -1,0 +1,153 @@
+after sign-in url: https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=terms&stake=0.1
+step1 footer: {"label":"Review and sign","disabled":false}
+url at Step 2: https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=accept&stake=0.1
+step2 footer: {"label":"Accept & Complete","disabled":false}
+url at Step 3: https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=kyc&stake=0.1
+step3 footer: {"label":"Continue to payment","disabled":false}
+url at Step 4: https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=pay&stake=0.1
+checkout request body: {"slug":"mulan-the-brave","dslId":"ff316bf4-dce2-4160-b502-c89b58adf632","stake":0.1,"cancelPath":"/marketplace/mulan-the-brave?buy=1&view=payment-cancelled&stake=0.1","successPath":"/marketplace/mulan-the-brave?buy=1&view=confirming&stake=0.1","acceptance":{"pdsAccepted":true,"saAccepted":true,"declarationsAccepted":["I am at least 18 years of age.","I am not disqualified or excluded under NZTR rules, and I agree to be bound by the NZTR Rules of Racing.","I understand participation is a fixed-term leasehold interest and confers no direct ownership.","I will provide proof of address when requested by the Syndicate Manager."],"typedSignature":"Aroha Williams"}}
+stripe hosted url: https://checkout.stripe.com/g/pay/cs_test_a0gUFnfjWdF57pfMrtPHdgNj1QaVSqmr0Xn2JUaYHbSnc2oNOPgO5YDQ4q
+stripe checkout session id: cs_test_a0gUFnfjWdF57pfMrtPHdgNj1QaVSqmr0Xn2JUaYHbSnc2oNOPgO5YDQ4q
+stripe session read back: {"id":"cs_test_a0gUFnfjWdF57pfMrtPHdgNj1QaVSqmr0Xn2JUaYHbSnc2oNOPgO5YDQ4q","status":"open","payment_status":"unpaid","amount_total":3250,"currency":"nzd","success_url":"https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=confirming&stake=0.1&session_id={CHECKOUT_SESSION_ID}","cancel_url":"https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=payment-cancelled&stake=0.1","metadata":{"account_id":"c6c91304-0167-4f11-8913-dbfea1b615bd","amount_nzd":"32.5","checkout_id":"544679bb-6c3b-4fee-99cc-de7cd2ef0565","dsl_id":"ff316bf4-dce2-4160-b502-c89b58adf632","executed_date":"2026-12-07","stake":"0.1"}}
+success url with the session substituted: https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=confirming&stake=0.1&session_id=cs_test_a0gUFnfjWdF57pfMrtPHdgNj1QaVSqmr0Xn2JUaYHbSnc2oNOPgO5YDQ4q
+return url in the browser: https://127.0.0.1:3443/marketplace/mulan-the-brave?buy=1&view=confirming&stake=0.1&session_id=cs_test_a0gUFnfjWdF57pfMrtPHdgNj1QaVSqmr0Xn2JUaYHbSnc2oNOPgO5YDQ4q
+step5 before settlement: {"present":true,"heading":"Your payment is settling","badge":"Pending","rows":[],"exits":["View MyStable","Back to horse"],"buttons":["Refresh status"],"body":"PENDING | Your payment is settling | Payment confirmation is pending from Stripe. This stake is pending settlement and is not recorded until the sale row is written. | Session cs_test_a0gUFnfjWdF57pfMrtPHdgNj1QaVSqmr0Xn2JUaYHbSnc2oNOPgO5YDQ4q | REFRESH STATUS | VIEW MYSTABLE | BACK TO HORSE"}
+engine webhook response: 200 {"ok":true,"value":{"action":"sale_written","sale":{"id":"1b65fb4a-1bf4-43cd-8fa8-76b2d4e29d77","dslId":"ff316bf4-dce2-4160-b502-c89b58adf632","userId":"c6c91304-0167-4f11-8913-dbfea1b615bd","printedName":"Aroha Williams","email":"09b.walk@example.co.nz","stake":0.1,"amount":32.5,"stripeSessionId":"cs_test_a0gUFnfjWdF57pfMrtPHdgNj1QaVSqmr0Xn2JUaYHbSnc2oNOPgO5YDQ4q","stripeIdentityId":null,"checkoutSessionId":"544679bb-6c3b-4fee-99cc-de7cd2ef0565","stripeAmountTotal":32.5,"stripeCurrency":"nzd","
+refresh attempt 1: {"badge":null,"heading":"Your stake is recorded","rows":6}
+step5 after settlement: {"present":true,"heading":"Your stake is recorded","badge":null,"rows":[["Contract reference","ES-DSL-2026-900034"],["Your stake","0.1%"],["Amount paid","$32.50"],["Investor Pack (PDS)","143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b"],["Investor Pack (SA)","175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd"],["Executed pack","50fe0437c326b6a976719dd1a13a7935ae5ba8c413780972285225a64d800a92"]],"exits":["View MyStable","Back to horse"],"buttons":[],"body":"Your stake is recorded | The holding and your executed Investor Pack are ready in MyStable. The same record is available to the operator ledger. | CONTRACT REFERENCE | ES-DSL-2026-900034 | YOUR STAKE | 0.1% | AMOUNT PAID | $32.50 | INVESTOR PACK (PDS) | 143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b | INVESTOR PACK (SA) | 175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd | EXECUTED PACK | 50fe0437c326b6a976719dd1a13a7935ae5ba8c413780972285225a64d800a92 | VIEW MYSTABLE | BACK TO HORSE"}
+mystable text: ABOUT
+MISSION
+MODEL
+MARKETPLACE
+MYSTABLE
+FAQ
+HI, AROHA
+SIGN OUT
+MARKETPLACE
+AROHA WILLIAMS · KYC: VERIFIED
+MyStable
+
+RECORDED LEASEHOLD SALE
+
+Aroha Williams
+SESSION CS_TEST_A0YERSCRCHZRVC35VNRCS2503L5XHEBNGUKWJGEESEFA5MGWGZGWKW2FY2
+CONTRACT ID
+ES-DSL-2026-900033
+STAKE
+0.1%
+INITIAL AMOUNT PAID (NZD)
+$32.50
+RECORDED AT
+2026-12-07T00:38:14.294146+00:00
+
+EXECUTED INVESTOR PACK (PDF)
+
+SHA-256: c547a158ef685d0243cc7a8ce32b3589dde65d8b2bc411ae56ef3b7424ea2e23
+
+DOWNLOAD INVESTOR PACK
+
+DELIVERY FOLLOW-UPS
+
+confirmation_email
+pending
+investor_pack_delivery
+pending
+proof_of_address
+requested-pending-manual
+
+PRODUCT DISCLOSURE STATEMENT (FROZEN)
+
+SHA-256: 143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b
+
+# Product Disclosure Statement
+
+## Mulan The Brave (NZ) Syndicate
+
+**Version:** 1.0.4 
+**Effective Date:** 2026-12-01 
+**Contract ID:** DRAFT — NOT ASSIGNED
+
+---
+
+## Key Information Summary
+
+**What is this?** 
+This Product Disclosure Statement outlines a fractional leasehold interest in Mulan The Brave (NZ), a New Zealand thoroughbred. Evolution Stables Ltd makes fractional participation available to Members through its digital syndication model. Full authority: the Commercial Model and Asset Specifics sections below and the Syndicate Agreement.
+
+**Who is this for?** 
+Individuals seeking exposure to racehorse ownership in a structured, managed format with fixed costs and no capital calls.
+
+**How does it work?** 
+You acquire a share of the syndicated leasehold interest in Mulan The Brave (NZ). Your payments cover lease costs for the term. You receive 75% of gross official NZTR stakes won during your eligible investment period, proportional to your interest.
+
+**About the Asset** 
+- **Asset Type:** Leasehold interest in a thoroughbred racehorse
+- **Asset Name:** Mulan The Brave (NZ)
+- **Syndicate Size:** 5%
+- **Minimum Investment:** 0.1%
+- **Step Increment:** 0.1%
+- **Term:** 7 months (2026-12-01 to 2027-06-30)
+- **Managed by:** Evolution Stables Ltd (NZTR Authorised Syndicator)
+- **Governing Authority:** New Zealand Thoroughbred Racing (NZTR)
+
+**Returns** 
+Investors receive 75% of gross official NZTR prizemoney won during their eligible period. Returns are variable and not guaranteed. You may not recover your original investment.
+
+**Costs** 
+- $65.00 per month per 1% stake, recurring monthly for the duration of the investment.
+- A one-time upfront payment of $325.00 per 1% stake covers the deposit and initial payment.
+
+
+**Race Schedule Expectation** 
+Mulan The Brave is an active three-year-old. She had one start on 8 November 2026, finishing ninth over 1300m in the Central ITM Carterton Maiden at Tauherenikau. No next target is fixed. Her next trial or race will be decided by the yard after assessing fitness, education and nominations, with Members receiving stable updates as her programme develops.
+
+**Risks** 
+The horse may underperform, suffer injury, or be retired early. Limited liquidity—no public secondary exchange exists. You could lose the full amount of your investment. (See Section 13.)
+
+**How to Invest** 
+Applications are completed directly online through Evolution Stables. Identity verification is required under New Zealand AML/CFT laws.
+
+**Manager** 
+Evolution Stables Ltd is an NZTR-authorised syndicator specialising in structured leasehold syndication of New Zealand thoroughbreds.
+
+---
+
+## About Evolution Stables
+Evolution Stables Ltd is an NZTR-authorised syndicator offering fractional leasehold participation in New Zealand thoroughbreds. We partner with established owners and trainers to lease racing bloodstock, making ownership accessible through transparent, fixed-cost models with zero capital calls.
+
+---
+
+## 1. Title & Structure
+This Product Disclosure Statement relates to the Mulan The Brave (NZ) Syndicate, managed by Evolution Stables Ltd as an authorised Syndicate Manager under the NZTR Rules of Racing and Syndication Code of Practice. Participation is offered as fractional leasehold stakes from a minimum of 0.1%, with increments of 0.1% thereafter.
+
+---
+
+## 2. Asset Specifics
+
+### 2.1 About Horse & Trainer
+Mulan The Brave is a bay filly foaled on 17 August 2023, by the triple Group 1 winner Turn Me Loose out of the Savabeel mare Yearn. Bred by C W Kwok, she was withdrawn from Lot 413 of the Windsor Park Stud draft at the 2025 NZB National Yearling Sales.
+
+Her sire brings New Zealand and Australian sprint-to-mile speed, while her dam won at Group 2 level over 1400m and placed at Group 1 level. Her pedigree carries a 3x3 duplication of Danehill through Indomitable and Princess Uno.
+
+Mulan is in training with Kevin and Stephen Gray at Copper Belt Lodge near Palmerston North. The career of Stephen Gray includes more than 825 winners and six Singapore Group 1 races.
+
+Stephen Gray Racing (SGR) is the Copper Belt Lodge stable of licensed trainers Kevin Gray and his son, Stephen Gray. Kevin and Stephen trained more than 400 New Zealand winners together before Stephen moved to Singapore in 2000. Stephen spent 24 years at Kranji, where he trained 825 winners and 22 Group races, including six Group 1s. His major wins included two Singapore Derbies, the Singapore Gold Cup, Queen Elizabeth II Cup, Lion City Cup, Stewards’ Cup and Kranji Sprint. Emperor Max finished seventh in the Group 1 Champions’ Sprint at Royal Ascot, and other stable runners competed in Hong Kong. Stephen returned to New Zealand after Singapore racing closed in 2024 and reunited with Kevin at Copper Belt Lodge, the family training property in Awahuri.
+
+### 2.2 Key Details
+| Attribute | Detail |
+| :--- | :--- |
+| Legal Name | Mulan The Brave (NZ) |
+| Foaled | 17 Aug 2023 |
+| Gender | Filly |
+| Colour | Bay |
+| Breeder | C W Kwok |
+| Sire | TURN ME LOOSE (NZ) 2011 |
+| Dam | YEARN (NZ) 2013 |
+| Microchip | 985125000128426 |
+| Owner | Stephen Gray Racing |
+| Trainer | Stephen Gray Racing (Copper Belt Lodge, Awahuri, Palmerston North, NZ) |
+
+### 2.3 Racing Outlook & Pedigree
+The sire line begins with Turn Me Lo
+mystable hashes: ["c547a158ef685d0243cc7a8ce32b3589dde65d8b2bc411ae56ef3b7424ea2e23","143f852f0b3c51577bd629f18a7a4d3af16822c8261e4fc25108f1b833e67e9b","175db266bf31ccad95bd7bb9c167db5b25b90b9d74f0e57513edf01036d358dd","50fe0437c326b6a976719dd1a13a7935ae5ba8c413780972285225a64d800a92"]
+DONE

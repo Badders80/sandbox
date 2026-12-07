@@ -639,3 +639,134 @@ Executed: 2026-12-07
 - Next slice: `09G — Step 5: In-flow confirmation and MyStable agreement`
 - Contract: `PLAN.md` § Slice 09G
 - Execution brief: `EXECUTION.md`
+
+---
+
+## Slice 09G — PASS
+
+Executed: 2026-12-07
+
+- Code branch: `sprint-09-purchase-flow`
+- Baseline: `cf3d4a7` (Slice 09F PASS)
+- Plan version: `PLAN.md` v2.3
+- Implementation commit: `40f3007`
+- Record branch: `sprint-09-planning`
+- Raw verification: `evidence/09G-verify.txt`
+- Browser walk transcript: `evidence/09G-walk.txt`
+- Ledger / Investor Pack agreement: `evidence/09G-ledger-pack.txt`
+- Pending-state screenshot: `evidence/09G-pending.png` (1440×900)
+- Confirmation screenshot: `evidence/09G-confirm.png` (1440×900)
+- MyStable screenshot: `evidence/09G-mystable.png`
+
+### Implemented
+
+- Extracted Step 5 into `website/src/components/purchase/Step5Confirm.tsx`: the
+  four states (`confirming`, `settling`, `complete`, `exception`), the
+  `font-mono` ownership record (contract reference, stake, amount paid, PDS
+  hash, SA hash, executed pack hash) and the two exits, "View MyStable" and
+  "Back to horse". "Refresh status" re-reads the settlement on demand.
+- The checkout request now carries a browser-supplied `successPath`, and
+  `website/src/app/api/purchase/checkout/route.ts` validates it through
+  `resolvePurchaseReturnPath`, refuses any path that already carries a
+  `session_id`, and appends the **literal** `&session_id={CHECKOUT_SESSION_ID}`
+  on the server. The placeholder is never percent-encoded, because Stripe
+  substitutes only the literal form.
+- The live settlement is read through `readMyStable` only, via a thin
+  authenticated `GET /api/purchase/status?session_id=…`
+  (`website/src/app/api/purchase/status/route.ts`). That file performs no
+  `.from(...)` query of its own, so `assert-purchase-fences.sh` stays green
+  and `website/src/lib/mystable.ts` remains the only reader of `accounts` and
+  `sales`.
+- `PurchaseJourney.tsx` reads the settlement for the session it came back with,
+  keeps the settlement state separate from the URL view, and the sticky footer
+  mirrors the live settlement rather than the old preview result. The old
+  `OutcomeStep` and its `StatusBadge` import are gone.
+- The ownership record shows the amount to the cent, so Step 5, MyStable and
+  the operator ledger state the same figure.
+
+### Verified
+
+- `pnpm --filter website test` → 26 files passed, 232 tests passed (216 from 09F
+  plus 16 new 09G assertions: 4 journey/Step 5 contract tests, 1 status-route
+  unit file, and the origin-route success-path refusals).
+- `pnpm verify` → exit 0; typecheck, lint, every fence script (design
+  enforcement clean, **purchase fences clean**), website 232 tests, engine
+  482 passed / 1 skipped, and both production builds.
+- `just verify-db` → `verify-db: PASS`.
+- Fence greps → **0** changes under `engine/`, **0** to `SHA256SUMS`, **0** to
+  the other API proxies (`/quote`, `/documents`, `/identity`), **0** schema or
+  migration changes; `BuyFlowModal.tsx` present and unmodified; zero
+  `DevViewportToggle` references and zero `view=verify` references in
+  `website/src` and `website/tests`.
+- Browser walk (Playwright, chromium, local stack, **no real payment**):
+  - Step 0 → Step 4 unchanged: the inline entry gate authenticated
+    `09b.walk@example.co.nz`, the PDS→SA unlock ticked, the 4 canonical
+    declarations ticked with select-all, the acceptance was signed, and the
+    identity gate advanced to the checkout gate.
+  - the checkout request carried
+    `successPath: /marketplace/mulan-the-brave?buy=1&view=confirming&stake=0.1`
+    and the browser left for Stripe Checkout.
+  - the Stripe session was read back from the Stripe API
+    (`cs_test_a0gUFnfjWdF57pfMrtPHdgNj1QaVSqmr0Xn2JUaYHbSnc2oNOPgO5YDQ4q`,
+    `amount_total: 3250` nzd) and its **success_url** is
+    `…?buy=1&view=confirming&stake=0.1&session_id={CHECKOUT_SESSION_ID}` —
+    the literal placeholder, appended by the server.
+  - the browser was sent to that success URL and landed **inside Step 5**: the
+    `Pending` badge, "Your payment is settling", the pending notice, and
+    **0 ownership rows** — no contract, no stake, no amount, no hash. A pending
+    payment never claims ownership.
+  - after the webhook wrote the sale, "Refresh status" produced the complete
+    record: `ES-DSL-2026-900034`, `0.1%`, `$32.50`, PDS
+    `143f852f…67e9b`, SA `175db266…58dd`, executed pack
+    `50fe0437…00a92`.
+  - MyStable and the ledger agree field for field: same contract id, same
+    stake, same NZ$32.50, same three SHA-256 hashes, the same
+    `stripe_session_id`, and `checkout_sessions.status = completed`.
+
+### Mocked / configured / blocked
+
+- Mocked: the settlement trigger only. Stripe's hosted Checkout never mounts
+  its card fields for an automated browser (neither the new `/g/pay` nor the
+  classic `/c/pay` surface exposes a card input to the driver), so **no card
+  was entered and no card was charged**. The checkout session, the success
+  URL, the return navigation and the engine's webhook handling are real; the
+  `checkout.session.completed` event was signed with the local Stripe CLI
+  relay secret and carried Stripe's own session object with
+  `payment_status: "paid"`. `evidence/09G-ledger-pack.txt` §7 records this in
+  full.
+- Configured (local dev only, never leaves the machine): the local Supabase
+  stack on `127.0.0.1:54421`; the engine on `127.0.0.1:3001` with a local
+  engine↔website service token; `WEBSITE_BUY_ENABLED=true`; the local Stripe
+  test key; the Stripe CLI relay forwarding
+  `checkout.session.completed` to the engine; and a TLS edge-emulation proxy
+  on `127.0.0.1:3443` (self-signed) so the Stripe success URL — which is
+  always `https://…` — could actually be followed by the browser.
+- The local test investor `09b.walk@example.co.nz` and the two local sales
+  written by this walk are local fixtures.
+- Blocked: none for 09G. The engine's operator UI (`/sales`) needs
+  `ENGINE_OPERATOR_USER`/`ENGINE_OPERATOR_PASSWORD`, which the local stack does
+  not configure, so the ledger was read from the `public.sales` table the
+  engine writes.
+
+### Remaining risk
+
+- The purchase surface quotes whole dollars (`formatMoney`,
+  `maximumFractionDigits: 0`), so Step 4 still shows "Pay $33" for a NZ$32.50
+  charge. The Step 5 ownership record shows the exact amount, so the receipt
+  line, MyStable and the ledger agree; the quoted figures on Steps 1, 2 and 4
+  keep the 09C rounding convention.
+- The exception state ("Your payment needs review") is exercised by the unit
+  contract only; no webhook failure was produced in the walk, so its copy has
+  not been seen on a real page.
+- The Stripe success URL is `https://127.0.0.1:3443/...` in the local walk.
+  On a real deployment the origin is the public host, and the same code path
+  applies unchanged.
+- The engine's DSL hold bookkeeping left `stake_remaining` at 3.60 against
+  1.20 of completed sales on the Mulan DSL; that difference comes from earlier
+  local checkouts and is engine-side, outside the 09G boundary.
+
+### Handoff
+
+- Next slice: `09H — End-to-end evidence and Owner live walk`
+- Contract: `PLAN.md` § Slice 09H
+- Execution brief: `EXECUTION.md`

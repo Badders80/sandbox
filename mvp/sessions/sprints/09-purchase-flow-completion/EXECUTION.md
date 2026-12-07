@@ -1,15 +1,15 @@
-# Sprint execution — 09-purchase-flow-completion — Slice 09G
+# Sprint execution — 09-purchase-flow-completion — Slice 09H
 
-Status: PREPARED — Slice 09G (not executed)
+Status: PREPARED — Slice 09H (not executed)
 
 ## Baseline
 
 - Branch: `sprint-09-purchase-flow` (code) / `sprint-09-planning` (record)
-- Commit: `cf3d4a7` (Slice 09F PASS; built on 09E `7651948`, 09D `3417451`,
-  09C `0fc3a90`, 09B `8917776`, 09A `d0aa295`)
+- Commit: `40f3007` (Slice 09G PASS; built on 09F `cf3d4a7`, 09E `7651948`,
+  09D `3417451`, 09C `0fc3a90`, 09B `8917776`, 09A `d0aa295`)
 - Worktree: clean
 - Plan version/commit: `PLAN.md` v2.3
-- Review verdict: N/A (command-gated slice)
+- Review verdict: N/A this slice; Slice 09H is the audit slice
 - Cast (`CAST.md`): Executor bound; Auditor bind only if triggered
 
 ## Read first
@@ -23,7 +23,7 @@ Always:
 
 This slice only:
 
-- This sprint's `PLAN.md` (`§ Slice 09G`) and `EXECUTION.md`
+- This sprint's `PLAN.md` (`§ Slice 09H`) and `EXECUTION.md`
 - Every target source and test file in full
 - `website/DESIGN.md` sections needed for the confirmation surfaces, the
   ownership record, and the CTA primitives
@@ -35,99 +35,80 @@ On demand — cite, do not re-read:
 
 ## Slice contract
 
-- Slice: `09G` — Step 5: In-flow confirmation and MyStable agreement
-- Contract: `PLAN.md` § Slice 09G
+- Slice: `09H` — End-to-end evidence and Owner live walk
+- Contract: `PLAN.md` § Slice 09H
 
 ## Run binding
 
 - Worktree and baseline commit:
-  `/home/evo/evolution/engine_v2/website` @ `cf3d4a7`
-- Environment: the local stack as configured for the 09F walk — the Supabase API
-  gateway on its container IP, the engine on `127.0.0.1:3001`, the local Stripe
-  test key, and `WEBSITE_BUY_ENABLED=true`. No new schema or provider setup.
+  `/home/evo/evolution/engine_v2/website` @ `40f3007`
+- Environment: the local stack as configured for the 09G walk — the Supabase
+  stack on `127.0.0.1:54421`, the engine on `127.0.0.1:3001`, the local Stripe
+  test key, `WEBSITE_BUY_ENABLED=true`, and the TLS edge-emulation proxy on
+  `127.0.0.1:3443` (the purchase proxies refuse a plain-HTTP origin, and the
+  Stripe success URL is always `https://…`).
 - Commands to reproduce:
   - `pnpm --filter website test`
   - `pnpm verify`
   - `just verify-db`
-- Browser check: checkout success → Step 5 → the MyStable and ledger check
-- The purchase proxies refuse a plain-HTTP origin, so a local walk needs the
-  09E/09F edge-emulation proxy (`x-forwarded-proto: https`) or a TLS origin.
-- A Stripe webhook settles the account (`identity.verification_session.verified`
-  and the checkout session), so a local settlement needs either the Stripe CLI
-  (`stripe trigger`) or a webhook-forwarding step. Record which one was used.
+- Browser check: the full Steps 0–5 journey on the desktop `1440×900` modal
+  and on the mobile `390×844` `/invest` route, ending on the Step 5
+  confirmation, the MyStable holding, the ledger row and the executed
+  Investor Pack SHA-256.
+- Stripe's hosted Checkout never mounts its card fields for an automated
+  browser, so the settlement is triggered the same way 09G did it: a locally
+  signed test-mode `checkout.session.completed` event to the engine's real
+  webhook endpoint, carrying Stripe's own session object. No card is charged
+  and no real payment is made. Record the fallback again in the 09H evidence.
 
 ## Target boundaries
 
-Expected source surfaces, subject to the final 09G contract:
+Expected source surfaces — **none**:
 
-- `website/src/components/purchase/PurchaseJourney.tsx` (extract and render
-  Step 5, land the successful checkout inside it, and read the live settlement)
-- `website/src/components/purchase/Step5Confirm.tsx` (extracted Step 5
-  confirmation: `confirming`, `complete`, `pending` and `exception` states, the
-  `font-mono` ownership record, and the two exits)
-- `website/src/app/api/purchase/checkout/route.ts` (the `successUrl` becomes a
-  validated `successPath` through `resolvePurchaseReturnPath`, so a successful
-  payment returns to `view=confirming&session_id={CHECKOUT_SESSION_ID}` with the
-  desktop modal or the mobile route preserved)
-- `website/src/lib/purchaseOrigins.ts` (only if the allowed return views or the
-  path rules need to widen for the success path)
-- `website/src/lib/mystable.ts` (`readMyStable` only — the single read layer for
-  the sale, the account and the executed pack)
-- `website/src/app/api/purchase/status/route.ts` (a thin authenticated status
-  read that delegates exclusively to `readMyStable`, keeping
-  `assert-purchase-fences.sh` green)
-- `website/tests/**` for the affected 09G contracts, including
-  `purchase-journey-visual.test.ts` (re-add the Step 5 assertions) and
-  `purchase-origin.test.ts` (the success return paths)
+- This slice makes **no code edits**. `website/src/`, `engine/`, `supabase/`
+  and `SHA256SUMS` stay exactly as `40f3007` left them.
 
 Out of bounds:
 
-- Visual polish, the launch deployment, and database schema changes
-- Other API proxies (`/quote`, `/documents`, `/identity`), `engine/`,
-  `SHA256SUMS`, and any real payment by the agent
-- `website/src/components/BuyFlowModal.tsx`
-- The 09F checkout gate, the 09E identity handoff and the 09D acceptance gate
+- Any code change. If the walk finds a defect, record it in `EVIDENCE.md` and
+  stop; do not fix it inside 09H.
+- Real payments and real KYC submissions by the agent. The Owner executes or
+  signs off any live external step.
+- `website/src/components/BuyFlowModal.tsx` and every other 09A–09G surface.
 
 ## Implementation contract
 
-- Extract a pure `Step5Confirm.tsx` with the four states: `confirming`,
-  `complete`, `pending` and `exception`. The ownership record uses `font-mono`,
-  and the two exits (`MyStable` and back to the horse) are always available.
-- A successful Stripe Checkout returns into Step 5, not to a bare `/mystable`
-  page. The browser sends `successPath` (`?buy=1&view=confirming&stake=…` on
-  desktop or `/marketplace/[slug]/invest?view=confirming&stake=…` on mobile),
-  `checkout/route.ts` validates it through `resolvePurchaseReturnPath` (rejecting
-  any caller-supplied `session_id`), and appends literal
-  `&session_id={CHECKOUT_SESSION_ID}` on the server — never percent-encoded to
-  `%7BCHECKOUT_SESSION_ID%7D`, which Stripe will not substitute.
-- Read the live settlement for that `session_id` through `readMyStable` — either
-  server-passed into the journey with `router.refresh()` for "Refresh status",
-  or through a thin authenticated `GET /api/purchase/status?session_id=…` that
-  delegates exclusively to `readMyStable`.
-- A `pending` payment never claims ownership: the holding only appears once the
-  webhook has written the sale. The exception state explains that support has
-  the payment record and the buyer must not pay again.
-- The acceptance evidence stays name-bound and the signed acceptance keeps
-  hydrating on the pay and confirm steps.
-- Preserve the 09A state machine, the 09B entry contract, the 09C URL state,
-  the 09D acceptance gate, the 09E identity handoff and the 09F checkout gate.
+- No implementation. 09H is the evidence and sign-off slice.
+- Capture the full 6-beat journey (Steps 0–5) on both viewports in test mode:
+  the offer rail and the inline auth, the live quote, the documents and the
+  four NZTR declarations, the identity handoff and its return, the checkout
+  gate, the Step 5 confirmation, MyStable, the ledger row and the executed
+  Investor Pack SHA-256.
+- Verify the ledger and the pack by hash: the Step 5 ownership record, the
+  MyStable holding and the `public.sales` row must state the same contract id,
+  the same stake, the same amount and the same three SHA-256 hashes.
+- Run the independent audit (`kimi-k2.7-code`) against the final
+  implementation commit `40f3007` and record the verdict in `REVIEW.md`.
+- Record the Owner's acceptance in `EVIDENCE.md` and close the sprint
+  (`STATE.md` → COMPLETE) only after it is given.
 
 ## Gates
 
-- `pnpm --filter website test` → all pass
 - `pnpm verify` → exit 0
 - `just verify-db` → PASS
-- Integration/test-mode check: checkout return → Step 5 → the MyStable and ledger check
-- Token/fence check: no `bg-gold` primary CTA, no raw colours, no arbitrary
-  `z-[...]`, and no non-token motion values in the touched purchase UI
+- Desktop `1440×900` and mobile `390×844` E2E walk captures, plus the
+  ledger / Investor Pack SHA-256 verification
+- Independent audit (`REVIEW.md` PASS)
 
 ## Evidence
 
 Create and record:
 
-- `evidence/09G-verify.txt`
-- `evidence/09G-confirm.png`
-- `evidence/09G-ledger-pack.txt`
+- `evidence/09H-verify.txt`
+- `evidence/09H-desktop-journey.png`
+- `evidence/09H-mobile-journey.png`
+- `evidence/09H-ledger-pack.txt`
+- `evidence/09H-walk.txt`
 
 `EVIDENCE.md` must include:
 
@@ -135,6 +116,7 @@ Create and record:
 - record commit SHA(s);
 - exact commands and raw output;
 - mocked/configured/blocked distinctions;
+- the independent audit verdict and the Owner's acceptance;
 - any remaining risk.
 
 ## Stop conditions
@@ -142,23 +124,25 @@ Create and record:
 - Any required gate cannot pass after three focused fixes.
 - A missing credential or external provider would require fake production state.
 - The requested change would cross into the launch or deployment surface.
-- A target file materially diverges from `cf3d4a7` without an explained branch
+- A target file materially diverges from `40f3007` without an explained branch
   state.
 
 ## Completion response
 
 Report only:
 
-- what was implemented;
+- what was captured;
 - what was verified, with commands;
 - what remains mocked/configured/blocked;
-- implementation commit SHA and record commit SHA(s);
-- exact next slice: `09H`.
+- the audit verdict and the Owner's acceptance, or what is still missing;
+- the implementation commit SHA and the record commit SHA(s);
+- the sprint close.
 
-Do not claim the sprint complete. A slice is not a sprint.
+Do not claim the sprint complete before the Owner has accepted it. A slice is
+not a sprint, and an audit is not an acceptance.
 
 ## Handoff
 
-After 09G gates pass: update `EVIDENCE.md`, rewrite `STATE.md`, prepare
-`EXECUTION.md` for Slice 09H, commit implementation and record paths separately,
-and stop at the Slice 09G boundary.
+After 09H gates pass: update `EVIDENCE.md`, rewrite `STATE.md` → COMPLETE,
+update `/home/evo/sandbox/mvp/CONTINUE.md`, commit the record separately, and
+stop at the Sprint 09 close.

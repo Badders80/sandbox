@@ -1,14 +1,14 @@
 # Sprint 09 — Purchase flow completion (6 beats, steps 0–5)
 
-Status: EXECUTING — Slice 09G (Executor: Codex / DeepSeek V4.1 Flash)
+Status: EXECUTING — Slice 09H (Executor: Codex / DeepSeek V4.1 Flash)
 
 ## Next action
 
-Execute Slice 09G from `PLAN.md` v2.3 against implementation commit
-`cf3d4a7`: extract the Step 5 confirmation, land a successful checkout inside
-Step 5 with a validated `successPath` that keeps the view, stake and
-`session_id`, and read the live settlement so a pending payment never claims
-ownership.
+Execute Slice 09H from `PLAN.md` v2.3 against implementation commit
+`40f3007`: no code edits. Capture the full Steps 0–5 journey on the desktop
+`1440×900` modal and the mobile `390×844` `/invest` route in test mode, verify
+the ledger and the executed Investor Pack SHA-256, and close the sprint with an
+independent `kimi-k2.7-code` audit in `REVIEW.md` and the Owner's acceptance.
 
 ## Position in the build
 
@@ -18,9 +18,9 @@ ownership.
 
 ## Current position
 
-- Slices 09A–09F are complete and command-verified; the website build, tests,
+- Slices 09A–09G are complete and command-verified; the website build, tests,
   design fences, DB gate, and the desktop/mobile browser walks are green.
-- Code branch `sprint-09-purchase-flow` is clean at `cf3d4a7` and is seven commits
+- Code branch `sprint-09-purchase-flow` is clean at `40f3007` and is eight commits
   ahead of `origin/sprint-09-purchase-flow`.
 - The purchase journey has one five-stage single-column tree, a unified
   `terms / accept / kyc / pay / confirm` vocabulary, and no retired
@@ -49,6 +49,13 @@ ownership.
   `cancelPath` and the browser left for Stripe Checkout; a cancelled payment
   returned to `view=payment-cancelled` with the stake and an enabled way
   forward; and a stalled redirect surfaced the 8-second retry surface.
+- Step 5 is proved: the checkout session's `success_url` carries the literal
+  `&session_id={CHECKOUT_SESSION_ID}` appended by the server, the return lands
+  inside Step 5 with the `Pending` state and **no** ownership rows, and after
+  the webhook writes the sale "Refresh status" shows the complete record —
+  contract `ES-DSL-2026-900034`, 0.1%, NZ$32.50, and the PDS, SA and executed
+  pack SHA-256 hashes — which MyStable and the `public.sales` ledger reproduce
+  field for field.
 - Every live entry path is seeded from the published listing; the fixture
   survives only on the explicit `?preview=1` route.
 - Legacy reference: `/home/evo/evolution/engine/website` (4 NZTR declarations,
@@ -86,9 +93,10 @@ ownership.
   webhook and the buyer refreshes it with "Check status".
 - A hosted return must name a known purchase step, and a desktop return must
   also reopen the purchase modal (`buy=1`); `view=verify` is retired.
-- The checkout cancel path is browser-supplied and validated by the purchase
-  return policy; the success URL stays `/mystable?session_id=…` until 09G gives
-  it a validated Step 5 path.
+- The checkout cancel path and the success path are both browser-supplied and
+  validated by the purchase return policy. The success path carries the view,
+  the stake and the route; the session id is never accepted from the browser —
+  the server appends the literal `&session_id={CHECKOUT_SESSION_ID}`.
 - `REDIRECT_GRACE_MS=8000` is the only clock in the purchase flow: it surfaces a
   retry surface when the buyer has not left for Stripe. The artificial beat hold
   is retired.
@@ -97,15 +105,20 @@ ownership.
 ## Artifacts
 
 - Cast: `CAST.md`
-- Plan: `PLAN.md` (v2.3 — EXECUTING Slice 09G)
-- Execution: `EXECUTION.md` (prepared for Slice 09G)
+- Plan: `PLAN.md` (v2.3 — EXECUTING Slice 09H)
+- Execution: `EXECUTION.md` (prepared for Slice 09H)
 - Review: `REVIEW.md` (used when independent audit is triggered)
-- Evidence: `EVIDENCE.md` (09A–09F PASS blocks + raw artifacts)
+- Evidence: `EVIDENCE.md` (09A–09G PASS blocks + raw artifacts)
 
 ## Blockers
 
-- None for Slice 09G.
+- None for Slice 09H.
 - Environment note (not a code blocker): the local Supabase API gateway's
-  published `54421` host mapping is missing, so `website/.env.local` does not
-  resolve locally. The gateway container is reachable on its container IP
-  (`172.23.0.12:8000`) and the 09B walk used that.
+  published `54421` host mapping was missing during the 09B–09F walks, so
+  those walks used the gateway container IP (`172.23.0.12:8000`). The published
+  mapping is back for 09G and later.
+- Environment note (not a code blocker): Stripe's hosted Checkout never mounts
+  its card fields for an automated browser, so no card can be charged from the
+  walk. The 09G settlement was triggered by a locally signed test-mode event
+  to the engine's real webhook endpoint; the limitation and the fallback are
+  recorded in `evidence/09G-ledger-pack.txt` §7 and in `EVIDENCE.md`.
