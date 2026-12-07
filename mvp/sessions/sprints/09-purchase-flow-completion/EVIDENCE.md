@@ -783,7 +783,7 @@ Executed: 2026-12-07
 - Plan version: `PLAN.md` v2.3
 - Implementation commit under test: `40f3007` (unchanged; 09H made zero code edits)
 - Record branch: `sprint-09-planning`
-- Record commit: reported in the Slice 09H handoff after this record is committed
+- Record commit: `3bf6a60` (09H evidence block + raw evidence and screenshots); the follow-up record commit is reported in the handoff
 - Raw verification: `evidence/09H-verify.txt`
 - Browser walk transcript: `evidence/09H-walk.txt`
 - Ledger / executed Investor Pack verification: `evidence/09H-ledger-pack.txt`
