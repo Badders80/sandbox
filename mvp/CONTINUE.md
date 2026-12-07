@@ -3,15 +3,13 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Bind the Auditor seat and run the independent
-`kimi-k2.7-code` audit against implementation commit `40f3007` (the verdict
-goes in `sessions/sprints/09-purchase-flow-completion/REVIEW.md`), then the
-Owner walks the live result and accepts it. Only then does `STATE.md` move to
-`COMPLETE` and Sprint 09 close.
+**Next action:** Sprint 09 is COMPLETE (`40f3007` on `sprint-09-purchase-flow`,
+independent audit Round 1 PASS `05c4b34`, Owner accepted 2026-12-07). Push/merge
+`sprint-09-purchase-flow` and proceed to production cutover checks (Google
+callback URIs, prod Supabase email-confirm setting, live Stripe keys, and Owner
+live walk before enabling `WEBSITE_BUY_ENABLED=true`).
 
-**Active sprint:** `09-purchase-flow-completion` — EVIDENCE READY
-(`PLAN.md` v2.3); Slices 09A–09G PASS, Slice 09H evidence captured with zero
-code edits, awaiting the independent audit and the Owner's acceptance.
+**Active sprint:** None — last closed sprint is Sprint 09 (COMPLETE, 2026-12-07).
 
 ## Completed
 
@@ -25,6 +23,7 @@ code edits, awaiting the independent audit and the Owner's acceptance.
 | 05 Recovery and launch assurance | Slices A–C audit PASS, Owner accepted | 2026-12-02 |
 | 06 Investor entry and purchase surface | Slices 0–E audit PASS, Owner accepted | 2026-12-03 |
 | 08 Purchase flow alignment | COMPLETE — baseline locked; Slice G transferred to Sprint 09 | 2026-12-06 |
+| 09 Purchase flow completion | Slices 09A–09H PASS, Round 1 audit PASS (`05c4b34`), Owner accepted (`40f3007`) | 2026-12-07 |
 
 ## Blockers
 

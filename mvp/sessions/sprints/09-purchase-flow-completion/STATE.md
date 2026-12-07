@@ -1,18 +1,14 @@
 # Sprint 09 — Purchase flow completion (6 beats, steps 0–5)
 
-Status: EVIDENCE READY — Slice 09H evidence captured (Executor: Codex / DeepSeek V4.1 Flash); awaiting the independent `kimi-k2.7-code` audit and the Owner's acceptance
+Status: COMPLETE — Slices 09A–09H PASS, independent audit Round 1 PASS (`05c4b34`), Owner accepted 2026-12-07
 
 ## Next action
 
-Bind the Auditor seat (`CAST.md`) and run the independent `kimi-k2.7-code`
-audit against implementation commit `40f3007`; the verdict goes in `REVIEW.md`.
-Then the Owner walks the live result and accepts it. Only after both does
-`STATE.md` move to `COMPLETE` and the sprint close.
-
-Slice 09H's evidence half is done: `pnpm verify` exit 0, `just verify-db`
-PASS, and the full Steps 0–5 journey walked on the desktop `1440×900` modal
-and the mobile `390×844` `/invest` route with the ledger and the executed
-Investor Pack SHA-256 verified on both.
+Sprint 09 is closed at implementation commit `40f3007533a17525c4b0387c8b5e02f99c65ca04`
+on `sprint-09-purchase-flow`. Push/merge when ready and run production cutover
+checks (Google Cloud Console callback URIs, prod Supabase email-confirm setting,
+live Stripe credentials, and Owner live card/Identity walk before enabling
+`WEBSITE_BUY_ENABLED=true`).
 
 ## Position in the build
 
@@ -114,20 +110,15 @@ Investor Pack SHA-256 verified on both.
 ## Artifacts
 
 - Cast: `CAST.md`
-- Plan: `PLAN.md` (v2.3 — Slice 09H evidence captured, closing on the audit
-  and the Owner's acceptance)
-- Execution: `EXECUTION.md` (prepared for Slice 09H)
-- Review: `REVIEW.md` (Auditor seat only — not written by the executor)
-- Evidence: `EVIDENCE.md` (09A–09G PASS blocks, the 09H evidence block, and the
-  raw artifacts)
+- Plan: `PLAN.md` (v2.3 — COMPLETE)
+- Execution: `EXECUTION.md` (Slice 09H completed)
+- Review: `REVIEW.md` (Round 1 PASS @ `05c4b34`)
+- Evidence: `EVIDENCE.md` (09A–09H PASS blocks, audit verdict, Owner acceptance,
+  and all 35 raw artifacts)
 
 ## Blockers
 
-- None for the executor. Two open items sit with other seats and are **not**
-  the executor's to close:
-  1. the independent `kimi-k2.7-code` audit against `40f3007` → `REVIEW.md`
-     (Auditor seat; `REVIEW.md` is that seat's file alone);
-  2. the Owner's acceptance of the live result.
+- None. Sprint 09 is COMPLETE and Owner-accepted at `40f3007`.
 - Environment note (not a code blocker): the local Supabase API gateway's
   published `54421` host mapping was missing during the 09B–09F walks, so
   those walks used the gateway container IP (`172.23.0.12:8000`). The published

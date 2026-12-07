@@ -907,8 +907,19 @@ close the sprint:
   website's, and it is the one part of the money path the Owner must walk
   live.
 
+### Audit verdict and Owner acceptance
+
+- **Independent audit (`REVIEW.md`, commit `05c4b34`):** Round 1 **PASS** against
+  clean implementation commit `40f3007533a17525c4b0387c8b5e02f99c65ca04` (`pnpm verify`
+  exit 0, `just verify-db` PASS, `check-sprint` PASS, zero 09H code edits, and
+  direct Postgres verification of `ES-DSL-2026-900035` and `ES-DSL-2026-900036`
+  hashes/amounts/follow-ups).
+- **Owner acceptance:** Accepted by Owner (Evo) on 2026-12-07.
+
 ### Handoff
 
-- Next: the independent `kimi-k2.7-code` audit against `40f3007`
-  (`REVIEW.md`, Auditor seat) and the Owner's acceptance. Only after both does
-  `STATE.md` move to `COMPLETE` and the sprint close.
+- Sprint 09 closed (`STATE.md` → `COMPLETE`) at implementation commit `40f3007`.
+- Next: Push/merge `sprint-09-purchase-flow` (`40f3007`) and run production
+  cutover prep (Google Cloud Console callback URIs, prod Supabase email-confirm
+  check, live Stripe keys, and Owner live walk before flipping
+  `WEBSITE_BUY_ENABLED=true`).
