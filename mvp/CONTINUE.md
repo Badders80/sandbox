@@ -3,16 +3,19 @@
 > Shape: **Next action · Active sprint · Completed · Blockers · Pointers**.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Archive pilot sale `ES-DSL-2026-900020` to R2
-(`engine/scripts/archive-executed-pack.ts`) and record manual email / proof-of-address
-follow-up per `LAUNCH-DOD.md` (or confirm Mulan's public `min_stake` before promotion).
+**Next action:** Operate live Mulan listing (`4.9%` remaining at `0.1%` increments on
+`https://www.evolutionstables.nz`); archive + manually email executed Investor Packs
+for any new `ES-DSL-2026-900021+` sales (pack `1.0.5`), or open optional Sprint 10
+UI polish when ready.
 
-**Active sprint:** None — Sprint 09 and Launch Phase F live cutover walk are COMPLETE
-(2026-12-07). `main` (`4c4537b`), prod Supabase (`sjzhbssggonojtodcuzb` @ schema `00040`),
-Fly Engine (`v30`, rollback `v29`), and Vercel Production (`https://www.evolutionstables.nz`
-@ `evolution-3-0-d2x27q2i4`, rollback `evolution-3-0-5z9sblmv5`, `WEBSITE_BUY_ENABLED=true`)
-are live and verified end-to-end through Google sign-in, Stripe Identity, `$33` live
-Stripe Checkout (`ES-DSL-2026-900020`), `public.sales` hash parity, and MyStable PDF download.
+**Active sprint:** None — Sprints 00–09, Launch Phase F cutover (2026-12-07), and
+post-cutover ops closeout (2026-12-08) are COMPLETE. `main` (`c9d5fc1`), prod Supabase
+(`sjzhbssggonojtodcuzb` @ schema `00040`, synthetic `@example.com` test accounts removed),
+Fly Engine (`v31` with live `ENGINE_EMAIL_*` + synced `ENGINE_EXPIRE_SECRET`, rollback `v30`),
+GitHub Actions `expire-checkouts.yml` cron (`ES-DSL-2026-900019` swept `open → expired`,
+Mulan `stake_remaining = 4.9%`, `min_stake = 0.1%`, `step = 0.1%`), and Vercel Production
+(`https://www.evolutionstables.nz` @ `evolution-3-0-d2x27q2i4`, rollback
+`evolution-3-0-5z9sblmv5`, `WEBSITE_BUY_ENABLED=true`) are live and verified.
 
 ## Completed
 
@@ -27,18 +30,17 @@ Stripe Checkout (`ES-DSL-2026-900020`), `public.sales` hash parity, and MyStable
 | 06 Investor entry and purchase surface | Slices 0–E audit PASS, Owner accepted | 2026-12-03 |
 | 08 Purchase flow alignment | COMPLETE — baseline locked; Slice G transferred to Sprint 09 | 2026-12-06 |
 | 09 Purchase flow completion | Slices 09A–09H PASS, Round 1 audit PASS (`05c4b34`), Owner accepted (`40f3007`) | 2026-12-07 |
-| 07 / Phase F Security cutover & live walk | Live Stripe secrets + webhook (`we_1TsXDLJ2fl0Q0SxYipaLCLIR` → Fly `/api/stripe/webhook`), `00040` whole-dollar ceiling rounding, live Owner Google + Identity + `$33` sale (`ES-DSL-2026-900020`), biometric KYC, contract-ID header propagation & pack `1.0.5` (`4c4537b` / Fly `v30` / Vercel `evolution-3-0-d2x27q2i4`) | 2026-12-07 |
+| 07 / Phase F Security cutover & live walk | Live Stripe secrets + webhook (`we_1TsXDLJ2fl0Q0SxYipaLCLIR` → Fly `/api/stripe/webhook`), `00040` whole-dollar ceiling rounding, live Owner Google + Identity + `$33` sale (`ES-DSL-2026-900020`), biometric KYC, contract-ID header propagation & pack `1.0.5` (`4c4537b`), plus 2026-12-08 R2 archive + Resend delivery (`01a25251-23f6-7860-b8cf-13fd7f28c798`), Fly `v31` transactional emails, and active `expire-checkouts.yml` hold sweep (`c9d5fc1`) | 2026-12-08 |
 
 ## Blockers
 
-- **None blocking launch.** Live Owner purchase `ES-DSL-2026-900020` (`0.1%`, `$33`,
-  `PDS 03d0d477…`, `SA cb041a51…`, `PDF 3e65c3fe…`, `107,365` bytes) settled cleanly via
-  Stripe webhook `evt_1UjxJ6J2fl0Q0SxYB9xg9gZq` and downloaded from MyStable.
-- **Operator follow-up on `ES-DSL-2026-900020` (manual per `LAUNCH-DOD.md`):**
-  Archive executed pack to R2 (`archive-executed-pack.ts`) and record manual email /
-  proof-of-address follow-up (`900020` remains immutable at pack `1.0.4`; next checkout
-  allocates `ES-DSL-2026-900021` on pack `1.0.5` with the contract ID printed in both
-  PDS/SA headers).
+- **None.** Live Owner purchase `ES-DSL-2026-900020` (`0.1%`, `$33`, `PDS 03d0d477…`,
+  `SA cb041a51…`, `PDF 3e65c3fe…`, `107,365` bytes) is archived and byte-verified in R2
+  (`evolution-v2-legal-archive/legal/ES-DSL-2026-900020/...`), delivered via Resend
+  (`01a25251-23f6-7860-b8cf-13fd7f28c798` → Gmail `1a252512d1237df9`), and recorded `sent`
+  across `investor_pack_delivery` and `confirmation_email` (`proof_of_address` stays
+  `requested-pending-manual`). Mulan remains at `0.1%` increments (`4.9%` remaining) by
+  founder decision (2026-12-08).
 
 ## Post-launch polish (non-blocking — optional Sprint 10 after live walk)
 

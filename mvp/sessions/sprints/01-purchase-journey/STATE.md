@@ -1,6 +1,6 @@
 # Sprint 01 — Purchase journey
 
-Status: blocked — first execution attempt failed review
+Status: COMPLETE — Round 6 audit PASS; closed 2026-11-30 (see CONTINUE.md)
 
 ## Current state
 

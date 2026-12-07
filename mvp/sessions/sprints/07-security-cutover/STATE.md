@@ -1,11 +1,10 @@
 # Sprint 07 — Security cutover
 
-Status: BLOCKED — 07E Google callback is not registered; redirect_uri_mismatch (2026-12-03)
+Status: COMPLETE — Launch Phase F live cutover & Owner purchase walk (`ES-DSL-2026-900020`, `$33`) PASSED 2026-12-07; R2 archive + Resend pack delivery recorded 2026-12-08 (see CONTINUE.md)
 
 ## Next action
 
-Register the Google OAuth redirect URIs, then rerun the 07E consent walk and
-resume the 07C live purchase walk with `baddeley0@gmail.com`.
+None — Sprint 07 / Phase F cutover is complete on `https://www.evolutionstables.nz` (sections below preserve the 2026-12-03 pre-Sprint-09 historical record).
 
 ## Position in the build
 

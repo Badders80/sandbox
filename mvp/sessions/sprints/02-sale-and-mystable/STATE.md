@@ -1,6 +1,6 @@
 # Sprint 02 — Sale and MyStable
 
-Status: APPROVED — Slice E complete (632198d, audit pending); Sprint 02 exit gates met; next is independent audit then Sprint 3
+Status: COMPLETE — Round 8 audit PASS; closed 2026-11-30 (see CONTINUE.md)
 
 ## Goal
 

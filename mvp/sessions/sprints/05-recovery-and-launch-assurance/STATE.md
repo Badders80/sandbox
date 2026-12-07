@@ -1,6 +1,6 @@
 # Sprint 05 — Recovery and launch assurance
 
-Status: planned
+Status: COMPLETE — Slices A–C audit PASS; Owner accepted 2026-12-02 (see CONTINUE.md)
 
 ## Goal
 

@@ -25,7 +25,7 @@ controls have evidence.
 | C. Purchase-journey redesign | Complete — Sprint 01 Round 6 audit PASS |
 | D. Production money path | Complete — final Slice E audit PASS; Owner accepted |
 | E. Post-sale legal and recovery | Complete — Slices A–C audit PASS; Owner accepted |
-| F. Security cutover | COMPLETE — `main` (`4c4537b`), prod Supabase (`sjzhbssggonojtodcuzb` @ `00040`), Fly Engine (`v30`), and Vercel Production (`www.evolutionstables.nz`, `evolution-3-0-d2x27q2i4`) live; live Owner Google + Stripe Identity + `$33` purchase walk (`ES-DSL-2026-900020`) verified through Step 5, `public.sales`, and MyStable PDF download (2026-12-07) |
+| F. Security cutover | COMPLETE — `main` (`c9d5fc1`), prod Supabase (`sjzhbssggonojtodcuzb` @ `00040`, synthetic accounts purged), Fly Engine (`v31` with live Resend `ENGINE_EMAIL_*` + active GitHub `expire-checkouts.yml` hold sweep), and Vercel Production (`www.evolutionstables.nz`, `evolution-3-0-d2x27q2i4`) live; pilot purchase `ES-DSL-2026-900020` (`$33`, `0.1%`) verified through Step 5, MyStable PDF, R2 archive, and Resend email delivery (`01a25251-23f6-7860-b8cf-13fd7f28c798`) (2026-12-08) |
 
 ## Sprint map
 
@@ -171,5 +171,5 @@ sprint-scope decision.
 
 ## Next action
 
-1. Archive pilot sale `ES-DSL-2026-900020` (`1.0.4`) to R2 via `engine/scripts/archive-executed-pack.ts` and record manual email / proof-of-address delivery per the launch manual boundary above.
-2. Confirm whether Mulan's public `min_stake` remains `0.1%` or moves to `1%` before external promotion (future checkouts allocate `ES-DSL-2026-900021+` under legal pack `1.0.5` with `Contract ID` propagated into PDS/SA headers and biometric Stripe Identity).
+1. Launch DoD is **COMPLETE** (2026-12-08): `ES-DSL-2026-900020` (`1.0.4`) is archived in R2 (`evolution-v2-legal-archive`) and delivered via Resend (`01a25251-23f6-7860-b8cf-13fd7f28c798`), Fly `v31` runs live transactional emails + GitHub `expire-checkouts.yml` sweeps stale holds every 5 min, and Mulan remains live at `0.1%` increments (`4.9%` of `5.0%` remaining) by founder decision.
+2. For each new external sale (`ES-DSL-2026-900021+` under legal pack `1.0.5`), run `archive-executed-pack.ts` and manual Investor Pack email + `record-pack-delivery.ts` per the Parking Lot boundary above.
