@@ -1,11 +1,11 @@
 # Sprint 10 — Operator walk
 
-Status: IN REVIEW — plan written 2026-12-08; awaiting Owner acceptance.
+Status: APPROVED — Owner accepted 2026-12-08; awaiting cast confirmation before execution.
 
 ## Next action
 
-Owner reads `PLAN.md`, then says "approved" (or amends). Then the planner sets
-`APPROVED`, the Owner confirms the cast once, and Slice A runs.
+Owner confirms the execution cast for this chat. Then the planner writes `CAST.md`, sets
+`EXECUTING`, and Slice A runs.
 
 ## Position in the build
 
@@ -20,6 +20,7 @@ Owner reads `PLAN.md`, then says "approved" (or amends). Then the planner sets
 
 ## Decisions
 
+- Plan approved by the Owner — 2026-12-08.
 - Mulan remains the only buyable offer and the go-live priority. Lady Ketchikan is approved for a later `coming_soon` listing; Prudentia and First Gear are approved for later `completed` listings. Actual creation of those 3 listings is deferred to a separate roster slice — Owner, 2026-12-08.
 - Listing rehearsal runs locally only, because a closed published prod DSL is permanent — planner, 2026-12-08.
 
