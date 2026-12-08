@@ -4,26 +4,27 @@
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
 **Next action:** Open `sessions/sprints/11-visual-alignment/STATE.md` and perform
-one real Stripe Identity document walk on `sprint-11/integration` at `bc5a0f6`.
+one real Stripe Identity document walk against live production at `main`/`93bba26`.
 
-**Active sprint:** `11-visual-alignment` is `EVIDENCE READY`; Sprint 10 is `APPROVED` but deferred.
+**Active sprint:** `11-visual-alignment` is `DEPLOYED`, with live provider validation open; Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:
 `sessions/archive/2026-12-08-sprints/INDEX.md`).
 
 ## Live state
 
-- Sprint 11 integration is `EVIDENCE READY` on `sprint-11/integration` at `bc5a0f6`:
-  pinned Step 1 sheet + identity-first KYC/documents order; full gate PASS (
-  website 243, engine 492 passed / 1 skipped). Not merged or deployed; one real
-  Stripe KYC name-capture walk remains.
+- Sprint 11 is live on `main` at `93bba26`: pinned Step 1 sheet +
+  identity-first KYC/documents order; full gate PASS (website 245, engine 492
+  passed / 1 skipped). One real Stripe KYC name-capture walk remains.
 - Site: `https://www.evolutionstables.nz` (Vercel
-  `dpl_5Y91DD8a5xoJ2LMnpHLKvMn3FjZe`; rollback
-  `dpl_BPuodF5WhN3dcNjnNHhbCvh8hBRy`).
-- Engine: `engine-curious-dew-5954` Fly `v31` (rollback `v30`).
+  `dpl_X1ejSxF3i1MjPCuxtNznFFgQUqub`, functions in `syd1`; rollback
+  `dpl_5Y91DD8a5xoJ2LMnpHLKvMn3FjZe`).
+- Engine: `engine-curious-dew-5954` Fly `v33` in `syd` (rollback `v32`).
 - Prod Supabase: `sjzhbssggonojtodcuzb` @ schema `00042` (6 horses, 3 DSLs,
   1 profile-only publication, 2 founder accounts, 1 sale).
 - Sole live and buyable offer: **Mulan The Brave** (`available`, `4.90%` remaining
-  of `5.00%`, `0.10%` min/step, expiry `2027-06-30`).
+  of `5.00%`, temporary `0.01%` min/step for low-value testing, expiry
+  `2027-06-30`). Restore production to `1.00%` min and `0.50%` increments after
+  the test walk.
 - Historical completed records live: **Prudentia** and **First Gear**, both
   published `completed` with an Owner provenance note, null commercial terms and
   no buy path (`3b2c72a`; migration `00041`).
@@ -37,8 +38,10 @@ Sprints 00–09 and the production cutover are complete (archive index:
 
 ## Blockers
 
-- Sprint 11 production release waits on one real Stripe Identity document walk,
-  then Owner acceptance of `bc5a0f6`, merge, push and deploy.
+- Sprint 11 is deployed; one real Stripe Identity document walk must confirm the
+  captured legal name compiles into PDS/SA on production.
+- Mulan's temporary `0.01% / 0.01%` testing values must be restored to `1.00% /
+  0.50%` after testing.
 - For any new `ES-DSL-2026-900021+` sale (pack `1.0.5`), archive to R2, manually
   email the executed Investor Pack PDF and record delivery.
 - Key rotation stays the absolute last action before public promotion.

@@ -1,13 +1,13 @@
 # Sprint 11 — Visual alignment
 
-Status: EVIDENCE READY — integrated flow reviewed and hardened at `bc5a0f6`; live KYC walk pending.
+Status: DEPLOYED at `main`/`93bba26`; live Stripe KYC name-capture validation pending.
 
 ## Next action
 
-Run one real Stripe Identity walk on the integrated branch to confirm a supported
-NZ document returns `verified_outputs.first_name` and `last_name`, then verify the
-PDS/SA compile from `kyc_verified_name`. After that Owner gate, accept the
-integrated preview and merge `sprint-11/integration` to `main`, push, and deploy.
+Run one real Stripe Identity walk on live production to confirm a supported NZ
+document returns `verified_outputs.first_name` and `last_name`, then verify the
+PDS/SA compile from `kyc_verified_name`. After the walk, restore Mulan from the
+temporary `0.01% / 0.01%` test settings to `1.00%` minimum and `0.50%` increments.
 
 ## Position in the build
 
@@ -41,6 +41,13 @@ integrated preview and merge `sprint-11/integration` to `main`, push, and deploy
 - Review correction: Stripe document verification has no `options[document][name]`
   parameter. First/last names are automatic verified outputs for supported document
   checks; the code retrieves them with `expand[]=verified_outputs`.
+- `93bba26` merges the green integration into `main`, adds the complete
+  cent-level stake ladder, and sets the temporary `0.01%` Mulan test
+  granularity. Production Vercel is `dpl_X1ejSxF3i1MjPCuxtNznFFgQUqub`
+  (`syd1`) and Fly Engine is `v33` (`syd`).
+- Production Supabase Mulan is `0.01%` min/step with `4.90%` remaining. Only the
+  two commercial controls changed; remaining inventory and all other fields are
+  unchanged.
 
 ## Decisions
 
@@ -59,6 +66,9 @@ integrated preview and merge `sprint-11/integration` to `main`, push, and deploy
 - `website/tests/listings.test.ts` gained a scoped exemption for the two `status-active` uses DESIGN.md prescribes for the sheet; every other status key stays fenced out — Slice 1 execution decision, 2026-12-08.
 - Slice 1 was built in an isolated worktree rather than the shared checkout, because a live agent session was editing the same two purchase files — Slice 1 execution decision, 2026-12-08.
 - Owner side quest: swap identity and documents so KYC captures the legal name before document compilation. `full_name` remains the signup/system name; `kyc_verified_name` is the legal contract name. No inline purchase name confirmation remains — Owner, 2026-12-08.
+- Owner authorized production deployment and a temporary `0.01%` minimum and
+  increment for low-value testing. Restore to `1.00%` minimum and `0.50%`
+  increments after testing — Owner, 2026-12-09.
 
 ## Artifacts
 
@@ -70,5 +80,6 @@ integrated preview and merge `sprint-11/integration` to `main`, push, and deploy
 
 ## Blockers
 
-- One real Stripe KYC name-capture walk on the integrated branch.
-- Owner acceptance of the integrated preview before production deployment.
+- One real Stripe KYC name-capture walk on live production.
+- Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
+  after testing.
