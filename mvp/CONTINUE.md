@@ -14,16 +14,19 @@ is `DRAFT`. Sprints 00–09 and the production cutover are complete (archive ind
 ## Live state
 
 - Site: `https://www.evolutionstables.nz` (Vercel
-  `dpl_BPuodF5WhN3dcNjnNHhbCvh8hBRy`; rollback `evolution-3-0-d2x27q2i4`).
+  `dpl_5Y91DD8a5xoJ2LMnpHLKvMn3FjZe`; rollback
+  `dpl_BPuodF5WhN3dcNjnNHhbCvh8hBRy`).
 - Engine: `engine-curious-dew-5954` Fly `v31` (rollback `v30`).
-- Prod Supabase: `sjzhbssggonojtodcuzb` @ schema `00041` (6 horses, 3 DSLs,
-  2 founder accounts, 1 sale).
+- Prod Supabase: `sjzhbssggonojtodcuzb` @ schema `00042` (6 horses, 3 DSLs,
+  1 profile-only publication, 2 founder accounts, 1 sale).
 - Sole live and buyable offer: **Mulan The Brave** (`available`, `4.90%` remaining
   of `5.00%`, `0.10%` min/step, expiry `2027-06-30`).
 - Historical completed records live: **Prudentia** and **First Gear**, both
   published `completed` with an Owner provenance note, null commercial terms and
-  no buy path (`3b2c72a`; migration `00041`). Lady Ketchikan remains unpublished
-  by Owner decision; Hottathanafantasy and I Stole A Manolo remain parked.
+  no buy path (`3b2c72a`; migration `00041`).
+- Profile-only **Lady Ketchikan** is live `coming_soon` from her horse profile,
+  with no DSL (`4f84a95`; migration `00042`). The rail blurs pricing/return and
+  uses `KEEP ME POSTED`. Hottathanafantasy and I Stole A Manolo remain parked.
 - Pilot sale: `ES-DSL-2026-900020` (`$33`, `0.10%`), archived in R2, pack and
   confirmation emails sent via Resend; `proof_of_address` pending manual
   follow-up.
