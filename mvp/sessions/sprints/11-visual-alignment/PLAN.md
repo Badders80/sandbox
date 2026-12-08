@@ -10,6 +10,17 @@ of the landing page and marketplace, using the legacy modal and HTML prototype o
 as layout and pacing references. The purchase transaction, legal content and money
 path remain unchanged.
 
+## Source inputs
+
+- `sessions/sprints/reviews/purchase-flow-three-way-audit.md` supplies the
+  three-way gap analysis, protected V2 mechanics, per-step drift and exact source
+  references used by the slice contracts.
+- `sessions/sprints/reviews/purchase-flow-simplest-update-path.md` supplies the
+  re-compose-in-place sequence, zero-backend-risk boundary and the detailed Step 2
+  correction that defines the current slice order.
+- `website/DESIGN.md` §§7–8 and Rules 28–31 are the visual authority. The legacy
+  modal and HTML prototype remain composition references only.
+
 ## Authority and boundaries
 
 - `website/DESIGN.md` §7–§8 and Rules 28–31 are the visual authority. The locked
