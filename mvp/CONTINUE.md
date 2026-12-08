@@ -5,7 +5,7 @@
 
 **Next action:** Claude audits Sprint 11 Slice 0 at `86be6fd`; Owner accepts or
 returns visual fixes before Slice 1. The separate latency remediation at `a46631d`
-is committed and awaits Vercel/Fly deployment approval. `upfront` copy is ruled
+is deployed to production (`syd1`, Fly version 32 warm). `upfront` copy is ruled
 deferred; Sprint 11 is `subscription_float` only.
 
 **Active sprint:** `11-visual-alignment` is `EVIDENCE READY`; Sprint 10 is `APPROVED` but deferred.

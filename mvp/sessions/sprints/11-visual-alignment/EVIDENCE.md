@@ -115,10 +115,11 @@ and document access stays inside the verified purchase flow and MyStable.
 
 ## Purchase latency remediation — post-Slice 0
 
-Status: IMPLEMENTED IN REPO — deployment pending Owner instruction.
+Status: DEPLOYED — production verification complete.
 
 - Owner authorization: 2026-12-08.
-- Implementation commit: `a46631d` (`perf(purchase): prewarm quote and co-locate functions`).
+- Implementation commits: `a46631d` (`perf(purchase): prewarm quote and co-locate functions`)
+  and `b5d7911` (`fix(vercel): place region config at project root`).
 - Separate from Slice 0, whose audit remains bound to `86be6fd`.
 
 ### Baseline
@@ -164,8 +165,42 @@ website build: Done
 engine build: Done
 ```
 
-### Deployment status
+### Deployment verification
 
-The repository now has the `syd1` and warm-floor configuration, but production
-has not been redeployed. Live traffic will remain on `iad1` and the existing Fly
-warm policy until the next Vercel and Fly deployments.
+Vercel production deployment:
+
+```text
+id: dpl_F9op8MzmxBsyy2narqJEGsSiWQ3v
+status: Ready
+aliases: www.evolutionstables.nz, evolution-3-0.vercel.app
+functions: syd1
+```
+
+Fly deployment:
+
+```text
+app: engine-curious-dew-5954
+image: deployment-01M99T6D2DA7250KG31QAJ3F28
+machine: 8d9269be215098, version 32, region syd, started, health check passing
+primary_region: syd
+min_machines_running: 1
+```
+
+Post-deploy quote calls against `www.evolutionstables.nz`:
+
+```text
+quote_1 http=200 total=2.038124s
+quote_2 http=200 total=0.758797s
+quote_3 http=200 total=0.541156s
+x-vercel-id: syd1::syd1
+```
+
+Deployed horse-page prewarm:
+
+```text
+POST https://www.evolutionstables.nz/api/purchase/quote (Fetch) 200
+resource duration: 1135 ms
+```
+
+This is a lab observation after deployment. Real-user field improvement remains
+pending normal traffic.

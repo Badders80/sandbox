@@ -24,8 +24,9 @@ returns concrete visual fixes. Codex does not start Slice 1.
 - No backend, API, schema, legal-content or money-path change was made.
 - Owner-authorized latency remediation committed separately at `a46631d`:
   Vercel functions move to `syd1`, Fly keeps one machine warm, and the initial
-  quote prewarms near the purchase CTA. It is implemented in the repo but not
-  deployed to live infrastructure.
+  quote prewarms near the purchase CTA. Production is live on the corrected
+  Vercel deployment `dpl_F9op8MzmxBsyy2narqJEGsSiWQ3v`; Fly machine version 32
+  is warm in `syd`.
 
 ## Decisions
 
@@ -64,5 +65,4 @@ returns concrete visual fixes. Codex does not start Slice 1.
 ## Blockers
 
 - Claude-side audit and Owner acceptance of Slice 0.
-- Performance remediation is committed but awaits separate Vercel and Fly
-  deployment approval.
+- No deployment blocker. Slice 0 audit remains the current sprint gate.
