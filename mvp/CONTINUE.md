@@ -3,11 +3,10 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Claude audits Sprint 11 Slice 0 at `86be6fd`; Owner accepts or
-returns visual fixes before Slice 1. The separate latency remediation at `a46631d`
-is deployed to production (`syd1`, Fly version 32 warm) and Owner-accepted after
-the live walk. `upfront` copy is ruled deferred; Sprint 11 is `subscription_float`
-only.
+**Next action:** Owner reviews Sprint 11 Slice 1 at `08ee746`. After acceptance,
+reconcile identity-first side quest `e759296` with the Slice 1 branch and run the
+full gate. The latency remediation is deployed and Owner-accepted. `upfront` copy
+is ruled deferred; Sprint 11 is `subscription_float` only.
 
 **Active sprint:** `11-visual-alignment` is `EVIDENCE READY`; Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:

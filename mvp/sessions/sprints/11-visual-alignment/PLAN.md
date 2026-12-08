@@ -28,8 +28,12 @@ path remain unchanged.
   inherits (title, eyebrow labels, one back control, definite shell height, pane
   gutters, currency unit, Step 1 fine print) is the amendment Slice 1 carries at
   `08ee746`.
-- V2 remains the behavioural authority: engine quote, legal-pack compilation,
-  account/name confirmation, URL and session state, KYC, checkout and settlement.
+- V2 remains the behavioural authority: engine quote, KYC legal-name capture,
+  legal-pack compilation, URL and session state, checkout and settlement.
+- Owner side quest, 2026-12-08: purchase order is Terms → Identity → Documents →
+  Payment → Confirmation. `accounts.full_name` remains the signup/system name;
+  `accounts.kyc_verified_name` is the only legal name used to compile and sign the
+  PDS/SA.
 - Allowed changes are component composition, CSS classes using existing tokens,
   client-only presentation state and tests that assert the new composition.
 - No API route, engine, database, migration, provider, legal-template, pricing or
@@ -46,9 +50,9 @@ path remain unchanged.
 
 Execute one slice at a time in this order: 0 → 1 → 2 → 3 → 4 → 5. Each slice ends
 with desktop and 390px captures, current gate output, an implementation commit and
-an updated `STATE.md`. Stop there for Owner review before the next slice. Step 2
-may take additional review rounds; it is the highest-risk visual and interaction
-correction.
+an updated `STATE.md`. Stop there for Owner review before the next slice. Step 3
+is the major document interaction correction; Step 2 is the identity gate that
+settles the legal name before the pack exists.
 
 If a slice exposes a required backend or data change, stop, record the exact
 dependency in `STATE.md`, and report it to the Owner. Do not solve it inside this
@@ -123,37 +127,63 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
   ruled that `upfront` stays deferred; preserve the existing
   `subscription_float` copy and add no `upfront` branch, wording or payment-state
   behaviour.
-- Out of bounds: Step 2 document behaviour, Step 3–5 internals, API calls,
+- Out of bounds: Step 2 identity behaviour, Step 3–5 internals, API calls,
   settlement state, pricing formulas.
-- Hands to next slice: a stable sheet whose body pane can host the Step 2 document
-  reader.
+- Hands to next slice: a stable sheet whose body pane can host the Step 2 identity
+  gate.
 
-## Slice 2 — Investor Pack documents
+## Slice 2 — Identity gate
 
-- Serves: the major Step 2 visual and interaction correction.
-- Entry state: Slice 1 accepted by the Owner and committed with current evidence.
-- Build: `website/src/components/purchase/Step2Documents.tsx`,
-  `NameConfirmation.tsx` and the narrow Step 2 wiring in `PurchaseJourney.tsx`.
-  Add a local safe renderer for the compiled PDS/SA Markdown under the purchase
-  component tree; render headings, paragraphs, emphasis, lists and legal tables
-  without raw Markdown or unsanitised HTML. Start with both panels closed; collapse
-  a confirmed legal name to one verified row with Edit; hide the asset intro while
-  a document is open; let the active `.legal-doc` flex-fill the pane; add the
-  Scroll to read bar; move declarations inside SA; use name-bound acceptance copy;
-  auto-advance PDS → SA. Add or update
-  `website/tests/purchase-step2-documents.test.ts`,
-  `website/tests/name-confirm.test.ts` and `purchase-journey-visual.test.ts`.
+- Serves: Step 2 identity presentation, legal-name capture and failed-KYC recovery.
+- Entry state: Slice 1 accepted by the Owner and committed with current evidence;
+  side-quest identity-first implementation `e759296` integrated.
+- Build: `Step2Kyc.tsx` plus the Step 2 action/exit wiring in `PurchaseJourney.tsx`.
+  Use the centered gate and compact raised summary card; remove marketplace
+  `StatusBadge` from KYC; use amber `status-pending` for failure; expose Contact and
+  Back exits; keep the single primary identity action in the sheet footer. Show the
+  KYC-verified legal name in the verified state. Do not add a QR dependency in this
+  slice; omit QR if no compatible utility exists. Update
+  `purchase-journey-visual.test.ts`.
+- Pass condition: landing, pending, verified and failed states are visually distinct
+  without red blame; verified identity shows the legal name that Step 3 will use;
+  failed KYC offers calm recovery; no listing badges appear; identity polling,
+  return URL and provider handoff remain unchanged.
+- Gates: common gates plus targeted journey tests; captures of landing, pending,
+  verified and failed states at desktop and 390px.
+- Evidence artifact: `EVIDENCE.md` section `11-2` with commit SHA, command output
+  and `evidence/11-2-{desktop,mobile}-{landing,pending,verified,failed}.png`.
+- Manual or external step: Owner visual review. Any provider/API change needed to
+  support the desired state stops the slice and is reported.
+- Out of bounds: Stripe Identity route/webhook/provider logic, auth, payment,
+  documents and later steps.
+- Hands to next slice: a stable, calm identity gate with the verified legal name
+  available to the document compiler.
+
+## Slice 3 — Investor Pack documents
+
+- Serves: the major Step 3 visual and interaction correction.
+- Entry state: Slice 2 accepted by the Owner; KYC legal name present.
+- Build: `website/src/components/purchase/Step3Documents.tsx` and the narrow Step 3
+  wiring in `PurchaseJourney.tsx`. Add a local safe renderer for the compiled PDS/SA
+  Markdown under the purchase component tree; render headings, paragraphs,
+  emphasis, lists and legal tables without raw Markdown or unsanitised HTML. Start
+  with both panels closed; show the KYC-verified legal name as read-only context;
+  hide the asset intro while a document is open; let the active `.legal-doc`
+  flex-fill the pane; add the Scroll to read bar; move declarations inside SA; use
+  name-bound acceptance copy; auto-advance PDS → SA. Add or update
+  `website/tests/purchase-step3-documents.test.ts`,
+  `website/tests/kyc-mismatch.test.ts` and `purchase-journey-visual.test.ts`.
 - Pass condition: no `##` or pipe-table syntax appears in rendered output; only one
-  document is expanded; scroll-to-read visibly unlocks the correct tick; the
-  confirmed name does not occupy a full form; declarations and acceptance follow
-  the document flow; PDS acceptance advances to SA; all existing acceptance
-  callbacks and server gates remain intact.
-- Gates: common gates plus targeted Step 2 and name tests; captures of the landing,
-  PDS open, SA open, name-edit and declarations states at desktop and 390px.
-- Evidence artifact: `EVIDENCE.md` section `11-2` with commit SHA, parser/test
+  document is expanded; scroll-to-read visibly unlocks the correct tick; the KYC
+  legal name is read-only and matches the signature; declarations and acceptance
+  follow the document flow; PDS acceptance advances to SA; all server gates remain
+  intact.
+- Gates: common gates plus targeted Step 3 tests; captures of the landing, PDS
+  open, SA open, declarations and 390px states.
+- Evidence artifact: `EVIDENCE.md` section `11-3` with commit SHA, parser/test
   output, fresh acceptance walk output and
-  `evidence/11-2-{desktop,mobile}-{landing,pds,sa,declarations}.png`.
-- Manual or external step: Owner reviews Step 2 specifically and may request
+  `evidence/11-3-{desktop,mobile}-{landing,pds,sa,declarations}.png`.
+- Manual or external step: Owner reviews Step 3 specifically and may request
   density/copy refinements. The compiled legal payload remains the authority; if
   it lacks structure the renderer needs, stop and report the data gap rather than
   rewriting legal content.
@@ -161,29 +191,6 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
   account mutation, KYC, payment and settlement.
 - Hands to next slice: a verified document flow that preserves all existing
   acceptance evidence and state transitions.
-
-## Slice 3 — Identity gate
-
-- Serves: calm Step 3 identity presentation and failed-KYC recovery.
-- Entry state: Slice 2 accepted by the Owner and committed with current evidence.
-- Build: `Step3Kyc.tsx` plus the Step 3 action/exit wiring in `PurchaseJourney.tsx`.
-  Use the centered gate and compact raised summary card; remove marketplace
-  `StatusBadge` from KYC; use amber `status-pending` for failure; expose Contact and
-  Back exits; keep the single primary identity action in the sheet footer. Do not
-  add a QR dependency in this slice; omit QR if no existing compatible utility is
-  present. Update `purchase-journey-visual.test.ts`.
-- Pass condition: landing, pending, verified and failed states are visually distinct
-  without red blame; failed KYC offers calm recovery; no listing badges appear;
-  existing identity polling, return URL and provider handoff remain unchanged.
-- Gates: common gates plus targeted journey tests; captures of landing, pending,
-  verified and failed states at desktop and 390px.
-- Evidence artifact: `EVIDENCE.md` section `11-3` with commit SHA, command output
-  and `evidence/11-3-{desktop,mobile}-{landing,pending,verified,failed}.png`.
-- Manual or external step: Owner visual review. Any provider/API change needed to
-  support the desired state stops the slice and is reported.
-- Out of bounds: Stripe Identity route/webhook/provider logic, KYC schema, auth,
-  payment and later steps.
-- Hands to next slice: a stable, calm identity gate with existing state semantics.
 
 ## Slice 4 — Checkout gate
 

@@ -344,3 +344,42 @@ pending normal traffic.
 Owner acceptance: the production workflow was walked on 2026-12-08 and the
 measured speed improvement was accepted. Field telemetry remains future context,
 not an unfinished gate for this remediation.
+
+
+## Identity-first side quest — Step 2 KYC, Step 3 documents
+
+Status: IMPLEMENTED AND VERIFIED LOCALLY — not deployed.
+
+- Implementation commit: `e759296`
+  (`refactor(purchase): verify identity before legal documents`).
+- Owner decision: KYC runs before documents; `accounts.full_name` remains the
+  signup/system name; `accounts.kyc_verified_name` is the legal contract name.
+- Removed the editable purchase `NameConfirmation` component/action.
+- Identity API no longer requires PDS/SA acceptance or a signature.
+- Documents compile from `kyc_verified_name`; the signature binds to that name.
+- Stripe Identity retrieval expands `verified_outputs` and stores the verified
+  first/last name when the webhook payload omits it.
+- File/order mapping is now `Step2Kyc.tsx` → `Step3Documents.tsx`.
+
+Verification:
+
+```text
+pnpm verify: PASS
+website: 27 files, 237 tests passed
+engine: 36 files passed, 1 skipped; 492 tests passed, 1 skipped
+design enforcement: clean
+purchase fences: clean
+```
+
+Browser preview:
+
+```text
+Step 2 · Identity check → START IDENTITY VERIFICATION
+Step 2 · KYC verified → CONTINUE TO LEGAL DOCUMENTS
+Step 3 · Verify and sign → document stage
+Verified legal name shown: AROHA WILLIAMS
+```
+
+The side quest is not deployed. It currently lives on `main` while Slice 1 is on
+the isolated `sprint-11/slice-1-sheet` branch; the integration overlap must be
+resolved before Slice 2 execution.

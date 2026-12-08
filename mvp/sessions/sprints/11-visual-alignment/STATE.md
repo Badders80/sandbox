@@ -6,7 +6,7 @@ Status: EVIDENCE READY — Slice 0 accepted and locked; Slice 1 implemented at `
 
 Owner reviews `evidence/11-1-desktop.png` and `evidence/11-1-mobile.png` against the reference sheet and the locked sheet contract in `website/DESIGN.md`. Owner either accepts Slice 1 or returns concrete visual fixes. Slice 2 does not start before that.
 
-Owner also decides how the Slice 1 branch lands: `sprint-11/slice-1-sheet` in `/home/evo/evolution/engine_v2-worktrees/sprint11-slice1` was used because another agent session was editing the same two purchase files in the shared checkout at the time.
+After Slice 1 acceptance, integrate the identity-first side quest (`e759296`, currently on `main`) with the isolated Slice 1 branch, resolve the expected purchase-file overlap, and re-run `pnpm verify`. Then Slice 2 is the identity gate and Slice 3 is the document reader.
 
 ## Position in the build
 
@@ -23,7 +23,13 @@ Owner also decides how the Slice 1 branch lands: `sprint-11/slice-1-sheet` in `/
 - The page-scale heading, the duplicate Back row and the persistent horse/pricing card are gone.
 - Every figure still comes from the engine quote; the reference sheet's stale numbers were not copied.
 - `pnpm verify` exit 0 (website 240 tests, engine 490 passed / 1 skipped), design enforcement clean, purchase fences PASS.
-- No backend, API, schema, legal-content or money-path change was made.
+- Identity-first side quest committed on `main` at `e759296`: Step 2 is KYC, Step 3
+  is documents, and the KYC-verified legal name is the only name compiled into and
+  signed on the PDS/SA. The signup `full_name` remains the system name.
+- `pnpm verify` passes after the side quest (website 237 tests, engine 492 passed /
+  1 skipped).
+- The side quest is not deployed. It must be reconciled with the isolated Slice 1
+  branch before Slice 2 execution.
 
 ## Decisions
 
@@ -40,6 +46,7 @@ Owner also decides how the Slice 1 branch lands: `sprint-11/slice-1-sheet` in `/
 - The sheet contract (title, eyebrow labels, one back control, sign out, definite shell height, pane gutters, currency unit, no number roll, Step 1 fine print) is locked in `website/DESIGN.md` — Owner, 2026-12-08.
 - `website/tests/listings.test.ts` gained a scoped exemption for the two `status-active` uses DESIGN.md prescribes for the sheet; every other status key stays fenced out — Slice 1 execution decision, 2026-12-08.
 - Slice 1 was built in an isolated worktree rather than the shared checkout, because a live agent session was editing the same two purchase files — Slice 1 execution decision, 2026-12-08.
+- Owner side quest: swap identity and documents so KYC captures the legal name before document compilation. `full_name` remains the signup/system name; `kyc_verified_name` is the legal contract name. No inline purchase name confirmation remains — Owner, 2026-12-08.
 
 ## Artifacts
 
@@ -52,4 +59,4 @@ Owner also decides how the Slice 1 branch lands: `sprint-11/slice-1-sheet` in `/
 ## Blockers
 
 - Owner visual review of Slice 1.
-- A decision on how `sprint-11/slice-1-sheet` lands in the code repo.
+- Reconcile side-quest commit `e759296` with `sprint-11/slice-1-sheet` before Slice 2.
