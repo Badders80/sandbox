@@ -5,31 +5,221 @@ Scope source: `BACKLOG.md` "Deferred to Sprint 11". Code repo:
 
 ## Goal
 
-One Impeccable pass over the purchase surface so it matches the home page and
-marketplace, governed by `website/DESIGN.md` §7–§8. Owner taste decides.
+Re-compose the live V2 purchase experience so Steps 0–5 match the visual language
+of the landing page and marketplace, using the legacy modal and HTML prototype only
+as layout and pacing references. The purchase transaction, legal content and money
+path remain unchanged.
 
-## Inputs
+## Authority and boundaries
 
-- `website/DESIGN.md` §7–§8 (the single style authority).
-- `/home/evo/audit/website/purchase-workflow-review.md` (locked six-step visual brief).
-- `BACKLOG.md` "Deferred to Sprint 11" list, including the six purchase-review
-  nuggets.
+- `website/DESIGN.md` §7–§8 and Rules 28–31 are the visual authority. The locked
+  purchase-sheet amendment is commit `245a65e`.
+- V2 remains the behavioural authority: engine quote, legal-pack compilation,
+  account/name confirmation, URL and session state, KYC, checkout and settlement.
+- Allowed changes are component composition, CSS classes using existing tokens,
+  client-only presentation state and tests that assert the new composition.
+- No API route, engine, database, migration, provider, legal-template, pricing or
+  money-path change is allowed without an explicit Owner decision recorded in
+  `STATE.md` before the edit.
+- Do not port legacy or HTML implementation. Do not copy its data, palette,
+  typography, radii, shadows or timings.
+- The `upfront` public-copy branch remains outside this visual sprint unless the
+  Owner explicitly adds it by amending this plan. There is no live `upfront`
+  listing; current `subscription_float` copy must remain truthful.
 
-## Out of scope
+## Step-by-step review model
 
-Pricing, legal templates, money path, any behaviour change beyond the listed
-items, the 5 parked horses, promotion.
+Execute one slice at a time in this order: 0 → 1 → 2 → 3 → 4 → 5. Each slice ends
+with desktop and 390px captures, current gate output, an implementation commit and
+an updated `STATE.md`. Stop there for Owner review before the next slice. Step 2
+may take additional review rounds; it is the highest-risk visual and interaction
+correction.
 
-## Slices (contracts to be completed at plan review)
+If a slice exposes a required backend or data change, stop, record the exact
+dependency in `STATE.md`, and report it to the Owner. Do not solve it inside this
+sprint.
 
-| Slice | Surface | Items |
-|---|---|---|
-| A | Entry gate and name step | `EntryGateModal.tsx:53` default tab; `NameConfirmation` soft transition |
-| B | Steps 1–2 | `Step1Terms.tsx` caption branch on `paymentModel` (needs `MODEL.md` ruling on `upfront`); `Step2Documents.tsx` table rendering; PDS acceptance "I, <confirmed name>, …" |
-| C | Steps 3–5 | Amber failed-KYC state with Contact/Back; optional Identity QR; declined-payment Try again; `Step5Confirm.tsx` 390px wrap and stacked CTAs; `settling` drops MyStable exit |
-| D | MyStable | `mystable/page.tsx:74` `bg-gold` token; KYC-failed banner; post-purchase greeting |
+## Common gates
 
-Each slice contract (Serves, Entry state, Build, Pass condition, Gates,
-Evidence artifact, Manual or external step, Out of bounds, Hands to next) is
-written when the Owner moves this sprint to review. Common gates: `pnpm verify`
-exit 0; desktop and 390px mobile captures; the design-token detector.
+Run these in `/home/evo/evolution/engine_v2/website` for every slice:
+
+- The slice's targeted tests with `pnpm --filter website test -- <test paths>` → exit 0.
+- `pnpm run test:design` → clean token result.
+- `pnpm run test:purchase-fences` → PASS.
+- `pnpm verify` before slice handoff → exit 0.
+- `just -f sessions/sprints/justfile check-sprint 11-visual-alignment` in
+  `/home/evo/sandbox/mvp` → PASS.
+- Capture the named 1280×900 desktop and 390×844 mobile screenshots in this
+  sprint's `evidence/` directory. A screenshot is evidence only when it was taken
+  from the implementation commit under review.
+
+## Slice 0 — Horse page and entry gate
+
+- Serves: Step 0 visual alignment and the listed `EntryGateModal` entry defect.
+- Entry state: code `main` at `245a65e` or later; design token gate clean; no Sprint
+  10 dependency.
+- Build: `website/src/components/HorseConversion.tsx`,
+  `website/src/components/auth/EntryGateModal.tsx` and the minimum existing wiring
+  in `website/src/components/purchase/PurchaseModalTrigger.tsx` or the horse page.
+  Align the rail with the DESIGN.md sticky offer composition, use the bevel shadow,
+  restore PDS/SA trust links from existing listing/document data when available,
+  and make the `GET STARTED` path open account creation while returning entry
+  paths retain sign-in. Tests may update `website/tests/purchase-modal.test.ts`
+  and `website/tests/auth-entry.test.ts`.
+- Pass condition: the horse rail reads as the same product as marketplace/landing;
+  the primary CTA is white solid; new-buyer entry opens sign-up; signed-in purchase
+  entry still goes directly to the journey; no auth or data mutation changes.
+- Gates: common gates plus targeted purchase-modal and auth-entry tests; Step 0
+  desktop/mobile captures; capture the entry gate in sign-up mode.
+- Evidence artifact: `EVIDENCE.md` section `11-0` with commit SHA, command output
+  and `evidence/11-0-desktop.png`, `evidence/11-0-mobile.png`,
+  `evidence/11-0-entry-signup.png`.
+- Manual or external step: Owner visual review after the slice. If PDS/SA link data
+  is absent from the live listing projection, stop and report the dependency;
+  do not add a backend field in this sprint.
+- Out of bounds: authentication logic, account schema, document APIs, purchase
+  shell, Steps 1–5, other horse-page layout.
+- Hands to next slice: stable horse-page triggers and entry-gate states for the
+  sheet refactor.
+
+## Slice 1 — Pinned sheet and Step 1 terms
+
+- Serves: shared modal anatomy and Step 1 terms composition.
+- Entry state: Slice 0 accepted by the Owner and committed with current evidence.
+- Build: `website/src/components/purchase/PurchaseModalTrigger.tsx`,
+  `PurchaseJourney.tsx`, `Step1Terms.tsx` and `purchaseUi.tsx` where needed.
+  Implement the pinned `m-head` / scrolling pane / `m-foot` sheet, compact header,
+  5-segment progress track and one primary footer CTA. Remove the page-scale
+  heading, duplicate Back control and persistent `PurchaseSummary` from Steps 2–5.
+  Recompose Step 1 as the 2-up Price/Your stake cards, accessible steppers, four-row
+  summary and governance card. Update `website/tests/purchase-modal.test.ts` and
+  `website/tests/purchase-journey-visual.test.ts` for the new composition.
+- Pass condition: only the pane scrolls; header and footer stay pinned on desktop
+  and 390px; Stage 1 content fits the intended density; the footer owns one primary
+  action; V2 navigation, quote selection and URL state behave unchanged.
+- Gates: common gates plus targeted modal/journey tests; Step 1 desktop/mobile
+  captures; open/close and long-content containment check.
+- Evidence artifact: `EVIDENCE.md` section `11-1` with commit SHA, command output
+  and `evidence/11-1-desktop.png`, `evidence/11-1-mobile.png`.
+- Manual or external step: Owner visual review after the slice. If the Owner has
+  not ruled on `upfront`, leave `subscription_float` copy untouched and record the
+  deferred branch; do not infer wording or payment behaviour.
+- Out of bounds: Step 2 document behaviour, Step 3–5 internals, API calls,
+  settlement state, pricing formulas.
+- Hands to next slice: a stable sheet whose body pane can host the Step 2 document
+  reader.
+
+## Slice 2 — Investor Pack documents
+
+- Serves: the major Step 2 visual and interaction correction.
+- Entry state: Slice 1 accepted by the Owner and committed with current evidence.
+- Build: `website/src/components/purchase/Step2Documents.tsx`,
+  `NameConfirmation.tsx` and the narrow Step 2 wiring in `PurchaseJourney.tsx`.
+  Add a local safe renderer for the compiled PDS/SA Markdown under the purchase
+  component tree; render headings, paragraphs, emphasis, lists and legal tables
+  without raw Markdown or unsanitised HTML. Start with both panels closed; collapse
+  a confirmed legal name to one verified row with Edit; hide the asset intro while
+  a document is open; let the active `.legal-doc` flex-fill the pane; add the
+  Scroll to read bar; move declarations inside SA; use name-bound acceptance copy;
+  auto-advance PDS → SA. Add or update
+  `website/tests/purchase-step2-documents.test.ts`,
+  `website/tests/name-confirm.test.ts` and `purchase-journey-visual.test.ts`.
+- Pass condition: no `##` or pipe-table syntax appears in rendered output; only one
+  document is expanded; scroll-to-read visibly unlocks the correct tick; the
+  confirmed name does not occupy a full form; declarations and acceptance follow
+  the document flow; PDS acceptance advances to SA; all existing acceptance
+  callbacks and server gates remain intact.
+- Gates: common gates plus targeted Step 2 and name tests; captures of the landing,
+  PDS open, SA open, name-edit and declarations states at desktop and 390px.
+- Evidence artifact: `EVIDENCE.md` section `11-2` with commit SHA, parser/test
+  output, fresh acceptance walk output and
+  `evidence/11-2-{desktop,mobile}-{landing,pds,sa,declarations}.png`.
+- Manual or external step: Owner reviews Step 2 specifically and may request
+  density/copy refinements. The compiled legal payload remains the authority; if
+  it lacks structure the renderer needs, stop and report the data gap rather than
+  rewriting legal content.
+- Out of bounds: legal generation/compilation, API routes, legal-template text,
+  account mutation, KYC, payment and settlement.
+- Hands to next slice: a verified document flow that preserves all existing
+  acceptance evidence and state transitions.
+
+## Slice 3 — Identity gate
+
+- Serves: calm Step 3 identity presentation and failed-KYC recovery.
+- Entry state: Slice 2 accepted by the Owner and committed with current evidence.
+- Build: `Step3Kyc.tsx` plus the Step 3 action/exit wiring in `PurchaseJourney.tsx`.
+  Use the centered gate and compact raised summary card; remove marketplace
+  `StatusBadge` from KYC; use amber `status-pending` for failure; expose Contact and
+  Back exits; keep the single primary identity action in the sheet footer. Do not
+  add a QR dependency in this slice; omit QR if no existing compatible utility is
+  present. Update `purchase-journey-visual.test.ts`.
+- Pass condition: landing, pending, verified and failed states are visually distinct
+  without red blame; failed KYC offers calm recovery; no listing badges appear;
+  existing identity polling, return URL and provider handoff remain unchanged.
+- Gates: common gates plus targeted journey tests; captures of landing, pending,
+  verified and failed states at desktop and 390px.
+- Evidence artifact: `EVIDENCE.md` section `11-3` with commit SHA, command output
+  and `evidence/11-3-{desktop,mobile}-{landing,pending,verified,failed}.png`.
+- Manual or external step: Owner visual review. Any provider/API change needed to
+  support the desired state stops the slice and is reported.
+- Out of bounds: Stripe Identity route/webhook/provider logic, KYC schema, auth,
+  payment and later steps.
+- Hands to next slice: a stable, calm identity gate with existing state semantics.
+
+## Slice 4 — Checkout gate
+
+- Serves: Step 4 visual composition and declined/cancelled recovery.
+- Entry state: Slice 3 accepted by the Owner and committed with current evidence.
+- Build: `Step4Checkout.tsx` plus the Step 4 footer/action wiring in
+  `PurchaseJourney.tsx`. Use the centered gate, compact commitment card, Stripe
+  trust card, inline Try again on declined/cancelled, and move the primary Pay CTA
+  into the shared pinned footer. Keep stalled-session recovery and existing figures.
+  Update `purchase-journey-visual.test.ts`.
+- Pass condition: Step 4 reads as a commitment gate, not another page card; the
+  pinned footer owns Pay; declined/cancelled expose Try again without losing the
+  other exits; quote totals and checkout initiation remain unchanged.
+- Gates: common gates plus targeted journey tests; captures of ready, declined,
+  cancelled and stalled states at desktop and 390px.
+- Evidence artifact: `EVIDENCE.md` section `11-4` with commit SHA, command output
+  and `evidence/11-4-{desktop,mobile}-{ready,declined,cancelled,stalled}.png`.
+- Manual or external step: Owner visual review. Do not perform a live charge to
+  create evidence; use the existing preview/state fixtures. Any missing fixture is
+  reported as a gate gap.
+- Out of bounds: `/api/purchase/checkout`, Stripe configuration, quote/money logic,
+  sale creation, confirmation and MyStable.
+- Hands to next slice: a stable checkout gate with the shared footer contract.
+
+## Slice 5 — Confirmation and MyStable exit
+
+- Serves: Step 5 celebration, 390px-safe ownership record and post-purchase surface.
+- Entry state: Slice 4 accepted by the Owner and committed with current evidence.
+- Build: `Step5Confirm.tsx`, Step 5 footer/exit wiring in `PurchaseJourney.tsx`, and
+  `website/src/app/mystable/page.tsx`. Add the centered celebration seal, concise
+  Ownership Record, collapsed SHA-256 details, ranked Back/MyStable exits and a
+  settling state without MyStable. On MyStable, align the Investor Pack action with
+  current tokens and add the KYC-failed/post-purchase presentation using only data
+  already returned by `readMyStable`. Remove duplicate footer exits. Update
+  `purchase-journey-visual.test.ts` and `purchase-flow.test.ts`.
+- Pass condition: complete, settling and exception states are scannable at 390px;
+  hashes do not wrap in primary rows; one ranked exit pair exists; settling cannot
+  link to an unwritten holding; MyStable reflects the same ownership record and one
+  primary action without changing data access.
+- Gates: common gates plus targeted purchase/MyStable tests; captures of complete,
+  settling and exception at desktop and 390px, plus MyStable desktop/mobile.
+- Evidence artifact: `EVIDENCE.md` section `11-5` with commit SHA, command output
+  and `evidence/11-5-{desktop,mobile}-{complete,settling,exception}.png` plus
+  `evidence/11-5-mystable-{desktop,mobile}.png`.
+- Manual or external step: Owner visual review and sprint acceptance. If the
+  existing MyStable record lacks the KYC-failure signal or greeting data, stop and
+  report the data dependency; do not add schema or query scope to this sprint.
+- Out of bounds: webhook, sale-status API, `readMyStable` query semantics, database,
+  settlement logic, legal-pack archive and email delivery.
+- Hands to next: Sprint 11 is ready for final token walk and the promotion decision;
+  Sprint 10 remains parked for the later operator rehearsal.
+
+## Exit
+
+All six slices have current evidence, desktop/mobile acceptance and Owner review;
+`pnpm verify` is green at the final commit; no backend or money-path file changed
+without a recorded Owner decision. Move Sprint 11 to the archive with an `INDEX.md`
+line only after the final audit.

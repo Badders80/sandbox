@@ -3,11 +3,11 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Write the Sprint 11 slice contracts and move the purchase-surface
-visual alignment into `IN REVIEW`. Sprint 10 execution is parked until after go-live.
+**Next action:** Owner reviews Sprint 11’s six Step 0–5 contracts and rules on the
+deferred `upfront` copy branch. Sprint 10 execution remains parked until after go-live.
 
-**Active sprint:** None in execution. Sprint 10 is `APPROVED` but deferred; Sprint
-11 is `DRAFT` and next. Sprints 00–09 and the production cutover are complete
+**Active sprint:** None in execution. Sprint 11 is `IN REVIEW`; Sprint 10 is
+`APPROVED` but deferred. Sprints 00–09 and the production cutover are complete
 (archive index: `sessions/archive/2026-12-08-sprints/INDEX.md`).
 
 ## Live state
