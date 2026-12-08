@@ -561,3 +561,17 @@ External/provider gate:
 - The Owner accepted the recorded boundary amendment for minimal
   `kyc_failure_notified_at` plumbing, the five-email fence/documentation, and the
   schema-00043 gate updates.
+
+### Slice 2A review deployment
+
+- Production Supabase pilot `sjzhbssggonojtodcuzb`: migration `00043` applied.
+- Engine: Fly `engine-curious-dew-5954` release `v34`, healthy in `syd`.
+- Website: Vercel deployment `dpl_DEwgwLHjrHVTqjxBkfZpfP2Dw1xs`, aliased to
+  `https://evolution-3-0-money-preview.vercel.app`.
+- Public Vercel project `www.evolutionstables.nz` was not redeployed by this
+  review deployment.
+- Preview checks: `/`, `/marketplace/mulan-the-brave` and the preview invest route
+  return `200`; `/api/purchase/quote` accepts `0.01%` and returns `$4` initial /
+  `$1` monthly.
+- Account `baddeley0@gmail.com` remains `pending`, with no verified legal name or
+  retained session id. No app KYC reset or Stripe redaction was performed.

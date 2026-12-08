@@ -3,11 +3,10 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Deploy `sprint-11/2a-kyc-outcomes` at `b62b6c0` and migration
-`00043` to the review environment, then perform and record the Owner live Stripe
-Identity document walk.
+**Next action:** Perform and record the Owner live Stripe Identity document walk
+at `https://evolution-3-0-money-preview.vercel.app/marketplace/mulan-the-brave`.
 
-**Active sprint:** `11-visual-alignment` has Slice 2A at `AUDIT PASS` (`b62b6c0`), pending review deployment and the live Stripe Identity walk; Sprint 10 is `APPROVED` but deferred.
+**Active sprint:** `11-visual-alignment` has Slice 2A at `AUDIT PASS` (`b62b6c0`), deployed to money-preview with the live Stripe Identity walk pending; Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:
 `sessions/archive/2026-12-08-sprints/INDEX.md`).
 

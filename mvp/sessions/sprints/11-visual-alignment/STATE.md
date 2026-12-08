@@ -1,12 +1,12 @@
 # Sprint 11 — Visual alignment
 
-Status: AUDIT PASS — Slice 2A implementation `b62b6c0` accepted; review deployment and Owner live Stripe walk pending.
+Status: AUDIT PASS — Slice 2A implementation `b62b6c0` is deployed to the review environment; Owner live Stripe walk pending.
 
 ## Next action
 
-Deploy `sprint-11/2a-kyc-outcomes` at `b62b6c0` and migration `00043` to the
-review environment. Then perform and record the Owner live Stripe Identity
-document walk; do not start Slice 3 until it is evidenced.
+Perform the Owner live Stripe Identity document walk at
+`https://evolution-3-0-money-preview.vercel.app/marketplace/mulan-the-brave`
+and record the provider result. Do not start Slice 3 until it is evidenced.
 
 ## Position in the build
 
@@ -107,7 +107,8 @@ document walk; do not start Slice 3 until it is evidenced.
 
 ## Blockers
 
-- Slice 2A review deployment and migration `00043` remain pending.
+- Slice 2A is deployed to the dedicated money-preview project; migration `00043`
+  is applied to the production Supabase pilot.
 - One real Stripe KYC name-capture walk remains completion evidence for Slice 2A.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.
