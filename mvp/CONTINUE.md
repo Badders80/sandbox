@@ -3,10 +3,8 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Run one real Stripe Identity name-capture walk on integrated
-branch `bc5a0f6`, then Owner accepts or returns fixes. Only then merge, push and
-deploy. The latency remediation is deployed and Owner-accepted. `upfront` copy is
-ruled deferred; Sprint 11 is `subscription_float` only.
+**Next action:** Open `sessions/sprints/11-visual-alignment/STATE.md` and perform
+one real Stripe Identity document walk on `sprint-11/integration` at `bc5a0f6`.
 
 **Active sprint:** `11-visual-alignment` is `EVIDENCE READY`; Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:
@@ -14,6 +12,10 @@ Sprints 00–09 and the production cutover are complete (archive index:
 
 ## Live state
 
+- Sprint 11 integration is `EVIDENCE READY` on `sprint-11/integration` at `bc5a0f6`:
+  pinned Step 1 sheet + identity-first KYC/documents order; full gate PASS (
+  website 243, engine 492 passed / 1 skipped). Not merged or deployed; one real
+  Stripe KYC name-capture walk remains.
 - Site: `https://www.evolutionstables.nz` (Vercel
   `dpl_5Y91DD8a5xoJ2LMnpHLKvMn3FjZe`; rollback
   `dpl_BPuodF5WhN3dcNjnNHhbCvh8hBRy`).
@@ -35,8 +37,10 @@ Sprints 00–09 and the production cutover are complete (archive index:
 
 ## Blockers
 
-- None. For any new `ES-DSL-2026-900021+` sale (pack `1.0.5`), archive to R2,
-  manually email the executed Investor Pack PDF and record delivery.
+- Sprint 11 production release waits on one real Stripe Identity document walk,
+  then Owner acceptance of `bc5a0f6`, merge, push and deploy.
+- For any new `ES-DSL-2026-900021+` sale (pack `1.0.5`), archive to R2, manually
+  email the executed Investor Pack PDF and record delivery.
 - Key rotation stays the absolute last action before public promotion.
 
 ## Pointers
