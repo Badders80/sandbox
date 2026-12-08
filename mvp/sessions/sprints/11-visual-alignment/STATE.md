@@ -1,12 +1,12 @@
 # Sprint 11 — Visual alignment
 
-Status: AUDIT PASS — Slice 2A implementation `b62b6c0` is live in production; Owner Stripe Identity walk pending.
+Status: AUDIT PASS — Slice 2A live Stripe Identity walk passed; first-and-last-name policy decision pending.
 
 ## Next action
 
-Perform the Owner live Stripe Identity document walk at
-`https://www.evolutionstables.nz/marketplace/mulan-the-brave` and record the
-provider result. Do not start Slice 3 until it is evidenced.
+Decide whether the shortened first-and-last name may be used in the PDS/SA and
+signature while Stripe retains the full verified legal name for audit. Then
+complete or adjust Slice 2A before starting Slice 3.
 
 ## Position in the build
 
@@ -109,6 +109,9 @@ provider result. Do not start Slice 3 until it is evidenced.
 
 - Slice 2A is live on production at `www.evolutionstables.nz`; migration `00043`
   is applied to the production Supabase pilot and Fly engine `v34` is healthy.
-- One real Stripe KYC name-capture walk remains completion evidence for Slice 2A.
+- Owner live Stripe Identity walk passed: production account is `verified` and
+  Stripe returned the legal name. The remaining decision is whether the middle
+  name is omitted from the document/signature name.
+- First-and-last-name policy requires an Owner ruling before Slice 2A closes.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.

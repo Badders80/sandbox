@@ -587,3 +587,17 @@ External/provider gate:
   2A version.
 - Account `baddeley0@gmail.com` remains `pending`, with no verified legal name or
   retained session id. No app KYC reset or Stripe redaction was performed.
+
+### Slice 2A live provider walk
+
+- Date: 2026-12-09
+- Account: `baddeley0@gmail.com`
+- Result: Stripe Identity document and biometric selfie completed successfully.
+- Production account state after the walk: `kyc_status='verified'`; Stripe legal
+  name captured; retained VerificationSession id stored.
+- The live Step 2 rendered the verified state, legal-name confirmation checkbox and
+  enabled `Continue as ALEXANDER RICHARD BADDELEY` CTA after confirmation.
+- No card charge was performed.
+- Follow-up decision requested from the Owner: whether to omit the middle name
+  from the PDS/SA and signature name while retaining Stripe's full verified legal
+  name as the audit source.
