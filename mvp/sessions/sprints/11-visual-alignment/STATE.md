@@ -27,6 +27,8 @@ returns concrete visual fixes. Codex does not start Slice 1.
   quote prewarms near the purchase CTA. Production is live on the corrected
   Vercel deployment `dpl_F9op8MzmxBsyy2narqJEGsSiWQ3v`; Fly machine version 32
   is warm in `syd`.
+- Owner walked the production purchase flow after deployment and accepted the
+  speed improvement — 2026-12-08.
 
 ## Decisions
 
@@ -65,4 +67,4 @@ returns concrete visual fixes. Codex does not start Slice 1.
 ## Blockers
 
 - Claude-side audit and Owner acceptance of Slice 0.
-- No deployment blocker. Slice 0 audit remains the current sprint gate.
+- No deployment blocker. Slice 0 visual audit remains the current sprint gate.

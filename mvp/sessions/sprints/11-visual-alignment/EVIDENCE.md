@@ -115,7 +115,7 @@ and document access stays inside the verified purchase flow and MyStable.
 
 ## Purchase latency remediation — post-Slice 0
 
-Status: DEPLOYED — production verification complete.
+Status: ACCEPTED — Owner production walk confirmed the speed improvement (2026-12-08).
 
 - Owner authorization: 2026-12-08.
 - Implementation commits: `a46631d` (`perf(purchase): prewarm quote and co-locate functions`)
@@ -204,3 +204,7 @@ resource duration: 1135 ms
 
 This is a lab observation after deployment. Real-user field improvement remains
 pending normal traffic.
+
+Owner acceptance: the production workflow was walked on 2026-12-08 and the
+measured speed improvement was accepted. Field telemetry remains future context,
+not an unfinished gate for this remediation.
