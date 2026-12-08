@@ -49,3 +49,13 @@ slice and records the run binding; it does not copy the contract.
 
 Plan accepted by the Owner in chat on 2026-12-08. The `upfront` copy branch is
 ruled deferred; Sprint 11 supports `subscription_float` only.
+
+
+## Slice 2A audit override
+
+- Planned Auditor: Claude separate chat/tab.
+- Round 2 actual Auditor: Codex desktop agent in a separate audit session,
+  explicitly appointed by the Owner on 2026-12-09.
+- Independence basis: the audit session did not execute Slice 2A; the executor
+  was the prior Codex execution session.
+- Review record: `REVIEW.md` Round 2; verdict commit `d748756`.

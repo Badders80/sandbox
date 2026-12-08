@@ -550,3 +550,14 @@ External/provider gate:
   environment. No live card charge is part of Slice 2A.
 - Not merged or deployed. The temporary `0.01% / 0.01%` settings remain in place
   until the post-testing rollback.
+
+### Slice 2A independent audit
+
+- Record commit: `d748756`
+- Round: 2
+- Result: implementation and mechanical gates PASS.
+- Slice completion remains open: review deployment/migration `00043` and the Owner
+  live Stripe Identity document walk are not yet evidenced.
+- The Owner accepted the recorded boundary amendment for minimal
+  `kyc_failure_notified_at` plumbing, the five-email fence/documentation, and the
+  schema-00043 gate updates.

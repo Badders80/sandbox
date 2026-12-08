@@ -1,13 +1,12 @@
 # Sprint 11 — Visual alignment
 
-Status: EVIDENCE READY — Slice 2A implementation `b62b6c0`; independent audit and live Stripe walk pending.
+Status: AUDIT PASS — Slice 2A implementation `b62b6c0` accepted; review deployment and Owner live Stripe walk pending.
 
 ## Next action
 
-Run the independent audit on Slice 2A from
-`/home/evo/sandbox/mvp/sessions/sprints/11-visual-alignment` against code commit
-`b62b6c0`. After audit PASS and deployment to a review environment, the Owner
-performs one real Stripe Identity document walk.
+Deploy `sprint-11/2a-kyc-outcomes` at `b62b6c0` and migration `00043` to the
+review environment. Then perform and record the Owner live Stripe Identity
+document walk; do not start Slice 3 until it is evidenced.
 
 ## Position in the build
 
@@ -81,6 +80,22 @@ performs one real Stripe Identity document walk.
   `requires_input` is a recoverable check failure with `last_error`, `canceled` is
   restartable rather than fraud, and retries should reuse the retained session and
   its refreshed URL — Stripe Identity guidance checked 2026-12-09.
+- Round 2 independent audit (`d748756`) accepts the Slice 2A implementation and
+  mechanical gates. Slice 2A remains at `AUDIT PASS`, not `COMPLETE`, until the
+  live Identity walk is evidenced — Owner direction, 2026-12-09.
+
+
+## Scope amendments
+
+- Slice 2A boundary amendment accepted by the Owner, 2026-12-09. The following
+  files are allowed only for the stated plumbing/documentation:
+  `website/src/lib/mystable.ts` and the two marketplace route pages for carrying
+  `kyc_failure_notified_at`; `engine/OPERATIONS.md` for the fifth email kind;
+  `scripts/assert-email-fences.sh`, `scripts/verify-db.sh` and
+  `scripts/probe-00043.sql` for the five-kind/schema-00043 gates; and
+  `website/tests/auth-entry.test.ts` plus `website/tests/name-model.test.ts` for
+  the schema expectation. MyStable UI, marketplace behaviour and every other
+  out-of-bounds surface remain excluded.
 
 ## Artifacts
 
@@ -88,11 +103,11 @@ performs one real Stripe Identity document walk.
 - Plan: `PLAN.md`
 - Execution: `EXECUTION.md`
 - Evidence: `EVIDENCE.md`
-- Screenshots: `evidence/11-0-desktop.png`, `evidence/11-0-mobile.png`, `evidence/11-0-entry-signup.png`, `evidence/11-1-desktop.png`, `evidence/11-1-mobile.png`
+- Screenshots: `evidence/11-0-*.png`, `evidence/11-1-*.png`, `evidence/11-2a-*.png`
 
 ## Blockers
 
-- Slice 2A awaits independent audit and Owner live Stripe Identity walk.
-- One real Stripe KYC name-capture walk remains acceptance evidence for Slice 2A.
+- Slice 2A review deployment and migration `00043` remain pending.
+- One real Stripe KYC name-capture walk remains completion evidence for Slice 2A.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.
