@@ -71,13 +71,16 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
 - Entry state: code `main` at `245a65e` or later; design token gate clean; no Sprint
   10 dependency.
 - Build: `website/src/components/HorseConversion.tsx`,
-  `website/src/components/auth/EntryGateModal.tsx` and the minimum existing wiring
-  in `website/src/components/purchase/PurchaseModalTrigger.tsx` or the horse page.
+  `website/src/components/auth/EntryGateModal.tsx`,
+  `website/src/components/NavBar.tsx`, and the minimum existing wiring in
+  `website/src/components/purchase/PurchaseModalTrigger.tsx` or the horse page.
   Align the rail with the DESIGN.md sticky offer composition, use the bevel shadow,
   restore PDS/SA trust links from existing listing/document data when available,
   and make the `GET STARTED` path open account creation while returning entry
-  paths retain sign-in. Tests may update `website/tests/purchase-modal.test.ts`
-  and `website/tests/auth-entry.test.ts`.
+  paths retain sign-in. NavBar changes are limited to carrying the requested entry
+  mode to the existing dialog. Tests may update
+  `website/tests/purchase-modal.test.ts`, `website/tests/auth-entry.test.ts` and
+  `website/tests/entry-gate.test.ts`.
 - Pass condition: the horse rail reads as the same product as marketplace/landing;
   the primary CTA is white solid; new-buyer entry opens sign-up; signed-in purchase
   entry still goes directly to the journey; no auth or data mutation changes.
