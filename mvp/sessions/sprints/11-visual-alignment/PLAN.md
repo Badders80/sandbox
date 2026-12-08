@@ -20,6 +20,12 @@ path remain unchanged.
   correction that defines the current slice order.
 - `website/DESIGN.md` §§7–8 and Rules 28–31 are the visual authority. The legacy
   modal and HTML prototype remain composition references only.
+- Stripe Identity outcome guidance, checked 2026-12-09:
+  `https://docs.stripe.com/identity/handle-verification-outcomes` and
+  `https://docs.stripe.com/identity/verification-sessions`. `requires_input` is a
+  recoverable check failure with `last_error.code` and `last_error.reason`;
+  `processing` remains pending; `canceled` is not a failed identity check; and a
+  retry uses the retained VerificationSession and a freshly retrieved URL.
 
 ## Authority and boundaries
 
@@ -45,14 +51,20 @@ path remain unchanged.
   model only. The `upfront` public-copy branch is deferred and must not be added
   to any slice. Current Mulan `subscription_float` copy remains authoritative and
   truthful.
+- Owner scope expansion, 2026-12-09: add Slice 2A for KYC outcome completion and
+  founder lead alerts. This is the only approved exception to the visual-only
+  boundary in this sprint; it may change the identity API/webhook, account KYC
+  persistence, transactional email and Step 2 presentation. Documents, pricing,
+  checkout and settlement remain out of bounds.
 
 ## Step-by-step review model
 
-Execute one slice at a time in this order: 0 → 1 → 2 → 3 → 4 → 5. Each slice ends
-with desktop and 390px captures, current gate output, an implementation commit and
-an updated `STATE.md`. Stop there for Owner review before the next slice. Step 3
-is the major document interaction correction; Step 2 is the identity gate that
-settles the legal name before the pack exists.
+Execute one slice at a time in this order: 0 → 1 → 2 → 2A → 3 → 4 → 5. Each slice
+ends with desktop and 390px captures, current gate output, an implementation
+commit and an updated `STATE.md`. Stop there for Owner review before the next
+slice. Step 2 is the identity gate that settles the legal name before the pack
+exists; Slice 2A completes its provider outcomes and lead capture before
+Documents.
 
 If a slice exposes a required backend or data change, stop, record the exact
 dependency in `STATE.md`, and report it to the Owner. Do not solve it inside this
@@ -159,6 +171,90 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
 - Hands to next slice: a stable, calm identity gate with the verified legal name
   available to the document compiler.
 
+## Slice 2A — KYC outcome completion and founder lead alert
+
+- Status: PLANNED — Owner `go` required. No implementation has started.
+- Serves: complete Step 2 KYC outcome matrix for new, returning, pending,
+  recoverable-failure and abandoned users, while ensuring a potential investor is
+  never lost silently.
+- Entry state: production `main` at `93bba26`; Step 2 identity-first flow live;
+  Stripe Identity outcomes currently collapse `requires_input` and `canceled` into
+  `failed`, and no founder KYC alert exists. Branch from the latest `main` after
+  Owner acceptance of this plan.
+- Build:
+  - `supabase/migrations/00043_kyc_outcomes.sql`: add the active Stripe Identity
+    session id and the latest error code/reason to `accounts`; add the notification
+    timestamp needed to make the buyer's “Evolution Stables has been notified”
+    statement truthful. No identity-document image or selfie data is stored.
+  - `engine/src/lib/stripe.ts`, `engine/src/lib/purchaseStore.ts`,
+    `engine/src/lib/purchaseStoreSupabase.ts`: retain/retrieve the current
+    VerificationSession, expose `last_error` and refresh the hosted URL instead of
+    creating an unnecessary second session.
+  - `engine/src/lib/purchase.ts` and the identity webhook: map `processing` to
+    pending, `requires_input` to a retryable failed/review state with Stripe's
+    reason, `canceled` to unverified/restartable, and `verified` to the stored
+    legal name. Pending and failed accounts remain blocked from Documents and
+    Checkout.
+  - `engine/src/lib/email.ts`: add one founder KYC lead email. It carries account
+    name/email/id, horse, stake, stage, Stripe session id, failure code/reason,
+    timestamp and Stripe dashboard reference. It never carries identity images or
+    selfie data. Keep the existing buyer failure email.
+  - `website/src/components/purchase/Step2Kyc.tsx` and narrow wiring in
+    `PurchaseJourney.tsx`: unverified starts/resumes Identity; return the
+    VerificationSession URL for a retry; pending checks status; verified with a
+    legal name shows the confirmation checkbox and footer CTA; verified without a
+    legal name shows recovery; requires-input shows the calm failure state, states
+    that Evolution Stables has been notified only after the alert is recorded, and
+    ends at **Return to Marketplace**. Do not add an account-holder tick as a
+    substitute for a legal name.
+  - Update `website/src/app/api/purchase/identity/route.ts` and
+    `website/src/lib/engineClient.ts` only for the outcome fields the Step 2 view
+    needs. No new browser-supplied account id or return URL.
+- Pass condition:
+  - A new user completes document verification, matching biometric selfie and
+    legal-name capture.
+  - A verified returning user confirms the stored legal name and continues without
+    another Stripe session.
+  - Pending resumes the retained session or reports truthful still-processing
+    state.
+  - A recoverable failure sends one redacted founder lead email and one buyer
+    failure email; the buyer sees the minimal failure screen and can return.
+  - A canceled session returns to a restartable state and is not reported to the
+    buyer as fraud.
+  - Documents and payment remain impossible until `kyc_status='verified'` and
+    `kyc_verified_name` is present.
+- Gates:
+  - Targeted engine tests: purchase, Stripe webhook and email.
+  - Targeted website tests: purchase journey and KYC mismatch; add a Step 2 outcome
+    test for unverified, pending, verified, missing-name, requires-input and
+    canceled.
+  - `pnpm verify`, `pnpm run test:design`, `pnpm run test:purchase-fences`, local
+    schema/migration check and `just -f sessions/sprints/justfile check-sprint
+    11-visual-alignment`.
+  - Desktop 1280×900 and 390×844 captures for unverified, pending, verified,
+    requires-input and canceled states.
+  - Provider evidence: current mocked webhook output plus one Owner live Stripe
+    Identity walk after deployment. No live card charge is part of this slice.
+- Evidence artifact: `EVIDENCE.md` section `11-2A` with implementation SHA,
+  migration/schema output, exact gate output, redacted buyer/founder email content,
+  screenshot paths and the live Identity walk result.
+- Manual or external step: Owner performs one live Stripe Identity document walk
+  and accepts the provider result. If Stripe returns no legal name, stop and report
+  the provider result; do not substitute the signup name.
+- Out of bounds:
+  - Manual KYC approval UI or an automatic manual-verification bypass. The founder
+    alert is the trigger for out-of-band follow-up in this slice.
+  - Document reading/compilation, pricing, checkout, payment, settlement, auth
+    entry, listing copy, legal templates and MyStable.
+  - Storing or emailing identity images, documents or selfies.
+  - Automatic retry loops or unlimited submissions. Stripe recommends limiting
+    attempts; attempt limits, if needed, are a later ruling.
+  - Restoring Mulan to `1.00% / 0.50%`; that remains the post-testing operational
+    step and is not part of Slice 2A.
+- Hands to next slice: stable, truthful KYC outcomes; a founder lead alert with a
+  recoverable reference; a verified legal name for Slice 3 documents; and no
+  change to the money path.
+
 ## Slice 3 — Investor Pack documents
 
 - Serves: the major Step 3 visual and interaction correction.
@@ -245,7 +341,7 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
 
 ## Exit
 
-All six slices have current evidence, desktop/mobile acceptance and Owner review;
+All seven slices (0–5 plus 2A) have current evidence, acceptance where required and Owner review;
 `pnpm verify` is green at the final commit; no backend or money-path file changed
 without a recorded Owner decision. Move Sprint 11 to the archive with an `INDEX.md`
 line only after the final audit.

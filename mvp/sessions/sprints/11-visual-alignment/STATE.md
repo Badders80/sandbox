@@ -1,19 +1,18 @@
 # Sprint 11 — Visual alignment
 
-Status: DEPLOYED at `main`/`93bba26`; live Stripe KYC name-capture validation pending.
+Status: IN REVIEW — production is deployed at `main`/`93bba26`; Slice 2A KYC outcome completion is planned and awaiting Owner `go`.
 
 ## Next action
 
-Run one real Stripe Identity walk on live production to confirm a supported NZ
-document returns `verified_outputs.first_name` and `last_name`, then verify the
-PDS/SA compile from `kyc_verified_name`. After the walk, restore Mulan from the
-temporary `0.01% / 0.01%` test settings to `1.00%` minimum and `0.50%` increments.
+Review `PLAN.md` § Slice 2A. If accepted, execute Slice 2A from the latest
+`main`; the real Stripe Identity walk becomes Slice 2A acceptance evidence, not
+an isolated untracked test.
 
 ## Position in the build
 
 - **Scope source (sprint or BACKLOG row):** `BACKLOG.md` "Deferred to Sprint 11".
 - **Depends on:** Owner/auditor acceptance of Slice 1.
-- **Feeds:** Slice 2 document reader inside the pinned sheet body pane.
+- **Feeds:** Slice 2A KYC outcome completion, then Slice 3 document reader.
 
 ## Current position
 
@@ -48,6 +47,10 @@ temporary `0.01% / 0.01%` test settings to `1.00%` minimum and `0.50%` increment
 - Production Supabase Mulan is `0.01%` min/step with `4.90%` remaining. Only the
   two commercial controls changed; remaining inventory and all other fields are
   unchanged.
+- Slice 2A is planned as one bounded KYC slice: retain/resume the Stripe session,
+  distinguish processing/requires-input/canceled/verified, persist the provider
+  failure reason, send a redacted founder lead alert, and complete the Step 2
+  recovery UI. No implementation has started.
 
 ## Decisions
 
@@ -69,6 +72,15 @@ temporary `0.01% / 0.01%` test settings to `1.00%` minimum and `0.50%` increment
 - Owner authorized production deployment and a temporary `0.01%` minimum and
   increment for low-value testing. Restore to `1.00%` minimum and `0.50%`
   increments after testing — Owner, 2026-12-09.
+- Owner approved planning one additional sprint slice for KYC outcomes: returning
+  users confirm the KYC-linked legal name; failed users receive a minimal failure
+  screen; the founder receives the lead and Stripe failure reason; manual KYC
+  approval is an out-of-band follow-up, not an automatic override — Owner,
+  2026-12-09.
+- Stripe Identity provider status is authoritative: `processing` is pending,
+  `requires_input` is a recoverable check failure with `last_error`, `canceled` is
+  restartable rather than fraud, and retries should reuse the retained session and
+  its refreshed URL — Stripe Identity guidance checked 2026-12-09.
 
 ## Artifacts
 
@@ -80,6 +92,7 @@ temporary `0.01% / 0.01%` test settings to `1.00%` minimum and `0.50%` increment
 
 ## Blockers
 
-- One real Stripe KYC name-capture walk on live production.
+- Slice 2A awaits Owner acceptance of the written plan; no code has changed.
+- One real Stripe KYC name-capture walk remains acceptance evidence for Slice 2A.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.

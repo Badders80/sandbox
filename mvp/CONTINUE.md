@@ -3,10 +3,10 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Open `sessions/sprints/11-visual-alignment/STATE.md` and perform
-one real Stripe Identity document walk against live production at `main`/`93bba26`.
+**Next action:** Review `PLAN.md` § Slice 2A in
+`sessions/sprints/11-visual-alignment/`. It is planning-only and awaits Owner `go`.
 
-**Active sprint:** `11-visual-alignment` is `DEPLOYED`, with live provider validation open; Sprint 10 is `APPROVED` but deferred.
+**Active sprint:** `11-visual-alignment` is `DEPLOYED`; Slice 2A KYC outcome completion is `PLANNED` and awaiting Owner `go`; Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:
 `sessions/archive/2026-12-08-sprints/INDEX.md`).
 
@@ -15,6 +15,8 @@ Sprints 00–09 and the production cutover are complete (archive index:
 - Sprint 11 is live on `main` at `93bba26`: pinned Step 1 sheet +
   identity-first KYC/documents order; full gate PASS (website 245, engine 492
   passed / 1 skipped). One real Stripe KYC name-capture walk remains.
+- Slice 2A is planned to complete KYC outcomes and founder lead alerts. Planning is
+  complete; execution has not started.
 - Site: `https://www.evolutionstables.nz` (Vercel
   `dpl_X1ejSxF3i1MjPCuxtNznFFgQUqub`, functions in `syd1`; rollback
   `dpl_5Y91DD8a5xoJ2LMnpHLKvMn3FjZe`).
