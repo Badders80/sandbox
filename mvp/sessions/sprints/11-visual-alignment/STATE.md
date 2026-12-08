@@ -1,12 +1,13 @@
 # Sprint 11 — Visual alignment
 
-Status: IN REVIEW — production is deployed at `main`/`93bba26`; Slice 2A KYC outcome completion is planned and awaiting Owner `go`.
+Status: EVIDENCE READY — Slice 2A implementation `b62b6c0`; independent audit and live Stripe walk pending.
 
 ## Next action
 
-Review `PLAN.md` § Slice 2A. If accepted, execute Slice 2A from the latest
-`main`; the real Stripe Identity walk becomes Slice 2A acceptance evidence, not
-an isolated untracked test.
+Run the independent audit on Slice 2A from
+`/home/evo/sandbox/mvp/sessions/sprints/11-visual-alignment` against code commit
+`b62b6c0`. After audit PASS and deployment to a review environment, the Owner
+performs one real Stripe Identity document walk.
 
 ## Position in the build
 
@@ -47,10 +48,9 @@ an isolated untracked test.
 - Production Supabase Mulan is `0.01%` min/step with `4.90%` remaining. Only the
   two commercial controls changed; remaining inventory and all other fields are
   unchanged.
-- Slice 2A is planned as one bounded KYC slice: retain/resume the Stripe session,
-  distinguish processing/requires-input/canceled/verified, persist the provider
-  failure reason, send a redacted founder lead alert, and complete the Step 2
-  recovery UI. No implementation has started.
+- Slice 2A is implemented on `sprint-11/2a-kyc-outcomes` at `b62b6c0` in
+  `/home/evo/evolution/engine_v2-worktrees/sprint11-2a`. Migration `00043` is
+  applied locally only; no production database, deployment or merge changed.
 
 ## Decisions
 
@@ -92,7 +92,7 @@ an isolated untracked test.
 
 ## Blockers
 
-- Slice 2A awaits Owner acceptance of the written plan; no code has changed.
+- Slice 2A awaits independent audit and Owner live Stripe Identity walk.
 - One real Stripe KYC name-capture walk remains acceptance evidence for Slice 2A.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.

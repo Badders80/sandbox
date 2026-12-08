@@ -1,103 +1,110 @@
-# Sprint execution — Sprint 11 — Slice 1
+# Sprint execution — Sprint 11 — Slice 2A
 
 Status: EVIDENCE READY
 
 ## Baseline
 
-- Branch: `main`
-- Commit: `86be6fd852c18bbc0704df0adf2ef6154664022b` (Slice 0, accepted and locked)
-- Plan version/commit: `3400457` or later
-- Implementation commit: `08ee746`
-- Review verdict: Owner accepted the six-slice plan in chat, 2026-12-08; accepted
-  and locked Slice 0 in chat, 2026-12-08; Slice 1 audit pending
-- Cast (`CAST.md`): executor = Claude in the Owner's chat (Owner direction,
-  2026-12-08, "amend DESIGN.md and build step 1"); auditor = Owner visual review
+- Branch: `sprint-11/2a-kyc-outcomes`
+- Commit: `93bba266e014cede9985880d9b349f66f7d83af5` (`main`, production)
+- Worktree: `/home/evo/evolution/engine_v2-worktrees/sprint11-2a`
+- Plan version/commit: record `441857f`
+- Review verdict: Slice 2A accepted by Owner in chat, 2026-12-09
+- Implementation commit: `b62b6c0`
+- Cast (`CAST.md`): executor = Codex desktop agent; auditor = Claude in the
+  Owner's separate chat/tab
 
 ## Read first
 
 - `/home/evo/sandbox/mvp/CONTINUE.md`
 - `sessions/sprints/11-visual-alignment/CAST.md`
 - `sessions/sprints/11-visual-alignment/STATE.md`
-- `sessions/sprints/11-visual-alignment/PLAN.md`
-- `sessions/sprints/11-visual-alignment/EXECUTION.md`
-- `website/DESIGN.md` § "Purchase flow — modal sheet and step compositions"
+- `sessions/sprints/11-visual-alignment/PLAN.md` § Slice 2A
+- This file
 
 ## Slice contract
 
-- Slice: `11-1` — Pinned sheet and Step 1 terms
-- Contract: `PLAN.md` § Slice 1, extended by the sheet contract locked in
-  `website/DESIGN.md` (Owner, 2026-12-08)
+- Slice: `11-2A` — KYC outcome completion and founder lead alert
+- Contract: `PLAN.md` § Slice 2A
 
 ## Run binding
 
-- Executor harness/model: Claude (Opus 5.5) in the Owner's Code tab
-- Worktree and baseline commit: `/home/evo/evolution/engine_v2-worktrees/sprint11-slice1`,
-  branch `sprint-11/slice-1-sheet`, base `86be6fd`
-- Why a worktree: a live Codex session was editing `PurchaseJourney.tsx` and
-  `PurchaseModalTrigger.tsx` in the shared checkout at the same time
-- Environment: local website dev server (`:3100`), local engine (`:3001`), local
-  Supabase. The shared checkout's env files were not modified; the worktree
-  carries gitignored local-only values (`WEBSITE_BUY_ENABLED=true`, a local
-  engine internal token, dummy Cloudflare Access values)
+- Executor: Codex desktop agent
+- Worktree: `/home/evo/evolution/engine_v2-worktrees/sprint11-2a`
+- Baseline: `main` / `93bba26`
+- Environment: local engine, website and Supabase; no production migration or
+  deploy until slice gates and Owner acceptance pass
+- Commands to reproduce: see Gates below
 
 ## Bounds
 
-- Source files allowed:
-  - `website/DESIGN.md` — the sheet contract (Owner-approved amendment)
-  - `website/src/components/purchase/PurchaseModalTrigger.tsx`
+- Allowed source:
+  - `supabase/migrations/00043_kyc_outcomes.sql`
+  - `engine/src/lib/stripe.ts`
+  - `engine/src/lib/purchase.ts`
+  - `engine/src/lib/purchaseStore.ts`
+  - `engine/src/lib/purchaseStoreSupabase.ts`
+  - `engine/src/lib/email.ts`
+  - `engine/src/app/api/purchase/identity/route.ts`
+  - `website/src/app/api/purchase/identity/route.ts`
+  - `website/src/lib/engineClient.ts`
+  - `website/src/lib/purchasePreview.ts`
+  - `website/src/components/purchase/Step2Kyc.tsx`
   - `website/src/components/purchase/PurchaseJourney.tsx`
-  - `website/src/components/purchase/Step1Terms.tsx`
+- Allowed tests:
+  - `engine/tests/purchase.test.ts`
+  - `engine/tests/stripe-webhook.test.ts`
+  - `engine/tests/email.test.ts`
   - `website/tests/purchase-journey-visual.test.ts`
-  - `website/tests/listings.test.ts` — the scoped status-key fence exemption
-- Files explicitly out of bounds: APIs, auth actions, database, migrations,
-  legal templates, pricing, the money path, Steps 2–5 internals, and the route
-  page.
+  - `website/tests/kyc-mismatch.test.ts`
+  - `website/tests/purchase-origin.test.ts`
+  - one new targeted Step 2 outcome test if needed
+- Explicitly out of bounds: documents, pricing, checkout, payment, settlement,
+  auth entry, legal templates, MyStable, identity-document storage, manual KYC
+  approval UI, deployment and the temporary `0.01% / 0.50%` rollback.
 
 ## Implementation contract
 
-- Existing behaviour to preserve: live buy trigger, signed-in direct entry,
-  anonymous inline authentication, mobile handoff, modal URL state, keyboard and
-  focus trap, listing statuses, quote selection and stake sync.
-- Framework/library constraints: Next.js 15, React 19, Tailwind v4 and named
-  design tokens only.
-- Data authority: existing listing and account projections. The engine quote is
-  the only source of a figure; the reference sheet's numbers were not copied.
-- Placeholder policy: never fake live listing or auth state.
-- Prohibited shortcuts: no raw palette values, no backend additions, no legacy
-  component port, no second CTA pattern, no copy of the reference sheet's
-  palette, typography, radii, shadows or timings.
+- Preserve: signed-in account binding, browser never supplies account id,
+  returning verified legal-name flow, documents/payment gates, quote and stake.
+- Provider authority: Stripe Identity status and `last_error` are authoritative.
+- Data authority: `accounts.kyc_status` and `accounts.kyc_verified_name`; no
+  identity image, document or selfie data enters this system.
+- Placeholder policy: every screenshot state is fixture/test-derived except the
+  one final Owner live Identity walk.
+- Prohibited shortcuts: no signup-name substitution, no checkbox bypass, no
+  automatic manual verification, no direct browser-to-engine call.
 
 ## Gates
 
-- `pnpm --filter website test -- tests/purchase-modal.test.ts tests/purchase-journey-visual.test.ts`
-  → exit 0 (26 files, 240 tests).
-- `pnpm run test:design` → clean.
-- `pnpm run test:purchase-fences` → PASS.
-- `pnpm verify` → exit 0.
-- Desktop 1280×900 and mobile 390×844 captures for the sheet.
-- Open/close and long-content containment check in the browser.
-
-## Audit binding
-
-- Environment/preconditions: local dev server; screenshots must identify the
-  implementation commit.
-- Commands the auditor must reproduce: the targeted test command, design and
-  purchase fences, `pnpm verify`, and the sprint freshness gate.
+- RED/GREEN tracer: `pnpm --filter engine test -- tests/stripe-webhook.test.ts`
+  (the Vitest script runs the engine suite; the named file is the target).
+- Full targeted engine: `pnpm --filter engine test -- tests/purchase.test.ts tests/stripe-webhook.test.ts tests/email.test.ts`
+- Full targeted website: `pnpm --filter website test -- tests/purchase-journey-visual.test.ts tests/kyc-mismatch.test.ts tests/purchase-origin.test.ts`
+- Database/schema: `just verify-db` with the locally running Supabase stack.
+- Full gate: `pnpm verify`
+- Freshness: `just -f sessions/sprints/justfile check-sprint 11-visual-alignment`
+- Browser: desktop 1280×900 and mobile 390×844 for unverified, pending, verified,
+  missing-name, requires-input and canceled states.
+- Provider: one Owner live Stripe Identity document walk after the deployment
+  decision. No live card charge in this slice.
 
 ## Evidence
 
-`sessions/sprints/11-visual-alignment/EVIDENCE.md` section `11-1` with the
-implementation commit SHA, command output, screenshot paths and the
-mocked/configured/blocked distinctions.
+Update `sessions/sprints/11-visual-alignment/EVIDENCE.md` section `11-2A` with
+raw gate output, screenshots, migration/schema evidence, redacted buyer/founder
+email content and the provider result or explicit blocked-path evidence.
 
 ## Stop conditions
 
-- Any required gate cannot pass after three focused fixes.
-- The change would enter the purchase shell's money path, an API, the database
-  or Steps 2–5 internals.
-- A target file materially diverges from the baseline.
+- Any required gate fails after three focused fixes.
+- A provider/account-state operation cannot be represented without faking state.
+- Work would cross into documents, payment, manual approval UI or production
+  deployment without a new Owner decision.
+- The local database or shared worktree is already materially dirty.
 
-## Completion response
 
-Report only what was implemented, what passed, any remaining limitations, the
-implementation and record commit SHAs, and the exact next Owner/audit action.
+## Completion state
+
+Implemented and mechanically verified. Evidence is recorded under `11-2A` in
+`EVIDENCE.md`. The live Stripe Identity document walk is not performed and remains
+an Owner/manual acceptance gate. No merge or deployment has occurred.

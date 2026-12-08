@@ -471,3 +471,82 @@ builds: PASS
 Remaining gate: one real Stripe Identity document walk must prove the provider
 returns first/last names in the production-like environment. The integrated branch
 is not merged or deployed.
+
+## Slice 2A — KYC outcome completion
+
+- Branch: `sprint-11/2a-kyc-outcomes`
+- Baseline: `main` / `93bba26`
+- Implementation commit: `b62b6c0` (`feat(purchase): complete KYC outcomes and founder alerts`)
+- Migration: `00043_kyc_outcomes.sql`, applied locally; schema gate now expects
+  `00043`.
+
+Implemented:
+
+- Retained Stripe VerificationSession id on the account and reused its refreshed
+  hosted URL for pending/recoverable state instead of creating an unnecessary
+  second session.
+- Stored the latest Stripe `last_error.code` and `last_error.reason`.
+- Mapped provider outcomes explicitly:
+  - `processing` → pending;
+  - `requires_input` → blocked failure with one founder lead alert and one buyer
+    failure email;
+  - `canceled` → unverified/restartable with no fraud/failure email;
+  - `verified` → legal name stored for document compilation.
+- Added the `founder_kyc_failed` email kind with account name/email/id, horse,
+  stake, VerificationSession id, error code/reason, Stripe review link and
+  notification time. The email contains no document, image or selfie data.
+- Returning KYC-verified users now see their stored legal name, an explicit
+  account-person checkbox and `Continue as <legal name>`; the CTA is disabled
+  until checked.
+- Failure UI now says Evolution Stables has been notified only when
+  `kyc_failure_notified_at` is recorded, and ends at **Return to Marketplace**.
+- Documents and Checkout remain blocked unless status is `verified` with a legal
+  name.
+
+Verification:
+
+```text
+pnpm verify: PASS
+website: 28 files, 248 tests passed
+engine: 36 files passed, 1 skipped; 492 tests passed, 1 skipped
+typecheck: PASS
+lint: PASS
+design enforcement: clean
+purchase fences: clean
+email fences: clean (exact five approved kinds)
+builds: PASS
+just verify-db: PASS (schema 00043)
+git freshness/evidence gate: PASS
+```
+
+Browser evidence from implementation commit `b62b6c0`:
+
+```text
+Desktop 1280×900 and mobile 390×844 captures recorded for:
+unverified, pending, verified, failed, cancelled-reset.
+Mobile scrollWidth: 390 for every KYC state.
+Verified-state checkbox: checked=false -> CTA disabled.
+Verified-state checkbox: checked=true  -> CTA enabled.
+Failure state: "Evolution Stables has been notified" + Return to Marketplace.
+```
+
+Captures:
+
+- `evidence/11-2a-desktop-unverified.png`
+- `evidence/11-2a-desktop-pending.png`
+- `evidence/11-2a-desktop-verified.png`
+- `evidence/11-2a-desktop-failed.png`
+- `evidence/11-2a-desktop-cancelled.png`
+- `evidence/11-2a-mobile-unverified.png`
+- `evidence/11-2a-mobile-pending.png`
+- `evidence/11-2a-mobile-verified.png`
+- `evidence/11-2a-mobile-failed.png`
+- `evidence/11-2a-mobile-cancelled.png`
+
+External/provider gate:
+
+- Not run in this execution. One Owner live Stripe Identity document walk remains
+  the manual acceptance step after the slice is deployed to the review
+  environment. No live card charge is part of Slice 2A.
+- Not merged or deployed. The temporary `0.01% / 0.01%` settings remain in place
+  until the post-testing rollback.
