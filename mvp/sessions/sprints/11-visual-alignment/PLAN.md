@@ -34,9 +34,10 @@ path remain unchanged.
   `STATE.md` before the edit.
 - Do not port legacy or HTML implementation. Do not copy its data, palette,
   typography, radii, shadows or timings.
-- The `upfront` public-copy branch remains outside this visual sprint unless the
-  Owner explicitly adds it by amending this plan. There is no live `upfront`
-  listing; current `subscription_float` copy must remain truthful.
+- Owner ruling, 2026-12-08: Sprint 11 supports the `subscription_float` payment
+  model only. The `upfront` public-copy branch is deferred and must not be added
+  to any slice. Current Mulan `subscription_float` copy remains authoritative and
+  truthful.
 
 ## Step-by-step review model
 
@@ -112,9 +113,10 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
   captures; open/close and long-content containment check.
 - Evidence artifact: `EVIDENCE.md` section `11-1` with commit SHA, command output
   and `evidence/11-1-desktop.png`, `evidence/11-1-mobile.png`.
-- Manual or external step: Owner visual review after the slice. If the Owner has
-  not ruled on `upfront`, leave `subscription_float` copy untouched and record the
-  deferred branch; do not infer wording or payment behaviour.
+- Manual or external step: Owner visual review after the slice. The Owner has
+  ruled that `upfront` stays deferred; preserve the existing
+  `subscription_float` copy and add no `upfront` branch, wording or payment-state
+  behaviour.
 - Out of bounds: Step 2 document behaviour, Step 3–5 internals, API calls,
   settlement state, pricing formulas.
 - Hands to next slice: a stable sheet whose body pane can host the Step 2 document

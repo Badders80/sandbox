@@ -1,11 +1,12 @@
 # Sprint 11 — Visual alignment
 
-Status: IN REVIEW — six Step 0–5 contracts written 2026-12-08; Owner review pending.
+Status: IN REVIEW — six Step 0–5 contracts written; `upfront` ruled deferred; Owner review pending.
 
 ## Next action
 
-Owner reviews `PLAN.md`, rules whether the deferred `upfront` copy branch remains
-outside this visual sprint, then accepts the plan and confirms the execution cast.
+Owner reviews `PLAN.md`, then accepts the plan and confirms the execution cast.
+The `upfront` copy branch has already been ruled deferred and is not part of the
+execution scope.
 
 ## Position in the build
 
@@ -28,8 +29,9 @@ outside this visual sprint, then accepts the plan and confirms the execution cas
   Owner direction, 2026-12-08.
 - Backend, API, schema, legal-content and money-path work requires an explicit
   Owner decision before it enters a slice — Owner direction, 2026-12-08.
-- Planner recommendation: leave the `upfront` copy branch outside this visual
-  sprint until the Owner makes the model/copy ruling.
+- Sprint 11 supports `subscription_float` only; `upfront` copy remains deferred
+  — Owner ruling, 2026-12-08. No live upfront listing exists, so the current
+  subscription copy must remain truthful.
 - Sprint 10 execution is deferred until after go-live and removed from Sprint 11's
   critical path — Owner, 2026-12-08.
 
@@ -44,5 +46,3 @@ outside this visual sprint, then accepts the plan and confirms the execution cas
 ## Blockers
 
 - Owner review of the six-slice plan.
-- Owner decision on whether the `upfront` copy branch is deferred or added by
-  plan amendment.

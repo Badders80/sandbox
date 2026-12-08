@@ -11,7 +11,7 @@ Owner scope decision.
 | **Historical completed records** | **LIVE 2026-12-08:** **Prudentia** and **First Gear** are published `completed` records on `/marketplace/prudentia` and `/marketplace/first-gear`, with explicit historical provenance notes and no commercial terms. | Done (`3b2c72a`, migration `00041`). |
 | **Lady Ketchikan** | **LIVE 2026-12-08:** published `COMING SOON` from her horse profile with no DSL, blurred terms and `KEEP ME POSTED`. | Done (`4f84a95`, migration `00042`). |
 | **Other 2 horses** | **Hottathanafantasy** remains parked (potential `fully_allocated` / Sold Out); **I Stole A Manolo** remains parked. | Separate Owner scope decision. |
-| **`upfront` public copy** | Engine and DB support `upfront`; `Step1Terms.tsx` sub-captions are hardcoded to `subscription_float`. `MODEL.md` still says both models are required for the first sale; only `subscription_float` has run. | Before publishing any `upfront` (≤5-month) listing, or in Sprint 11 if the Owner rules on `MODEL.md`. |
+| **`upfront` public copy** | **DEFERRED 2026-12-08:** the current go-live and Sprint 11 support `subscription_float` only. Engine and DB support remains unchanged; `Step1Terms.tsx` copy stays truthful to `subscription_float`, and no `upfront` caption branch enters the visual sprint. | Before publishing any `upfront` (≤5-month) listing or changing the payment-model contract. |
 | **Promotion DoD, tracking, campaign assets** | Deferred until the operator walk and visual pass settle. | After Sprints 10–11. |
 | **Credential rotation** | Founder-managed; absolute last action. | Founder picks the window just before public promotion. |
 
