@@ -14,15 +14,18 @@ Owner scope decision.
 | **`upfront` public copy** | **DEFERRED 2026-12-08:** the current go-live and Sprint 11 support `subscription_float` only. Engine and DB support remains unchanged; `Step1Terms.tsx` copy stays truthful to `subscription_float`, and no `upfront` caption branch enters the visual sprint. | Before publishing any `upfront` (≤5-month) listing or changing the payment-model contract. |
 | **Promotion DoD, tracking, campaign assets** | Deferred until the operator walk and visual pass settle. | After Sprints 10–11. |
 | **Credential rotation** | Founder-managed; absolute last action. | Founder picks the window just before public promotion. |
+| **Execution record** | **DEFERRED 2026-12-09:** the buyer accepts a preview pack whose contract id reads `DRAFT — NOT ASSIGNED`, and checkout recompiles with a real id, so the accepted hash is not the executed hash. Acceptance is recorded once at checkout, so an accepted-then-abandoned buyer leaves no trace. The SA refers to an "Application Form" that does not exist. Full scope and cost: `sessions/sprints/11-visual-alignment/PLAN.md` § Deferred beyond Sprint 11. | Separate Owner scope decision. Needs engine, database and possibly legal-text work; each item needs its own decision recorded before any edit. |
+| **Private vault for accepted declarations** | **DEFERRED 2026-12-09:** `MODEL.md` requires a local private vault for accepted declarations and executed packs. The R2 pack archive exists; the declarations half does not. | Separate Owner scope decision. |
 
 ## Deferred to Sprint 11 (`11-visual-alignment`)
 
 - `Step5Confirm.tsx` (390px): contract ref wraps; `VIEW MYSTABLE` stacks over `OPEN MYSTABLE →`.
-- `Step2Documents.tsx`: `.legal-doc` renders raw `|` pipe tables.
+- `Step3Documents.tsx`: `.legal-doc` renders raw `|` pipe tables and raw `##`/`**` Markdown. **Owned by Slice 3.**
 - `Step1Terms.tsx`: caption branching on `paymentModel`.
 - `mystable/page.tsx:74`: legacy `bg-gold` on `Download Investor Pack`.
 - `EntryGateModal.tsx:53`: `GET STARTED` opens on `signin`; `NameConfirmation` hard-reloads.
 - Six purchase-review nuggets: amber (not red) failed-KYC state with Contact/Back; `settling` drops the MyStable exit; PDS acceptance reads "I, <confirmed name>, …"; optional QR on Identity handoff; declined-payment alert carries Try again; MyStable KYC-failed banner and post-purchase greeting.
+- `website/DESIGN.md` §§7–8 and Rules 29–31 still describe the pre-identity-first step order. **Owned by Slice 3.**
 
 ## Operational parking lot (manual by design)
 

@@ -64,7 +64,9 @@ ends with desktop and 390px captures, current gate output, an implementation
 commit and an updated `STATE.md`. Stop there for Owner review before the next
 slice. Step 2 is the identity gate that settles the legal name before the pack
 exists; Slice 2A completes its provider outcomes and lead capture before
-Documents.
+Documents; Slice 3 makes the documents readable. The execution-record work that
+would make accepted bytes equal executed bytes is deferred beyond this sprint —
+see § Deferred beyond Sprint 11.
 
 If a slice exposes a required backend or data change, stop, record the exact
 dependency in `STATE.md`, and report it to the Owner. Do not solve it inside this
@@ -257,36 +259,135 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
 
 ## Slice 3 — Investor Pack documents
 
-- Serves: the major Step 3 visual and interaction correction.
-- Entry state: Slice 2 accepted by the Owner; KYC legal name present.
-- Build: `website/src/components/purchase/Step3Documents.tsx` and the narrow Step 3
-  wiring in `PurchaseJourney.tsx`. Add a local safe renderer for the compiled PDS/SA
-  Markdown under the purchase component tree; render headings, paragraphs,
-  emphasis, lists and legal tables without raw Markdown or unsanitised HTML. Start
-  with both panels closed; show the KYC-verified legal name as read-only context;
-  hide the asset intro while a document is open; let the active `.legal-doc`
-  flex-fill the pane; add the Scroll to read bar; move declarations inside SA; use
-  name-bound acceptance copy; auto-advance PDS → SA. Add or update
-  `website/tests/purchase-step3-documents.test.ts`,
-  `website/tests/kyc-mismatch.test.ts` and `purchase-journey-visual.test.ts`.
-- Pass condition: no `##` or pipe-table syntax appears in rendered output; only one
-  document is expanded; scroll-to-read visibly unlocks the correct tick; the KYC
-  legal name is read-only and matches the signature; declarations and acceptance
-  follow the document flow; PDS acceptance advances to SA; all server gates remain
-  intact.
-- Gates: common gates plus targeted Step 3 tests; captures of the landing, PDS
-  open, SA open, declarations and 390px states.
-- Evidence artifact: `EVIDENCE.md` section `11-3` with commit SHA, parser/test
-  output, fresh acceptance walk output and
-  `evidence/11-3-{desktop,mobile}-{landing,pds,sa,declarations}.png`.
-- Manual or external step: Owner reviews Step 3 specifically and may request
-  density/copy refinements. The compiled legal payload remains the authority; if
-  it lacks structure the renderer needs, stop and report the data gap rather than
-  rewriting legal content.
-- Out of bounds: legal generation/compilation, API routes, legal-template text,
-  account mutation, KYC, payment and settlement.
-- Hands to next slice: a verified document flow that preserves all existing
-  acceptance evidence and state transitions.
+- Status: PLANNED — Owner `go` required. No implementation has started.
+- Serves: the Step 3 correction. The buyer reads the compiled PDS and SA as
+  documents, not as Markdown source, and signs one document at a time.
+- Entry state:
+  - Slice 2A is live on production `main` at `5383028`, schema `00044`, Fly `v35`.
+  - The focused re-audit of the Slice 2A name-policy correction has passed. Slice 3
+    does not start before it does; a failed audit returns to Slice 2A.
+  - The buyer account carries `kyc_status = verified`,
+    `kyc_verified_name = ALEXANDER BADDELEY` (contract name: first name plus
+    complete surname) and `kyc_identity_name = ALEXANDER RICHARD BADDELEY`
+    (complete Stripe verified name, audit source only).
+  - The pinned sheet from Slice 1 (`08ee746`) is accepted and unchanged.
+  - `website/DESIGN.md` has been amended and renumbered in its own documentation
+    commit before this slice starts: §7–8 and Rules 29–31 still describe the
+    pre-identity-first order (`Step 2 — Documents`, `Step 3 — Identity gate`, the
+    eyebrow list `Investment terms, Verify & sign, Identity check`, the removed
+    name-confirmation `Edit` toggle, and `Step3Kyc` in Rule 30's drift note).
+    The authority must describe Step 2 identity and Step 3 documents before any
+    component is written against it.
+- Build:
+  - `website/src/components/purchase/legalMarkdown.tsx` (new): a local safe
+    renderer that turns the compiled PDS/SA Markdown into React elements. It emits
+    no HTML string, uses no `dangerouslySetInnerHTML`, adds no dependency and
+    sanitises nothing, because there is nothing to sanitise. Supported syntax,
+    bounded by what the corpus actually contains: `#`/`##`/`###` headings,
+    paragraphs, `**bold**`, unordered lists with one nested level, ordered lists,
+    pipe tables of two or three columns with the `:---` alignment row dropped,
+    `---` horizontal rules, and hard breaks from two trailing spaces. Any other
+    construct renders as literal text — never silently dropped.
+  - `website/src/components/purchase/Step3Documents.tsx`: recompose around that
+    renderer. Both panels start closed. The KYC contract name is read-only context
+    above the panels. The asset intro is hidden while a document is open, and the
+    active `.legal-doc` flex-fills the pane. A `bg-legal-surface-alt` Scroll to read
+    bar sits at the foot of the paper and the tick unlocks only once the buyer has
+    reached the end of that document's rendered content. The four NZTR
+    declarations live inside the SA panel, before the final bound-by sentence, and
+    are ticked individually — there is no bulk "Select all". Acceptance copy is
+    name-bound (`I, <contract name>, agree to be bound by this document`). Accepting
+    the PDS advances to the SA.
+  - `website/src/components/purchase/PurchaseJourney.tsx`: narrow wiring only.
+    Remove `onSelectAllDeclarations` and `selectAllDeclarations`. Keep the
+    `legalComplete` gate and the existing acceptance snapshot untouched — the
+    snapshot stays client-side and the server still records acceptance at
+    checkout, which is the Owner-confirmed position for this slice.
+  - Tests: new `website/tests/purchase-step3-documents.test.ts`; update
+    `website/tests/kyc-mismatch.test.ts`; update the `09D — Step 3 documents
+    contract` block in `website/tests/purchase-journey-visual.test.ts`, which today
+    asserts that `Select all` and `onSelectAllDeclarations` exist.
+- Pass condition:
+  - No `##`, `|---|`, `**` or other Markdown token appears in the rendered output
+    of either document.
+  - The renderer produces the same document structure as
+    `engine/scripts/render-legal-pdf.py`, which is the reference implementation of
+    these semantics for the same corpus: the same heading levels, the same
+    two-level bullets, the same tables with alignment rows dropped, the same bold
+    runs and the same hard breaks.
+  - Only one document is expanded at a time; accepting the PDS opens the SA; the
+    SA stays locked until the PDS is read and accepted.
+  - The Scroll to read bar is visible for an unread document, and the tick it
+    unlocks is the tick for that document.
+  - The four declarations are inside the SA, each ticked individually, and no bulk
+    select control exists.
+  - The name shown as read-only context is the contract name, and it is the same
+    string that compiles into the SA signatory row.
+  - The `Accept & Complete` CTA stays disabled until both documents and all four
+    declarations are accepted, and every server-side gate still holds.
+- Gates: common gates plus the targeted Step 3, KYC-mismatch and journey-visual
+  tests; captures of the landing, PDS open, SA open, declarations and 390px states.
+- Evidence artifact: `EVIDENCE.md` section `11-3` with implementation SHA,
+  renderer and test output, the fresh acceptance walk output, the Owner PDF parity
+  note and `evidence/11-3-{desktop,mobile}-{landing,pds,sa,declarations}.png`.
+- Manual or external step: Owner reviews Step 3 visually and may request
+  density or copy refinements. Owner also compares the on-screen PDS/SA against the
+  executed Investor Pack PDF in the same walk and records the result, so the
+  browser reader and the delivered document are known to agree. The compiled legal
+  payload remains the authority; if it lacks structure the renderer needs, stop and
+  report the data gap rather than rewriting legal content.
+- Known limitation in this slice, owned and deferred: the hash shown at Step 3 is
+  the hash of the preview pack, whose contract id still reads `DRAFT — NOT
+  ASSIGNED`. It does not equal the executed hash shown at Step 5, because the pack
+  is recompiled with a contract id at checkout. The reader must state the hash as
+  the hash of the document on screen and never as the hash of the sale. Closing
+  that gap is the deferred execution-record work below.
+- Out of bounds: legal generation and compilation, engine, database, migrations,
+  API routes, legal-template text, the legal-pack version, account mutation, KYC,
+  payment, settlement, and the deferred execution-record work.
+- Hands to next slice: a document flow the buyer can actually read, with every
+  existing acceptance state transition and server gate preserved.
+
+## Deferred beyond Sprint 11 — execution record
+
+Owner-decided on 2026-12-09 and deliberately outside the visual boundary. Each
+item needs an Owner decision recorded in `STATE.md` before any edit, and each is
+engine, database or legal-text work.
+
+- Accepted bytes must equal executed bytes. Allocate the contract id at the first
+  pack compile, pin the execution date, compile once and persist the Markdown and
+  hashes, then reuse those bytes at checkout. Today the preview compiles with
+  `contract.id = DRAFT — NOT ASSIGNED` and the checkout recompiles with a real id,
+  so the hash the buyer accepts is not the hash that executes. The contract id
+  belongs to the purchase attempt, not to each pack, so a stake change does not
+  mint a new one; abandoned attempts orphan ids, so the allocator must scan
+  reservations as well as sales.
+- One immutable acceptance record per document, written at the moment of
+  acceptance: account, dsl, stake, contract id, document hash, accepted_at. Today
+  acceptance is recorded once at checkout-open and a buyer who accepts then
+  abandons leaves no server-side trace. `checkout_sessions` cannot hold this
+  record, because the checkout row does not exist yet at Step 3. The read-to-end
+  state is never sent to the server and stays a UX affordance, not evidence.
+- The executed PDF's signatory block should be rendered from that acceptance
+  record — name, real timestamp, document hash — rather than compiler-populated,
+  so the delivered document carries evidence of a person rather than a filled-in
+  field.
+- The SA refers to "the Application Form" in §3 and in Execution, and no such
+  document exists in this product; PDS §19 correctly says "by executing this
+  agreement online". Cheapest closure is to name the online acceptance record as
+  the Application Form, which makes the SA sentence true without editing legal
+  prose. Amending the SA instead costs a legal-pack version bump, a
+  `SHA256SUMS` re-pin and a `PINNED_HISTORICAL_PACK_FILES` entry for `1.0.5`.
+  The same pass should reconcile PDS §19's seven confirmations with the four
+  ticked declarations.
+- `MODEL.md` requires a local private vault for accepted declarations and
+  executed packs. The R2 pack archive exists; the declarations half does not. The
+  acceptance record lands in Supabase, which `MODEL.md` accepts as operational
+  authority, but the vault half is unimplemented and the Owner must decide whether
+  it stays that way.
+- Latent divergence to watch: `render-legal-pdf.py` rewrites a spaced em dash to
+  a comma. The current corpus contains none, so reader and PDF agree today, but a
+  future legal-text edit could silently change the delivered document.
 
 ## Slice 4 — Checkout gate
 

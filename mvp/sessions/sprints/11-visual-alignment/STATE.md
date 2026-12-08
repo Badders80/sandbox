@@ -1,12 +1,14 @@
 # Sprint 11 — Visual alignment
 
-Status: EVIDENCE READY — Slice 2A first-and-last name correction `5383028` is live; focused re-audit pending.
+Status: EVIDENCE READY — Slice 2A live at `5383028`; focused re-audit pending; Slice 3 contract written and PLANNED.
 
 ## Next action
 
-Audit the name-policy correction at `5383028` against the updated schema and
-production data, then close Slice 2A or report findings. Do not start Slice 3
-until the focused re-audit passes.
+Close the focused re-audit of the name-policy correction at `5383028` against the
+updated schema and production data. Then, once it passes, take the Owner `go` on
+the Slice 3 contract in `PLAN.md` § Slice 3, amend `website/DESIGN.md` to the
+identity-first step order in its own documentation commit, and execute Slice 3 —
+the Step 3 document reader. Do not start Slice 3 before the re-audit passes.
 
 ## Position in the build
 
@@ -50,6 +52,24 @@ until the focused re-audit passes.
 - Slice 2A is implemented on `sprint-11/2a-kyc-outcomes` at `b62b6c0` in
   `/home/evo/evolution/engine_v2-worktrees/sprint11-2a`. Migration `00043` is
   applied locally only; no production database, deployment or merge changed.
+- Slice 2A is live on production. Code `main` at `5383028`; migration
+  `00044_kyc_identity_name.sql`; Fly engine `v35` healthy in `syd`. Production
+  account: `kyc_status = verified`, `kyc_identity_name = ALEXANDER RICHARD
+  BADDELEY` (Stripe audit source), `kyc_verified_name = ALEXANDER BADDELEY`
+  (contract name — first name plus complete surname).
+- The Owner live Stripe Identity walk passed on production and is recorded in
+  `EVIDENCE.md` § Slice 2A.
+- Slice 3 contract is written in `PLAN.md` § Slice 3 and is PLANNED, not started.
+  It is visual only: a local safe Markdown renderer under the purchase component
+  tree, one document open at a time, a Scroll to read bar, the four NZTR
+  declarations inside the SA ticked individually with no bulk select, name-bound
+  acceptance copy and PDS → SA auto-advance. Acceptance stays recorded at
+  checkout, as today.
+- `website/DESIGN.md` still describes the pre-identity-first step order (§7–8 and
+  Rules 29–31 name Documents as Step 2 and identity as Step 3, the eyebrow list
+  is out of order, the removed name-confirmation `Edit` toggle is still
+  described, and Rule 30 cites the renamed `Step3Kyc`). Slice 3 requires that
+  amendment in its own documentation commit before any component is written.
 
 ## Decisions
 
@@ -83,6 +103,25 @@ until the focused re-audit passes.
 - Round 2 independent audit (`d748756`) accepts the Slice 2A implementation and
   mechanical gates. Slice 2A remains at `AUDIT PASS`, not `COMPLETE`, until the
   live Identity walk is evidenced — Owner direction, 2026-12-09.
+- Owner ruling, 2026-12-09: use the first name plus the complete surname as the
+  contract name on the UI, the PDS/SA and the signature; retain Stripe's complete
+  verified name as the audit source only. Implemented at `5383028` with migration
+  `00044`.
+- Owner ruling, 2026-12-09: Slice 3 is a visual slice only. Acceptance is
+  recorded at checkout as it is today; no per-document acceptance record, pack
+  freeze or legal-text edit enters this slice.
+- Owner ruling, 2026-12-09: the execution-record work — accepted bytes equal to
+  executed bytes, one immutable acceptance record per document, an executed-PDF
+  signatory block rendered from that record, and closing the SA's "Application
+  Form" gap — is deferred beyond Sprint 11 and recorded in `PLAN.md` § Deferred
+  beyond Sprint 11. Each item needs its own Owner decision before any edit.
+- Owner ruling, 2026-12-09: the four NZTR declarations are ticked individually
+  and the bulk "Select all" control is removed, so each statutory declaration is
+  separately affirmed.
+- Owner ruling, 2026-12-09: the buyer does not retype the legal name. Stripe
+  Identity verifies it against the identity document, and the KYC-linked name
+  compiles into and signs the PDS/SA, so the buyer is never asked to re-enter a
+  name that was already verified. `e759296` is not reopened.
 
 
 ## Scope amendments
@@ -107,11 +146,18 @@ until the focused re-audit passes.
 
 ## Blockers
 
-- Slice 2A is live on production at `www.evolutionstables.nz`; migration `00043`
-  is applied to the production Supabase pilot and Fly engine `v34` is healthy.
+- Slice 2A is live on production at `www.evolutionstables.nz`; migrations `00043`
+  and `00044` are applied to the production Supabase pilot and Fly engine `v35` is
+  healthy.
 - Owner live Stripe Identity walk passed: production account is `verified` and
-  Stripe returned the legal name. The remaining decision is whether the middle
-  name is omitted from the document/signature name.
-- Focused re-audit of name-policy correction `5383028` is pending.
+  Stripe returned the legal name. The name policy is settled and implemented.
+- Focused re-audit of name-policy correction `5383028` is pending and gates the
+  start of Slice 3.
+- `website/DESIGN.md` needs the identity-first step-order amendment before
+  Slice 3 can be implemented against a correct authority.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.
+- The Step 3 hash shown to the buyer is the preview pack's hash, whose contract id
+  still reads `DRAFT — NOT ASSIGNED`; it does not equal the executed hash shown at
+  Step 5. This is owned and deferred to the execution-record work, and the reader
+  must not present the preview hash as the hash of the sale.
