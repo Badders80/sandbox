@@ -112,6 +112,142 @@ The live listing projection contains no pre-purchase PDS/SA document URLs.
 No link or backend field was fabricated. The existing legal-disclosure copy remains,
 and document access stays inside the verified purchase flow and MyStable.
 
+## 11-1 — Pinned sheet and Step 1 terms
+
+Status: EVIDENCE READY — awaiting Owner visual review.
+
+- Implementation commit: `08ee746` (`feat(website): rebuild the purchase sheet and Step 1 terms`).
+- Branch: `sprint-11/slice-1-sheet`, cut from `86be6fd` in the worktree
+  `/home/evo/evolution/engine_v2-worktrees/sprint11-slice1`.
+- Record commit: this record commit.
+- Scope: the shared sheet anatomy, Step 1's composition, one back control, and
+  the removal of the page-scale heading, the duplicate Back row and the
+  persistent horse/pricing card. `website/DESIGN.md` carries the new contract
+  ("Sheet contract — what every step inherits").
+- No API, engine, schema, legal-template, pricing or money-path change. Every
+  figure on the sheet still comes from the engine quote.
+
+### Targeted tests
+
+Command:
+
+`pnpm --filter website test -- tests/purchase-modal.test.ts tests/purchase-journey-visual.test.ts`
+
+Current output:
+
+```text
+Test Files  26 passed (26)
+Tests       240 passed (240)
+```
+
+The suite is green at 240 tests (235 before this slice; five new assertions
+cover the sheet anatomy, the single back control, the Step 1 card grid and the
+footer fine print).
+
+### Design and purchase fences
+
+`pnpm run test:design`
+
+```text
+design enforcement: clean (158 files scanned, theme file exempt)
+```
+
+`pnpm run test:purchase-fences`
+
+```text
+purchase fences: clean (7 rule groups)
+```
+
+### Full verification
+
+`pnpm verify` exited 0. Current output included:
+
+```text
+website test: Test Files 26 passed (26)
+website test: Tests 240 passed (240)
+engine test: Test Files 36 passed | 1 skipped (37)
+engine test: Tests 490 passed | 1 skipped (491)
+website build: ✓ Compiled successfully
+engine build: ✓ Compiled successfully
+```
+
+### Browser verification
+
+Local worktree stack: website dev server on `:3100`, local engine on `:3001`,
+local Supabase. A throwaway local account (`slice11.visual@example.co.nz`) was
+created through the real entry gate; no production system was touched.
+
+Desktop `1280×900` (desktop modal over the horse page, `?buy=1`):
+
+```json
+{"dialog":{"x":384,"y":24,"width":512,"height":852},
+ "footer":{"top":781.75,"bottom":875},
+ "pane":{"scrollHeight":643,"clientHeight":624}}
+```
+
+The sheet is 512px wide, starts 24px from the top and ends 24px from the
+bottom; the footer is pinned to the sheet's bottom edge and the body pane is
+the only scrolling region.
+
+Live quote behaviour through the new stepper (`+` from 0.1% to 0.2%):
+
+```text
+PRICE $13 NZD · Per month, for a 0.2% stake
+INITIAL PAYMENT $65 NZD
+MONTHLY THEREAFTER $13 NZD
+url: /marketplace/mulan-the-brave?buy=1&view=terms&stake=0.2
+```
+
+Close (`✕`) returns to the horse page and drops `buy=1`.
+
+Mobile `390×844` (`/marketplace/mulan-the-brave/invest`):
+
+The sheet starts below the 112px fixed nav, fills the viewport, and keeps the
+header and footer pinned while the pane scrolls.
+
+### Screenshots
+
+```text
+evidence/11-1-desktop.png        PNG 1280x900
+evidence/11-1-mobile.png         PNG 390x844
+```
+
+### Decisions recorded
+
+- The reference sheet is a style guide with stale data. Its layout, wording and
+  density were adopted; its figures were not. The live listing's campaign term
+  is **Jun 2027** and its initial payment is **$33** — the reference sheet's
+  Jun 2028 and $35 are mock values.
+- The reference sheet's "Returns are distributed quarterly" and "22 months with
+  option to extend" claims have no live source and were not copied. The
+  governance card keeps the engine's refund sentence and the NZTR syndicator
+  line.
+- The step eyebrow now reads `INVESTMENT TERMS` (was `INVEST`) and the
+  progress track tells a completed segment (`status-active`) from the active
+  one (`gold`) by colour.
+- `website/tests/listings.test.ts` fences status keys out of every component
+  except the theme and `src/lib/status.ts`. DESIGN.md's locked purchase-sheet
+  contract (`245a65e`, newer than the fence) prescribes `bg-status-active` for a
+  completed progress segment and `text-status-active` for a positive investor
+  return. The fence now strips exactly those two class names for exactly those
+  two files; every other status key stays closed to them.
+
+### Limitations
+
+- The sheet is implemented on branch `sprint-11/slice-1-sheet` in a worktree, not
+  on `main`: another agent session was editing `PurchaseJourney.tsx` and
+  `PurchaseModalTrigger.tsx` in the shared checkout at the same time. The
+  branch is cut from `86be6fd` and needs a merge or cherry-pick.
+- Step 4 still owns its own `Pay` CTA inside `Step4Checkout` and the Step 4
+  footer carries no action; Step 5's footer carries only the settlement status
+  and the support exit, because the ownership exits live in its body. Both move
+  in their own slices.
+- `heroUrl` is still on the journey's prop contract but no surface reads it
+  now that the persistent summary card is gone.
+- Local capture needed three gitignored local-only env values in the worktree
+  (`WEBSITE_BUY_ENABLED=true`, a local engine internal token, and dummy
+  Cloudflare Access values). The shared checkout's env files were not changed.
+
 
 ## Purchase latency remediation — post-Slice 0
 

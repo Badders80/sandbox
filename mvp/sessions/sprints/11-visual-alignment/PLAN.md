@@ -24,7 +24,10 @@ path remain unchanged.
 ## Authority and boundaries
 
 - `website/DESIGN.md` §7–§8 and Rules 28–31 are the visual authority. The locked
-  purchase-sheet amendment is commit `245a65e`.
+  purchase-sheet amendment is commit `245a65e`; the sheet contract every step
+  inherits (title, eyebrow labels, one back control, definite shell height, pane
+  gutters, currency unit, Step 1 fine print) is the amendment Slice 1 carries at
+  `08ee746`.
 - V2 remains the behavioural authority: engine quote, legal-pack compilation,
   account/name confirmation, URL and session state, KYC, checkout and settlement.
 - Allowed changes are component composition, CSS classes using existing tokens,
