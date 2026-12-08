@@ -438,3 +438,36 @@ Captures:
 - `evidence/11-integration-step1-mobile.png`
 
 Not deployed. Awaiting Owner acceptance of the integrated preview.
+
+
+## Independent review remediation
+
+- Follow-up commit: `bc5a0f6`
+  (`fix(purchase): recover verified accounts missing legal names`).
+- Official Stripe OpenAPI verification: document options support
+  `allowed_types`, `require_id_number`, `require_live_capture`, and
+  `require_matching_selfie`; there is no `options[document][name]` field. The
+  review's first blocker would send an unsupported parameter.
+- Verified accounts with `kyc_verified_name = NULL` can now start a new Identity
+  session instead of dead-ending in a verified state.
+- The KYC footer exposes `Re-run identity verification` when verified identity has
+  no legal name.
+- Purchase entry now returns to Terms after sign-in.
+- Active purchase entry no longer routes through `/login/confirm-name`.
+
+Combined gate after remediation:
+
+```text
+pnpm verify: PASS
+website: 27 files, 243 tests passed
+engine: 36 files passed, 1 skipped; 492 tests passed, 1 skipped
+typecheck: PASS
+lint: PASS
+design enforcement: clean
+purchase fences: clean
+builds: PASS
+```
+
+Remaining gate: one real Stripe Identity document walk must prove the provider
+returns first/last names in the production-like environment. The integrated branch
+is not merged or deployed.

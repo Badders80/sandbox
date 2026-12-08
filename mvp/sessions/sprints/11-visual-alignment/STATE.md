@@ -1,14 +1,13 @@
 # Sprint 11 — Visual alignment
 
-Status: EVIDENCE READY — Slice 1 and identity-first flow integrated at `bcebcbb`; Owner review pending.
+Status: EVIDENCE READY — integrated flow reviewed and hardened at `bc5a0f6`; live KYC walk pending.
 
 ## Next action
 
-Owner reviews the integrated preview and the two new captures:
-`evidence/11-integration-step1-desktop.png` and
-`evidence/11-integration-step1-mobile.png`, plus the KYC→documents transition. If
-accepted, merge `sprint-11/integration` to `main`, push, and deploy. Slice 2 does
-not start before that.
+Run one real Stripe Identity walk on the integrated branch to confirm a supported
+NZ document returns `verified_outputs.first_name` and `last_name`, then verify the
+PDS/SA compile from `kyc_verified_name`. After that Owner gate, accept the
+integrated preview and merge `sprint-11/integration` to `main`, push, and deploy.
 
 ## Position in the build
 
@@ -36,6 +35,12 @@ not start before that.
   typecheck, lint, all fences and both builds clean.
 - Integrated preview confirms pinned Step 1 sheet, Step 2 KYC with verified legal
   name, Step 3 documents, and no 390px horizontal overflow.
+- Independent review remediation committed at `bc5a0f6`: verified accounts with
+  no captured legal name can re-run Identity; purchase entry returns to Terms;
+  retired confirm-name routing removed from the active purchase entry.
+- Review correction: Stripe document verification has no `options[document][name]`
+  parameter. First/last names are automatic verified outputs for supported document
+  checks; the code retrieves them with `expand[]=verified_outputs`.
 
 ## Decisions
 
@@ -65,4 +70,5 @@ not start before that.
 
 ## Blockers
 
+- One real Stripe KYC name-capture walk on the integrated branch.
 - Owner acceptance of the integrated preview before production deployment.
