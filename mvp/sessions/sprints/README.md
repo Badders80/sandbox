@@ -13,7 +13,7 @@ handoff lines. Sprint numbers keep two digits; the slice is one letter.
 ## Lifecycle
 
 ```text
-DRAFT → IN REVIEW → APPROVED → EXECUTING → EVIDENCE READY → COMPLETE
+DRAFT → IN REVIEW → APPROVED → EXECUTING → EVIDENCE READY → AUDIT PASS → COMPLETE
 ```
 
 Any non-terminal state may enter `BLOCKED` when an external gate prevents
@@ -41,6 +41,12 @@ gates by updating `STATE.md`; chat approval is not the record.
    auditor and a `REVIEW.md` round are required only when a gate is not a pure
    command with a stated result — a manual walk, an external provider, or Owner
    taste. Command-gated slices need only the re-run and its raw output.
+8. A passing audit sets `STATE.md` to `AUDIT PASS` only after the executor or
+   planner propagates the verdict into `STATE.md` and `CONTINUE.md`. The auditor
+   writes `REVIEW.md`; it does not edit the active pointer.
+9. `AUDIT PASS` means the implementation is accepted. It does not mean the slice
+   is `COMPLETE` when a manual or external gate remains. `COMPLETE` requires every
+   manual/external gate named in the slice contract to be evidenced.
 
 ## Code and record commits
 
@@ -131,6 +137,10 @@ Rules:
 - An audit chat does not rewrite `CAST.md`; it records its harness/model in
   `REVIEW.md` and leaves the execution cast intact.
 - A mid-chat role or harness change is written to `CAST.md` once, when it happens.
+- An independent auditor must be a separate chat/session that did not execute the
+  slice. If the Owner overrides the cast, the auditor records the override and
+  actual harness in `REVIEW.md`; the Owner/planner records the same override in
+  `CAST.md` when propagating the verdict.
 
 ## Slice contract
 
@@ -161,6 +171,17 @@ forming a broad qualitative opinion on every changed line.
 it; it names the slice and records only the run-specific binding (baseline
 commit, environment, exact commands). A copied contract is a second source that
 can drift.
+
+## Scope amendments
+
+Owner-approved scope changes are recorded in `STATE.md` before an audit. The entry
+names the files added to the slice, the reason they are required, and what remains
+out of bounds. `EXECUTION.md` may reference that amendment but does not create a
+second scope authority.
+
+An auditor checks the amended boundary; it does not waive an out-of-bounds change
+on the Owner's behalf. A scope change that is not recorded in `STATE.md` is a
+governance finding.
 
 ## Evidence law
 
@@ -264,7 +285,8 @@ Inside one chat, no handoff line is needed — just continue.
 |---|---|
 | Planner (plan ready) | `Next: (optional) review /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder>/PLAN.md against /home/evo/sandbox/mvp/DOD.md and /home/evo/sandbox/mvp/BACKLOG.md.` |
 | Executor (ready for slice audit) | `Next: follow /home/evo/sandbox/mvp/sessions/sprints/AUDITOR-PROMPT.md to audit Slice <sprint><slice> in /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> against commit <sha>.` |
-| Auditor - PASS | `Completed: The audit on Slice <sprint><slice> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and PASS; Next: you are clear to start Slice <next-sprint><next-slice> of <sprint-folder>.` |
+| Auditor - implementation PASS, acceptance gate open | `Completed: The implementation audit on Slice <sprint><slice> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and PASS; Next: executor/planner propagate the verdict, then complete the remaining <manual/external gate>; do not start Slice <next-sprint><next-slice> until it is evidenced.` |
+| Auditor - full PASS | `Completed: The audit on Slice <sprint><slice> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and PASS with every named gate evidenced; Next: executor/planner propagate AUDIT PASS and push the record, then start Slice <next-sprint><next-slice>.` |
 | Auditor - FAIL | `Completed: The audit on Slice <sprint><slice> of /home/evo/sandbox/mvp/sessions/sprints/<sprint-folder> (commit <sha>) was run and FAIL; Next: resolve the findings in REVIEW.md Round <N> before advancing.` |
 
 The authoritative entry files are `/home/evo/sandbox/mvp/CONTINUE.md` (active

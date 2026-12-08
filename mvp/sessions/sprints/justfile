@@ -15,7 +15,7 @@ cast-check sprint=default_sprint:
 	set -euo pipefail
 	echo "=== CAST.md check ({{sprint}}) ==="
 	status="$(grep -m1 '^Status:' {{SPRINTS}}/{{sprint}}/STATE.md | sed 's/^Status:[[:space:]]*//')"
-	if ! grep -Eqi '^(executing|evidence ready|slice)' <<<"$status"; then
+	if ! grep -Eqi '^(executing|evidence ready|slice|audit pass)' <<<"$status"; then
 	  echo "SKIP: CAST.md (planning stage: $status)"
 	  exit 0
 	fi

@@ -22,6 +22,11 @@ Status: <one lifecycle state> — <what just happened> (<date>)
 
 - <Decision> — <why, and who made it, with date.>
 
+## Scope amendments
+
+- None. Owner-approved deviations record the added files, reason and remaining
+  out-of-bounds surface here before audit.
+
 ## Artifacts
 
 - Cast: `CAST.md`
@@ -41,8 +46,9 @@ Rules:
 - Rewrite this file at the end of every run. Do not append dated history;
   history lives in git and in `sessions/archive/`.
 - The Status line starts with a lifecycle word (`DRAFT`, `IN REVIEW`, `APPROVED`,
-  `EXECUTING`, `EVIDENCE READY`, `COMPLETE`, `BLOCKED`) so the freshness gate can
-  read it.
+  `EXECUTING`, `EVIDENCE READY`, `AUDIT PASS`, `COMPLETE`, `BLOCKED`) so the
+  freshness gate can read it. `AUDIT PASS` is non-terminal until every manual or
+  external gate is evidenced.
 - A terminal status names the sprint that follows. This file must still be true
   when the next sprint starts.
 - If the Owner asked for a plan review, record the outcome in one line under

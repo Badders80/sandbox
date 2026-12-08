@@ -23,7 +23,10 @@ Rules:
 - Independent audit trigger: any gate is not a pure command with a stated result
   (a manual walk, an external provider, or Owner taste).
 - A new chat rewrites this file. A mid-chat role or harness change is written
-  here once, when it happens.
+  here once, when it happens. If the Owner appoints a different independent
+  auditor mid-slice, the auditor records the actual harness/override in
+  `REVIEW.md`; the Owner/planner records the override here when propagating the
+  verdict.
 
 ## Owner sign-off
 

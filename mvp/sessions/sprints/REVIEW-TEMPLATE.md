@@ -21,7 +21,12 @@ Reviewed implementation commit:
 
 Slice contract audited:
 
-Verdict: pending
+Implementation verdict: pending
+
+Slice completion verdict: pending
+
+Remaining manual/external gates:
+-
 
 ## Gates re-run
 
@@ -49,9 +54,15 @@ finding without evidence is an opinion and does not block.
 
 ## Decision
 
-- [ ] `PASS` — execution (or the next slice) may begin.
+- [ ] **Implementation PASS** — code, tests and recorded implementation evidence
+      satisfy the slice contract.
+- [ ] **Full slice PASS** — implementation PASS plus every named manual/external
+      gate is evidenced; only this state clears the next slice.
 - [ ] `WARN` — may begin only with the named conditions.
 - [ ] `FAIL` — do not proceed on this implementation.
+
+AUDIT PASS propagation belongs to the executor/planner after this review commit.
+The auditor does not edit STATE, CONTINUE or CAST.
 
 ## Evidence required before a new verdict
 
