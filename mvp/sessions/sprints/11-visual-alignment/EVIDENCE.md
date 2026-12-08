@@ -545,11 +545,10 @@ Captures:
 
 External/provider gate:
 
-- Not run in this execution. One Owner live Stripe Identity document walk remains
-  the manual acceptance step after the slice is deployed to the review
-  environment. No live card charge is part of Slice 2A.
-- Not merged or deployed. The temporary `0.01% / 0.01%` settings remain in place
-  until the post-testing rollback.
+- One Owner live Stripe Identity document walk remains the manual acceptance
+  step. No live card charge is part of Slice 2A.
+- The temporary `0.01% / 0.01%` settings remain in place until the post-testing
+  rollback.
 
 ### Slice 2A independent audit
 
@@ -573,5 +572,18 @@ External/provider gate:
 - Preview checks: `/`, `/marketplace/mulan-the-brave` and the preview invest route
   return `200`; `/api/purchase/quote` accepts `0.01%` and returns `$4` initial /
   `$1` monthly.
+- Account `baddeley0@gmail.com` remains `pending`, with no verified legal name or
+  retained session id. No app KYC reset or Stripe redaction was performed.
+
+### Slice 2A production promotion
+
+- Code `main` fast-forwarded to `b62b6c0` and pushed.
+- Public website: Vercel deployment `dpl_Ay9vPErE1bU19Cy991uxyFjuYEcw`, aliased to
+  `https://www.evolutionstables.nz`; deployment `READY`.
+- Engine: Fly `engine-curious-dew-5954` release `v34`, healthy in `syd`.
+- Production Supabase pilot: schema `00043`.
+- Production checks: Mulan page `200`; `/api/purchase/quote` accepts `0.01%` and
+  returns `$4` initial / `$1` monthly; deployed pending-state copy is the Slice
+  2A version.
 - Account `baddeley0@gmail.com` remains `pending`, with no verified legal name or
   retained session id. No app KYC reset or Stripe redaction was performed.
