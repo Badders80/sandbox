@@ -4,8 +4,9 @@
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
 **Next action:** Claude audits Sprint 11 Slice 0 at `86be6fd`; Owner accepts or
-returns visual fixes before Slice 1. `upfront` copy is ruled deferred; Sprint 11 is
-`subscription_float` only. Sprint 10 execution remains parked until after go-live.
+returns visual fixes before Slice 1. The separate latency remediation at `a46631d`
+is committed and awaits Vercel/Fly deployment approval. `upfront` copy is ruled
+deferred; Sprint 11 is `subscription_float` only.
 
 **Active sprint:** `11-visual-alignment` is `EVIDENCE READY`; Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:

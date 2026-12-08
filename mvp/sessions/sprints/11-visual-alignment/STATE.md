@@ -22,6 +22,10 @@ returns concrete visual fixes. Codex does not start Slice 1.
 - `GET STARTED` opens account creation; anonymous purchase entry remains sign-in.
 - Full `pnpm verify`, design enforcement, purchase fences and browser checks pass.
 - No backend, API, schema, legal-content or money-path change was made.
+- Owner-authorized latency remediation committed separately at `a46631d`:
+  Vercel functions move to `syd1`, Fly keeps one machine warm, and the initial
+  quote prewarms near the purchase CTA. It is implemented in the repo but not
+  deployed to live infrastructure.
 
 ## Decisions
 
@@ -41,6 +45,10 @@ returns concrete visual fixes. Codex does not start Slice 1.
 - PDS/SA pre-purchase links are deferred because the existing listing projection
   has no document URLs and adding them would require backend scope — Slice 0
   execution decision, 2026-12-08.
+- Owner authorized a separate purchase-latency remediation after Slice 0:
+  move Vercel functions to `syd1`, keep one Fly engine machine warm, and prewarm
+  the initial quote near the purchase CTA. Slice 0 remains auditable at
+  `86be6fd`; the remediation must use separate commits — Owner, 2026-12-08.
 - Sprint 10 execution is deferred until after go-live and removed from Sprint 11's
   critical path — Owner, 2026-12-08.
 
@@ -56,3 +64,5 @@ returns concrete visual fixes. Codex does not start Slice 1.
 ## Blockers
 
 - Claude-side audit and Owner acceptance of Slice 0.
+- Performance remediation is committed but awaits separate Vercel and Fly
+  deployment approval.

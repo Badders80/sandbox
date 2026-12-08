@@ -111,3 +111,61 @@ evidence/11-0-entry-signup.png   PNG 1280x900
 The live listing projection contains no pre-purchase PDS/SA document URLs.
 No link or backend field was fabricated. The existing legal-disclosure copy remains,
 and document access stays inside the verified purchase flow and MyStable.
+
+
+## Purchase latency remediation — post-Slice 0
+
+Status: IMPLEMENTED IN REPO — deployment pending Owner instruction.
+
+- Owner authorization: 2026-12-08.
+- Implementation commit: `a46631d` (`perf(purchase): prewarm quote and co-locate functions`).
+- Separate from Slice 0, whose audit remains bound to `86be6fd`.
+
+### Baseline
+
+- Local preview React stage switch: `5.4 ms`.
+- Local quote proxy cold: `2.08 s`; warm: `64 ms`.
+- Production quote cold: `10.97 s`; follow-up calls: `0.82 s`, `1.49 s`.
+- Production `x-vercel-id`: `syd1::iad1`.
+- Fly config before change: `primary_region = "syd"`, `min_machines_running = 0`.
+
+### Implemented
+
+- Root `vercel.json`: Vercel functions in `["syd1"]`, beside the Fly engine.
+- `fly.toml`: `min_machines_running = 1`.
+- CTA prewarm: one quote request starts when the purchase trigger mounts, then
+  deduplicates through hover, focus and pointer-down.
+- `PurchaseJourney` consumes the single-use prewarmed quote for the initial
+  request; a prewarm failure falls back to the ordinary quote request.
+
+### Verification
+
+Targeted tests:
+
+```text
+Test Files  27 passed (27)
+Tests       238 passed (238)
+```
+
+Browser prewarm walk:
+
+```text
+POST http://localhost:3000/api/purchase/quote (Fetch) 200
+resource duration: 1451 ms
+hover/focus after prewarm: No requests captured
+```
+
+Full gate: `pnpm verify` exited 0.
+
+```text
+website tests: 238 passed
+engine tests: 490 passed, 1 skipped
+website build: Done
+engine build: Done
+```
+
+### Deployment status
+
+The repository now has the `syd1` and warm-floor configuration, but production
+has not been redeployed. Live traffic will remain on `iad1` and the existing Fly
+warm policy until the next Vercel and Fly deployments.
