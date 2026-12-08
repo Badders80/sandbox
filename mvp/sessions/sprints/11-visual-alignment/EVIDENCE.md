@@ -601,3 +601,29 @@ External/provider gate:
 - Follow-up decision requested from the Owner: whether to omit the middle name
   from the PDS/SA and signature name while retaining Stripe's full verified legal
   name as the audit source.
+
+### Slice 2A first-and-last name policy correction
+
+- Implementation commit: `5383028`
+- Owner ruling: use first name plus the complete surname for the UI, PDS/SA and
+  signature; retain Stripe's complete verified name for audit.
+- Migration: `00044_kyc_identity_name.sql`; local and production schema are
+  `00044`.
+- Production account after correction:
+  - `kyc_identity_name = ALEXANDER RICHARD BADDELEY`
+  - `kyc_verified_name = ALEXANDER BADDELEY`
+- Fly engine: `v35`, healthy in `syd`.
+- Website code did not change for this correction; it continues to render the
+  contract name from `kyc_verified_name`.
+- Verification:
+
+```text
+pnpm verify: PASS
+website: 28 files, 248 tests passed
+engine: 36 files passed, 1 skipped; 493 tests passed, 1 skipped
+just verify-db: PASS (schema 00044)
+typecheck/lint/design/purchase/email fences/builds: PASS
+```
+
+- Focused independent re-audit is pending because the legal-name path changed
+  after the prior Slice 2A audit.

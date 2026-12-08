@@ -1,12 +1,12 @@
 # Sprint 11 — Visual alignment
 
-Status: AUDIT PASS — Slice 2A live Stripe Identity walk passed; first-and-last-name policy decision pending.
+Status: EVIDENCE READY — Slice 2A first-and-last name correction `5383028` is live; focused re-audit pending.
 
 ## Next action
 
-Decide whether the shortened first-and-last name may be used in the PDS/SA and
-signature while Stripe retains the full verified legal name for audit. Then
-complete or adjust Slice 2A before starting Slice 3.
+Audit the name-policy correction at `5383028` against the updated schema and
+production data, then close Slice 2A or report findings. Do not start Slice 3
+until the focused re-audit passes.
 
 ## Position in the build
 
@@ -112,6 +112,6 @@ complete or adjust Slice 2A before starting Slice 3.
 - Owner live Stripe Identity walk passed: production account is `verified` and
   Stripe returned the legal name. The remaining decision is whether the middle
   name is omitted from the document/signature name.
-- First-and-last-name policy requires an Owner ruling before Slice 2A closes.
+- Focused re-audit of name-policy correction `5383028` is pending.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.

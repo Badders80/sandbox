@@ -3,10 +3,10 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Rule whether the PDS/SA and signature should use the shortened
-first-and-last name while Stripe retains the full verified legal name for audit.
+**Next action:** Audit the Slice 2A name-policy correction at `5383028` before
+starting Slice 3.
 
-**Active sprint:** `11-visual-alignment` has Slice 2A at `AUDIT PASS` (`b62b6c0`), live in production with the Stripe Identity walk passed and the name-policy ruling pending; Sprint 10 is `APPROVED` but deferred.
+**Active sprint:** `11-visual-alignment` has Slice 2A live on code `5383028` with a focused name-policy re-audit pending; Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:
 `sessions/archive/2026-12-08-sprints/INDEX.md`).
 
