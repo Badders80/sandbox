@@ -7,9 +7,10 @@ Owner scope decision.
 
 | Item | Current state / treatment | Promote when / prerequisites |
 |---|---|---|
-| **Mulan go-live** | Mulan remains the sole live and sole buyable offer: `available`, `4.90%` of `5.00%` remaining. Adding further horses may wait. | Current go-live priority. |
-| **Approved non-buyable roster additions** | Owner approved **Lady Ketchikan** as `coming_soon`, and **Prudentia** / **First Gear** as `completed` / Retired. All 3 remain unpublished and have no DSL rows in prod. | After Mulan go-live. Requires non-`available` publishing in `engine/src/app/dsl/actions.ts`; non-buyable page/rail handling in `website/src/app/marketplace/[slug]/page.tsx` and `HorseConversion.tsx`; and a historical completed-listing path, because the current status machine refuses starting at `completed`. |
-| **Other 2 horses** | **Hottathanafantasy** remains parked (potential `fully_allocated` / Sold Out); **I Stole A Manolo** remains parked. | Separate Owner scope decision after the approved roster additions. |
+| **Mulan go-live** | Mulan remains the sole live and sole buyable offer: `available`, `4.90%` of `5.00%` remaining. | Current go-live priority. |
+| **Historical completed records** | **LIVE 2026-12-08:** **Prudentia** and **First Gear** are published `completed` records on `/marketplace/prudentia` and `/marketplace/first-gear`, with explicit historical provenance notes and no commercial terms. | Done (`3b2c72a`, migration `00041`). |
+| **Lady Ketchikan** | Owner excluded her from this release. No DSL row exists and `/marketplace/lady-ketchikan` is `404`. | Only if a later Owner decision reopens a Coming Soon listing. |
+| **Other 2 horses** | **Hottathanafantasy** remains parked (potential `fully_allocated` / Sold Out); **I Stole A Manolo** remains parked. | Separate Owner scope decision. |
 | **`upfront` public copy** | Engine and DB support `upfront`; `Step1Terms.tsx` sub-captions are hardcoded to `subscription_float`. `MODEL.md` still says both models are required for the first sale; only `subscription_float` has run. | Before publishing any `upfront` (≤5-month) listing, or in Sprint 11 if the Owner rules on `MODEL.md`. |
 | **Promotion DoD, tracking, campaign assets** | Deferred until the operator walk and visual pass settle. | After Sprints 10–11. |
 | **Credential rotation** | Founder-managed; absolute last action. | Founder picks the window just before public promotion. |
