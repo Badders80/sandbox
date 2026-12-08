@@ -1,15 +1,14 @@
 # Sprint 11 — Visual alignment
 
-Status: EVIDENCE READY — Slice 0 locked; Slice 1 approved at `08ee746`; integration in progress.
+Status: EVIDENCE READY — Slice 1 and identity-first flow integrated at `bcebcbb`; Owner review pending.
 
 ## Next action
 
-Merge `sprint-11/slice-1-sheet` into a fresh `sprint-11/integration` worktree based on
-`main`, resolve the purchase journey/test overlap, and run the combined gate before
-Owner review of the integrated preview.
-
-After the integrated walk is accepted, merge `sprint-11/integration` to `main`,
-push, and deploy. Slice 2 does not start before that.
+Owner reviews the integrated preview and the two new captures:
+`evidence/11-integration-step1-desktop.png` and
+`evidence/11-integration-step1-mobile.png`, plus the KYC→documents transition. If
+accepted, merge `sprint-11/integration` to `main`, push, and deploy. Slice 2 does
+not start before that.
 
 ## Position in the build
 
@@ -31,8 +30,12 @@ push, and deploy. Slice 2 does not start before that.
   signed on the PDS/SA. The signup `full_name` remains the system name.
 - `pnpm verify` passes after the side quest (website 237 tests, engine 492 passed /
   1 skipped).
-- The side quest is not deployed. It must be reconciled with the isolated Slice 1
-  branch before Slice 2 execution.
+- Integration branch `sprint-11/integration` merges `main` (`e759296`) and approved
+  Slice 1 (`08ee746`) at merge commit `bcebcbb`.
+- Full combined gate passes: website 242 tests, engine 492 passed / 1 skipped,
+  typecheck, lint, all fences and both builds clean.
+- Integrated preview confirms pinned Step 1 sheet, Step 2 KYC with verified legal
+  name, Step 3 documents, and no 390px horizontal overflow.
 
 ## Decisions
 
@@ -62,5 +65,4 @@ push, and deploy. Slice 2 does not start before that.
 
 ## Blockers
 
-- Reconcile side-quest commit `e759296` with approved Slice 1 commit `08ee746`.
-- Run and accept the combined preview before production deployment.
+- Owner acceptance of the integrated preview before production deployment.

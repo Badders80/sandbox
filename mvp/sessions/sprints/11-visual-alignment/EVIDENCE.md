@@ -383,3 +383,58 @@ Verified legal name shown: AROHA WILLIAMS
 The side quest is not deployed. It currently lives on `main` while Slice 1 is on
 the isolated `sprint-11/slice-1-sheet` branch; the integration overlap must be
 resolved before Slice 2 execution.
+
+
+## Integrated Slice 1 + identity-first flow
+
+Status: EVIDENCE READY — Owner review pending.
+
+- Integration worktree:
+  `/home/evo/evolution/engine_v2-worktrees/sprint11-integration`.
+- Branch: `sprint-11/integration`.
+- Merge commit: `bcebcbb`
+  (`merge: integrate identity-first flow with purchase sheet`).
+- Ancestors: `main` at `e759296`; Slice 1 at `08ee746`.
+
+Resolution:
+
+- Slice 1 pinned header, scrolling pane, footer and Step 1 composition retained.
+- Identity-first order retained:
+  - 1 Investment terms
+  - 2 Identity check
+  - 3 Verify and sign
+  - 4 Payment
+  - 5 Ownership active
+- `Step2Kyc` and `Step3Documents` retained.
+- KYC-verified legal name remains the document/signature authority.
+- No editable purchase name-confirmation surface remains.
+
+Verification:
+
+```text
+pnpm verify: PASS
+website: 27 files, 242 tests passed
+engine: 36 files passed, 1 skipped; 492 tests passed, 1 skipped
+typecheck: PASS
+lint: PASS
+design enforcement: clean
+purchase fences: clean
+builds: PASS
+```
+
+Integrated browser preview:
+
+```text
+Pinned sheet header/footer: present
+Step 1 preview: INVESTMENT TERMS & CONDITIONS
+Step 2 verified KYC: LEGAL NAME FROM IDENTITY · AROHA WILLIAMS
+Step 3: Verify and sign
+390×844 scrollWidth: 390 (no horizontal overflow)
+```
+
+Captures:
+
+- `evidence/11-integration-step1-desktop.png`
+- `evidence/11-integration-step1-mobile.png`
+
+Not deployed. Awaiting Owner acceptance of the integrated preview.

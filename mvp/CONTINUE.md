@@ -3,10 +3,10 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Integrate approved Slice 1 (`08ee746`) with identity-first
-`main` (`e759296`), run the combined gate, and prepare the integrated preview for
-Owner review. The latency remediation is deployed and Owner-accepted. `upfront`
-copy is ruled deferred; Sprint 11 is `subscription_float` only.
+**Next action:** Owner reviews integrated preview `bcebcbb` (Slice 1 + identity
+first). If accepted, merge `sprint-11/integration` to `main`, push and deploy. The
+latency remediation is deployed and Owner-accepted. `upfront` copy is ruled
+deferred; Sprint 11 is `subscription_float` only.
 
 **Active sprint:** `11-visual-alignment` is `EVIDENCE READY`; Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:
