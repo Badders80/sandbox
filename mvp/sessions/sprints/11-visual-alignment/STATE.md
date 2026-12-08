@@ -1,12 +1,15 @@
 # Sprint 11 — Visual alignment
 
-Status: EVIDENCE READY — Slice 0 accepted and locked; Slice 1 implemented at `08ee746` and awaiting Owner visual review.
+Status: EVIDENCE READY — Slice 0 locked; Slice 1 approved at `08ee746`; integration in progress.
 
 ## Next action
 
-Owner reviews `evidence/11-1-desktop.png` and `evidence/11-1-mobile.png` against the reference sheet and the locked sheet contract in `website/DESIGN.md`. Owner either accepts Slice 1 or returns concrete visual fixes. Slice 2 does not start before that.
+Merge `sprint-11/slice-1-sheet` into a fresh `sprint-11/integration` worktree based on
+`main`, resolve the purchase journey/test overlap, and run the combined gate before
+Owner review of the integrated preview.
 
-After Slice 1 acceptance, integrate the identity-first side quest (`e759296`, currently on `main`) with the isolated Slice 1 branch, resolve the expected purchase-file overlap, and re-run `pnpm verify`. Then Slice 2 is the identity gate and Slice 3 is the document reader.
+After the integrated walk is accepted, merge `sprint-11/integration` to `main`,
+push, and deploy. Slice 2 does not start before that.
 
 ## Position in the build
 
@@ -42,6 +45,7 @@ After Slice 1 acceptance, integrate the identity-first side quest (`e759296`, cu
 - PDS/SA pre-purchase links are deferred because the existing listing projection has no document URLs and adding them would require backend scope — Slice 0 execution decision, 2026-12-08.
 - Sprint 10 execution is deferred until after go-live and removed from Sprint 11's critical path — Owner, 2026-12-08.
 - Slice 0 accepted and locked by the Owner, 2026-12-08.
+- Slice 1 accepted by the Owner after the repaired local walk, 2026-12-08.
 - The reference sheet is a style guide with stale data: layout, wording and density are adopted; its figures are not — Owner, 2026-12-08.
 - The sheet contract (title, eyebrow labels, one back control, sign out, definite shell height, pane gutters, currency unit, no number roll, Step 1 fine print) is locked in `website/DESIGN.md` — Owner, 2026-12-08.
 - `website/tests/listings.test.ts` gained a scoped exemption for the two `status-active` uses DESIGN.md prescribes for the sheet; every other status key stays fenced out — Slice 1 execution decision, 2026-12-08.
@@ -58,5 +62,5 @@ After Slice 1 acceptance, integrate the identity-first side quest (`e759296`, cu
 
 ## Blockers
 
-- Owner visual review of Slice 1.
-- Reconcile side-quest commit `e759296` with `sprint-11/slice-1-sheet` before Slice 2.
+- Reconcile side-quest commit `e759296` with approved Slice 1 commit `08ee746`.
+- Run and accept the combined preview before production deployment.
