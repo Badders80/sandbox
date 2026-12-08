@@ -1,16 +1,15 @@
 # Sprint 11 — Visual alignment
 
-Status: DRAFT — outline seeded 2026-12-08; slice contracts not yet written.
+Status: DRAFT — Sprint 10 dependency removed 2026-12-08; slice contracts not yet written.
 
 ## Next action
 
-After Sprint 10 closes, the planner writes the four slice contracts in
-`PLAN.md` and sets `IN REVIEW`.
+The planner writes the four slice contracts in `PLAN.md` and sets `IN REVIEW`.
 
 ## Position in the build
 
 - **Scope source (sprint or BACKLOG row):** `BACKLOG.md` "Deferred to Sprint 11".
-- **Depends on:** Sprint 10 (true runbook); Owner ruling on `upfront` copy for slice B.
+- **Depends on:** Owner ruling on `upfront` copy for slice B.
 - **Feeds:** the promotion decision.
 
 ## Current position
@@ -20,6 +19,8 @@ After Sprint 10 closes, the planner writes the four slice contracts in
 ## Decisions
 
 - Visual pass deferred until the functional lock — Owner, 2026-12-08.
+- Sprint 10 execution deferred until after go-live and removed from Sprint 11's
+  critical path — Owner, 2026-12-08.
 
 ## Artifacts
 
