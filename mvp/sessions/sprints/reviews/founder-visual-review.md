@@ -270,6 +270,17 @@ is verified on this account.”
 **Outcome:** the heading is state-aware — “Confirm your identity” before verification,
 “Identity verified” after. T10 removes the duplicate badge.
 
+### T21 — Failed identity uses the calm amber state
+
+**Where:** `Step2Kyc.tsx:98-112` renders a neutral `bg-raised` panel; `DESIGN.md:713-714`
+requires calm amber (`status-pending`, never `destructive`) with Contact and Back exits.
+**Now:** the failed state looks like every other panel and offers only
+`Return to Marketplace`.
+**Outcome:** failed identity uses the amber recovery treatment, states that no payment was
+taken, and offers a support contact exit; Back remains the header control. No destructive
+red.
+**Evidence:** `../11-visual-alignment/evidence/founder-2026-12-10-step2-failed-desktop.png`.
+
 ## Cross-step watch-list
 
 - **Stripe surfaces:** Steps 2 and 4 both present Stripe. A visual change to one is a
@@ -286,7 +297,7 @@ is verified on this account.”
 |---|---|---|---|
 | 0 | Founder screenshot, 2026-12-10 | T2, T3, T6 | Typography only |
 | 1 | Founder screenshot, 2026-12-10 | T2, T3, T8 | A1 accepted; typography and weight |
-| 2 | Founder screenshot, 2026-12-10 | T5, T9, T10, T17, T18, T19, T20 | Numbering, nesting, provider, copy |
+| 2 | Founder screenshots, 2026-12-10 | T5, T9, T10, T17, T18, T19, T20, T21 | Numbering, nesting, provider, copy, failed state |
 | 3 | Founder screenshots, 2026-12-10 | T2, T4, T11, T12, T13 | Typography, affordance, scroll, states |
 | 4 | Founder screenshot, 2026-12-10 | T2, T16 | Width comparison |
 | 5 | Founder screenshot, 2026-12-10 | T2, T14, T15 | Complete state |
@@ -301,6 +312,8 @@ Step 2 captured from the public preview fixture (`?preview=1`) on production:
   required state, 390×844.
 - `../11-visual-alignment/evidence/founder-2026-12-10-step2-pending-desktop.png` —
   pending state, 1280×900.
+- `../11-visual-alignment/evidence/founder-2026-12-10-step2-failed-desktop.png` —
+  failed state, 1280×900.
 
 The Preview state selector is fixture-only and does not appear in the live flow.
 
@@ -330,6 +343,114 @@ The Preview state selector is fixture-only and does not appear in the live flow.
 | T18 | Steps 2 & 4 | Provider gates share one centred composition. |
 | T19 | Footer | Fine print states only what is true for that step. |
 | T20 | Step 2 | Heading reflects the verified state. |
+| T21 | Step 2 | Failed identity uses the calm amber state and a contact exit. |
+
+## Execution readiness — pre-flight (2026-12-10)
+
+A consistency and feasibility audit of D1, A1 and T1–T21 against `DESIGN.md` and the
+current code. No code changed in this pass.
+
+**Baseline, 2026-12-10:** `pnpm run test` — website 275 passed; engine 494 passed /
+1 skipped; design, purchase, search, legal and email fences all clean.
+
+### 1. Restorations vs amendments
+
+**Code has drifted from authority — the fix is already required:**
+
+- T5 — `DESIGN.md:682` gives every step one title and one eyebrow.
+- T9 — the sheet is one surface; the outer Step 2 card adds a second outline.
+- T10 — `DESIGN.md:713-714` forbids `available` / `completed` badges on KYC.
+- T12 — `DESIGN.md:721-725` requires the open panel to hide the intro and flex-fill the
+  pane.
+- T14 — `DESIGN.md:738` requires a centred Step 5.
+- T18 — `DESIGN.md:713` requires a centred `.gate` stack for Step 2.
+- T20 — a state-aware heading follows from the same contract; no new visual rule.
+- T21 — `DESIGN.md:713-714` requires calm amber for failed identity, never destructive.
+
+**DESIGN.md must be amended before code:**
+
+- **T1, T2, T3, T4, T6, T8** — rewrite the mono clauses at `:153-154`, `:272`, `:290`,
+  `:346`, `:355` and `:1079`; figures move to the UI face with `tabular-nums`.
+- **T7** — add a narrow mono guard. Do not ban `font-mono` outright: hashes, IDs, session
+  strings and table cells keep it. Recommended rule: fail any `font-mono` on a figure
+  class (`text-section-heading` / `text-card-heading`); keep label and prose enforcement
+  in the existing source-text visual tests.
+- **T11** — extend shimmer beyond `GlowPill` for a one-shot document-row cue, and state
+  that a one-shot keyframe is allowed and zeroed under reduced motion.
+- **T13** — add the `Review` → `Complete` row-state contract.
+- **T15** — change the Step 5 footer pair from `Back to horse` to `Return to marketplace`
+  with destination `/marketplace`; `DESIGN.md:686` and `:738` name the horse page.
+- **T16** — change the single-column cap from `max-w-[340px]` at `:714` and `:731` to
+  `max-w-[360px]`, matching the live Step 4/5. If the authority stays 340, Step 4/5 must
+  shrink; choose one before code.
+- **T17** — add the Stripe Identity provider block to the Step 2 contract.
+- **T19** — add per-step fine print; the generic acceptance line is false on KYC.
+- **T12 extension** — “the pane does not scroll while a document is open” is stricter
+  than `:721-725`; record it.
+- **T21** — amber is already authority; record the Contact exit if the contract’s
+  “Contact and Back exits” is to be literal.
+
+### 2. Sequencing
+
+1. **Authority commit:** `DESIGN.md` + T7 guard + update the source-text tests that
+   encode the old rules.
+2. **T16 width** before any screenshots: every later capture depends on it.
+3. **T2/T3/T4/T8 type work**, then T6 marketing mono audit.
+4. **Step 2:** T5, T9, T10, T17, T18, T19, T20, T21.
+5. **Step 3:** T11, T12, T13.
+6. **Step 5:** T14, T15.
+7. **Cross-step walk** at 1280×900 and 390×844; run the full gate.
+
+Width before type, because a width change reflows every step and invalidates screenshots;
+type before step work for the same reason.
+
+### 3. Test and guard impacts
+
+- `website/tests/purchase-step5-confirm.test.tsx:50,58-59` asserts `Back to horse` and
+  its order — update for T15.
+- `website/tests/purchase-journey-visual.test.ts:303` asserts `Step2Kyc` contains
+  `StatusBadge` — invert for T10.
+- `website/tests/purchase-journey-visual.test.ts:410` asserts `Back to horse` — update for
+  T15. `:412` asserts `font-mono` in Step 5; it stays true because hashes and session IDs
+  keep mono, but confirm after T2.
+- `website/tests/purchase-step3-documents.test.tsx` asserts two collapsed panels and the
+  conditional `openDocument` renders; T12/T13 must preserve both shapes. No test change is
+  expected unless the close/auto-advance flow changes.
+- `website/tests/purchase-step4-checkout.test.tsx` — no width assertion found; recheck
+  after T16.
+- `scripts/assert-design-tokens.sh` does not police mono today; T7 adds a narrow rule.
+  T11 must use the `duration-shimmer` utility (`globals.css:171`), never an arbitrary
+  duration, because the guard rejects `duration-[...]`.
+- `scripts/assert-purchase-fences.sh` does not touch these surfaces; no change expected.
+- Gates: `pnpm run test:design`, `pnpm run test:purchase-fences`, `pnpm verify`; browser
+  1280×900 and 390×844; axe; reduced motion; hover verified by rule and the compiled
+  `@media (hover:hover)` because the headless browser reports `(hover: none)`.
+
+### 4. Decisions planning must make
+
+1. **Width:** amend authority to 360, or shrink Step 4/5 to 340? Recommend 360.
+2. **T12 SA acceptance:** one scroller containing the document, declarations and
+   acceptance, or a pinned acceptance bar? Recommend one scroller for the SA; the
+   declarations are too tall to pin at 390px. PDS may keep a pinned checkbox if the two
+   documents are allowed to differ.
+3. **T13 close condition:** close only when the SA is read, every declaration is ticked
+   and the acceptance is signed; otherwise keep the panel open and point at what is
+   missing.
+4. **T17 provider-block visibility:** show it before and during verification, or in every
+   state? Recommend before and during; the verified panel is its own proof.
+5. **T21 contact route:** reuse the Step 4 support href if it can be imported safely;
+   otherwise name the support destination before code.
+6. **T7 guard shape:** figure-scale ban plus a reviewed allowlist, not a blanket mono ban.
+
+### 5. Definition of done for execution
+
+- `DESIGN.md` amendments accepted and recorded.
+- Every T item implemented or explicitly deferred with a reason.
+- No page-level scroll in Step 3 document mode; exactly one scroller.
+- Mono appears only on machine strings and table cells or headers.
+- Every exit label matches its destination.
+- `pnpm verify`, `test:design`, `test:purchase-fences`, axe and both viewports pass;
+  evidence captured per step.
 
 ## Not in this review
 
