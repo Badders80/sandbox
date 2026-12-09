@@ -842,7 +842,7 @@ claim that Evolution has been notified.
 
 ## 11-5 — Confirmation and MyStable exit
 
-Status: EVIDENCE READY — Owner visual review pending.
+Status: ACCEPTED AND LIVE — Owner accepted Slice 5 and PR #5 is deployed.
 
 - Implementation commit: `a66b444` on top of `9e640c7`; DESIGN authority `83a6d26`.
 - Branch: `sprint-11/5-confirm-mystable`, based on code `main` `6987be3`.
@@ -907,6 +907,32 @@ evidence/11-5-mystable-mobile.png        PNG 390x844
 ### Limitation
 
 The local account inventory has no failed-KYC fixture. The MyStable identity-attention panel is covered by source tests but is not captured in the browser walk. No account state was fabricated.
+
+### Slice 5 production promotion — 2026-12-10
+
+- Release PR: `https://github.com/Badders80/engine-v2/pull/5`
+- Final implementation head: `a22302e` (`fix(purchase): keep cent-level preview controls`)
+- Merge commit on `main`: `1562681`
+- Release-branch CI: all five checks successful; merge allowed through branch protection.
+- Main CI run `48423909514`: PASS in 3m42s, including migrations and the SQL gate.
+- Vercel production: `dpl_6fvcQwJFAkV5GQruHrSaBABVFKBM`, READY in `syd1`, aliased to
+  `https://www.evolutionstables.nz`.
+- Final merged gate at `a22302e`: website 32 files / 274 tests; engine 36 passed,
+  1 skipped; 493 tests passed, 1 skipped; typecheck, lint, all fences and both
+  builds clean.
+- Final independent Kimi audit on the mergeable diff: `VERDICT: PASS` after the
+  explicit ownership gate and cent-safe preview controls were added.
+- Production Mulan DSL `ff316bf4-dce2-4160-b502-c89b58adf632`:
+  `min_stake=0.01`, `step=0.01`, `stake_remaining=4.89`, `listed_stake=5.00`.
+- Production quote at `0.01%`: accepted; `$4` initial, `$1` monthly, `maxStake=4.89`.
+- Production browser walk, desktop 1280×900 and mobile 390×844:
+  - terms, pending identity, `Pay $4`, complete, exception and MyStable returned 200;
+  - no page errors and no horizontal overflow (`scrollWidth` equalled 1280/390);
+  - complete used only the pinned `Back to horse` / `View MyStable` pair;
+  - exception exposed only `Contact support`;
+  - all five complete-state progress segments were `rgb(16, 185, 129)`.
+- Home and Mulan horse route returned 200; `/login` returned 307 to the canonical
+  `/?auth=signin` overlay; Fly engine health returned `{"ok":true}`.
 
 
 ## Auth entry side quest — 2026-12-09

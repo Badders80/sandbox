@@ -1,13 +1,13 @@
 # Sprint 11 — Visual alignment
 
-Status: AUDIT PASS — Slice 5 accepted by the Owner at `a66b444`; promotion review pending.
+Status: AUDIT PASS — Slice 5 and the Sprint 11 promotion are live; Owner final live review pending.
 
 ## Next action
 
-Promotion review for the accepted Slice 5. Rebase or merge
-`sprint-11/5-confirm-mystable` onto current `main` (`e28f242`; the branch is
-5 ahead / 13 behind), rerun the full gate, then deploy. Sprint 11 closes with the
-final token walk. The merge and deployment require the Owner's go.
+Owner performs the final live visual review of Slice 5 at
+`https://www.evolutionstables.nz`. The protected PR, full gate, production
+deployment and scripted desktop/mobile token walk are complete. After acceptance,
+archive Sprint 11. F1–F3 remain separate required work.
 
 
 ## Position in the build
@@ -297,11 +297,13 @@ final token walk. The merge and deployment require the Owner's go.
   commitment gate, official Stripe provider wordmark, footer-owned Pay/Try again,
   amber non-completed-payment recovery, support and marketplace exits. `pnpm verify`
   and axe pass; all 12 state captures and provenance are in `EVIDENCE.md` § `11-4`.
-- Slice 5 is accepted by the Owner at `a66b444` (2026-12-09). Sprint 11's
-  remaining gate is the final token walk and promotion review.
-- The Slice 5 branch `sprint-11/5-confirm-mystable` is 5 ahead / 13 behind `main`
-  (`e28f242`); rebase or merge and rerun the affected gates before deployment
-  (Round 4 INFO).
+- Slice 5 is accepted by the Owner at `a66b444` and promoted through PR #5.
+  Merge commit `1562681` is live on `main`; Vercel
+  `dpl_6fvcQwJFAkV5GQruHrSaBABVFKBM` is Ready and aliased.
+- Production token walk passed on desktop 1280×900 and mobile 390×844: terms,
+  pending identity, `Pay $4`, complete footer exits, exception, and MyStable all
+  returned 200 with no page errors or horizontal overflow. The remaining gate is
+  the Owner's final live visual acceptance.
 - Auth-entry side quest is live on production at code `main` `a379af0`, Vercel
   `dpl_As1taK4m7wSvPToqi5rJ6JRKANe1`, aliased to `www.evolutionstables.nz`.
   Email signup no longer collects a name; account entry is one centred global

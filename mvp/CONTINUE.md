@@ -3,21 +3,23 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Promotion review for accepted Slice 5 at `a66b444`: rebase or merge
-`sprint-11/5-confirm-mystable` onto `main` (`e28f242`; branch 5 ahead / 13 behind),
-rerun the full gate, deploy, then the final token walk. The merge and deployment
-need the Owner's go.
+**Next action:** Owner performs the final live visual review of Slice 5 at
+`https://www.evolutionstables.nz`, then Sprint 11 closes and moves to the archive.
+The merge, full gate, production deployment and mechanical token walk are complete.
 
-**Active sprint:** `11-visual-alignment` has Slice 4 live at `6987be3` and Slice 5 accepted at `a66b444`; promotion review and the final token walk remain. Slice 2A remains live with Round 3 WARN and F1–F3 carried separately; Sprint 10 is `APPROVED` but deferred.
+**Active sprint:** `11-visual-alignment` is live on `main` `1562681` with Slice 5
+accepted and promoted. Only the Owner's final live visual acceptance and Sprint 11
+archive remain. Slice 2A remains live with Round 3 WARN and F1–F3 carried separately;
+Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:
 `sessions/archive/2026-12-08-sprints/INDEX.md`).
 
 ## Live state
 
-- Sprint 11 is live on `main` at `5383028`: pinned Step 1 sheet, identity-first
-  KYC/documents order, KYC outcome completion and the first-and-last name policy;
-  full gate PASS (website 248, engine 493 passed / 1 skipped). The owner live
-  Stripe Identity walk passed and is recorded in `EVIDENCE.md`.
+- Sprint 11 is live on `main` at `1562681`: pinned sheet and Steps 0–5, identity-first
+  KYC/documents, KYC outcomes and the accepted confirmation/MyStable treatment;
+  full gate PASS (website 274 tests, engine 493 passed / 1 skipped). Release PR #5
+  merged through protected CI.
 - Production account after the name-policy correction: `kyc_status = verified`,
   `kyc_identity_name = ALEXANDER RICHARD BADDELEY` (Stripe audit source),
   `kyc_verified_name = ALEXANDER BADDELEY` (contract name on the UI, PDS/SA and
@@ -29,11 +31,11 @@ Sprints 00–09 and the production cutover are complete (archive index:
   still recorded at checkout. The execution-record work is deferred beyond
   Sprint 11.
 - Site: `https://www.evolutionstables.nz` (Vercel
-  `dpl_9K5SzEukkmVAdXQJVC9szCNVD7ph`, aliased and Ready; functions in `syd1`).
+  `dpl_6fvcQwJFAkV5GQruHrSaBABVFKBM`, aliased and Ready; functions in `syd1`).
 - Engine: `engine-curious-dew-5954` Fly `v35` in `syd` (rollback `v34`).
 - Prod Supabase: `sjzhbssggonojtodcuzb` @ schema `00044` (6 horses, 3 DSLs,
   1 profile-only publication, 2 founder accounts, 1 sale).
-- Sole live and buyable offer: **Mulan The Brave** (`available`, `4.90%` remaining
+- Sole live and buyable offer: **Mulan The Brave** (`available`, `4.89%` remaining
   of `5.00%`, Owner-ruled `0.01%` min/step for low-value testing, expiry
   `2027-06-30`). Keep production and preview aligned at `0.01% / 0.01%`.
 - Historical completed records live: **Prudentia** and **First Gear**, both
