@@ -139,6 +139,29 @@ availability, payment status) and remove them where the body already states it. 
 sibling `available` badge on the ready state (`:54`) is the same question and should be
 settled in planning.
 
+### T11 — Make the document rows read as actions (Step 3)
+
+**Where:** the PDS and SA rows in `Step3Documents.tsx` (PDS button around `:198`, SA at
+`:250`).
+**Now:** each row is a full-width button with a `focus-visible` ring only. There is no
+hover state, and `Review` is static gold, so the row reads as information rather than
+the required action.
+**Outcome:** the whole row responds wherever the pointer is, and `Review` visibly leads
+the eye as the action that must happen.
+**Chosen direction (founder, 2026-12-10):**
+- Row hover: `bg-raised` tint, title warms to `--color-hover`, arrow nudges 2px, all on
+  `duration-hover` (200ms), with the same treatment on `focus-visible`.
+- One-time attention cue on `Review` when the row becomes actionable — PDS on entry,
+  SA on unlock — never infinite and zeroed under reduced motion.
+**Authority note:** the row hover and arrow are inside DESIGN.md (`--color-raised` is
+the hover surface, `--color-hover` the warm hover tone, `duration-hover` 200ms; the arrow
+nudge already exists at `MarketplaceBrowser.tsx:89`). The shimmer is **not** in scope:
+`DESIGN.md:787-789` assigns shimmer to `GlowPill`, the nav CTA, and says it never appears
+in the purchase flow. There is also no shimmer implementation in code today. It needs an
+explicit authority amendment or an in-system cue instead.
+**Locked SA:** the disabled row must not hover or shimmer. It is already `disabled` at
+45% opacity.
+
 ## Cross-step watch-list
 
 - **Stripe surfaces:** Steps 2 and 4 both present Stripe. A visual change to one is a
@@ -156,7 +179,7 @@ settled in planning.
 | 0 | Founder screenshot, 2026-12-10 | T2, T3, T6 | Typography only |
 | 1 | Founder screenshot, 2026-12-10 | T2, T3, T8 | A1 accepted; typography and weight |
 | 2 | Founder screenshot, 2026-12-10 | T5, T9, T10 | Numbering, nesting, badge |
-| 3 | Founder screenshot, 2026-12-10 | T2, T4 | Typography only |
+| 3 | Founder screenshot, 2026-12-10 | T2, T4, T11 | Typography and affordance |
 | 4 | Not yet reviewed | — | Pending |
 | 5 | Not yet reviewed | — | Pending |
 
