@@ -48,9 +48,10 @@ they get treated as temporary. Cite rule IDs; do not restate them here.
 
 1. `CONTINUE.md` — live state, next action and the active sprint pointer.
 2. `DOD.md` — the commercial trust floor and one-sale walk.
-3. `MODEL.md` — the locked commercial and legal model.
-4. `BACKLOG.md` — deferred scope and the manual-by-design parking lot.
-5. `appendix/` — the full-phase design, kept but explicitly not on the path.
+3. `VENDORS.md` — production suppliers, credential ownership and re-verification.
+4. `MODEL.md` — the locked commercial and legal model.
+5. `BACKLOG.md` — deferred scope and the manual-by-design parking lot.
+6. `appendix/` — the full-phase design, kept but explicitly not on the path.
 
 Active delivery work lives only in `sessions/sprints/`. Closed sprints and
 retired plans live in `sessions/archive/` and `docs/archive/` and are not active
