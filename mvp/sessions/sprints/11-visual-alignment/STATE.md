@@ -71,13 +71,11 @@ the Step 3 document reader. Do not start Slice 3 before the re-audit passes.
     gates Slice 3, and `REVIEW.md` § Round 3 carries the result. The earlier
     wording claimed the re-audit had passed; it had not, and no `REVIEW.md`
     entry existed for `5383028`.
-  - The PDF parity gate now compares the reader against a PDF generated from the
-    exact on-screen preview Markdown (`evidence/11-3-parity-preview.pdf`,
-    `document_status: "draft"`), with an automated content-parity check as the
-    mechanical condition. The earlier instruction to compare against the
-    executed Investor Pack was not executable: no executed PDF exists at Step 3,
-    and the checkout-time pack carries a different contract id and different
-    bytes.
+  - PDF/screen parity is removed from Slice 3. The screen renderer is tested and
+    reviewed directly; making the delivered PDF preserve the reader's structure
+    and punctuation is deferred to the execution-record work. `render-legal-pdf.py`
+    remains a separate renderer with a cover page, ordered-list and em-dash
+    differences, so no parity claim belongs in this visual slice.
   - The read-to-end mechanism is now one named, testable definition: the
     `.legal-doc` container is focusable and keyboard-scrollable, the sentinel is
     the last child inside it, an `IntersectionObserver` rooted at that container
@@ -146,6 +144,11 @@ the Step 3 document reader. Do not start Slice 3 before the re-audit passes.
   Identity verifies it against the identity document, and the KYC-linked name
   compiles into and signs the PDS/SA, so the buyer is never asked to re-enter a
   name that was already verified. `e759296` is not reopened.
+- Owner ruling, 2026-12-09: Slice 3 is screen-only. PDF/screen rendering
+  equivalence is removed as a Slice 3 gate and recorded as required deferred work
+  in `PLAN.md` § Deferred beyond Sprint 11. The deferred pass must cover the
+  reader/PDF differences in ordered-list numbering, spaced em dashes, cover and
+  contents page treatment, and the PDF renderer's H1 requirement.
 
 
 ## Scope amendments

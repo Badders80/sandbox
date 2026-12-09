@@ -342,13 +342,11 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
 - Pass condition:
   - No `##`, `|---|`, `**` or other Markdown token appears in the rendered output
     of either document.
-  - The renderer produces the same document structure as
-    `engine/scripts/render-legal-pdf.py`, which is the reference implementation of
-    these semantics for the same corpus: the same heading levels, the same
-    two-level bullets, the same tables with alignment rows dropped, the same bold
-    runs and the same hard breaks. This parity is checked against a generated
-    artifact, not against an executed Investor Pack, and the artifact is named
-    and reproduced below in *Parity artifact*.
+  - The screen renderer implements the supported syntax directly, and tests assert
+    the rendered heading levels, two-level list depth, ordered-list numbering,
+    table shape, bold runs, hard breaks and literal fallback. This is a screen-only
+    gate. It makes no parity claim about `engine/scripts/render-legal-pdf.py`;
+    restoring reader/PDF rendering equivalence is deferred below.
   - Only one document is expanded at a time; accepting the PDS opens the SA; the
     SA stays locked until the PDS is read and accepted.
   - The Scroll to read bar is visible for an unread document, and the tick it
@@ -368,34 +366,13 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
 - Gates: common gates plus the targeted Step 3, KYC-mismatch and journey-visual
   tests; captures of the landing, PDS open, SA open, declarations and 390px states.
 - Evidence artifact: `EVIDENCE.md` section `11-3` with implementation SHA,
-  renderer and test output, the fresh acceptance walk output, the parity artifact
-  trio named below and `evidence/11-3-{desktop,mobile}-{landing,pds,sa,declarations}.png`.
-- Parity artifact and gate — the comparison runs against a PDF generated from the
-  exact on-screen preview Markdown, not against an executed Investor Pack:
-  - `evidence/11-3-parity-input.json` — the exact `pds_markdown` and `sa_markdown`
-    strings the Step 3 reader rendered, captured from the preview payload the
-    buyer was served, plus `contract_id: "DRAFT — NOT ASSIGNED"` and
-    `document_status: "draft"`. These are the on-screen bytes.
-  - `evidence/11-3-parity-preview.pdf` — generated from that JSON by
-    `engine/scripts/render-legal-pdf.py`. It carries the `MOCK — NOT EXECUTED`
-    draft banner. It is a parity reference, not an executed pack, and is never
-    presented as one.
-  - `evidence/11-3-parity-preview.txt` — `pdftotext -layout` output of that PDF.
-  - Automated content parity: for each document, every normalised content line of
-    the compiled Markdown appears in the normalised parity text, and every line the
-    reader renders appears in the parity text. Whitespace is collapsed and
-    Markdown syntax is stripped before comparison, so the check compares the words
-    the buyer reads with the words the renderer lays out, and does not depend on
-    the PDF's pagination, cover page or table of contents. This is the mechanical
-    pass condition; it is what makes the gate executable rather than a manual
-    eyeball.
-  - Manual step, now possible: the Owner compares the on-screen PDS/SA with
-    `evidence/11-3-parity-preview.pdf` in the same walk and records the result in
-    `EVIDENCE.md` § `11-3`. That PDF is generated from the same bytes as the
-    screen, so the comparison is meaningful. The earlier instruction to compare
-    against the executed Investor Pack is deleted: no executed PDF exists at
-    Step 3, and one from an earlier sale carries a different contract id and
-    different bytes, so it could never have agreed.
+  renderer and test output, the fresh acceptance walk output and
+  `evidence/11-3-{desktop,mobile}-{landing,pds,sa,declarations}.png`.
+- PDF comparison is not a Slice 3 gate. The existing PDF renderer produces a
+  separate document with a cover and contents page and has known differences from
+  the reader, including ordered-list numbering and a spaced em dash. Slice 3 tests
+  and Owner review apply only to the on-screen PDS/SA. Making the delivered PDF
+  preserve the reader's structure and punctuation is deferred below.
 - Manual or external step: Owner reviews Step 3 visually and may request
   density or copy refinements. The compiled legal payload remains the authority; if
   it lacks structure the renderer needs, stop and report the data gap rather than
@@ -449,12 +426,18 @@ engine, database or legal-text work.
   acceptance record lands in Supabase, which `MODEL.md` accepts as operational
   authority, but the vault half is unimplemented and the Owner must decide whether
   it stays that way.
-- Latent divergence, now caught by the Slice 3 parity gate:
-  `render-legal-pdf.py` rewrites a spaced em dash to a comma. The current corpus
-  contains none, so reader and PDF agree today, but a future legal-text edit would
-  silently change the delivered document. The automated content-parity check in
-  `PLAN.md` § Slice 3 compares normalised lines, so a spaced em dash entering the
-  corpus fails that gate rather than passing unnoticed.
+- **Reader/PDF rendering equivalence — required follow-up, not a Slice 3 gate.**
+  The on-screen reader and `engine/scripts/render-legal-pdf.py` are separate
+  renderers. The PDF rewrites spaced em dashes to commas; the current draft
+  contract id therefore reads `DRAFT — NOT ASSIGNED` on screen and
+  `DRAFT, NOT ASSIGNED` in the PDF. The PDF also turns ordered-list items into
+  bullets, prepends its own cover and contents page, and requires each legal
+  document to begin with an H1 or ReportLab raises a `ValueError`. The deferred
+  pass must define one intended document structure, make the delivered PDF
+  preserve it, and add structural regression tests for heading levels, ordered
+  and unordered list depth, tables, bold runs, hard breaks and punctuation.
+  Until that pass is accepted, no screen/PDF parity claim may be made and the
+  reader must not be described as rendering the executed Investor Pack.
 
 ## Slice 4 — Checkout gate
 
