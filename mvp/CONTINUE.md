@@ -3,11 +3,11 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Owner visual review of Slice 3 at implementation `e3b34ac`.
-The safe reader, accordion, keyboard read-to-end gate and individual declarations
-are implemented and evidenced; Slice 4 does not start until this review.
+**Next action:** Owner visual review of live Slice 3 at
+`https://www.evolutionstables.nz`. Code `main` and the aliased production
+deployment are at `e3b34ac`; Slice 4 does not start until that review.
 
-**Active sprint:** `11-visual-alignment` has Slice 3 at EVIDENCE READY on code branch `sprint-11/3-documents` at `e3b34ac`, awaiting Owner visual review; Slice 2A remains live at `5383028` with Round 3 WARN and F1–F3 carried separately; Sprint 10 is `APPROVED` but deferred.
+**Active sprint:** `11-visual-alignment` has Slice 3 live on production at code `main` `e3b34ac` (`dpl_9Ba8EAUtKFFF8BieiZgSzPQCS5sZ`), awaiting Owner visual review; Slice 2A remains live with Round 3 WARN and F1–F3 carried separately; Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:
 `sessions/archive/2026-12-08-sprints/INDEX.md`).
 
@@ -28,7 +28,7 @@ Sprints 00–09 and the production cutover are complete (archive index:
   still recorded at checkout. The execution-record work is deferred beyond
   Sprint 11.
 - Site: `https://www.evolutionstables.nz` (Vercel
-  `dpl_Ay9vPErE1bU19Cy991uxyFjuYEcw`, aliased; functions in `syd1`).
+  `dpl_9Ba8EAUtKFFF8BieiZgSzPQCS5sZ`, aliased and Ready; functions in `syd1`).
 - Engine: `engine-curious-dew-5954` Fly `v35` in `syd` (rollback `v34`).
 - Prod Supabase: `sjzhbssggonojtodcuzb` @ schema `00044` (6 horses, 3 DSLs,
   1 profile-only publication, 2 founder accounts, 1 sale).

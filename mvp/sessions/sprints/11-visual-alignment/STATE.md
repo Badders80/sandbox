@@ -1,12 +1,13 @@
 # Sprint 11 — Visual alignment
 
-Status: EVIDENCE READY — Slice 3 implemented at `e3b34ac`; Owner visual review pending.
+Status: EVIDENCE READY — Slice 3 live on production at `e3b34ac`; Owner visual review pending.
 
 ## Next action
 
-Owner reviews Slice 3 at implementation `e3b34ac` using `EVIDENCE.md` § `11-3`
-and the desktop/mobile captures. On acceptance, continue to Slice 4 — the payment
-gate. Do not alter the reader or begin Slice 4 before that review.
+Owner reviews the live Slice 3 at `https://www.evolutionstables.nz` using the
+production deployment and `EVIDENCE.md` § `11-3`. On acceptance, continue to
+Slice 4 — the payment gate. Do not alter the reader or begin Slice 4 before that
+review.
 
 
 ## Position in the build
@@ -236,8 +237,10 @@ gate. Do not alter the reader or begin Slice 4 before that review.
   `939188b`; Slice 3 was implemented against that authority.
 - The Round 3 WARN is accepted for screen-only Slice 3 by Owner ruling. F1–F3
   remain open required work; acceptance does not complete Slice 2A.
-- Slice 3 is EVIDENCE READY at `e3b34ac` and waits for Owner visual review.
-  Slice 4 must not start before that review.
+- Slice 3 is live on production at code `main` `e3b34ac`, Vercel
+  `dpl_9Ba8EAUtKFFF8BieiZgSzPQCS5sZ`, aliased to `www.evolutionstables.nz`.
+  It is EVIDENCE READY and waits for Owner visual review. Slice 4 must not start
+  before that review.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.
 - The Step 3 hash shown to the buyer is the preview pack's hash, whose contract id

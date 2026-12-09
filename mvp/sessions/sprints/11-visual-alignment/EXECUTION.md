@@ -29,7 +29,8 @@ Status: EVIDENCE READY
 - Executor: Codex desktop agent
 - Worktree: `/home/evo/evolution/engine_v2/website`
 - Baseline: `main` / `939188b`
-- Implementation: `sprint-11/3-documents` / `e3b34ac`
+- Implementation: `main` / `e3b34ac` (merged from `sprint-11/3-documents`)
+- Production: `dpl_9Ba8EAUtKFFF8BieiZgSzPQCS5sZ`, Ready and aliased to `www.evolutionstables.nz`
 - Environment: local website, engine and Supabase stack; no deploy or production mutation
 - Commands to reproduce: see Gates below
 

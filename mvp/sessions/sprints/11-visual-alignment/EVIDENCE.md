@@ -737,3 +737,10 @@ evidence/11-3-mobile-declarations.png     PNG 390x844
 This is screen-only. The delivered ReportLab PDF remains a separate renderer;
 reader/PDF equivalence stays in the deferred execution-record work described in
 `PLAN.md` § Deferred beyond Sprint 11.
+
+### Slice 3 production promotion
+
+- Code `main` fast-forwarded to `e3b34ac` and pushed.
+- Vercel production `dpl_9Ba8EAUtKFFF8BieiZgSzPQCS5sZ` is READY.
+- Aliases include `https://www.evolutionstables.nz`.
+- Horse route public check: HTTP 200.
