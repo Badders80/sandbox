@@ -95,6 +95,20 @@ converted to the UI face. No surface keeps mono because it was there before.
 **Outcome:** a check can tell mono numeric styles inside a `<table>` from those outside
 it, so the boundary is a rule rather than a judgement call.
 
+### T8 — Bold category labels and return unit (Step 1)
+
+**Where:** `Step1Terms.tsx:79` (`Price`), `:104` (`Your stake`), `:181-185` (`75%` and
+`Gross Stakes`).
+**Now:** the two card labels are `label-eyebrow` at weight 300; `75%` is weight 500
+mono; `Gross Stakes` is weight 300.
+**Outcome:** `PRICE`, `YOUR STAKE` and the `75% Gross Stakes` group read at the
+heaviest weight the system allows (500). A true 700 would be a new weight and a
+separate design-system decision.
+**Cross-step:** Step 0’s `PRICE` / `RETURN` labels and any Step 4–5 equivalent take the
+same treatment, or the steps disagree.
+**Authority note:** weight 500 currently means “click this” in `DESIGN.md`; applying it
+to non-clickable labels extends that rule and needs a planning decision.
+
 ## Cross-step watch-list
 
 - **Stripe surfaces:** Steps 2 and 4 both present Stripe. A visual change to one is a
@@ -110,7 +124,7 @@ it, so the boundary is a rule rather than a judgement call.
 | Step | Source | Outcomes raised | Status |
 |---|---|---|---|
 | 0 | Founder screenshot, 2026-12-10 | T2, T3, T6 | Typography only |
-| 1 | Founder screenshot, 2026-12-10 | T2, T3 | Typography only |
+| 1 | Founder screenshot, 2026-12-10 | T2, T3, T8 | Typography and weight |
 | 2 | Code review of numbering | T5 | Not yet walked visually |
 | 3 | Founder screenshot, 2026-12-10 | T2, T4 | Typography only |
 | 4 | Not yet reviewed | — | Pending |
