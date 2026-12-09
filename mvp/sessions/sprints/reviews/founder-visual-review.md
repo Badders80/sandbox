@@ -162,6 +162,34 @@ explicit authority amendment or an in-system cue instead.
 **Locked SA:** the disabled row must not hover or shimmer. It is already `disabled` at
 45% opacity.
 
+### T12 — An open document owns the pane
+
+**Where:** `Step3Documents.tsx` — section `flex min-h-full`, open panel `flex-1`, and
+`LegalReader` capped at `max-h-[55dvh]`; the pane is `overflow-y-auto` at
+`PurchaseJourney.tsx:1410`.
+**Now:** opening PDS or SA leaves the intro, the other document row and the acceptance
+block in the pane. The reader caps at 55dvh and scrolls, so the pane scrolls too — two
+vertical scrollbars.
+**Outcome:** while a document is open it fills the pane from the sheet header to the
+footer; the intro and the other document row are not rendered; the pane never scrolls;
+the reader is the only scroller. Closing or completing the document returns the list.
+The acceptance controls stay reachable inside that single scroller or pinned beneath it.
+**Cross-step:** the pane is shared by Steps 1–5, so this needs a deliberate step-level
+scroll mode rather than a global pane change.
+
+### T13 — Completed rows read COMPLETE
+
+**Where:** the row label in `Step3Documents.tsx`, currently `Review`, then `Close` while
+open.
+**Now:** the label never reflects acceptance.
+**Outcome:** once a document is read and accepted, its row reads `Complete` and stays
+reopenable. When the SA is accepted, the panel closes, the list returns, and both rows
+read `Complete`.
+**Colour (proposed):** `Review` stays gold because it is the action; `Complete` turns
+`status-active` green because the work is done — the same mapping as the progress track,
+where the active step is gold and completed steps are green. The reverse would make a
+finished item compete with the action still owed. `Locked` stays muted.
+
 ## Cross-step watch-list
 
 - **Stripe surfaces:** Steps 2 and 4 both present Stripe. A visual change to one is a
@@ -179,7 +207,7 @@ explicit authority amendment or an in-system cue instead.
 | 0 | Founder screenshot, 2026-12-10 | T2, T3, T6 | Typography only |
 | 1 | Founder screenshot, 2026-12-10 | T2, T3, T8 | A1 accepted; typography and weight |
 | 2 | Founder screenshot, 2026-12-10 | T5, T9, T10 | Numbering, nesting, badge |
-| 3 | Founder screenshot, 2026-12-10 | T2, T4, T11 | Typography and affordance |
+| 3 | Founder screenshots, 2026-12-10 | T2, T4, T11, T12, T13 | Typography, affordance, scroll, states |
 | 4 | Not yet reviewed | — | Pending |
 | 5 | Not yet reviewed | — | Pending |
 
