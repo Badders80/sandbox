@@ -695,6 +695,37 @@ axe WCAG A/AA: 0 violations, 1 incomplete (decorative back/close glyph contrast)
 `21st review` reported one pre-existing fixed-width warning for the locked 512px
 purchase sheet; no new issue was introduced in the changed Slice 3 paths.
 
+### Correction — the axe line above is wrong
+
+An independent re-run of axe (`axe-core` 4.12.0) against the live local build at
+`401d8d0`, with a document panel open, reports **one serious violation**, not
+zero:
+
+```text
+color-contrast (serious)
+  target: .legal-doc .label-spec.text-muted-foreground[aria-hidden="true"]
+  html:   <span aria-hidden="true" class="label-spec text-muted-foreground">End reached</span>
+  foreground #7c7c7c on background #f5f5f5 — 3.83:1, 10px, requires 4.5:1
+```
+
+The element is the second label in the Scroll to read bar introduced by this
+slice (`website/src/components/purchase/Step3Documents.tsx:113`). It uses
+`text-muted-foreground` — the dark-flow dim type — over `bg-legal-surface-alt`,
+which is the white legal surface. The same class on the dark sheet is fine; on
+the legal surface it fails. `DESIGN.md` § Legal document surface scopes the legal
+tokens to `.legal-doc` and lists no dim type for that surface.
+
+The violation is present whenever a panel is open and absent when both are
+collapsed, so it is a new defect in the changed Slice 3 paths, not the
+pre-existing back/close glyph contrast the line above attributes. The
+`incomplete` items the earlier run recorded — the `←` and `✕` glyphs plus three
+legal-document text nodes — are still incomplete, not violations.
+
+Fix: use a legal-surface type token (or `text-legal-ink`) for that label instead
+of `text-muted-foreground`. Until it is fixed, the axe line above must read
+"1 serious violation", and the bar's dim label must not ship as written.
+
+
 ### Screenshots
 
 ```text
