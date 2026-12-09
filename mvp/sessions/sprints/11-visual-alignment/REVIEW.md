@@ -175,8 +175,9 @@ Slice 2A is **not fully complete** because the Owner live Stripe Identity docume
 
 ## Round 3 — Focused re-audit of the Slice 2A name-policy correction (`5383028`)
 
-- Status: **PENDING — not run.** This section is the gate for Slice 3. Slice 3 does
-  not start until this section records a `PASS`.
+- Status: **RUN — implementation WARN, slice completion NOT COMPLETE.** The
+  Slice 3 gate is open for the visual slice only, and still needs the Owner's
+  `go`.
 - Scope: the focused re-audit of the name-policy correction at `5383028`, against
   the updated schema and production data. It does not re-audit Slice 2A wholesale —
   Round 2 already did that for `b62b6c0`.
@@ -185,28 +186,187 @@ Slice 2A is **not fully complete** because the Owner live Stripe Identity docume
   Stripe's complete verified name retained as `kyc_identity_name`, the audit
   source only. Migration `00044_kyc_identity_name.sql` carries that change and
   has not been audited.
+- Execution contract: `EXECUTION.md` § *Run binding — name-policy correction
+  `5383028`*. Baseline `b62b6c0`, head `5383028`, schema `00044`. The file set is
+  bounded by `STATE.md` § Scope amendments, 2026-12-09 — the Owner ruling that
+  created it.
+- Independence: the auditor for this round did not implement `5383028` (the
+  executor is the Codex desktop agent per `CAST.md`). The code judgement on the
+  diff is delegated to an independent second model per the estate audit contract;
+  the mechanical gates and the production check are re-run in the audit run
+  itself, not inherited from `EVIDENCE.md`.
+- Write boundary: this auditor writes **only this file**. `EVIDENCE.md` is owned
+  by the executor/planner and is updated in a separate record commit after this
+  verdict propagates.
 
-### What this round must verify
+### Gates to re-run
 
-1. Migration `00044` is applied on the production pilot and the live schema is at
-   `00044`; the `00043` → `00044` migration path is recorded in `EVIDENCE.md`.
-2. `kyc_verified_name` is derived from Stripe's verified outputs as first name plus
-   complete surname, and `kyc_identity_name` holds the complete Stripe verified
-   name — no path writes the signup `full_name` into either column.
-3. The name compiled into the PDS/SA and carried by the typed signature is
-   `kyc_verified_name`; the signup `full_name` remains the system name only.
-4. The engine refuses to compile documents or open checkout without
-   `kyc_status = verified` and a non-empty legal name.
-5. The command gates re-run clean against `5383028`: `pnpm verify`, the purchase
-   fences, the design fences and `just verify-db`.
+| Gate | Command | Expected |
+|---|---|---|
+| Freshness | `just -f sessions/sprints/justfile check-sprint 11-visual-alignment` | `check-sprint PASS` |
+| Full verification | `pnpm verify` in `/home/evo/evolution/engine_v2/website` at `5383028` | exit 0; website 248 tests; engine 493 passed / 1 skipped |
+| Schema | `bash scripts/verify-db.sh` in the website repo with the local Supabase stack | `verify-db: PASS`, schema `00044` |
+| Production name check | read-only query below | the expected two-row result |
+| Boundary | `git diff b62b6c0 5383028` against `STATE.md` § Scope amendments | every changed file is in the amendment; no other file changed |
+| Diff judgement | independent second-model audit of the `b62b6c0` → `5383028` diff | claim-by-claim PASS/WARN/FAIL |
+
+### Production name check
+
+Read-only, against production project `sjzhbssggonojtodcuzb`:
+
+```sql
+select max(version) as schema_version
+  from supabase_migrations.schema_migrations;
+
+select id, kyc_status, kyc_verified_name, kyc_identity_name, full_name
+  from accounts
+ where kyc_status = 'verified';
+```
+
+Expected: schema version `00044`, and exactly one verified account whose
+`kyc_verified_name` is the first name plus the complete surname, whose
+`kyc_identity_name` is the complete Stripe verified name, and whose `full_name`
+is the signup name and differs from both. The two founder accounts are the only
+rows with a `kyc_status` of `verified`; the other account is `pending` with both
+name columns null, and is out of scope for this check.
+
+### Claims to verify
+
+1. `kyc_verified_name` is derived from Stripe's verified outputs as the first
+   name plus the complete surname, at every write path — the identity
+   confirmation path and the webhook path alike.
+2. `kyc_identity_name` holds the complete Stripe verified name.
+3. No path writes the signup `full_name` into either name column.
+4. The name compiled into the PDS/SA is `kyc_verified_name`, and the typed
+   signature is bound to that same string.
+5. The engine refuses to compile documents and to open checkout without
+   `kyc_status = verified` and a non-empty legal name, and refuses a typed
+   signature that does not match the legal name.
+6. The schema gate, the probe and the two website schema tests all agree on
+   `00044`.
+7. The changed-file set is inside the recorded scope amendment.
+
+### Audit run
+
+- Auditor harness/model: Claude (this session), with the diff judgement taken by
+  an independent second model, `kimi-k2.7-code` on Ollama Cloud, run read-only
+  against `b62b6c0` → `5383028` with ten numbered claims.
+- Independence: the auditor did not implement `5383028` (the executor is the
+  Codex desktop agent per `CAST.md`).
+- Independence disclosure: the auditor also wrote this round's scope (the
+  executable spec above) and the surrounding planner records in the same session.
+  It did not write the code under audit, and the claim-by-claim diff judgement
+  was delegated to an independent second model. The scope written and the scope
+  audited are therefore not fully separable, and a reviewer should read the
+  claim table on that basis. The mechanical gates and the production query were
+  re-run in this audit, not inherited from `EVIDENCE.md`.
+- Second-model claim table: 7 PASS, 2 WARN, 1 FAIL — `VERDICT: FAIL`.
+- The auditor re-ran every mechanical gate and the production check, and
+  verified each of the three non-PASS claims against the code and against the
+  live database before adopting any part of them.
+
+### Mechanical gate results (this run)
+
+| Gate | Result |
+|---|---|
+| Freshness — `just -f sessions/sprints/justfile check-sprint 11-visual-alignment` | PASS (`check-sprint PASS`) |
+| Full verification — `pnpm verify` at `5383028` | exit 0 |
+| — website tests | 28 files, 248 tests passed |
+| — engine tests | 36 files passed, 1 skipped; 493 tests passed, 1 skipped |
+| — typecheck / lint | engine and website both clean |
+| — design, read-policy, search-layer, purchase, email fences | all clean |
+| Schema — `bash scripts/verify-db.sh` | PASS, schema `00044` |
+| Boundary — `git diff b62b6c0 5383028 --name-only` | exactly the 11 files in the recorded scope amendment |
+
+### Production name check (this run)
+
+Read-only, against production project `sjzhbssggonojtodcuzb`:
+
+```text
+schema_version = 00044
+
+id                                  kyc_status  kyc_verified_name        kyc_identity_name            full_name
+25f49662-c92c-43de-b775-6fb4515e134f verified   ALEXANDER BADDELEY        ALEXANDER RICHARD BADDELEY    Alex Baddeley
+65e776c7-0df7-42e0-8a4b-dc9b58dd47f91 pending    null                     null                         Alex Baddeley
+```
+
+The live name split matches the Owner ruling: the contract name is the first
+name plus the complete surname, the audit source is the complete Stripe name,
+and the signup `full_name` is neither.
+
+### Claim-by-claim
+
+| # | Claim | Result | Evidence |
+|---|---|---|---|
+| 1 | `kyc_verified_name` is first name + complete surname at every write path | PASS | `engine/src/lib/stripe.ts:57-77` derives `preferredName` from the first token of `first_name` and the whole `last_name`; `engine/src/lib/purchase.ts:459-471` (confirmation path) and `:811-823` (webhook path) both write `kycVerifiedName: verifiedName.preferredName`. No write path reverses the two fields. |
+| 2 | `kyc_identity_name` holds the complete Stripe name and is persisted | PASS | `engine/src/lib/purchaseStore.ts:34,47,58,695-700` carries the field; `engine/src/lib/purchaseStoreSupabase.ts:95` reads `kyc_identity_name`, `:199-201` writes it on insert, `:264-266` writes it on the KYC outcome. Column names match on both sides. |
+| 3 | No path writes the signup `full_name` into either name column | PASS | `engine/src/lib/purchase.ts:96-100` `verifiedLegalName` reads `kycVerifiedName`; `:376` compiles with `{ fullName: legalName }` where `legalName` is that contract name. `updateAccountKycStatus` (the one writer that sets `kyc_verified_name` alone, `engine/src/lib/purchaseStoreSupabase.ts:243-246`) has no production caller — only tests. |
+| 4 | The compiled name and the typed signature are the same string | PASS | Engine compiles with `legalName` (`engine/src/lib/purchase.ts:376`) and compares the signature against it (`:87-94`, `:556`); the website binds the signature to `account.kycVerifiedName` (`website/src/components/purchase/PurchaseJourney.tsx:573,829`). |
+| 5 | Compile and checkout refuse without `verified` + a non-empty name, and refuse a mismatched signature | PASS | `compileBuyerDocuments` (`engine/src/lib/purchase.ts:337-346`) and `openCheckoutSession` (`:544-560`) return distinct, truthful reasons; `verifiedLegalName` coerces an empty name to `null`; a mismatched signature is refused at `:556`. |
+| 6 | Schema gate, probe and both website schema tests agree on `00044` | **WARN** | `scripts/verify-db.sh:13` sets `EXPECTED_SCHEMA="00044"`, `scripts/probe-00044.sql:3` declares `-- expect: 1`, and `website/tests/auth-entry.test.ts:91` plus `website/tests/name-model.test.ts:44` assert the version. But `scripts/verify-db.sh:77-79` discovers probes by glob, so deleting `scripts/probe-00044.sql` would leave the gate green while the new column went unprobed. **Confirmed by reading the script.** |
+| 7 | The changed-file set is exactly the recorded 11 files, nothing else | PASS | `git diff b62b6c0 5383028 --name-only` returns exactly the 11 files in `STATE.md` § Scope amendments. No legal template, pricing, checkout amount or payment-path change is in the diff. |
+| 8 | The two names can never diverge, because both are derived from the same Stripe session at the same moment | **FAIL** | The migration is additive with no backfill: `supabase/migrations/00044_kyc_identity_name.sql:7` adds the column and nothing rewrites existing rows. A row verified under the pre-correction code keeps the complete Stripe name in `kyc_verified_name` and `NULL` in `kyc_identity_name`, and `verifiedLegalName` (`engine/src/lib/purchase.ts:96-100`) would then compile the **middle name** into the PDS/SA and require the typed signature to match it — the ruling broken for that row. **Confirmed by reading the code.** |
+| 9 | The engine tests cover the new behaviour | **WARN** | The derive function and the webhook path are covered: `engine/tests/stripe-webhook.test.ts:508-545` asserts `Alexander Richard Baddeley` → contract `Alexander Baddeley`, audit `Alexander Richard Baddeley`. The **confirmation** path is not: `engine/tests/purchase.test.ts:105-112` stubs `retrieveIdentitySession` to always return `requires_input`, so `engine/src/lib/purchase.ts:449-471` is never executed, and its `preferredVerifiedName ?? session.verifiedName` fallback is untested. **Confirmed by reading the stub.** |
+| 10 | One definition of the name derivation, no surviving duplicate | PASS | `identityVerifiedName` is defined once at `engine/src/lib/stripe.ts:57` and imported at `engine/src/lib/purchase.ts:47`; the old local `verifiedIdentityName` helper is deleted in this diff. |
+
+### Corrections to the second model's finding
+
+The second model asserted, as live fact, that pre-existing verified rows
+"have" the complete name in `kyc_verified_name` and `NULL` in
+`kyc_identity_name`, and recommended clearing `kyc_verified_name` and flipping
+`kyc_status` for those rows. The production check above contradicts that as a
+statement of current state: the single verified production account already
+carries the correct split. Its proposed data mutation would have degraded a
+correct row.
+
+What survives is the narrower and still-real gap: the migration has no
+backfill, and the repair of the one affected production row is **not recorded
+anywhere**. `EVIDENCE.md` § `Slice 2A live provider walk` records the walk
+under the pre-correction code — the CTA read `Continue as ALEXANDER RICHARD
+BADDELEY`, the complete name — and `EVIDENCE.md` § `Slice 2A first-and-last
+name policy correction` asserts the corrected after-state without saying how it
+was reached. The row changed, so a code path or an operator action repaired it;
+the record does not say which. That is an evidence-law gap ("nothing is
+accepted as assumed"), and it is the one production-data fact this round could
+not close from the files.
+
+### Findings carried forward
+
+| ID | Finding | Where it belongs |
+|---|---|---|
+| F1 | `00044` has no backfill, so any account verified before the correction keeps the middle name in its contract name and has no audit source. The one production row is correct today; the repair that made it correct is unrecorded. | Schema and data work. Outside a visual slice by Owner rule; needs an Owner decision and its own evidence entry. |
+| F2 | The confirmation path (`engine/src/lib/purchase.ts:449-471`) has no test for a multi-token first name, and its fallback is untested. | Engine test work. `engine/tests/purchase.test.ts` is not in the recorded scope amendment and would have to be added. |
+| F3 | `scripts/verify-db.sh` discovers probes by glob, so a migration can land without a probe and the gate stays green. | Gate hardening. `scripts/verify-db.sh` is in scope; the boundary rule needs a stated floor (every migration at or above `00036` has a probe — all do today). |
 
 ### Verdict
 
-_PENDING._ No verdict is issued in this file until this round is run.
+**Implementation verdict: WARN.** Every claim about the code the correction
+changed passes — the derivation, the two write paths, the persistence, the
+compile and signature binding, the refusals, and the boundary. The one FAIL is
+the missing backfill, and it is real: for a row verified before the correction
+the contract name would carry the middle name and the audit source would be
+empty, which is the ruling the Owner made. It is not live today — the one
+verified production row carries the correct split — but the migration cannot be
+shown to have produced that, and the record does not explain it.
+
+**Slice completion verdict: NOT COMPLETE.** F1, F2 and F3 are open. None of
+them touches the Step 3 document reader: F1 is schema and data work, F2 is an
+engine test, F3 is gate hardening. None of them is a legal-text or money-path
+change.
+
+**Slice 3 gate: OPEN for the visual slice only.** The Slice 3 contract requires
+the Owner's `go`, and the `DESIGN.md` amendment must be merged to `main` first.
+F1–F3 are carried as separate Owner-decision items, not as Slice 3 scope.
 
 ### Required next action
 
-1. Run the focused re-audit and record the result here, in this section.
-2. Record the gate output in `EVIDENCE.md` § `Slice 2A first-and-last name policy correction`.
-3. Only on a `PASS` here may Slice 3 (documents) begin. A failure returns to
-   Slice 2A.
+1. The executor/planner records this round's gate output in `EVIDENCE.md` §
+   `Slice 2A first-and-last name policy correction`, propagates the verdict to
+   `STATE.md`, and pushes the record, in a separate record commit.
+2. F1–F3 are recorded as Owner-decision items (schema/data, engine test, gate
+   hardening). None enters Slice 3.
+3. Merge the `DESIGN.md` identity-first amendment to `website` `main` before
+   any Step 3 component is written.
+4. Slice 3 starts on the Owner's `go`.
+
+

@@ -3,11 +3,11 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Close the focused re-audit of the Slice 2A name-policy
-correction at `5383028`, then take the Owner `go` on the Slice 3 contract and
-execute the Step 3 document reader.
+**Next action:** Merge the `DESIGN.md` identity-first amendment (`5efbee2` on
+`sprint-11/design-step-order` in `engine_v2/website`) to `main`, then take the
+Owner `go` on the Slice 3 contract and execute the Step 3 document reader.
 
-**Active sprint:** `11-visual-alignment` has Slice 2A live on code `5383028` with a focused name-policy re-audit pending; the Slice 3 contract is written and PLANNED; Sprint 10 is `APPROVED` but deferred.
+**Active sprint:** `11-visual-alignment` has Slice 2A live on code `5383028`; the focused name-policy re-audit is run (implementation WARN, three findings carried as Owner-decision items); the Slice 3 contract is written and PLANNED; Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:
 `sessions/archive/2026-12-08-sprints/INDEX.md`).
 
@@ -49,10 +49,17 @@ Sprints 00–09 and the production cutover are complete (archive index:
 
 ## Blockers
 
-- The focused re-audit of the Slice 2A name-policy correction `5383028` is
-  pending, and it gates the start of Slice 3.
-- `website/DESIGN.md` still describes the pre-identity-first step order and must
-  be amended in its own documentation commit before Slice 3 is implemented.
+- The focused re-audit of `5383028` is run (`REVIEW.md` § Round 3): implementation
+  WARN, slice completion NOT COMPLETE. Three findings are open and each needs its
+  own Owner decision, not Slice 3 scope — F1, `00044` has no backfill so a
+  pre-correction verified row would keep the middle name in its contract name
+  (schema and data work); F2, the identity-confirmation write path has no
+  multi-token first-name test (engine test work); F3, `verify-db.sh` discovers
+  probes by glob, so a migration can land without one (gate hardening).
+- `website/DESIGN.md` identity-first amendment is written and pushed on
+  `sprint-11/design-step-order` (`5efbee2`) and must be merged to `main` before
+  any Step 3 component is written.
+- Slice 3 starts only on the Owner `go`.
 - The Step 3 hash shown to the buyer is the preview pack's hash (`DRAFT — NOT
   ASSIGNED`), not the executed hash. Owned and deferred to the execution-record
   work in `PLAN.md` § Deferred beyond Sprint 11.

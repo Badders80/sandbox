@@ -2,6 +2,10 @@
 
 Status: EVIDENCE READY
 
+This file carries two run bindings: the original Slice 2A implementation, and the
+later name-policy correction at `5383028`, which is the subject of `REVIEW.md`
+Round 3. Round 3 is an audit of the second binding.
+
 ## Baseline
 
 - Branch: `sprint-11/2a-kyc-outcomes`
@@ -102,6 +106,64 @@ email content and the provider result or explicit blocked-path evidence.
   deployment without a new Owner decision.
 - The local database or shared worktree is already materially dirty.
 
+
+## Run binding — name-policy correction `5383028`
+
+This binding was created on 2026-12-09, after the Slice 2A binding above was
+already implemented, verified and deployed. The name policy changed after the
+Slice 2A audit, so the correction needs its own binding and its own audit.
+
+- Slice: `11-2A` — first-and-last name policy correction
+- Contract: `PLAN.md` § Slice 2A entry state, and the Owner ruling recorded in
+  `STATE.md` § Decisions, 2026-12-09
+- Baseline: `b62b6c0` (the audited Slice 2A implementation)
+- Implementation commit: `5383028`
+- Schema: `00044_kyc_identity_name.sql`; local and production schema `00044`
+- Environment: local engine, website and Supabase stack; production Supabase
+  project `sjzhbssggonojtodcuzb` for the read-only name check
+- Cast (`CAST.md`): executor = Codex desktop agent; auditor = the session that
+  did not implement the correction
+- Scope amendment: `STATE.md` § Scope amendments, 2026-12-09 — name-policy
+  correction file set
+
+### Bounds
+
+- Allowed source:
+  - `supabase/migrations/00044_kyc_identity_name.sql`
+  - `engine/src/lib/stripe.ts`
+  - `engine/src/lib/purchase.ts`
+  - `engine/src/lib/purchaseStore.ts`
+  - `engine/src/lib/purchaseStoreSupabase.ts`
+  - `scripts/probe-00044.sql`
+  - `scripts/verify-db.sh`
+- Allowed tests:
+  - `engine/tests/stripe-webhook.test.ts`
+  - `engine/tests/email.test.ts`
+  - `website/tests/auth-entry.test.ts`
+  - `website/tests/name-model.test.ts`
+- Out of bounds: legal templates, document compilation output, pricing, checkout,
+  payment, settlement, MyStable, the name policy itself beyond first-name-plus-
+  complete-surname, and any further schema change.
+
+### Gates
+
+- Full gate: `pnpm verify` at `5383028`
+- Database/schema: `bash scripts/verify-db.sh` with the local Supabase stack;
+  expected schema `00044`
+- Production name check: read-only query against project `sjzhbssggonojtodcuzb`,
+  named in `REVIEW.md` § Round 3
+- Freshness: `just -f sessions/sprints/justfile check-sprint 11-visual-alignment`
+
+### Evidence
+
+`EVIDENCE.md` § `Slice 2A first-and-last name policy correction`. The auditor
+writes only `REVIEW.md`; this section is owned by the executor/planner.
+
+### Stop conditions
+
+- Any gate fails after three focused fixes.
+- The production account does not carry the expected name split.
+- The auditor would have to write outside `REVIEW.md`.
 
 ## Completion state
 

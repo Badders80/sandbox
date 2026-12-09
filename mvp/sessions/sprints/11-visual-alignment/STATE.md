@@ -1,14 +1,17 @@
 # Sprint 11 — Visual alignment
 
-Status: EVIDENCE READY — Slice 2A live at `5383028`; focused re-audit pending; Slice 3 contract written and PLANNED.
+Status: EVIDENCE READY — Slice 2A live at `5383028`; focused re-audit run (WARN);
+Slice 3 contract written and PLANNED.
 
 ## Next action
 
-Close the focused re-audit of the name-policy correction at `5383028` against the
-updated schema and production data. Then, once it passes, take the Owner `go` on
-the Slice 3 contract in `PLAN.md` § Slice 3, amend `website/DESIGN.md` to the
-identity-first step order in its own documentation commit, and execute Slice 3 —
-the Step 3 document reader. Do not start Slice 3 before the re-audit passes.
+Merge the `DESIGN.md` identity-first amendment (`5efbee2` on
+`sprint-11/design-step-order` in `engine_v2/website`) to `main`, then take the
+Owner `go` on the Slice 3 contract in `PLAN.md` § Slice 3 and execute it — the
+Step 3 document reader. The focused re-audit of `5383028` is done: implementation
+WARN, slice completion NOT COMPLETE, with three findings (F1–F3 in `REVIEW.md`
+§ Round 3) that are Owner-decision items outside the visual slice.
+
 
 ## Position in the build
 
@@ -155,6 +158,20 @@ the Step 3 document reader. Do not start Slice 3 before the re-audit passes.
   and close independently, with only one document open at a time. The four
   declarations remain inside the expanded SA and are not a separate accordion.
   Collapsed content must not be keyboard-focusable.
+- Focused re-audit of the name-policy correction `5383028`, 2026-12-09:
+  implementation WARN, slice completion NOT COMPLETE. The correction's code is
+  correct on every path it changed — derivation, both write paths, persistence,
+  the compile and signature binding, the refusals, and the diff boundary. The
+  one failing claim is that `00044` adds `kyc_identity_name` without a backfill,
+  so a row verified under the pre-correction code keeps the middle name in its
+  contract name. The single verified production row is correct today and the
+  audit confirmed it by direct query; what the record cannot show is what
+  repaired it. F1–F3 are carried as Owner-decision items, not Slice 3 scope.
+  The independent second-model diff audit (`kimi-k2.7-code`, ten claims) returned
+  seven PASS, two WARN and one FAIL; the auditor re-ran every mechanical gate and
+  the production check, verified each non-PASS claim against the code, and
+  corrected the model's assertion about live production state — its proposed data
+  mutation would have degraded a correct row.
 
 
 ## Scope amendments
@@ -168,6 +185,23 @@ the Step 3 document reader. Do not start Slice 3 before the re-audit passes.
   `website/tests/auth-entry.test.ts` plus `website/tests/name-model.test.ts` for
   the schema expectation. MyStable UI, marketplace behaviour and every other
   out-of-bounds surface remain excluded.
+- Name-policy correction boundary amendment accepted by the Owner, 2026-12-09,
+  under the Owner ruling recorded in § Decisions. The correction at `5383028`
+  changes which name is the contract name, so it needs a file set of its own.
+  Allowed only for that correction:
+  `supabase/migrations/00044_kyc_identity_name.sql` for the new column;
+  `engine/src/lib/stripe.ts` for deriving the first-name-plus-complete-surname
+  contract name from Stripe's verified outputs while keeping the complete
+  verified name as the audit source; `engine/src/lib/purchase.ts`,
+  `engine/src/lib/purchaseStore.ts` and `engine/src/lib/purchaseStoreSupabase.ts`
+  for reading and writing the two name fields;
+  `scripts/probe-00044.sql` and `scripts/verify-db.sh` for the schema-`00044`
+  gate; and `engine/tests/stripe-webhook.test.ts`, `engine/tests/email.test.ts`,
+  `website/tests/auth-entry.test.ts` and `website/tests/name-model.test.ts` for
+  the schema expectation and the name split. The name policy itself, legal
+  templates, document compilation, pricing, checkout, payment, settlement and
+  MyStable remain excluded.
+
 
 ## Artifacts
 
@@ -183,12 +217,27 @@ the Step 3 document reader. Do not start Slice 3 before the re-audit passes.
   and `00044` are applied to the production Supabase pilot and Fly engine `v35` is
   healthy.
 - Owner live Stripe Identity walk passed: production account is `verified` and
-  Stripe returned the legal name. The name policy is settled and implemented.
-- Focused re-audit of name-policy correction `5383028` is pending and gates the
-  start of Slice 3. It is recorded in `REVIEW.md` § Round 3; Slice 3 does not
-  start before that section records `PASS`.
-- `website/DESIGN.md` needs the identity-first step-order amendment before
-  Slice 3 can be implemented against a correct authority.
+  Stripe returned the legal name. The name policy is settled and implemented, and
+  the production row carries the correct split — contract name
+  `ALEXANDER BADDELEY`, audit source `ALEXANDER RICHARD BADDELEY`, signup name
+  `Alex Baddeley`.
+- The focused re-audit of `5383028` is **run** (`REVIEW.md` § Round 3):
+  implementation WARN, slice completion NOT COMPLETE. Three findings are open,
+  and each needs its own Owner decision rather than Slice 3 scope:
+  - **F1** — `00044` has no backfill, so an account verified before the
+    correction keeps the middle name in its contract name and has no audit
+    source. No production row is in that state today, but the record does not
+    say what repaired the one affected row. Schema and data work.
+  - **F2** — the identity-confirmation write path
+    (`engine/src/lib/purchase.ts:449-471`) has no test for a multi-token first
+    name, and its fallback is untested. Engine test work;
+    `engine/tests/purchase.test.ts` is not in the recorded scope amendment.
+  - **F3** — `scripts/verify-db.sh` discovers probes by glob, so a migration can
+    land without a probe and the gate stays green. Gate hardening.
+- The `website/DESIGN.md` identity-first amendment is written and pushed on
+  `sprint-11/design-step-order` (`5efbee2`) and must be merged to `main` before
+  any Step 3 component is written against it.
+- Slice 3 starts only on the Owner `go`.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.
 - The Step 3 hash shown to the buyer is the preview pack's hash, whose contract id
