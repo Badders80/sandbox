@@ -84,7 +84,9 @@ the Step 3 document reader. Do not start Slice 3 before the re-audit passes.
     `role="status"` region referenced by `aria-describedby`. The earlier wording
     left the container unnamed and had no reset rule, and the current
     implementation's scroller has no `tabindex`, so a keyboard buyer can never
-    reach the tick.
+    reach the tick. PDS and SA use compact summary rows; an inactive panel is
+    conditionally rendered or `hidden`/`inert`, so clipped content is never
+    keyboard-focusable.
   - `STATE.md` no longer says Slice 2A is local-only at `b62b6c0`; that line
     contradicted the live `5383028` entry below it.
 - `website/DESIGN.md` still describes the pre-identity-first step order (§7–8 and
@@ -149,6 +151,10 @@ the Step 3 document reader. Do not start Slice 3 before the re-audit passes.
   in `PLAN.md` § Deferred beyond Sprint 11. The deferred pass must cover the
   reader/PDF differences in ordered-list numbering, spaced em dashes, cover and
   contents page treatment, and the PDF renderer's H1 requirement.
+- Owner clarification, 2026-12-09: PDS and SA are compact summary rows that open
+  and close independently, with only one document open at a time. The four
+  declarations remain inside the expanded SA and are not a separate accordion.
+  Collapsed content must not be keyboard-focusable.
 
 
 ## Scope amendments

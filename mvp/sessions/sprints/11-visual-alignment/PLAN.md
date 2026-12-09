@@ -290,9 +290,13 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
     `---` horizontal rules, and hard breaks from two trailing spaces. Any other
     construct renders as literal text — never silently dropped.
   - `website/src/components/purchase/Step3Documents.tsx`: recompose around that
-    renderer. Both panels start closed. The KYC contract name is read-only context
-    above the panels. The asset intro is hidden while a document is open, and the
-    active `.legal-doc` flex-fills the pane. A `bg-legal-surface-alt` Scroll to read
+    renderer. The PDS and SA each use a compact summary row and start closed. The
+    KYC contract name is read-only context above the panels. The asset intro is
+    hidden while a document is open, and the active `.legal-doc` flex-fills the
+    pane. An inactive panel must be conditionally rendered or made `hidden`/`inert`
+    so its controls and document region are absent from the tab order; clipping a
+    panel with CSS or setting `aria-hidden` alone is not sufficient. A
+    `bg-legal-surface-alt` Scroll to read
     bar sits at the foot of the paper and the tick unlocks only once the buyer has
     reached the end of that document's rendered content, under the read-to-end
     mechanism defined below. The four NZTR declarations live inside the SA panel,
@@ -338,7 +342,9 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
   - Tests: new `website/tests/purchase-step3-documents.test.ts`; update
     `website/tests/kyc-mismatch.test.ts`; update the `09D — Step 3 documents
     contract` block in `website/tests/purchase-journey-visual.test.ts`, which today
-    asserts that `Select all` and `onSelectAllDeclarations` exist.
+    asserts that `Select all` and `onSelectAllDeclarations` exist. The Step 3 test
+    must prove that a collapsed panel exposes no focusable descendant and that its
+    reader/acceptance controls become available only when that panel is open.
 - Pass condition:
   - No `##`, `|---|`, `**` or other Markdown token appears in the rendered output
     of either document.
@@ -348,7 +354,8 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
     gate. It makes no parity claim about `engine/scripts/render-legal-pdf.py`;
     restoring reader/PDF rendering equivalence is deferred below.
   - Only one document is expanded at a time; accepting the PDS opens the SA; the
-    SA stays locked until the PDS is read and accepted.
+    SA stays locked until the PDS is read and accepted. A collapsed panel has no
+    focusable descendants, so keyboard traversal never enters clipped content.
   - The Scroll to read bar is visible for an unread document, and the tick it
     unlocks is the tick for that document. The unlock follows the read-to-end
     mechanism above: the `.legal-doc` container is focusable and keyboard
