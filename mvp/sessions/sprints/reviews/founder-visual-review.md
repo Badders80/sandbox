@@ -129,16 +129,15 @@ step in a card.
 **Cross-step:** applies to every Step 2 state — verified, failed, handoff, pending and
 ready.
 
-### T10 — Drop the COMPLETED badge in Step 2
+### T10 — Drop the duplicate state badges in Step 2
 
-**Where:** `Step2Kyc.tsx:53`.
-**Now:** the verified state shows a `COMPLETED` pill beside the heading, while the panel
-below already says “Your identity is verified on this account.”
-**Outcome:** no status pill in the verified state; the panel carries the signal.
+**Where:** `Step2Kyc.tsx:53-54`.
+**Now:** the verified state shows `COMPLETED` while the panel says it is verified; the
+required state shows `AVAILABLE` while the panel says “Ready when you are.”
+**Outcome:** neither badge appears; the state panel carries the signal. Confirmed against
+the 2026-12-10 preview captures.
 **Cross-step:** keep status pills where they carry the only state signal (listing
-availability, payment status) and remove them where the body already states it. The
-sibling `available` badge on the ready state (`:54`) is the same question and should be
-settled in planning.
+availability, payment status).
 
 ### T11 — Make the document rows read as actions (Step 3)
 
@@ -292,6 +291,19 @@ is verified on this account.”
 | 4 | Founder screenshot, 2026-12-10 | T2, T16 | Width comparison |
 | 5 | Founder screenshot, 2026-12-10 | T2, T14, T15 | Complete state |
 
+## Visual evidence — 2026-12-10
+
+Step 2 captured from the public preview fixture (`?preview=1`) on production:
+
+- `../11-visual-alignment/evidence/founder-2026-12-10-step2-unverified-desktop.png` —
+  required state, 1280×900.
+- `../11-visual-alignment/evidence/founder-2026-12-10-step2-unverified-mobile.png` —
+  required state, 390×844.
+- `../11-visual-alignment/evidence/founder-2026-12-10-step2-pending-desktop.png` —
+  pending state, 1280×900.
+
+The Preview state selector is fixture-only and does not appear in the live flow.
+
 ## Outcome index — 2026-12-10
 
 | ID | Where | Outcome |
@@ -307,7 +319,7 @@ is verified on this account.”
 | T7 | Guard | Make the table-only mono exception testable. |
 | T8 | Step 1 | PRICE, YOUR STAKE and 75% Gross Stakes at weight 500. |
 | T9 | Step 2 | Remove the outer card; keep the state panel. |
-| T10 | Step 2 | Drop the COMPLETED badge. |
+| T10 | Step 2 | Drop the duplicate COMPLETED and AVAILABLE badges. |
 | T11 | Step 3 | Rows respond on hover; arrow; one-shot shimmer on Review. |
 | T12 | Step 3 | An open document owns the pane; one scroller; PDS → SA handoff. |
 | T13 | Step 3 | Rows read Complete after acceptance; gold Review, green Complete. |
