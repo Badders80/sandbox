@@ -49,9 +49,9 @@ the Step 3 document reader. Do not start Slice 3 before the re-audit passes.
 - Production Supabase Mulan is `0.01%` min/step with `4.90%` remaining. Only the
   two commercial controls changed; remaining inventory and all other fields are
   unchanged.
-- Slice 2A is implemented on `sprint-11/2a-kyc-outcomes` at `b62b6c0` in
-  `/home/evo/evolution/engine_v2-worktrees/sprint11-2a`. Migration `00043` is
-  applied locally only; no production database, deployment or merge changed.
+- Slice 2A was implemented on `sprint-11/2a-kyc-outcomes` at `b62b6c0` in
+  `/home/evo/evolution/engine_v2-worktrees/sprint11-2a`. Migration `00043` was
+  applied locally at that point; production came later, as recorded below.
 - Slice 2A is live on production. Code `main` at `5383028`; migration
   `00044_kyc_identity_name.sql`; Fly engine `v35` healthy in `syd`. Production
   account: `kyc_status = verified`, `kyc_identity_name = ALEXANDER RICHARD
@@ -65,6 +65,30 @@ the Step 3 document reader. Do not start Slice 3 before the re-audit passes.
   declarations inside the SA ticked individually with no bulk select, name-bound
   acceptance copy and PDS → SA auto-advance. Acceptance stays recorded at
   checkout, as today.
+- The Slice 3 contract was corrected on 2026-12-09 after an external review of
+  `0383f4e`, and the corrections are in `PLAN.md` § Slice 3:
+  - The entry gate now says the focused re-audit of `5383028` is PENDING and
+    gates Slice 3, and `REVIEW.md` § Round 3 carries the result. The earlier
+    wording claimed the re-audit had passed; it had not, and no `REVIEW.md`
+    entry existed for `5383028`.
+  - The PDF parity gate now compares the reader against a PDF generated from the
+    exact on-screen preview Markdown (`evidence/11-3-parity-preview.pdf`,
+    `document_status: "draft"`), with an automated content-parity check as the
+    mechanical condition. The earlier instruction to compare against the
+    executed Investor Pack was not executable: no executed PDF exists at Step 3,
+    and the checkout-time pack carries a different contract id and different
+    bytes.
+  - The read-to-end mechanism is now one named, testable definition: the
+    `.legal-doc` container is focusable and keyboard-scrollable, the sentinel is
+    the last child inside it, an `IntersectionObserver` rooted at that container
+    unlocks the tick when the sentinel becomes visible, a short document unlocks
+    immediately, a changed hash re-locks, and the state is announced through a
+    `role="status"` region referenced by `aria-describedby`. The earlier wording
+    left the container unnamed and had no reset rule, and the current
+    implementation's scroller has no `tabindex`, so a keyboard buyer can never
+    reach the tick.
+  - `STATE.md` no longer says Slice 2A is local-only at `b62b6c0`; that line
+    contradicted the live `5383028` entry below it.
 - `website/DESIGN.md` still describes the pre-identity-first step order (§7–8 and
   Rules 29–31 name Documents as Step 2 and identity as Step 3, the eyebrow list
   is out of order, the removed name-confirmation `Edit` toggle is still
@@ -152,7 +176,8 @@ the Step 3 document reader. Do not start Slice 3 before the re-audit passes.
 - Owner live Stripe Identity walk passed: production account is `verified` and
   Stripe returned the legal name. The name policy is settled and implemented.
 - Focused re-audit of name-policy correction `5383028` is pending and gates the
-  start of Slice 3.
+  start of Slice 3. It is recorded in `REVIEW.md` § Round 3; Slice 3 does not
+  start before that section records `PASS`.
 - `website/DESIGN.md` needs the identity-first step-order amendment before
   Slice 3 can be implemented against a correct authority.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`

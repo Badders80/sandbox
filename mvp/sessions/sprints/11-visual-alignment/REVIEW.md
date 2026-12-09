@@ -172,3 +172,41 @@ Slice 2A is **not fully complete** because the Owner live Stripe Identity docume
 1. Deploy the `sprint-11/2a-kyc-outcomes` branch (commit `b62b6c0`) to a review environment and apply migration `00043`.
 2. Owner performs one live Stripe Identity document walk and records the result in `EVIDENCE.md` section `11-2A`.
 3. Only after the live walk is evidenced may Slice 3 (documents) begin.
+
+## Round 3 — Focused re-audit of the Slice 2A name-policy correction (`5383028`)
+
+- Status: **PENDING — not run.** This section is the gate for Slice 3. Slice 3 does
+  not start until this section records a `PASS`.
+- Scope: the focused re-audit of the name-policy correction at `5383028`, against
+  the updated schema and production data. It does not re-audit Slice 2A wholesale —
+  Round 2 already did that for `b62b6c0`.
+- Reason it is required: the name policy changed after Round 2. The contract name
+  is now the first name plus the complete surname (`kyc_verified_name`), with
+  Stripe's complete verified name retained as `kyc_identity_name`, the audit
+  source only. Migration `00044_kyc_identity_name.sql` carries that change and
+  has not been audited.
+
+### What this round must verify
+
+1. Migration `00044` is applied on the production pilot and the live schema is at
+   `00044`; the `00043` → `00044` migration path is recorded in `EVIDENCE.md`.
+2. `kyc_verified_name` is derived from Stripe's verified outputs as first name plus
+   complete surname, and `kyc_identity_name` holds the complete Stripe verified
+   name — no path writes the signup `full_name` into either column.
+3. The name compiled into the PDS/SA and carried by the typed signature is
+   `kyc_verified_name`; the signup `full_name` remains the system name only.
+4. The engine refuses to compile documents or open checkout without
+   `kyc_status = verified` and a non-empty legal name.
+5. The command gates re-run clean against `5383028`: `pnpm verify`, the purchase
+   fences, the design fences and `just verify-db`.
+
+### Verdict
+
+_PENDING._ No verdict is issued in this file until this round is run.
+
+### Required next action
+
+1. Run the focused re-audit and record the result here, in this section.
+2. Record the gate output in `EVIDENCE.md` § `Slice 2A first-and-last name policy correction`.
+3. Only on a `PASS` here may Slice 3 (documents) begin. A failure returns to
+   Slice 2A.

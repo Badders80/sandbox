@@ -264,8 +264,9 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
   documents, not as Markdown source, and signs one document at a time.
 - Entry state:
   - Slice 2A is live on production `main` at `5383028`, schema `00044`, Fly `v35`.
-  - The focused re-audit of the Slice 2A name-policy correction has passed. Slice 3
-    does not start before it does; a failed audit returns to Slice 2A.
+  - The focused re-audit of the Slice 2A name-policy correction at `5383028` is
+    PENDING. `REVIEW.md` § Round 3 records its result. Slice 3 does not start
+    before that section records `PASS`; a failed audit returns to Slice 2A.
   - The buyer account carries `kyc_status = verified`,
     `kyc_verified_name = ALEXANDER BADDELEY` (contract name: first name plus
     complete surname) and `kyc_identity_name = ALEXANDER RICHARD BADDELEY`
@@ -293,11 +294,42 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
     above the panels. The asset intro is hidden while a document is open, and the
     active `.legal-doc` flex-fills the pane. A `bg-legal-surface-alt` Scroll to read
     bar sits at the foot of the paper and the tick unlocks only once the buyer has
-    reached the end of that document's rendered content. The four NZTR
-    declarations live inside the SA panel, before the final bound-by sentence, and
-    are ticked individually — there is no bulk "Select all". Acceptance copy is
-    name-bound (`I, <contract name>, agree to be bound by this document`). Accepting
-    the PDS advances to the SA.
+    reached the end of that document's rendered content, under the read-to-end
+    mechanism defined below. The four NZTR declarations live inside the SA panel,
+    before the final bound-by sentence, and are ticked individually — there is no
+    bulk "Select all". Acceptance copy is name-bound
+    (`I, <contract name>, agree to be bound by this document`). Accepting the PDS
+    advances to the SA.
+  - Read-to-end mechanism — one definition, named and testable:
+    - **Scroll container:** the `.legal-doc` element itself. It carries
+      `tabIndex={0}`, `role="region"` and an `aria-label` naming the document, so
+      it is focusable and keyboard-scrollable. A container that cannot be focused
+      cannot be scrolled by keyboard, and a keyboard buyer would then never be
+      able to unlock the tick.
+    - **Sentinel:** a zero-height element rendered as the last child *inside* the
+      scroll container, after all rendered document content, carrying
+      `data-testid="legal-read-end"` and `aria-hidden="true"`.
+    - **Unlock rule:** the tick for a document unlocks when that document's
+      sentinel is visible inside the scroll container's scrollport. The
+      implementation is an `IntersectionObserver` whose `root` is the scroll
+      container element and whose target is the sentinel. Because the sentinel is
+      the last content, "sentinel visible" is exactly "the buyer has reached the
+      end of this document".
+    - **Short documents:** a document that does not overflow the container has its
+      sentinel visible from the first observation, so the observer fires on mount
+      and the tick unlocks immediately. No scroll is required and none is asked
+      for.
+    - **Reset:** read state is keyed by the document's `hash`. Changing the hash —
+      a recompiled pack — re-locks the tick; opening the other document does not
+      affect the first document's state.
+    - **Zoom and reflow:** the mechanism is geometric, not a pixel count, so
+      browser zoom, font-size changes and viewport resizing do not break it. There
+      is no scroll-threshold constant to drift out of date.
+    - **Assistive technology:** the tick keeps `disabled={!read}` and gains
+      `aria-describedby` pointing at a `role="status"` live region that reads
+      "Scroll to the end of this document to enable acceptance." and changes to
+      "You have reached the end of this document." when the sentinel becomes
+      visible. The state is announced, not only implied by a greyed box.
   - `website/src/components/purchase/PurchaseJourney.tsx`: narrow wiring only.
     Remove `onSelectAllDeclarations` and `selectAllDeclarations`. Keep the
     `legalComplete` gate and the existing acceptance snapshot untouched — the
@@ -314,11 +346,19 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
     `engine/scripts/render-legal-pdf.py`, which is the reference implementation of
     these semantics for the same corpus: the same heading levels, the same
     two-level bullets, the same tables with alignment rows dropped, the same bold
-    runs and the same hard breaks.
+    runs and the same hard breaks. This parity is checked against a generated
+    artifact, not against an executed Investor Pack, and the artifact is named
+    and reproduced below in *Parity artifact*.
   - Only one document is expanded at a time; accepting the PDS opens the SA; the
     SA stays locked until the PDS is read and accepted.
   - The Scroll to read bar is visible for an unread document, and the tick it
-    unlocks is the tick for that document.
+    unlocks is the tick for that document. The unlock follows the read-to-end
+    mechanism above: the `.legal-doc` container is focusable and keyboard
+    scrollable, the sentinel is the last child inside it, an
+    `IntersectionObserver` rooted at that container unlocks the tick when the
+    sentinel becomes visible, a document shorter than the container unlocks
+    immediately, a changed hash re-locks it, and the state is announced through
+    a `role="status"` region referenced by the tick's `aria-describedby`.
   - The four declarations are inside the SA, each ticked individually, and no bulk
     select control exists.
   - The name shown as read-only context is the contract name, and it is the same
@@ -328,14 +368,38 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
 - Gates: common gates plus the targeted Step 3, KYC-mismatch and journey-visual
   tests; captures of the landing, PDS open, SA open, declarations and 390px states.
 - Evidence artifact: `EVIDENCE.md` section `11-3` with implementation SHA,
-  renderer and test output, the fresh acceptance walk output, the Owner PDF parity
-  note and `evidence/11-3-{desktop,mobile}-{landing,pds,sa,declarations}.png`.
+  renderer and test output, the fresh acceptance walk output, the parity artifact
+  trio named below and `evidence/11-3-{desktop,mobile}-{landing,pds,sa,declarations}.png`.
+- Parity artifact and gate — the comparison runs against a PDF generated from the
+  exact on-screen preview Markdown, not against an executed Investor Pack:
+  - `evidence/11-3-parity-input.json` — the exact `pds_markdown` and `sa_markdown`
+    strings the Step 3 reader rendered, captured from the preview payload the
+    buyer was served, plus `contract_id: "DRAFT — NOT ASSIGNED"` and
+    `document_status: "draft"`. These are the on-screen bytes.
+  - `evidence/11-3-parity-preview.pdf` — generated from that JSON by
+    `engine/scripts/render-legal-pdf.py`. It carries the `MOCK — NOT EXECUTED`
+    draft banner. It is a parity reference, not an executed pack, and is never
+    presented as one.
+  - `evidence/11-3-parity-preview.txt` — `pdftotext -layout` output of that PDF.
+  - Automated content parity: for each document, every normalised content line of
+    the compiled Markdown appears in the normalised parity text, and every line the
+    reader renders appears in the parity text. Whitespace is collapsed and
+    Markdown syntax is stripped before comparison, so the check compares the words
+    the buyer reads with the words the renderer lays out, and does not depend on
+    the PDF's pagination, cover page or table of contents. This is the mechanical
+    pass condition; it is what makes the gate executable rather than a manual
+    eyeball.
+  - Manual step, now possible: the Owner compares the on-screen PDS/SA with
+    `evidence/11-3-parity-preview.pdf` in the same walk and records the result in
+    `EVIDENCE.md` § `11-3`. That PDF is generated from the same bytes as the
+    screen, so the comparison is meaningful. The earlier instruction to compare
+    against the executed Investor Pack is deleted: no executed PDF exists at
+    Step 3, and one from an earlier sale carries a different contract id and
+    different bytes, so it could never have agreed.
 - Manual or external step: Owner reviews Step 3 visually and may request
-  density or copy refinements. Owner also compares the on-screen PDS/SA against the
-  executed Investor Pack PDF in the same walk and records the result, so the
-  browser reader and the delivered document are known to agree. The compiled legal
-  payload remains the authority; if it lacks structure the renderer needs, stop and
-  report the data gap rather than rewriting legal content.
+  density or copy refinements. The compiled legal payload remains the authority; if
+  it lacks structure the renderer needs, stop and report the data gap rather than
+  rewriting legal content.
 - Known limitation in this slice, owned and deferred: the hash shown at Step 3 is
   the hash of the preview pack, whose contract id still reads `DRAFT — NOT
   ASSIGNED`. It does not equal the executed hash shown at Step 5, because the pack
@@ -385,9 +449,12 @@ engine, database or legal-text work.
   acceptance record lands in Supabase, which `MODEL.md` accepts as operational
   authority, but the vault half is unimplemented and the Owner must decide whether
   it stays that way.
-- Latent divergence to watch: `render-legal-pdf.py` rewrites a spaced em dash to
-  a comma. The current corpus contains none, so reader and PDF agree today, but a
-  future legal-text edit could silently change the delivered document.
+- Latent divergence, now caught by the Slice 3 parity gate:
+  `render-legal-pdf.py` rewrites a spaced em dash to a comma. The current corpus
+  contains none, so reader and PDF agree today, but a future legal-text edit would
+  silently change the delivered document. The automated content-parity check in
+  `PLAN.md` § Slice 3 compares normalised lines, so a spaced em dash entering the
+  corpus fails that gate rather than passing unnoticed.
 
 ## Slice 4 — Checkout gate
 
