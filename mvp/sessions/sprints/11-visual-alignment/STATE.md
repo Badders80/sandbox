@@ -9,6 +9,11 @@ Owner performs the final live visual review of Slice 5 at
 deployment and scripted desktop/mobile token walk are complete. After acceptance,
 archive Sprint 11. F1–F3 remain separate required work.
 
+- Separate workstream: the founder visual review is open at
+  `../reviews/founder-visual-review.md` — D1/A1 locked, T1–T21 recorded, and an
+  execution-readiness brief added 2026-12-10. No code changed. It feeds planning;
+  it does not alter this sprint's promotion gate.
+
 
 ## Position in the build
 
