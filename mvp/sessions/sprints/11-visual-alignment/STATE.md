@@ -46,7 +46,7 @@ final token walk. The merge and deployment require the Owner's go.
   cent-level stake ladder, and sets the temporary `0.01%` Mulan test
   granularity. Production Vercel is `dpl_X1ejSxF3i1MjPCuxtNznFFgQUqub`
   (`syd1`) and Fly Engine is `v33` (`syd`).
-- Production Supabase Mulan is `0.01%` min/step with `4.90%` remaining. Only the
+- Production Supabase Mulan is `0.01%` min/step with `4.89%` remaining. Only the
   two commercial controls changed; remaining inventory and all other fields are
   unchanged.
 - Slice 2A was implemented on `sprint-11/2a-kyc-outcomes` at `b62b6c0` in
@@ -113,7 +113,12 @@ final token walk. The merge and deployment require the Owner's go.
 - Owner side quest: swap identity and documents so KYC captures the legal name before document compilation. `full_name` remains the signup/system name; `kyc_verified_name` is the legal contract name. No inline purchase name confirmation remains — Owner, 2026-12-08.
 - Owner authorized production deployment and a temporary `0.01%` minimum and
   increment for low-value testing. Restore to `1.00%` minimum and `0.50%`
-  increments after testing — Owner, 2026-12-09.
+  increments after testing — Owner, 2026-12-09. Superseded 2026-12-10: Mulan
+  remains at `0.01% / 0.01%` as the current Owner-ruled commercial setting.
+- Owner ruling, 2026-12-10: keep Mulan at `0.01%` minimum and `0.01%`
+  increments. The visual fixture must use the same cent-level controls and
+  generate quotes in cents so the first row is `$4` initial / `$1` monthly, not
+  `$0`.
 - Owner approved planning one additional sprint slice for KYC outcomes: returning
   users confirm the KYC-linked legal name; failed users receive a minimal failure
   screen; the founder receives the lead and Stripe failure reason; manual KYC
@@ -307,8 +312,9 @@ final token walk. The merge and deployment require the Owner's go.
   no MyStable before settlement, and MyStable identity-attention/primary-action
   treatment. `pnpm verify` and axe pass; all eight captures are in `EVIDENCE.md`
   § `11-5`. The Owner accepted it on 2026-12-09.
-- Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
-  after testing.
+- Mulan is live at the Owner-ruled `0.01% / 0.01%`; production quote at the first
+  step returns `$4` initial / `$1` monthly. No rollback to `1.00% / 0.50%` is
+  pending.
 - The Step 3 hash shown to the buyer is the preview pack's hash, whose contract id
   still reads `DRAFT — NOT ASSIGNED`; it does not equal the executed hash shown at
   Step 5. This is owned and deferred to the execution-record work, and the reader

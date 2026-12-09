@@ -34,9 +34,8 @@ Sprints 00–09 and the production cutover are complete (archive index:
 - Prod Supabase: `sjzhbssggonojtodcuzb` @ schema `00044` (6 horses, 3 DSLs,
   1 profile-only publication, 2 founder accounts, 1 sale).
 - Sole live and buyable offer: **Mulan The Brave** (`available`, `4.90%` remaining
-  of `5.00%`, temporary `0.01%` min/step for low-value testing, expiry
-  `2027-06-30`). Restore production to `1.00%` min and `0.50%` increments after
-  the test walk.
+  of `5.00%`, Owner-ruled `0.01%` min/step for low-value testing, expiry
+  `2027-06-30`). Keep production and preview aligned at `0.01% / 0.01%`.
 - Historical completed records live: **Prudentia** and **First Gear**, both
   published `completed` with an Owner provenance note, null commercial terms and
   no buy path (`3b2c72a`; migration `00041`).
@@ -65,8 +64,8 @@ Sprints 00–09 and the production cutover are complete (archive index:
 - The Step 3 hash shown to the buyer is the preview pack's hash (`DRAFT — NOT
   ASSIGNED`), not the executed hash. Owned and deferred to the execution-record
   work in `PLAN.md` § Deferred beyond Sprint 11.
-- Mulan's temporary `0.01% / 0.01%` testing values must be restored to `1.00% /
-  0.50%` after testing.
+- Mulan is live at the Owner-ruled `0.01% / 0.01%`; its first quote is `$4`
+  initial / `$1` monthly.
 - For any new `ES-DSL-2026-900021+` sale (pack `1.0.5`), archive to R2, manually
   email the executed Investor Pack PDF and record delivery.
 - Key rotation stays the absolute last action before public promotion.
