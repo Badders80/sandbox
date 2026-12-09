@@ -1,0 +1,123 @@
+# Founder visual review — Sprint 11
+
+**Opened:** 2026-12-10
+**Status:** IN PROGRESS — Step 0–5 walk
+**Sprint:** [11-visual-alignment](../11-visual-alignment)
+**Context read only:** `website/DESIGN.md`, the sprint `STATE.md` and `PLAN.md` Step 0–5 contracts. No code, backend or money-path change belongs to this pass.
+
+## Purpose
+
+A founder-led walk of the built screens, recorded as desired outcomes. Each row is a
+change we intend to make, phrased as an end-state. Solutions, estimates and sequencing
+belong to the planning session that consumes this list.
+
+## How to read this file
+
+- One row per outcome; no implementation detail.
+- Each row names the step, screen, state and any cross-step surface it touches.
+- Backend-dependent items are marked `needs planning`; they are not resolved here.
+- An item the founder accepts as-is is marked `accept` and stays in the record, so a
+  later reviewer does not reopen it.
+
+## Locked decisions
+
+### D1 — Mono boundary (2026-12-10, founder-approved)
+
+**Mono is machine output, not a style voice.**
+
+- **Allowed:** hashes, session and contract IDs, version strings, and one-line machine
+  metadata such as `Campaign term · Jun 2027`.
+- **Not allowed:** figures, percentages, steppers, price cards, category labels
+  (`PRICE`, `RETURN`), prose, status sentences, step counters.
+- **Figures** use the UI face at weight 300/500 with `tabular-nums`; column alignment
+  does not require a family change.
+- **Tables are the only numeric exception.** A table is a semantic `<table>` with a
+  header row, at least three data rows, and at least one numeric column read downward.
+  Mono may appear only on the numeric cells and the column headers. Current tables:
+  the horse race record (`HorseDetailsTabs.tsx:267`) and legal-document tables
+  (`legalMarkdown.tsx:75`, scoped to `.legal-doc`).
+- **Not tables:** `<dl>` summaries (Step 4, MyStable), the horse stat strip, the pedigree
+  tree, steppers and single figures.
+
+This decision supersedes `DESIGN.md`'s “Mono means money” and “editorial voice” clauses.
+
+## Candidate outcomes — typography
+
+### T1 — Retire the editorial-mono rule
+
+**Where:** `website/DESIGN.md:153-154`, `:272`, `:290`, `:346`, `:1079`
+**Now:** mono is licensed as “the editorial voice: standfirsts and secondary-page
+eyebrows” while principle 3 at `:355` says mono is not decoration. The authority
+contradicts itself.
+**Outcome:** the authority says mono = machine output; the editorial-voice wording is
+gone from every clause, including the weight note at `:346`.
+
+### T2 — Figures leave mono
+
+**Where:** Step 0 offer rail (`HorseConversion.tsx:86-111`), Step 1 cards
+(`Step1Terms.tsx:79-104`), Step 4 summary (`Step4Checkout.tsx:118-134`), Step 5 and
+MyStable records.
+**Now:** large figures use `font-mono`.
+**Outcome:** figures use the UI face with tabular figures; the card and the sheet read
+as one type voice.
+
+### T3 — Category labels unify on sans
+
+**Where:** Step 0 uses mono `label-spec` for `PRICE` / `RETURN`
+(`HorseConversion.tsx:88,110`); Step 1 uses sans `label-eyebrow` for `Price` /
+`Your stake` (`Step1Terms.tsx:79,104`).
+**Outcome:** one label role for category labels across every step.
+
+### T4 — Step 3 metadata loses mono prose
+
+**Where:** `Step3Documents.tsx:178`, `:186`; step counter `PurchaseJourney.tsx:407`.
+**Now:** “Legal name from identity · …”, “Version 1.0.5 · Read to the end to accept”
+and the step counter are mono.
+**Outcome:** the instruction and legal-name line use sans; a version or machine string
+may keep mono; the step counter uses sans.
+
+### T5 — Step 2 stops repeating its number
+
+**Where:** `Step2Kyc.tsx:46` repeats “Step 2 · Identity” in gold sans below the mono
+header counter (`PurchaseJourney.tsx:407`).
+**Outcome:** the step number appears once, in the same role and face as every other step.
+
+### T6 — Marketing surfaces finish the walk
+
+**Where:** landing page is nearly clean (1 mono use), but marketplace (3), horse rail
+(7), horse details (22) and pedigree (7) still use mono.
+**Outcome:** each remaining mono use is either a machine string, a table cell, or
+converted to the UI face. No surface keeps mono because it was there before.
+
+### T7 — Table exception is enforceable
+
+**Where:** design test or token guard.
+**Outcome:** a check can tell mono numeric styles inside a `<table>` from those outside
+it, so the boundary is a rule rather than a judgement call.
+
+## Cross-step watch-list
+
+- **Stripe surfaces:** Steps 2 and 4 both present Stripe. A visual change to one is a
+  paired item for the other.
+- **Sheet chrome:** every step shares the pinned header, progress track and footer.
+- **Document/hash treatment:** Step 3’s preview pack and Step 5’s executed pack must not
+  visually imply they are the same artifact.
+- **Labels and status language:** one role per job across steps, not one style per
+  component.
+
+## Walk log
+
+| Step | Source | Outcomes raised | Status |
+|---|---|---|---|
+| 0 | Founder screenshot, 2026-12-10 | T2, T3, T6 | Typography only |
+| 1 | Founder screenshot, 2026-12-10 | T2, T3 | Typography only |
+| 2 | Code review of numbering | T5 | Not yet walked visually |
+| 3 | Founder screenshot, 2026-12-10 | T2, T4 | Typography only |
+| 4 | Not yet reviewed | — | Pending |
+| 5 | Not yet reviewed | — | Pending |
+
+## Not in this review
+
+Backend flow, Stripe wiring, Supabase data, legal content, settlement, merge and deploy
+are context only. If a visual outcome depends on one of them, it is marked
+`needs planning` and left for the planning session.
