@@ -907,3 +907,24 @@ evidence/11-5-mystable-mobile.png        PNG 390x844
 ### Limitation
 
 The local account inventory has no failed-KYC fixture. The MyStable identity-attention panel is covered by source tests but is not captured in the browser walk. No account state was fabricated.
+
+
+## Auth entry side quest — 2026-12-09
+
+Status: LIVE.
+
+- Code `main`: `a379af0` (`c096693` nameless email signup; `a379af0` global
+  account overlay and Google provider mark).
+- Vercel production: `dpl_As1taK4m7wSvPToqi5rJ6JRKANe1`, READY, aliased to
+  `www.evolutionstables.nz`.
+- `pnpm verify` exit 0: website 31 files / 269 tests; engine 36 files passed,
+  1 skipped; 493 tests passed, 1 skipped; both builds clean; design/read/search/
+  legal/purchase/email fences clean; Impeccable detector `[]`.
+- `/login?next=/marketplace/mulan-the-brave?buy=1&mode=signup` returns the
+  underlying horse route as `/marketplace/mulan-the-brave?buy=1&auth=signup` and
+  opens Create Account over it.
+- Live desktop: dialog `520×545`, centre delta `0,0`; no first/last-name inputs;
+  Google asset `/brand/providers/google-g.svg` loads.
+- Live mobile 390×844: dialog `358×807`, centre delta `0,0`, no horizontal
+  overflow, email focused.
+- Closing the overlay removes auth-only query state and preserves `buy=1`.

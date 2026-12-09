@@ -177,6 +177,13 @@ walk and promotion review.
 - Owner ruling, 2026-12-09: accept the Round 3 WARN for the screen-only Slice 3
   only. F1 (the `00044` backfill and repair record), F2 (the confirmation-path
   test) and F3 (probe-manifest hardening) remain required outside Slice 3.
+- Owner direction, 2026-12-09: email signup collects no name. `kyc_verified_name`
+  remains the only legal contract name; a Google profile name is display-only and
+  MyStable uses a neutral fallback when no display name exists.
+- Owner direction, 2026-12-09: sign-in and account creation are always a centred
+  overlay over the current screen, never a second `/login` page or a full-screen
+  mobile sheet. The Google CTA restores the legacy dark treatment with the official
+  four-colour Google mark.
 - Focused re-audit of the name-policy correction `5383028`, 2026-12-09:
   implementation WARN, slice completion NOT COMPLETE. The correction's code is
   correct on every path it changed — derivation, both write paths, persistence,
@@ -267,6 +274,11 @@ walk and promotion review.
   and axe pass; all 12 state captures and provenance are in `EVIDENCE.md` § `11-4`.
 - Slice 5 is EVIDENCE READY at `a66b444` and waits for Owner visual review.
   Sprint 11's remaining acceptance gate is the final token walk and promotion review.
+- Auth-entry side quest is live on production at code `main` `a379af0`, Vercel
+  `dpl_As1taK4m7wSvPToqi5rJ6JRKANe1`, aliased to `www.evolutionstables.nz`.
+  Email signup no longer collects a name; account entry is one centred global
+  overlay; Google uses the approved four-colour mark. `pnpm verify` exits 0 and
+  live desktop/mobile overlay checks pass.
 - Slice 5 is implemented on `sprint-11/5-confirm-mystable` at `a66b444`: legacy
   completion tick, `You’re in.`, collapsed hash record, footer-owned ranked exits,
   no MyStable before settlement, and MyStable identity-attention/primary-action
