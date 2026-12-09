@@ -1,6 +1,6 @@
 # Sprint execution — Sprint 11 — Slice 5
 
-Status: EVIDENCE READY
+Status: AUDIT PASS — Owner accepted Slice 5 at `a66b444` on 2026-12-09.
 
 ## Baseline
 
@@ -62,4 +62,6 @@ Update `EVIDENCE.md` § `11-5` with implementation SHA, raw output, browser meas
 
 Implemented and mechanically verified at `a66b444`. The completion tick, pinned
 exit pair, no-MyStable-before-settlement rule, MyStable accessibility corrections
-and responsive evidence pass. Owner visual review remains.
+and responsive evidence pass. The Owner accepted Slice 5 on 2026-12-09, including
+the `website/DESIGN.md` authority update recorded in `STATE.md` § Scope amendments.
+Promotion (rebase or merge onto `main`, gate re-run, deploy) remains.

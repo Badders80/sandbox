@@ -1,12 +1,13 @@
 # Sprint 11 — Visual alignment
 
-Status: EVIDENCE READY — Slice 5 implemented at `a66b444`; Owner visual review pending.
+Status: AUDIT PASS — Slice 5 accepted by the Owner at `a66b444`; promotion review pending.
 
 ## Next action
 
-Owner reviews Slice 5 at implementation `a66b444` using `EVIDENCE.md` § `11-5`
-and the desktop/mobile captures. On acceptance, Sprint 11 moves to the final token
-walk and promotion review.
+Promotion review for the accepted Slice 5. Rebase or merge
+`sprint-11/5-confirm-mystable` onto current `main` (`e28f242`; the branch is
+5 ahead / 13 behind), rerun the full gate, then deploy. Sprint 11 closes with the
+final token walk. The merge and deployment require the Owner's go.
 
 
 ## Position in the build
@@ -184,6 +185,14 @@ walk and promotion review.
   overlay over the current screen, never a second `/login` page or a full-screen
   mobile sheet. The Google CTA restores the legacy dark treatment with the official
   four-colour Google mark.
+- Owner acceptance, 2026-12-09: Slice 5 is accepted at `a66b444`. The completion
+  tick, `You’re in.`, collapsed hash record, footer-owned exits and MyStable
+  treatment are approved, including the `website/DESIGN.md` updates at `83a6d26`
+  and `6ee7589`. Round 4's `DESIGN.md` traceability WARN is closed by this
+  acceptance and the Scope amendment below.
+- Cast override, 2026-12-09: Round 4 (Slice 5) was audited by a Codex desktop
+  agent in a separate audit session, not by the planned Claude auditor. Recorded
+  in `CAST.md` § Slice 5 audit override.
 - Focused re-audit of the name-policy correction `5383028`, 2026-12-09:
   implementation WARN, slice completion NOT COMPLETE. The correction's code is
   correct on every path it changed — derivation, both write paths, persistence,
@@ -198,6 +207,13 @@ walk and promotion review.
   the production check, verified each non-PASS claim against the code, and
   corrected the model's assertion about live production state — its proposed data
   mutation would have degraded a correct row.
+- Slice 5 independent audit, Round 4 (`REVIEW.md`): implementation PASS, slice
+  NOT COMPLETE pending Owner acceptance. The `DESIGN.md` authority update was a
+  record-traceability WARN; the signed-in settling/MyStable states were covered
+  by recorded captures and component tests rather than a fresh audit run; the
+  branch was 5 ahead / 13 behind `main`.
+- The Owner accepted Slice 5 at `a66b444` on 2026-12-09. The design-authority
+  amendment is recorded in § Scope amendments; promotion review remains.
 
 
 ## Scope amendments
@@ -227,6 +243,10 @@ walk and promotion review.
   the schema expectation and the name split. The name policy itself, legal
   templates, document compilation, pricing, checkout, payment, settlement and
   MyStable remain excluded.
+- Slice 5 design-authority amendment accepted by the Owner, 2026-12-09:
+  `website/DESIGN.md` may record the approved Step 5 composition (`83a6d26`,
+  `6ee7589`) — legacy completion tick, footer-owned ranked exits, collapsed hash
+  record, no MyStable before settlement. No other design token or rule changed.
 
 
 ## Artifacts
@@ -272,8 +292,11 @@ walk and promotion review.
   commitment gate, official Stripe provider wordmark, footer-owned Pay/Try again,
   amber non-completed-payment recovery, support and marketplace exits. `pnpm verify`
   and axe pass; all 12 state captures and provenance are in `EVIDENCE.md` § `11-4`.
-- Slice 5 is EVIDENCE READY at `a66b444` and waits for Owner visual review.
-  Sprint 11's remaining acceptance gate is the final token walk and promotion review.
+- Slice 5 is accepted by the Owner at `a66b444` (2026-12-09). Sprint 11's
+  remaining gate is the final token walk and promotion review.
+- The Slice 5 branch `sprint-11/5-confirm-mystable` is 5 ahead / 13 behind `main`
+  (`e28f242`); rebase or merge and rerun the affected gates before deployment
+  (Round 4 INFO).
 - Auth-entry side quest is live on production at code `main` `a379af0`, Vercel
   `dpl_As1taK4m7wSvPToqi5rJ6JRKANe1`, aliased to `www.evolutionstables.nz`.
   Email signup no longer collects a name; account entry is one centred global
@@ -283,7 +306,7 @@ walk and promotion review.
   completion tick, `You’re in.`, collapsed hash record, footer-owned ranked exits,
   no MyStable before settlement, and MyStable identity-attention/primary-action
   treatment. `pnpm verify` and axe pass; all eight captures are in `EVIDENCE.md`
-  § `11-5`. It awaits Owner visual review.
+  § `11-5`. The Owner accepted it on 2026-12-09.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.
 - The Step 3 hash shown to the buyer is the preview pack's hash, whose contract id

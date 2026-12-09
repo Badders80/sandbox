@@ -59,3 +59,11 @@ ruled deferred; Sprint 11 supports `subscription_float` only.
 - Independence basis: the audit session did not execute Slice 2A; the executor
   was the prior Codex execution session.
 - Review record: `REVIEW.md` Round 2; verdict commit `d748756`.
+
+## Slice 5 audit override
+
+- Planned Auditor: Claude separate chat/tab.
+- Round 4 actual Auditor: Codex desktop agent — GPT-5 (session-reported), in a
+  separate audit session.
+- Independence basis: the audit session did not execute Slice 5.
+- Review record: `REVIEW.md` Round 4; implementation `a66b444`.
