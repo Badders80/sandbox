@@ -625,5 +625,91 @@ just verify-db: PASS (schema 00044)
 typecheck/lint/design/purchase/email fences/builds: PASS
 ```
 
-- Focused independent re-audit is pending because the legal-name path changed
-  after the prior Slice 2A audit.
+- Focused independent re-audit and Owner ruling:
+  - Mechanical gates at `5383028`: `pnpm verify` PASS (website 248; engine 493
+    passed / 1 skipped), `scripts/verify-db.sh` PASS at schema `00044`, freshness
+    PASS, and the changed-file boundary matched the recorded 11-file amendment.
+  - Production read-only query: schema `00044`; verified account
+    `25f49662-c92c-43de-b775-6fb4515e134f` carried contract name
+    `ALEXANDER BADDELEY`, audit name `ALEXANDER RICHARD BADDELEY`, and signup
+    name `Alex Baddeley`.
+  - Independent audit verdict: implementation WARN; slice completion NOT COMPLETE.
+    F1–F3 are recorded in `REVIEW.md` § Round 3. The second model's unsafe proposed
+    production mutation was rejected and not applied.
+  - Owner ruling, 2026-12-09: WARN accepted for screen-only Slice 3 only. F1–F3
+    remain required work and Slice 2A is not complete.
+
+## 11-3 — Investor Pack documents
+
+Status: EVIDENCE READY — Owner visual review pending.
+
+- Implementation commit: `401d8d0` (`feat(purchase): make the investor pack readable`).
+- Branch: `sprint-11/3-documents`, based on code `main` `939188b`.
+- Scope: screen-only safe Markdown renderer, compact PDS/SA disclosures,
+  keyboard-scrollable read-to-end gate, declarations inside the SA and name-bound
+  acceptance. No engine, schema, API, legal-template, pricing or money-path change.
+
+### Targeted tests
+
+`pnpm --filter website test -- tests/purchase-step3-documents.test.tsx tests/kyc-mismatch.test.ts tests/purchase-journey-visual.test.ts`
+
+```text
+Test Files  29 passed (29)
+Tests       255 passed (255)
+```
+
+### Full verification
+
+`pnpm verify` exited 0 at `401d8d0`:
+
+```text
+website: 29 files, 255 tests passed
+engine: 36 files passed, 1 skipped; 493 tests passed, 1 skipped
+typecheck: PASS
+lint: PASS
+design/read/search/legal/purchase/email fences: PASS
+website build: PASS
+engine build: PASS
+```
+
+### Browser and accessibility walk
+
+Existing verified local fixture; no identity state was fabricated and no production
+system was touched.
+
+```text
+Collapsed PDS controls in tab order: 0
+Collapsed SA controls in tab order: 0
+PDS scrollport: scrollHeight 10650, clientHeight 350, scrollTop 0
+PDS acceptance before scroll: disabled=true
+Keyboard End after focusing .legal-doc: scrollTop 10157 / max 10157
+PDS acceptance after keyboard scroll: disabled=false
+Accept PDS -> PDS expanded=false, SA expanded=true
+SA checkboxes: 5 (4 declarations + SA acceptance)
+SA document region: tabIndex=0
+Desktop 1280: scrollWidth=1280
+Mobile 390: scrollWidth=390
+axe WCAG A/AA: 0 violations, 1 incomplete (decorative back/close glyph contrast)
+```
+
+`21st review` reported one pre-existing fixed-width warning for the locked 512px
+purchase sheet; no new issue was introduced in the changed Slice 3 paths.
+
+### Screenshots
+
+```text
+evidence/11-3-desktop-landing.png         PNG 1280x900
+evidence/11-3-desktop-pds.png             PNG 1280x900
+evidence/11-3-desktop-sa.png              PNG 1280x900
+evidence/11-3-desktop-declarations.png    PNG 1280x900
+evidence/11-3-mobile-landing.png          PNG 390x844
+evidence/11-3-mobile-pds.png              PNG 390x844
+evidence/11-3-mobile-sa.png               PNG 390x844
+evidence/11-3-mobile-declarations.png     PNG 390x844
+```
+
+### Limitation
+
+This is screen-only. The delivered ReportLab PDF remains a separate renderer;
+reader/PDF equivalence stays in the deferred execution-record work described in
+`PLAN.md` § Deferred beyond Sprint 11.

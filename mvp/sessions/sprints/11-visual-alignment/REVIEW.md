@@ -175,9 +175,9 @@ Slice 2A is **not fully complete** because the Owner live Stripe Identity docume
 
 ## Round 3 — Focused re-audit of the Slice 2A name-policy correction (`5383028`)
 
-- Status: **RUN — implementation WARN, slice completion NOT COMPLETE.** The
-  Slice 3 gate is open for the visual slice only, and still needs the Owner's
-  `go`.
+- Status: **RUN — implementation WARN, slice completion NOT COMPLETE.** On
+  2026-12-09 the Owner accepted the WARN for screen-only Slice 3 only. F1–F3
+  remain required work; Slice 2A is not complete.
 - Scope: the focused re-audit of the name-policy correction at `5383028`, against
   the updated schema and production data. It does not re-audit Slice 2A wholesale —
   Round 2 already did that for `b62b6c0`.
@@ -354,23 +354,12 @@ them touches the Step 3 document reader: F1 is schema and data work, F2 is an
 engine test, F3 is gate hardening. None of them is a legal-text or money-path
 change.
 
-**Slice 3 gate: PENDING AN OWNER RULING.** `PLAN.md` § Slice 3 requires the
-focused re-audit to record a `PASS` before Slice 3 starts. This round records a
-WARN, not a PASS, so that condition is not met as written. The auditor cannot
-relax it: the entry state was locked to a PASS by the plan, and F1–F3 are
-schema, engine-test and gate work that the Owner's own rule puts outside a
-visual slice. The Owner therefore has one of two calls, and the second is
-almost certainly the practical one:
-
-1. Order F1–F3 first — accept a delay to Slice 3 until the backfill, the
-   confirmation-path test and the probe manifest exist. F1 needs a data decision
-   about pre-correction verified rows; there are none in production today.
-2. Accept the WARN for the visual slice only — the Owner rules that the three
-   findings are out of Slice 3 scope and that Slice 3 may start on the `go`,
-   with F1–F3 carried as separate Owner-decision items. `PLAN.md` § Slice 3
-   entry state is then amended to record that ruling.
-
-Until the Owner rules, Slice 3 does not start.
+**Slice 3 gate: WARN ACCEPTED FOR SCREEN-ONLY SLICE 3 BY OWNER RULING.** On
+2026-12-09 the Owner accepted the Round 3 WARN for this visual slice only.
+F1–F3 remain required follow-up work and Slice 2A remains NOT COMPLETE. This
+ruling permits the Step 3 screen work after the DESIGN authority is merged; it
+does not permit any Slice 2A schema, data, engine or gate work to be treated as
+done.
 
 ### Required next action
 

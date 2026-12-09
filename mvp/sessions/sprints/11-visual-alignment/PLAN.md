@@ -259,14 +259,16 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
 
 ## Slice 3 — Investor Pack documents
 
-- Status: PLANNED — Owner `go` required. No implementation has started.
+- Status: EVIDENCE READY — implementation `401d8d0`; Owner visual review pending.
 - Serves: the Step 3 correction. The buyer reads the compiled PDS and SA as
   documents, not as Markdown source, and signs one document at a time.
 - Entry state:
   - Slice 2A is live on production `main` at `5383028`, schema `00044`, Fly `v35`.
-  - The focused re-audit of the Slice 2A name-policy correction at `5383028` is
-    PENDING. `REVIEW.md` § Round 3 records its result. Slice 3 does not start
-    before that section records `PASS`; a failed audit returns to Slice 2A.
+  - The focused re-audit of the Slice 2A name-policy correction at `5383028`
+    returned implementation WARN, slice completion NOT COMPLETE. On 2026-12-09
+    the Owner accepted that WARN for this screen-only visual slice and carried
+    F1–F3 as separate required work. This exception opens Slice 3 only; it does
+    not mark Slice 2A complete or waive its remaining schema, test and gate work.
   - The buyer account carries `kyc_status = verified`,
     `kyc_verified_name = ALEXANDER BADDELEY` (contract name: first name plus
     complete surname) and `kyc_identity_name = ALEXANDER RICHARD BADDELEY`

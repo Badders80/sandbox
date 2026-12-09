@@ -1,24 +1,19 @@
 # Sprint 11 — Visual alignment
 
-Status: EVIDENCE READY — Slice 2A live at `5383028`; focused re-audit run (WARN);
-Slice 3 contract written and PLANNED.
+Status: EVIDENCE READY — Slice 3 implemented at `401d8d0`; Owner visual review pending.
 
 ## Next action
 
-Owner ruling needed on the Round 3 verdict (`REVIEW.md` § Round 3): the focused
-re-audit of `5383028` returned implementation WARN, slice completion NOT
-COMPLETE, and `PLAN.md` § Slice 3 requires a PASS before Slice 3 starts. Either
-order F1–F3 first, or accept the WARN for the visual slice only and amend the
-Slice 3 entry state to say so. In parallel, merge the `DESIGN.md` identity-first
-amendment (`5efbee2` on `sprint-11/design-step-order` in `engine_v2/website`) to
-`main` — Slice 3 cannot be written against the current authority either way.
+Owner reviews Slice 3 at implementation `401d8d0` using `EVIDENCE.md` § `11-3`
+and the desktop/mobile captures. On acceptance, continue to Slice 4 — the payment
+gate. Do not alter the reader or begin Slice 4 before that review.
 
 
 ## Position in the build
 
 - **Scope source (sprint or BACKLOG row):** `BACKLOG.md` "Deferred to Sprint 11".
 - **Depends on:** Owner/auditor acceptance of Slice 1.
-- **Feeds:** Slice 2A KYC outcome completion, then Slice 3 document reader.
+- **Feeds:** Slice 4 checkout gate after Owner acceptance of the Slice 3 document reader.
 
 ## Current position
 
@@ -63,12 +58,11 @@ amendment (`5efbee2` on `sprint-11/design-step-order` in `engine_v2/website`) to
   (contract name — first name plus complete surname).
 - The Owner live Stripe Identity walk passed on production and is recorded in
   `EVIDENCE.md` § Slice 2A.
-- Slice 3 contract is written in `PLAN.md` § Slice 3 and is PLANNED, not started.
-  It is visual only: a local safe Markdown renderer under the purchase component
-  tree, one document open at a time, a Scroll to read bar, the four NZTR
-  declarations inside the SA ticked individually with no bulk select, name-bound
-  acceptance copy and PDS → SA auto-advance. Acceptance stays recorded at
-  checkout, as today.
+- Slice 3 is implemented on `sprint-11/3-documents` at `401d8d0`: the safe screen
+  Markdown renderer, compact PDS/SA disclosures, keyboard-scrollable read-to-end
+  gate, declarations inside the SA, and name-bound acceptance. `pnpm verify`
+  passes; desktop/mobile captures and browser measurements are in `EVIDENCE.md`
+  § `11-3`. Slice 3 awaits Owner visual review.
 - The Slice 3 contract was corrected on 2026-12-09 after an external review of
   `0383f4e`, and the corrections are in `PLAN.md` § Slice 3:
   - The entry gate now says the focused re-audit of `5383028` is PENDING and
@@ -93,11 +87,9 @@ amendment (`5efbee2` on `sprint-11/design-step-order` in `engine_v2/website`) to
     keyboard-focusable.
   - `STATE.md` no longer says Slice 2A is local-only at `b62b6c0`; that line
     contradicted the live `5383028` entry below it.
-- `website/DESIGN.md` still describes the pre-identity-first step order (§7–8 and
-  Rules 29–31 name Documents as Step 2 and identity as Step 3, the eyebrow list
-  is out of order, the removed name-confirmation `Edit` toggle is still
-  described, and Rule 30 cites the renamed `Step3Kyc`). Slice 3 requires that
-  amendment in its own documentation commit before any component is written.
+- `website/DESIGN.md` is now identity-first on code `main` at `939188b`: Step 2
+  is the identity gate, Step 3 is documents, the eyebrow order is corrected, the
+  removed name-edit control is gone, and the remaining step references are aligned.
 
 ## Decisions
 
@@ -159,6 +151,9 @@ amendment (`5efbee2` on `sprint-11/design-step-order` in `engine_v2/website`) to
   and close independently, with only one document open at a time. The four
   declarations remain inside the expanded SA and are not a separate accordion.
   Collapsed content must not be keyboard-focusable.
+- Owner ruling, 2026-12-09: accept the Round 3 WARN for the screen-only Slice 3
+  only. F1 (the `00044` backfill and repair record), F2 (the confirmation-path
+  test) and F3 (probe-manifest hardening) remain required outside Slice 3.
 - Focused re-audit of the name-policy correction `5383028`, 2026-12-09:
   implementation WARN, slice completion NOT COMPLETE. The correction's code is
   correct on every path it changed — derivation, both write paths, persistence,
@@ -235,11 +230,12 @@ amendment (`5efbee2` on `sprint-11/design-step-order` in `engine_v2/website`) to
     `engine/tests/purchase.test.ts` is not in the recorded scope amendment.
   - **F3** — `scripts/verify-db.sh` discovers probes by glob, so a migration can
     land without a probe and the gate stays green. Gate hardening.
-- The `website/DESIGN.md` identity-first amendment is written and pushed on
-  `sprint-11/design-step-order` (`5efbee2`) and must be merged to `main` before
-  any Step 3 component is written against it.
-- Slice 3 does not start until the Owner rules on the Round 3 WARN (order F1–F3
-  first, or accept the WARN for the visual slice only) and gives the `go`.
+- The `website/DESIGN.md` identity-first amendment is merged to `main` at
+  `939188b`; Slice 3 was implemented against that authority.
+- The Round 3 WARN is accepted for screen-only Slice 3 by Owner ruling. F1–F3
+  remain open required work; acceptance does not complete Slice 2A.
+- Slice 3 is EVIDENCE READY at `401d8d0` and waits for Owner visual review.
+  Slice 4 must not start before that review.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.
 - The Step 3 hash shown to the buyer is the preview pack's hash, whose contract id
