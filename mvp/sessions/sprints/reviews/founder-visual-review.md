@@ -210,10 +210,23 @@ layout of Steps 1–4.
 **Where:** `Step5Confirm.tsx:46-48` renders `Back to horse` with
 `href={/marketplace/${horseSlug}}`; the pinned footer hosts the pair.
 **Now:** the label names the horse page and the destination is the horse page.
-**Outcome:** the secondary exit reads `Return to marketplace` and goes to `/marketplace`,
-the listing. `View MyStable` stays the primary.
-**Note:** if the destination should remain the horse page, the current label is correct
-and should not change. The label and destination must agree either way.
+**Outcome (founder-confirmed, 2026-12-10):** the secondary exit reads
+`Return to marketplace`, and its destination changes to `/marketplace` so the label and
+link agree. `View MyStable` stays the primary.
+
+### T16 — One content width per layout mode
+
+**Where:** Steps 4 and 5 use `mx-auto max-w-[360px]`; Steps 1–3 use the full pane width.
+The sheet is `max-w-[512px]` with 24px pane gutters, so full width is 464px.
+**Now:** Step 4’s single column breathes at 360px; Step 3’s list runs edge to edge at
+464px, so the steps read as different documents.
+**Outcome:** single-column step content — Steps 2, 3 list, 4 and 5 — shares the centred
+`360px` column. The expanded legal reader uses the full 464px pane width for line length
+and tables. Step 1’s two-up card grid stays full width because two columns need it.
+**Why:** 360px is the width the payment gate already proves; it gives Step 3 the same
+margins without squeezing Step 1’s stepper. The list-to-document width change is a mode
+shift, not a layout jump, because the sheet header stays fixed and the document replaces
+the list.
 
 ## Cross-step watch-list
 
@@ -233,8 +246,31 @@ and should not change. The label and destination must agree either way.
 | 1 | Founder screenshot, 2026-12-10 | T2, T3, T8 | A1 accepted; typography and weight |
 | 2 | Founder screenshot, 2026-12-10 | T5, T9, T10 | Numbering, nesting, badge |
 | 3 | Founder screenshots, 2026-12-10 | T2, T4, T11, T12, T13 | Typography, affordance, scroll, states |
-| 4 | Not yet reviewed | — | Pending |
+| 4 | Founder screenshot, 2026-12-10 | T2, T16 | Width comparison |
 | 5 | Founder screenshot, 2026-12-10 | T2, T14, T15 | Complete state |
+
+## Outcome index — 2026-12-10
+
+| ID | Where | Outcome |
+|---|---|---|
+| D1 | Authority | Mono = machine output; figures and labels use the UI face with tabular figures; tables are the only numeric exception. |
+| A1 | Step 1 | Two-up Price / Your stake cards plus the Governance card accepted as the step pattern. |
+| T1 | DESIGN.md | Retire the editorial-mono clauses. |
+| T2 | All steps | Figures leave mono; UI face at 300/500 with tabular numerals. |
+| T3 | Steps 0–1 | One sans label role for category labels. |
+| T4 | Step 3 | Mono prose and the step counter move to sans. |
+| T5 | Step 2 | Remove the duplicate step label. |
+| T6 | Marketing | Finish the mono walk on marketplace, horse and pedigree. |
+| T7 | Guard | Make the table-only mono exception testable. |
+| T8 | Step 1 | PRICE, YOUR STAKE and 75% Gross Stakes at weight 500. |
+| T9 | Step 2 | Remove the outer card; keep the state panel. |
+| T10 | Step 2 | Drop the COMPLETED badge. |
+| T11 | Step 3 | Rows respond on hover; arrow; one-shot shimmer on Review. |
+| T12 | Step 3 | An open document owns the pane; one scroller; PDS → SA handoff. |
+| T13 | Step 3 | Rows read Complete after acceptance; gold Review, green Complete. |
+| T14 | Step 5 | Centre the completion between header and footer. |
+| T15 | Step 5 | Return to marketplace, linked to `/marketplace`. |
+| T16 | Layout | Single-column steps at 360px; document reader and Step 1 two-up at full width. |
 
 ## Not in this review
 
