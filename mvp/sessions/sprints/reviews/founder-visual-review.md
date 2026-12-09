@@ -191,6 +191,30 @@ read `Complete`.
 where the active step is gold and completed steps are green. The reverse would make a
 finished item compete with the action still owed. `Locked` stays muted.
 
+### T14 — Centre the Step 5 completion in the pane
+
+**Where:** `Step5Confirm.tsx:75` already asks for `min-h-full … justify-center`, but the
+pane’s intermediate wrapper in `PurchaseJourney.tsx` has no resolved height, so the
+section stays content-height and the centring never applies.
+**Now:** the tick, message and ownership record sit at the top with a large empty area
+below.
+**Outcome:** the complete-state block is vertically centred in the space between the
+sheet header and the footer, using the viewport’s available height. When the content is
+taller than that space it top-aligns and scrolls normally. The confirming, settling and
+exception states take the same treatment.
+**Cross-step:** the pane is shared, so this must not change the top-aligned, scrollable
+layout of Steps 1–4.
+
+### T15 — Step 5 secondary exit says Return to marketplace
+
+**Where:** `Step5Confirm.tsx:46-48` renders `Back to horse` with
+`href={/marketplace/${horseSlug}}`; the pinned footer hosts the pair.
+**Now:** the label names the horse page and the destination is the horse page.
+**Outcome:** the secondary exit reads `Return to marketplace` and goes to `/marketplace`,
+the listing. `View MyStable` stays the primary.
+**Note:** if the destination should remain the horse page, the current label is correct
+and should not change. The label and destination must agree either way.
+
 ## Cross-step watch-list
 
 - **Stripe surfaces:** Steps 2 and 4 both present Stripe. A visual change to one is a
@@ -210,7 +234,7 @@ finished item compete with the action still owed. `Locked` stays muted.
 | 2 | Founder screenshot, 2026-12-10 | T5, T9, T10 | Numbering, nesting, badge |
 | 3 | Founder screenshots, 2026-12-10 | T2, T4, T11, T12, T13 | Typography, affordance, scroll, states |
 | 4 | Not yet reviewed | — | Pending |
-| 5 | Not yet reviewed | — | Pending |
+| 5 | Founder screenshot, 2026-12-10 | T2, T14, T15 | Complete state |
 
 ## Not in this review
 
