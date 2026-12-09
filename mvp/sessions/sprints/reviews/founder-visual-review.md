@@ -109,6 +109,19 @@ same treatment, or the steps disagree.
 **Authority note:** weight 500 currently means “click this” in `DESIGN.md`; applying it
 to non-clickable labels extends that rule and needs a planning decision.
 
+### T9 — Remove the second border in Step 2
+
+**Where:** `Step2Kyc.tsx:41` wraps the whole step in `rounded-lg border border-border
+bg-surface p-5`; each state panel inside repeats `rounded-lg border border-border
+bg-raised p-5` (`:64`, `:98`, `:114`, `:140`, `:149`).
+**Now:** two nested outlines sit on the same `bg-surface` sheet. The outer card adds a
+border but no surface step, so it reads as clutter.
+**Outcome:** the step content sits directly on the sheet, and the state panel is the
+only raised and bordered block. Step 2 then matches Steps 1 and 3, which do not wrap the
+step in a card.
+**Cross-step:** applies to every Step 2 state — verified, failed, handoff, pending and
+ready.
+
 ## Cross-step watch-list
 
 - **Stripe surfaces:** Steps 2 and 4 both present Stripe. A visual change to one is a
@@ -125,7 +138,7 @@ to non-clickable labels extends that rule and needs a planning decision.
 |---|---|---|---|
 | 0 | Founder screenshot, 2026-12-10 | T2, T3, T6 | Typography only |
 | 1 | Founder screenshot, 2026-12-10 | T2, T3, T8 | Typography and weight |
-| 2 | Code review of numbering | T5 | Not yet walked visually |
+| 2 | Founder screenshot, 2026-12-10 | T5, T9 | Numbering and nesting |
 | 3 | Founder screenshot, 2026-12-10 | T2, T4 | Typography only |
 | 4 | Not yet reviewed | — | Pending |
 | 5 | Not yet reviewed | — | Pending |
