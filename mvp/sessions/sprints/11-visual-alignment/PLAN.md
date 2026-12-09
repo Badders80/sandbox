@@ -480,9 +480,25 @@ engine, database or legal-text work.
   - Keep the generic lock icon only as a small supporting glyph if it improves
     scanning. Do not restore the legacy custom shield badge, “256-BIT ENCRYPTED,”
     “Pay with Stripe” CTA, or any “partner” claim.
+  - Beat model: preserve the legacy human payment gate and recovery shape without
+    pretending V2 receives events it does not. `ready` is the pre-Stripe gate;
+    clicking Pay enters `opening`, which owns `Opening checkout…`; `stalled` is the
+    existing no-navigation rescue after `REDIRECT_GRACE_MS`; `checkout_error` is a
+    session-creation/API failure on the Step 4 page; `cancelled` is the real
+    `cancel_url` return. A card decline normally remains inside Stripe Checkout,
+    where Stripe shows the error and permits another card. The `declined` Step 4
+    visual is a fixture-only recovery surface unless a later Owner-approved backend
+    slice adds a real decline return. Do not describe it as live.
+  - Recovery/contact action: add one tertiary `Having trouble paying? Contact
+    Evolution Stables` link using the existing support contact. It is available on
+    the ready gate and recovery states (`checkout_error`, `stalled`, `cancelled`,
+    fixture-only `declined`) but never during `opening`. It must not collect card
+    details, promise manual payment, claim Evolution has been notified, or initiate
+    an alternative payment path. Any automatic founder alert for declines/cancels
+    is a separate backend/email decision and is out of this slice.
   - Tests: update `website/tests/purchase-journey-visual.test.ts`; add
-    `website/tests/purchase-step4-checkout.test.tsx` for the trust block, payment
-    states and accessible wordmark treatment.
+    `website/tests/purchase-step4-checkout.test.tsx` for the trust block, beat copy,
+    fixture-only decline treatment, contact action and accessible wordmark treatment.
 - Pass condition:
   - Step 4 reads as a commitment gate, not another page card; the pinned footer owns
     the primary `Pay <amount>` action.
@@ -491,9 +507,13 @@ engine, database or legal-text work.
     or partnership claim.
   - No Stripe purple token or purple UI treatment is introduced. The asset remains
     unmodified and does not wrap or crowd the copy at 390px.
-  - Ready, declined, cancelled and stalled states remain visually distinct; Try again
-    is inline without losing the other exits; quote totals and checkout initiation
-    remain unchanged.
+  - Ready, opening, checkout-error, cancelled and stalled states remain visually
+    distinct; the fixture-only declined treatment is labelled as such in tests and
+    evidence. Try again is inline without losing the contact or Back exits; quote
+    totals and checkout initiation remain unchanged.
+  - The contact action is a support enquiry only. It does not collect payment data,
+    send a founder alert, promise an off-platform payment method, or change the
+    money path.
 - Gates: common gates plus the targeted Step 4/journey tests; captures of ready,
   declined, cancelled and stalled states at desktop 1280×900 and mobile 390×844;
   `21st review` on the changed Step 4 paths; assert the Stripe asset exists and is
@@ -504,9 +524,10 @@ engine, database or legal-text work.
 - Manual or external step: Owner visual review. Do not perform a live charge to
   create evidence; use the existing preview/state fixtures. Any missing fixture is
   reported as a gate gap.
-- Out of bounds: `/api/purchase/checkout`, Stripe configuration, quote/money logic,
-  sale creation, confirmation, MyStable, Step 2 Identity branding, and any Stripe
-  API or payment-flow change.
+- Out of bounds: `/api/purchase/checkout`, Stripe configuration, automatic decline
+  or cancel notifications, email delivery, quote/money logic, sale creation,
+  confirmation, MyStable, Step 2 Identity branding, any alternative-payment path,
+  and any Stripe API or payment-flow change.
 - Hands to next slice: a stable checkout gate with one accurate Stripe trust signal
   and the shared footer contract.
 

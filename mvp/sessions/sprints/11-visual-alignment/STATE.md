@@ -159,6 +159,11 @@ review.
   block. Do not add Stripe purple as a global token or purple UI styling, do not
   claim partnership, and do not restore the legacy shield badge or “256-bit”
   encryption claim.
+- Owner direction, 2026-12-09: Slice 4 exposes a support-contact enquiry for
+  buyers who have payment trouble, including ready, checkout-error, stalled,
+  cancelled and fixture-only declined states. It does not capture card data,
+  promise manual or alternative payment, claim a founder notification, or add an
+  automatic decline/cancel alert. Those would be separate backend/email work.
 - Owner ruling, 2026-12-09: accept the Round 3 WARN for the screen-only Slice 3
   only. F1 (the `00044` backfill and repair record), F2 (the confirmation-path
   test) and F3 (probe-manifest hardening) remain required outside Slice 3.
