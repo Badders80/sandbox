@@ -259,7 +259,7 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
 
 ## Slice 3 — Investor Pack documents
 
-- Status: EVIDENCE READY — implementation `e3b34ac`; Owner visual review pending.
+- Status: ACCEPTED — Owner visual review passed on 2026-12-09; implementation `e3b34ac`.
 - Serves: the Step 3 correction. The buyer reads the compiled PDS and SA as
   documents, not as Markdown source, and signs one document at a time.
 - Entry state:
@@ -450,8 +450,8 @@ engine, database or legal-text work.
 
 ## Slice 4 — Checkout gate and Stripe trust
 
-- Status: APPROVED — planning complete by the Owner on 2026-12-09; execution begins
-  only after Slice 3 Owner acceptance is recorded.
+- Status: APPROVED — Slice 3 acceptance is recorded and the Slice 4 entry state is
+  met. Ready to execute on the Owner's start instruction.
 - Serves: Step 4 visual composition, Stripe payment-provider attribution and
   non-completed-payment recovery.
 - Entry state: Slice 3 accepted by the Owner and committed with current evidence;

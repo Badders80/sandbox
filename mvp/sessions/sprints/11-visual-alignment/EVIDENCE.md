@@ -641,7 +641,7 @@ typecheck/lint/design/purchase/email fences/builds: PASS
 
 ## 11-3 — Investor Pack documents
 
-Status: EVIDENCE READY — Owner visual review pending.
+Status: ACCEPTED — Owner visual review passed on 2026-12-09.
 
 - Implementation commit: `e3b34ac` (`fix(purchase): raise legal read-bar contrast`),
   building on `401d8d0` (`feat(purchase): make the investor pack readable`).
@@ -744,3 +744,4 @@ reader/PDF equivalence stays in the deferred execution-record work described in
 - Vercel production `dpl_9Ba8EAUtKFFF8BieiZgSzPQCS5sZ` is READY.
 - Aliases include `https://www.evolutionstables.nz`.
 - Horse route public check: HTTP 200.
+- Owner acceptance: Slice 3 accepted on 2026-12-09 after live production review.

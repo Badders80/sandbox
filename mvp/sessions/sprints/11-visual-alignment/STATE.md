@@ -1,13 +1,12 @@
 # Sprint 11 — Visual alignment
 
-Status: EVIDENCE READY — Slice 3 live on production at `e3b34ac`; Owner visual review pending.
+Status: AUDIT PASS — Slice 3 accepted by the Owner at `e3b34ac`; Slice 4 approved and ready to execute.
 
 ## Next action
 
-Owner reviews the live Slice 3 at `https://www.evolutionstables.nz` using the
-production deployment and `EVIDENCE.md` § `11-3`. On acceptance, continue to
-Slice 4 — the payment gate. Do not alter the reader or begin Slice 4 before that
-review.
+Slice 4 is approved with its entry state met. Begin the checkout-gate and Stripe
+trust work on the Owner's start instruction. Slice 3 is accepted and live at
+`https://www.evolutionstables.nz` (`e3b34ac`).
 
 
 ## Position in the build
@@ -64,8 +63,8 @@ review.
   gate, declarations inside the SA, and name-bound acceptance. The corrective
   commit raises the legal read-bar contrast to `text-legal-ink` and adds a
   regression assertion. `pnpm verify` and axe pass; desktop/mobile captures and
-  browser measurements are in `EVIDENCE.md` § `11-3`. Slice 3 awaits Owner visual
-  review.
+  browser measurements are in `EVIDENCE.md` § `11-3`. The Owner accepted Slice 3
+  on 2026-12-09.
 - The Slice 3 contract was corrected on 2026-12-09 after an external review of
   `0383f4e`, and the corrections are in `PLAN.md` § Slice 3:
   - The entry gate now says the focused re-audit of `5383028` is PENDING and
@@ -164,11 +163,10 @@ review.
   cancelled and fixture-only declined states. It does not capture card data,
   promise manual or alternative payment, claim a founder notification, or add an
   automatic decline/cancel alert. Those would be separate backend/email work.
-- Owner approval, 2026-12-09: the rewritten Slice 4 contract is approved. The
-  non-completed-payment panel uses amber, `Payment wasn’t completed`, `No payment
-  was taken.`, a footer `Try again`, secondary contact and tertiary return to
-  marketplace. Slice 4 execution remains blocked until Slice 3 acceptance is
-  recorded.
+- Owner approval, 2026-12-09: Slice 3 is accepted at `e3b34ac`, and the rewritten
+  Slice 4 contract is approved. The non-completed-payment panel uses amber,
+  `Payment wasn’t completed`, `No payment was taken.`, a footer `Try again`,
+  secondary contact and tertiary return to marketplace. Slice 4 is ready to start.
 - Owner ruling, 2026-12-09: accept the Round 3 WARN for the screen-only Slice 3
   only. F1 (the `00044` backfill and repair record), F2 (the confirmation-path
   test) and F3 (probe-manifest hardening) remain required outside Slice 3.
@@ -254,8 +252,7 @@ review.
   remain open required work; acceptance does not complete Slice 2A.
 - Slice 3 is live on production at code `main` `e3b34ac`, Vercel
   `dpl_9Ba8EAUtKFFF8BieiZgSzPQCS5sZ`, aliased to `www.evolutionstables.nz`.
-  It is EVIDENCE READY and waits for Owner visual review. Slice 4 must not start
-  before that review.
+  The Owner accepted Slice 3 on 2026-12-09. Slice 4 is APPROVED and ready to start.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.
 - The Step 3 hash shown to the buyer is the preview pack's hash, whose contract id
