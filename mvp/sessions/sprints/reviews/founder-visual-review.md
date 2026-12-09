@@ -41,6 +41,12 @@ belong to the planning session that consumes this list.
 
 This decision supersedes `DESIGN.md`'s “Mono means money” and “editorial voice” clauses.
 
+## Accepted
+
+- **A1 — Step 1 composition (2026-12-10, founder).** The two-up `Price` / `Your stake`
+  cards plus the `Syndicate Governance` card are the accepted step pattern. The defect
+  in Step 2 is the extra outer card, not the presence of cards.
+
 ## Candidate outcomes — typography
 
 ### T1 — Retire the editorial-mono rule
@@ -122,6 +128,17 @@ step in a card.
 **Cross-step:** applies to every Step 2 state — verified, failed, handoff, pending and
 ready.
 
+### T10 — Drop the COMPLETED badge in Step 2
+
+**Where:** `Step2Kyc.tsx:53`.
+**Now:** the verified state shows a `COMPLETED` pill beside the heading, while the panel
+below already says “Your identity is verified on this account.”
+**Outcome:** no status pill in the verified state; the panel carries the signal.
+**Cross-step:** keep status pills where they carry the only state signal (listing
+availability, payment status) and remove them where the body already states it. The
+sibling `available` badge on the ready state (`:54`) is the same question and should be
+settled in planning.
+
 ## Cross-step watch-list
 
 - **Stripe surfaces:** Steps 2 and 4 both present Stripe. A visual change to one is a
@@ -137,8 +154,8 @@ ready.
 | Step | Source | Outcomes raised | Status |
 |---|---|---|---|
 | 0 | Founder screenshot, 2026-12-10 | T2, T3, T6 | Typography only |
-| 1 | Founder screenshot, 2026-12-10 | T2, T3, T8 | Typography and weight |
-| 2 | Founder screenshot, 2026-12-10 | T5, T9 | Numbering and nesting |
+| 1 | Founder screenshot, 2026-12-10 | T2, T3, T8 | A1 accepted; typography and weight |
+| 2 | Founder screenshot, 2026-12-10 | T5, T9, T10 | Numbering, nesting, badge |
 | 3 | Founder screenshot, 2026-12-10 | T2, T4 | Typography only |
 | 4 | Not yet reviewed | — | Pending |
 | 5 | Not yet reviewed | — | Pending |
