@@ -1,12 +1,12 @@
 # Sprint 11 — Visual alignment
 
-Status: AUDIT PASS — Slice 3 accepted by the Owner at `e3b34ac`; Slice 4 approved and ready to execute.
+Status: EVIDENCE READY — Slice 4 implemented at `6987be3`; Owner visual review pending.
 
 ## Next action
 
-Slice 4 is approved with its entry state met. Begin the checkout-gate and Stripe
-trust work on the Owner's start instruction. Slice 3 is accepted and live at
-`https://www.evolutionstables.nz` (`e3b34ac`).
+Owner reviews Slice 4 at implementation `6987be3` using `EVIDENCE.md` § `11-4`
+and the desktop/mobile captures. On acceptance, proceed to Slice 5. Do not alter
+the checkout gate or begin Slice 5 before that review.
 
 
 ## Position in the build
@@ -167,6 +167,10 @@ trust work on the Owner's start instruction. Slice 3 is accepted and live at
   Slice 4 contract is approved. The non-completed-payment panel uses amber,
   `Payment wasn’t completed`, `No payment was taken.`, a footer `Try again`,
   secondary contact and tertiary return to marketplace. Slice 4 is ready to start.
+- Slice 4 execution decision, 2026-12-09: `Step4Checkout.tsx` is the only new
+  component allowed to name `border-status-pending/40` and `text-status-pending`;
+  the listings fence strips exactly those two values for that file and remains
+  closed to every other status key.
 - Owner ruling, 2026-12-09: accept the Round 3 WARN for the screen-only Slice 3
   only. F1 (the `00044` backfill and repair record), F2 (the confirmation-path
   test) and F3 (probe-manifest hardening) remain required outside Slice 3.
@@ -252,7 +256,14 @@ trust work on the Owner's start instruction. Slice 3 is accepted and live at
   remain open required work; acceptance does not complete Slice 2A.
 - Slice 3 is live on production at code `main` `e3b34ac`, Vercel
   `dpl_9Ba8EAUtKFFF8BieiZgSzPQCS5sZ`, aliased to `www.evolutionstables.nz`.
-  The Owner accepted Slice 3 on 2026-12-09. Slice 4 is APPROVED and ready to start.
+  The Owner accepted Slice 3 on 2026-12-09.
+- Slice 4 is implemented on `sprint-11/4-checkout-trust` at `6987be3`: centered
+  commitment gate, official Stripe provider wordmark, footer-owned Pay/Try again,
+  amber non-completed-payment recovery, support and marketplace exits. `pnpm verify`
+  and axe pass; all 12 state captures and provenance are in `EVIDENCE.md` § `11-4`.
+  It awaits Owner visual review.
+- Slice 4 is EVIDENCE READY at `6987be3` and waits for Owner visual review.
+  Slice 5 must not start before that review.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.
 - The Step 3 hash shown to the buyer is the preview pack's hash, whose contract id

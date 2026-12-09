@@ -3,11 +3,11 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Start Slice 4 — checkout gate and Stripe trust — on the Owner's
-instruction. Slice 3 is accepted and live at `e3b34ac`; Slice 4 is approved with
-its entry state met.
+**Next action:** Owner visual review of Slice 4 at implementation `6987be3`.
+The checkout gate, Stripe provider trust, honest beats and non-completed-payment
+recovery are implemented and evidenced; Slice 5 does not start until acceptance.
 
-**Active sprint:** `11-visual-alignment` has Slice 3 accepted and live on code `main` `e3b34ac` (`dpl_9Ba8EAUtKFFF8BieiZgSzPQCS5sZ`); Slice 4 is approved and ready to execute; Slice 2A remains live with Round 3 WARN and F1–F3 carried separately; Sprint 10 is `APPROVED` but deferred.
+**Active sprint:** `11-visual-alignment` has Slice 3 accepted and live at `e3b34ac`; Slice 4 is EVIDENCE READY at `6987be3` awaiting Owner visual review; Slice 2A remains live with Round 3 WARN and F1–F3 carried separately; Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:
 `sessions/archive/2026-12-08-sprints/INDEX.md`).
 
@@ -58,8 +58,9 @@ Sprints 00–09 and the production cutover are complete (archive index:
   probes by glob, so a migration can land without one (gate hardening).
 - `website/DESIGN.md` identity-first amendment is merged to code `main` at
   `939188b`; Slice 3 was implemented against it.
-- Slice 3 implementation `e3b34ac` is accepted and live. Slice 4 is approved and
-  ready to start. F1–F3 remain open required work and do not enter Slice 4.
+- Slice 3 implementation `e3b34ac` is accepted and live. Slice 4 implementation
+  `6987be3` is EVIDENCE READY and awaits Owner review. F1–F3 remain open required
+  work and do not enter Slice 4.
 - The Step 3 hash shown to the buyer is the preview pack's hash (`DRAFT — NOT
   ASSIGNED`), not the executed hash. Owned and deferred to the execution-record
   work in `PLAN.md` § Deferred beyond Sprint 11.

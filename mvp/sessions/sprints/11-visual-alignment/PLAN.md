@@ -450,8 +450,7 @@ engine, database or legal-text work.
 
 ## Slice 4 — Checkout gate and Stripe trust
 
-- Status: APPROVED — Slice 3 acceptance is recorded and the Slice 4 entry state is
-  met. Ready to execute on the Owner's start instruction.
+- Status: EVIDENCE READY — implementation `6987be3`; Owner visual review pending.
 - Serves: Step 4 visual composition, Stripe payment-provider attribution and
   non-completed-payment recovery.
 - Entry state: Slice 3 accepted by the Owner and committed with current evidence;
@@ -513,6 +512,9 @@ engine, database or legal-text work.
   - Tests: update `website/tests/purchase-journey-visual.test.ts`; add
     `website/tests/purchase-step4-checkout.test.tsx` for the trust block, beat copy,
     fixture-only decline treatment, contact action and accessible wordmark treatment.
+    Update `website/tests/listings.test.ts` only for the exact two Step 4 amber class
+    names (`border-status-pending/40` and `text-status-pending`) required by this
+    contract; every other status key remains fenced.
 - Pass condition:
   - Step 4 reads as a commitment gate, not another page card; the pinned footer owns
     the primary `Pay <amount>` action.

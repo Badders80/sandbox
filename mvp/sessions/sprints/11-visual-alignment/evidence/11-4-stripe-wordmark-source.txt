@@ -1,0 +1,14 @@
+Stripe wordmark provenance
+==========================
+
+Retrieved: 2026-12-09
+Official asset page: https://stripe.com/newsroom/information
+Official logo kit: https://assets.stripeassets.com/fzn2n1nzq965/7q0dJGs6fRS1LRmMpChoAF/87def4edfbb7fd5aef4ab9baf904b2db/Stripe_logo_kit.zip
+Marks terms: https://stripe.com/legal/marks
+Selected file in kit: asset-wordmark/Stripe wordmark - White.svg
+Selected variant: white wordmark for dark backgrounds
+Logo kit SHA-256: 30f4308c21a8f6c3fe603354ce69222fd498afeb80f54fda193fb7291208906f
+Committed asset: website/public/brand/providers/stripe-wordmark.svg
+Committed asset SHA-256: c3b7d6fce2f2beb40d808a094b02b32eaa60ff8fa2f97e8bc7a7785e7a859a2b
+
+No vector path, fill colour or dimensions were altered.

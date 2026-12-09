@@ -745,3 +745,89 @@ reader/PDF equivalence stays in the deferred execution-record work described in
 - Aliases include `https://www.evolutionstables.nz`.
 - Horse route public check: HTTP 200.
 - Owner acceptance: Slice 3 accepted on 2026-12-09 after live production review.
+
+## 11-4 — Checkout gate and Stripe trust
+
+Status: EVIDENCE READY — Owner visual review pending.
+
+- Implementation commit: `6987be3` (`feat(purchase): align checkout trust and payment recovery`).
+- Branch: `sprint-11/4-checkout-trust`, based on code `main` `e3b34ac`.
+- Scope: Step 4 composition, official Stripe provider attribution, footer-owned Pay/Try again, amber non-completed-payment recovery and support/marketplace exits. No checkout API, Stripe configuration, payment logic, email or database change.
+- Declined state boundary: `declined-fixture` is visual fixture coverage only. Card declines remain inside Stripe Checkout; V2 has no live decline return.
+
+### Targeted tests
+
+`pnpm --filter website test -- tests/purchase-step4-checkout.test.tsx tests/purchase-journey-visual.test.ts tests/listings.test.ts`
+
+```text
+Test Files  30 passed (30)
+Tests       263 passed (263)
+```
+
+### Full verification
+
+`pnpm verify` exited 0 at `6987be3`:
+
+```text
+website: 30 files, 263 tests passed
+engine: 36 files passed, 1 skipped; 493 tests passed, 1 skipped
+typecheck: PASS
+lint: PASS
+design/read/purchase/email/search/legal fences: PASS
+website build: PASS
+engine build: PASS
+```
+
+### Stripe wordmark provenance
+
+- Official page: `https://stripe.com/newsroom/information`
+- Official kit: `Stripe_logo_kit.zip`, retrieved 2026-12-09.
+- Selected variant: `Stripe wordmark - White.svg` for the dark trust card.
+- Logo kit SHA-256: `30f4308c21a8f6c3fe603354ce69222fd498afeb80f54fda193fb7291208906f`
+- Committed asset SHA-256: `c3b7d6fce2f2beb40d808a094b02b32eaa60ff8fa2f97e8bc7a7785e7a859a2b`
+- Full provenance: `evidence/11-4-stripe-wordmark-source.txt`.
+- No `--color-stripe-*` token exists in `globals.css`; the wordmark is unmodified.
+
+### Browser and accessibility walk
+
+Existing verified local fixture. Checkout API responses for `opening`, `checkout-error` and `stalled` were browser-mocked; no Stripe session or live charge was created.
+
+```text
+Ready footer: Pay $33, enabled
+Recovery footer: Try again
+Recovery status: Payment wasn’t completed / No payment was taken. /
+                 You can try again, or contact Evolution Stables for help.
+Stripe wordmark loaded: /brand/providers/stripe-wordmark.svg,
+                        complete=true, naturalWidth=360
+Desktop 1280: scrollWidth=1280
+Mobile 390: scrollWidth=390
+axe WCAG A/AA: 0 violations, 1 incomplete
+Incomplete: manual contrast review for decorative back/close glyphs
+```
+
+`21st review` reports no Step 4 component findings. It retains two responsive
+fixed-width warnings for the locked 512px purchase sheet and its existing test
+assertion; both are pre-existing sheet constraints, not Step 4 regressions.
+
+### Screenshots
+
+```text
+evidence/11-4-desktop-ready.png              PNG 1280x900
+evidence/11-4-desktop-opening.png            PNG 1280x900
+evidence/11-4-desktop-checkout-error.png     PNG 1280x900
+evidence/11-4-desktop-cancelled.png          PNG 1280x900
+evidence/11-4-desktop-stalled.png            PNG 1280x900
+evidence/11-4-desktop-declined-fixture.png   PNG 1280x900
+evidence/11-4-mobile-ready.png               PNG 390x844
+evidence/11-4-mobile-opening.png             PNG 390x844
+evidence/11-4-mobile-checkout-error.png      PNG 390x844
+evidence/11-4-mobile-cancelled.png           PNG 390x844
+evidence/11-4-mobile-stalled.png             PNG 390x844
+evidence/11-4-mobile-declined-fixture.png    PNG 390x844
+```
+
+### Limitation
+
+Automatic founder notification for payment trouble and any live declined return
+remain out of this slice. The support action opens an enquiry only and makes no
+claim that Evolution has been notified.

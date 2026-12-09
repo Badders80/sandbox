@@ -1,75 +1,69 @@
-# Sprint execution — Sprint 11 — Slice 3
+# Sprint execution — Sprint 11 — Slice 4
 
 Status: EVIDENCE READY
 
 ## Baseline
 
-- Code branch: `main` at `939188b` (`docs(design): finish identity-first document references`)
-- Implementation branch: `sprint-11/3-documents`
+- Code branch: `main` at `e3b34ac`
+- Implementation branch: `sprint-11/4-checkout-trust`
+- Implementation commit: `6987be3`
 - Worktree: `/home/evo/evolution/engine_v2/website`
-- Record plan: `PLAN.md` § Slice 3
-- Cast (`CAST.md`): executor = Codex desktop agent; auditor = Owner-selected separately
-- Owner ruling: Round 3 WARN accepted for screen-only Slice 3 only; F1–F3 remain separate required work
+- Record plan: `PLAN.md` § Slice 4, accepted at record `ad522aa`
+- Cast: executor Codex desktop agent; Owner visual review required
+- Entry state: Slice 3 accepted and live; met
 
 ## Read first
 
 - `/home/evo/sandbox/mvp/CONTINUE.md`
 - `sessions/sprints/11-visual-alignment/CAST.md`
 - `sessions/sprints/11-visual-alignment/STATE.md`
-- `sessions/sprints/11-visual-alignment/PLAN.md` § Slice 3
-- `website/DESIGN.md` § Purchase flow, identity-first Step 2/Step 3 compositions and Rules 28–31
+- `sessions/sprints/11-visual-alignment/PLAN.md` § Slice 4
+- `website/DESIGN.md` § Step 4 and Rules 28–31
+- `website/src/components/purchase/Step4Checkout.tsx`
+- `website/src/components/purchase/PurchaseJourney.tsx` Step 4 action wiring
 
 ## Slice contract
 
-- Slice: `11-3` — Investor Pack documents
-- Contract: `PLAN.md` § Slice 3
-
-## Run binding
-
-- Executor: Codex desktop agent
-- Worktree: `/home/evo/evolution/engine_v2/website`
-- Baseline: `main` / `939188b`
-- Implementation: `main` / `e3b34ac` (merged from `sprint-11/3-documents`)
-- Production: `dpl_9Ba8EAUtKFFF8BieiZgSzPQCS5sZ`, Ready and aliased to `www.evolutionstables.nz`
-- Environment: local website, engine and Supabase stack; no deploy or production mutation
-- Commands to reproduce: see Gates below
+- Slice: `11-4` — checkout gate and Stripe trust
+- Contract: `PLAN.md` § Slice 4
 
 ## Bounds
 
 - Allowed source:
-  - `website/src/components/purchase/legalMarkdown.tsx` (new)
-  - `website/src/components/purchase/Step3Documents.tsx`
-  - `website/src/components/purchase/PurchaseJourney.tsx` for narrow Step 3 wiring only
+  - `website/src/components/purchase/Step4Checkout.tsx`
+  - `website/src/components/purchase/PurchaseJourney.tsx` for narrow Step 4 wiring only
+  - `website/public/brand/providers/stripe-wordmark.svg` (official white wordmark)
 - Allowed tests:
-  - `website/tests/purchase-step3-documents.test.ts` (new)
-  - `website/tests/kyc-mismatch.test.ts`
   - `website/tests/purchase-journey-visual.test.ts`
-- Out of bounds: legal generation and compilation, engine, database, migrations, API routes, legal-template text, legal-pack version, account mutation, KYC, payment, settlement, PDF/screen parity, the deferred execution-record work, and all later slices.
+  - `website/tests/purchase-step4-checkout.test.tsx` (new)
+- Evidence helper:
+  - `sessions/sprints/11-visual-alignment/evidence/11-4-stripe-wordmark-source.txt`
+- Out of bounds: checkout API, Stripe config, decline/cancel notifications, email delivery, quote/money logic, sale creation, confirmation, MyStable, Step 2 identity branding, alternative-payment paths and all later slices.
 
 ## Gates
 
-- Targeted Step 3: `pnpm --filter website test -- tests/purchase-step3-documents.test.ts tests/kyc-mismatch.test.ts tests/purchase-journey-visual.test.ts`
-- Design fence: `pnpm run test:design`
-- Purchase fence: `pnpm run test:purchase-fences`
-- Full gate: `pnpm verify`
+- Targeted: `pnpm --filter website test -- tests/purchase-step4-checkout.test.tsx tests/purchase-journey-visual.test.ts`
+- Design: `pnpm run test:design`
+- Purchase fences: `pnpm run test:purchase-fences`
+- Full: `pnpm verify`
 - Freshness: `just -f sessions/sprints/justfile check-sprint 11-visual-alignment`
-- Browser evidence: 1280×900 and 390×844 captures for landing, PDS open, SA open and declarations; verify keyboard scroll, collapsed-panel tab order and no horizontal overflow.
-- `21st review` on the changed Slice 3 paths.
+- Asset: exists, non-empty, no `--color-stripe-*` token and SHA-256 matches provenance
+- Browser/axe: ready, opening, checkout-error, cancelled, stalled and declined-fixture at 1280×900 and 390×844
+- `21st review` on changed Step 4 paths
 
 ## Evidence
 
-Update `sessions/sprints/11-visual-alignment/EVIDENCE.md` § `11-3` with the implementation commit SHA, targeted/full gate output, browser measurements and screenshots.
+Update `EVIDENCE.md` § `11-4` with implementation SHA, provenance artifact, raw gate output, browser/axe results and all named screenshots.
 
 ## Stop conditions
 
-- Any required gate fails after three focused fixes.
-- A required renderer construct is absent from the compiled legal corpus.
-- The work would cross into any out-of-bounds surface.
+- A gate fails after three focused fixes.
+- Work crosses the checkout API, payment logic or notification backend.
+- The official Stripe asset cannot be verified or would require recolouring.
 - The shared worktree contains unrelated material changes.
 
 ## Completion state
 
-Implemented and mechanically verified at `e3b34ac`. Targeted and full gates pass;
-the browser walk records collapsed-panel tab order, keyboard read-to-end,
-PDS → SA transition, individual declarations and 390px containment. Owner visual
-review is the remaining acceptance gate.
+Implemented and mechanically verified at `6987be3`. Targeted/full gates and axe
+pass. The browser walk covers ready, opening, checkout-error, cancelled, stalled
+and fixture-only declined states at desktop/mobile. Owner visual review remains.
