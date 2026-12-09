@@ -450,8 +450,10 @@ engine, database or legal-text work.
 
 ## Slice 4 — Checkout gate and Stripe trust
 
+- Status: APPROVED — planning complete by the Owner on 2026-12-09; execution begins
+  only after Slice 3 Owner acceptance is recorded.
 - Serves: Step 4 visual composition, Stripe payment-provider attribution and
-  declined/cancelled recovery.
+  non-completed-payment recovery.
 - Entry state: Slice 3 accepted by the Owner and committed with current evidence;
   code `main` contains the approved Step 3 reader and the current checkout contract.
 - Build:
@@ -489,13 +491,23 @@ engine, database or legal-text work.
     where Stripe shows the error and permits another card. The `declined` Step 4
     visual is a fixture-only recovery surface unless a later Owner-approved backend
     slice adds a real decline return. Do not describe it as live.
-  - Recovery/contact action: add one tertiary `Having trouble paying? Contact
-    Evolution Stables` link using the existing support contact. It is available on
-    the ready gate and recovery states (`checkout_error`, `stalled`, `cancelled`,
-    fixture-only `declined`) but never during `opening`. It must not collect card
-    details, promise manual payment, claim Evolution has been notified, or initiate
-    an alternative payment path. Any automatic founder alert for declines/cancels
-    is a separate backend/email decision and is out of this slice.
+  - Non-completed-payment recovery: `checkout_error`, `stalled`, `cancelled` and
+    fixture-only `declined` use a calm amber recovery panel, never destructive red:
+    - Heading: `Payment wasn’t completed`
+    - Required line: `No payment was taken.`
+    - Supporting line: `You can try again, or contact Evolution Stables for help.`
+    - Pinned footer primary action: `Try again`
+    - Secondary action: `Contact Evolution Stables`
+    - Tertiary action: `Return to Marketplace`
+    Keep the settlement figures and single Stripe trust block visible. Accepted
+    payments do not show this panel; Stripe’s success return advances to Step 5.
+  - Recovery/contact action: the support action uses the existing support contact.
+    It is available on the ready gate and recovery states (`checkout_error`,
+    `stalled`, `cancelled`, fixture-only `declined`) but never during `opening`. It
+    must not collect card details, promise manual payment, claim Evolution has been
+    notified, or initiate an alternative payment path. Any automatic founder alert
+    for declines/cancels is a separate backend/email decision and is out of this
+    slice.
   - Tests: update `website/tests/purchase-journey-visual.test.ts`; add
     `website/tests/purchase-step4-checkout.test.tsx` for the trust block, beat copy,
     fixture-only decline treatment, contact action and accessible wordmark treatment.
@@ -511,6 +523,9 @@ engine, database or legal-text work.
     distinct; the fixture-only declined treatment is labelled as such in tests and
     evidence. Try again is inline without losing the contact or Back exits; quote
     totals and checkout initiation remain unchanged.
+  - The non-completed-payment panel uses the approved amber treatment and exact copy
+    above. `Try again` is the only primary action; contact and return remain
+    secondary/tertiary.
   - The contact action is a support enquiry only. It does not collect payment data,
     send a founder alert, promise an off-platform payment method, or change the
     money path.

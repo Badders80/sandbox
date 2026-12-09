@@ -164,6 +164,11 @@ review.
   cancelled and fixture-only declined states. It does not capture card data,
   promise manual or alternative payment, claim a founder notification, or add an
   automatic decline/cancel alert. Those would be separate backend/email work.
+- Owner approval, 2026-12-09: the rewritten Slice 4 contract is approved. The
+  non-completed-payment panel uses amber, `Payment wasn’t completed`, `No payment
+  was taken.`, a footer `Try again`, secondary contact and tertiary return to
+  marketplace. Slice 4 execution remains blocked until Slice 3 acceptance is
+  recorded.
 - Owner ruling, 2026-12-09: accept the Round 3 WARN for the screen-only Slice 3
   only. F1 (the `00044` backfill and repair record), F2 (the confirmation-path
   test) and F3 (probe-manifest hardening) remain required outside Slice 3.
