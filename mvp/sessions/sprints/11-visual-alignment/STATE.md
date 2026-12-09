@@ -1,10 +1,10 @@
 # Sprint 11 — Visual alignment
 
-Status: EVIDENCE READY — Slice 5 implemented at `1cabb08`; Owner visual review pending.
+Status: EVIDENCE READY — Slice 5 implemented at `a66b444`; Owner visual review pending.
 
 ## Next action
 
-Owner reviews Slice 5 at implementation `1cabb08` using `EVIDENCE.md` § `11-5`
+Owner reviews Slice 5 at implementation `a66b444` using `EVIDENCE.md` § `11-5`
 and the desktop/mobile captures. On acceptance, Sprint 11 moves to the final token
 walk and promotion review.
 
@@ -265,9 +265,9 @@ walk and promotion review.
   commitment gate, official Stripe provider wordmark, footer-owned Pay/Try again,
   amber non-completed-payment recovery, support and marketplace exits. `pnpm verify`
   and axe pass; all 12 state captures and provenance are in `EVIDENCE.md` § `11-4`.
-- Slice 5 is EVIDENCE READY at `1cabb08` and waits for Owner visual review.
+- Slice 5 is EVIDENCE READY at `a66b444` and waits for Owner visual review.
   Sprint 11's remaining acceptance gate is the final token walk and promotion review.
-- Slice 5 is implemented on `sprint-11/5-confirm-mystable` at `1cabb08`: legacy
+- Slice 5 is implemented on `sprint-11/5-confirm-mystable` at `a66b444`: legacy
   completion tick, `You’re in.`, collapsed hash record, footer-owned ranked exits,
   no MyStable before settlement, and MyStable identity-attention/primary-action
   treatment. `pnpm verify` and axe pass; all eight captures are in `EVIDENCE.md`

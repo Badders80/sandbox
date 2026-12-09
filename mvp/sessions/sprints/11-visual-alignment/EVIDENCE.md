@@ -844,7 +844,7 @@ claim that Evolution has been notified.
 
 Status: EVIDENCE READY — Owner visual review pending.
 
-- Implementation commit: `1cabb08` on top of `9e640c7`; DESIGN authority `83a6d26`.
+- Implementation commit: `a66b444` on top of `9e640c7`; DESIGN authority `83a6d26`.
 - Branch: `sprint-11/5-confirm-mystable`, based on code `main` `6987be3`.
 - Scope: completion tick, ownership record, pinned footer exits, truthful pre-completion states, MyStable primary action and KYC-attention panel. No webhook, schema, query or settlement change.
 
@@ -859,7 +859,7 @@ Tests       268 passed (268)
 
 ### Full verification
 
-`pnpm verify` exited 0 at final implementation `1cabb08`:
+`pnpm verify` exited 0 at final implementation `a66b444`:
 
 ```text
 website: 31 files, 268 tests passed
@@ -881,6 +881,7 @@ Desktop exit pair:        844–888px
 Mobile complete footer:   775–844px
 Mobile exit pair:         788–832px, fully visible at 390×844
 Desktop/mobile scrollWidth: 1280 / 390
+Final progress track: all five segments rgb(16, 185, 129)
 Complete axe: 0 violations, 1 incomplete (decorative back/close glyphs)
 MyStable axe: 0 violations, 0 incomplete
 MyStable mobile scrollWidth: 390

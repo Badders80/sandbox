@@ -554,7 +554,7 @@ engine, database or legal-text work.
 
 ## Slice 5 — Confirmation and MyStable exit
 
-- Status: EVIDENCE READY — implementation `1cabb08`; Owner visual review pending.
+- Status: EVIDENCE READY — implementation `a66b444`; Owner visual review pending.
 - Serves: Step 5 celebration, 390px-safe ownership record and post-purchase surface.
 - Entry state: Slice 4 accepted by the Owner and committed with current evidence.
 - Build:
@@ -582,6 +582,8 @@ engine, database or legal-text work.
 - Pass condition:
   - Complete state shows a centered 64px success tick, a concise ownership record and
     one ranked `View MyStable` / `Back to horse` pair in the pinned footer.
+  - At Step 5 all five progress-track segments are green, including the current final
+    segment, while `aria-current="step"` remains on the fifth segment.
   - Both exits are visible at 390×844 without scrolling and do not duplicate in the
     body.
   - Hashes do not wrap in primary rows; they live behind a disclosure.

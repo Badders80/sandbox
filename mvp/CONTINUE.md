@@ -3,11 +3,11 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Owner visual review of Slice 5 at implementation `1cabb08`.
+**Next action:** Owner visual review of Slice 5 at implementation `a66b444`.
 The completion tick, footer-owned exits and MyStable treatment are implemented and
 evidenced; Sprint 11 final token walk follows acceptance.
 
-**Active sprint:** `11-visual-alignment` has Slice 4 live at `6987be3` and Slice 5 EVIDENCE READY at `1cabb08`, awaiting Owner visual review; Slice 2A remains live with Round 3 WARN and F1–F3 carried separately; Sprint 10 is `APPROVED` but deferred.
+**Active sprint:** `11-visual-alignment` has Slice 4 live at `6987be3` and Slice 5 EVIDENCE READY at `a66b444`, awaiting Owner visual review; Slice 2A remains live with Round 3 WARN and F1–F3 carried separately; Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:
 `sessions/archive/2026-12-08-sprints/INDEX.md`).
 

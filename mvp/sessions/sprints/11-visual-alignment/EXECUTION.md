@@ -6,7 +6,7 @@ Status: EVIDENCE READY
 
 - Code branch: `main` at `6987be3`
 - Implementation branch: `sprint-11/5-confirm-mystable`
-- Implementation commit: `1cabb08`
+- Implementation commit: `a66b444`
 - Worktree: `/home/evo/evolution/engine_v2/website`
 - Record plan: `PLAN.md` § Slice 5, accepted 2026-12-09
 - Entry state: Slice 4 accepted and live; met
@@ -60,6 +60,6 @@ Update `EVIDENCE.md` § `11-5` with implementation SHA, raw output, browser meas
 
 ## Completion state
 
-Implemented and mechanically verified at `1cabb08`. The completion tick, pinned
+Implemented and mechanically verified at `a66b444`. The completion tick, pinned
 exit pair, no-MyStable-before-settlement rule, MyStable accessibility corrections
 and responsive evidence pass. Owner visual review remains.
