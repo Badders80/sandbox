@@ -259,7 +259,7 @@ Run these in `/home/evo/evolution/engine_v2/website` for every slice:
 
 ## Slice 3 — Investor Pack documents
 
-- Status: EVIDENCE READY — implementation `401d8d0`; Owner visual review pending.
+- Status: EVIDENCE READY — implementation `e3b34ac`; Owner visual review pending.
 - Serves: the Step 3 correction. The buyer reads the compiled PDS and SA as
   documents, not as Markdown source, and signs one document at a time.
 - Entry state:

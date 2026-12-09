@@ -29,7 +29,7 @@ Status: EVIDENCE READY
 - Executor: Codex desktop agent
 - Worktree: `/home/evo/evolution/engine_v2/website`
 - Baseline: `main` / `939188b`
-- Implementation: `sprint-11/3-documents` / `401d8d0`
+- Implementation: `sprint-11/3-documents` / `e3b34ac`
 - Environment: local website, engine and Supabase stack; no deploy or production mutation
 - Commands to reproduce: see Gates below
 
@@ -68,7 +68,7 @@ Update `sessions/sprints/11-visual-alignment/EVIDENCE.md` § `11-3` with the imp
 
 ## Completion state
 
-Implemented and mechanically verified at `401d8d0`. Targeted and full gates pass;
+Implemented and mechanically verified at `e3b34ac`. Targeted and full gates pass;
 the browser walk records collapsed-panel tab order, keyboard read-to-end,
 PDS → SA transition, individual declarations and 390px containment. Owner visual
 review is the remaining acceptance gate.

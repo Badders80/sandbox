@@ -1,10 +1,10 @@
 # Sprint 11 — Visual alignment
 
-Status: EVIDENCE READY — Slice 3 implemented at `401d8d0`; Owner visual review pending.
+Status: EVIDENCE READY — Slice 3 implemented at `e3b34ac`; Owner visual review pending.
 
 ## Next action
 
-Owner reviews Slice 3 at implementation `401d8d0` using `EVIDENCE.md` § `11-3`
+Owner reviews Slice 3 at implementation `e3b34ac` using `EVIDENCE.md` § `11-3`
 and the desktop/mobile captures. On acceptance, continue to Slice 4 — the payment
 gate. Do not alter the reader or begin Slice 4 before that review.
 
@@ -58,11 +58,13 @@ gate. Do not alter the reader or begin Slice 4 before that review.
   (contract name — first name plus complete surname).
 - The Owner live Stripe Identity walk passed on production and is recorded in
   `EVIDENCE.md` § Slice 2A.
-- Slice 3 is implemented on `sprint-11/3-documents` at `401d8d0`: the safe screen
+- Slice 3 is implemented on `sprint-11/3-documents` at `e3b34ac`: the safe screen
   Markdown renderer, compact PDS/SA disclosures, keyboard-scrollable read-to-end
-  gate, declarations inside the SA, and name-bound acceptance. `pnpm verify`
-  passes; desktop/mobile captures and browser measurements are in `EVIDENCE.md`
-  § `11-3`. Slice 3 awaits Owner visual review.
+  gate, declarations inside the SA, and name-bound acceptance. The corrective
+  commit raises the legal read-bar contrast to `text-legal-ink` and adds a
+  regression assertion. `pnpm verify` and axe pass; desktop/mobile captures and
+  browser measurements are in `EVIDENCE.md` § `11-3`. Slice 3 awaits Owner visual
+  review.
 - The Slice 3 contract was corrected on 2026-12-09 after an external review of
   `0383f4e`, and the corrections are in `PLAN.md` § Slice 3:
   - The entry gate now says the focused re-audit of `5383028` is PENDING and
@@ -234,7 +236,7 @@ gate. Do not alter the reader or begin Slice 4 before that review.
   `939188b`; Slice 3 was implemented against that authority.
 - The Round 3 WARN is accepted for screen-only Slice 3 by Owner ruling. F1–F3
   remain open required work; acceptance does not complete Slice 2A.
-- Slice 3 is EVIDENCE READY at `401d8d0` and waits for Owner visual review.
+- Slice 3 is EVIDENCE READY at `e3b34ac` and waits for Owner visual review.
   Slice 4 must not start before that review.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.

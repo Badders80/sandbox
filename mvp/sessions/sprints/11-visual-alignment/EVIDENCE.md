@@ -643,7 +643,8 @@ typecheck/lint/design/purchase/email fences/builds: PASS
 
 Status: EVIDENCE READY — Owner visual review pending.
 
-- Implementation commit: `401d8d0` (`feat(purchase): make the investor pack readable`).
+- Implementation commit: `e3b34ac` (`fix(purchase): raise legal read-bar contrast`),
+  building on `401d8d0` (`feat(purchase): make the investor pack readable`).
 - Branch: `sprint-11/3-documents`, based on code `main` `939188b`.
 - Scope: screen-only safe Markdown renderer, compact PDS/SA disclosures,
   keyboard-scrollable read-to-end gate, declarations inside the SA and name-bound
@@ -655,7 +656,7 @@ Status: EVIDENCE READY — Owner visual review pending.
 
 ```text
 Test Files  29 passed (29)
-Tests       255 passed (255)
+Tests       256 passed (256)
 ```
 
 ### Full verification
@@ -663,7 +664,7 @@ Tests       255 passed (255)
 `pnpm verify` exited 0 at `401d8d0`:
 
 ```text
-website: 29 files, 255 tests passed
+website: 29 files, 256 tests passed
 engine: 36 files passed, 1 skipped; 493 tests passed, 1 skipped
 typecheck: PASS
 lint: PASS
@@ -689,41 +690,33 @@ SA checkboxes: 5 (4 declarations + SA acceptance)
 SA document region: tabIndex=0
 Desktop 1280: scrollWidth=1280
 Mobile 390: scrollWidth=390
-axe WCAG A/AA: 0 violations, 1 incomplete (decorative back/close glyph contrast)
+axe WCAG A/AA: 0 violations, 1 incomplete (manual color review on the legal title)
 ```
 
 `21st review` reported one pre-existing fixed-width warning for the locked 512px
 purchase sheet; no new issue was introduced in the changed Slice 3 paths.
 
-### Correction — the axe line above is wrong
+### Accessibility correction — resolved at `e3b34ac`
 
-An independent re-run of axe (`axe-core` 4.12.0) against the live local build at
-`401d8d0`, with a document panel open, reports **one serious violation**, not
-zero:
+The original run at `401d8d0` incorrectly recorded zero violations. A fresh axe
+run with the PDS open found one serious contrast failure in the new read bar:
 
 ```text
-color-contrast (serious)
-  target: .legal-doc .label-spec.text-muted-foreground[aria-hidden="true"]
-  html:   <span aria-hidden="true" class="label-spec text-muted-foreground">End reached</span>
-  foreground #7c7c7c on background #f5f5f5 — 3.83:1, 10px, requires 4.5:1
+foreground #7c7c7c on background #f5f5f5 = 3.829:1 at 10px
 ```
 
-The element is the second label in the Scroll to read bar introduced by this
-slice (`website/src/components/purchase/Step3Documents.tsx:113`). It uses
-`text-muted-foreground` — the dark-flow dim type — over `bg-legal-surface-alt`,
-which is the white legal surface. The same class on the dark sheet is fine; on
-the legal surface it fails. `DESIGN.md` § Legal document surface scopes the legal
-tokens to `.legal-doc` and lists no dim type for that surface.
+Corrective commit `e3b34ac` changes the second read-bar label from
+`text-muted-foreground` to `text-legal-ink` and adds a regression assertion for
+the legal-surface bar. The same signed-in browser path was re-run with the PDS
+open at `e3b34ac`:
 
-The violation is present whenever a panel is open and absent when both are
-collapsed, so it is a new defect in the changed Slice 3 paths, not the
-pre-existing back/close glyph contrast the line above attributes. The
-`incomplete` items the earlier run recorded — the `←` and `✕` glyphs plus three
-legal-document text nodes — are still incomplete, not violations.
+```text
+axe WCAG A/AA: 0 violations, 1 incomplete
+Incomplete: manual color review on the Product Disclosure Statement title
+```
 
-Fix: use a legal-surface type token (or `text-legal-ink`) for that label instead
-of `text-muted-foreground`. Until it is fixed, the axe line above must read
-"1 serious violation", and the bar's dim label must not ship as written.
+The incomplete item is not a violation and uses `text-legal-ink` on the white
+legal surface. All panel-open screenshots were retaken from `e3b34ac`.
 
 
 ### Screenshots

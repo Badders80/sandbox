@@ -3,11 +3,11 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Owner visual review of Slice 3 at implementation `401d8d0`.
+**Next action:** Owner visual review of Slice 3 at implementation `e3b34ac`.
 The safe reader, accordion, keyboard read-to-end gate and individual declarations
 are implemented and evidenced; Slice 4 does not start until this review.
 
-**Active sprint:** `11-visual-alignment` has Slice 3 at EVIDENCE READY on code branch `sprint-11/3-documents` at `401d8d0`, awaiting Owner visual review; Slice 2A remains live at `5383028` with Round 3 WARN and F1–F3 carried separately; Sprint 10 is `APPROVED` but deferred.
+**Active sprint:** `11-visual-alignment` has Slice 3 at EVIDENCE READY on code branch `sprint-11/3-documents` at `e3b34ac`, awaiting Owner visual review; Slice 2A remains live at `5383028` with Round 3 WARN and F1–F3 carried separately; Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:
 `sessions/archive/2026-12-08-sprints/INDEX.md`).
 
@@ -58,7 +58,7 @@ Sprints 00–09 and the production cutover are complete (archive index:
   probes by glob, so a migration can land without one (gate hardening).
 - `website/DESIGN.md` identity-first amendment is merged to code `main` at
   `939188b`; Slice 3 was implemented against it.
-- Slice 3 implementation `401d8d0` is pushed for Owner visual review. F1–F3 remain
+- Slice 3 implementation `e3b34ac` is pushed for Owner visual review. F1–F3 remain
   open required work and do not enter this slice.
 - The Step 3 hash shown to the buyer is the preview pack's hash (`DRAFT — NOT
   ASSIGNED`), not the executed hash. Owned and deferred to the execution-record
