@@ -375,3 +375,99 @@ done.
 5. Slice 3 starts on the Owner's `go`.
 
 
+
+
+## Round 4 — Slice 5 confirmation and MyStable exit
+
+- Status: **RUN — implementation PASS; slice completion NOT COMPLETE.**
+- Auditor harness/model: **Codex desktop agent — GPT-5 (session-reported).**
+- Date: 2026-12-09
+- Slice contract: `PLAN.md` § Slice 5
+- Reviewed implementation commit: `a66b444`
+- Baseline: `main` at `6987be3`
+- Branch: `sprint-11/5-confirm-mystable`
+- Isolated audit worktree: `/tmp/s11-5-audit-a66b444`
+- Independence: this is a separate audit session that did not execute Slice 5.
+  `CAST.md` planned Claude for the auditor role; the Owner requested this Codex
+  review in the current chat, so the actual harness override is recorded here
+  and must be propagated by the planner.
+
+### Gate results
+
+| Gate | Command / check | Result this run | Matches `EVIDENCE.md`? |
+|---|---|---|---|
+| Freshness | `just -f sessions/sprints/justfile check-sprint 11-visual-alignment` | PASS | Yes |
+| Targeted website tests | `pnpm --filter website test -- tests/purchase-step5-confirm.test.tsx tests/purchase-journey-visual.test.ts tests/purchase-flow.test.ts tests/listings.test.ts tests/status.test.ts` | PASS — 31 files, 268 tests | Yes |
+| Design tokens | `pnpm run test:design` | PASS — clean, 159 files scanned | Yes |
+| Purchase fences | `pnpm run test:purchase-fences` | PASS — 10 checks | Yes |
+| Full verification | `pnpm verify` | PASS — exit 0; website 268 tests; engine 493 passed / 1 skipped; typecheck, lint and both builds clean | Yes |
+| UI review | `21st review` on the three changed source paths | PASS — 0 errors; one pre-existing `max-w-[512px]` warning at `PurchaseJourney.tsx:1330`; no Slice 5 component finding | Yes |
+| Browser — complete | Playwright at 1280×900 and 390×844 | PASS — five green segments, fifth `aria-current="step"`, both exits in the pinned footer and fully visible | Yes |
+| Browser — exception | Playwright at 1280×900 and 390×844 | PASS — only `Contact support`; no MyStable exit | Yes |
+| Browser/axe — settling and signed-in MyStable | Fresh signed-in walk | PARTIAL — recorded screenshots exist and the component tests cover settling; the isolated local run could not reproduce the signed-in settlement path because the local listing/quote path was unavailable | Recorded artifact only |
+| Artifact integrity | `check-sprint`, `file`, `sha256sum` | PASS — all eight `11-5-*` PNGs exist, are non-empty and have the required 1280×900 / 390×844 dimensions | Yes |
+
+### Contract checks
+
+1. The 64px `status-active` tick, `You’re in.`, ownership record and collapsed hash disclosure are present at `website/src/components/purchase/Step5Confirm.tsx:56-133`.
+2. The completed exits are a footer-owned `Back to horse` / `View MyStable` pair at `Step5Confirm.tsx:43-51` and `PurchaseJourney.tsx:1385-1388`; the body does not duplicate them.
+3. Complete-state progress makes all five segments `bg-status-active` while retaining `aria-current="step"` on the fifth at `PurchaseJourney.tsx:311-327`.
+4. Confirming and settling return only `Refresh status`; exception returns only `Contact support`, and MyStable is withheld until settlement exists at `PurchaseJourney.tsx:1301-1320`.
+5. Fresh mobile measurement put the footer at 775–844px and both exits at 788–832px, with `scrollWidth=390`; the desktop footer was 831–900px with exits at 844–888px and `scrollWidth=1280`.
+6. MyStable uses the primary white action token and exposes frozen-document keyboard regions at `website/src/app/mystable/page.tsx:68-76,119-140`; its failed-KYC panel makes no ownership claim at `:205-225`.
+7. No webhook, sale-status API, `readMyStable` query, schema, settlement, legal-pack archive or email file changed.
+
+### Boundary
+
+Final change set from `6987be3` to `a66b444`:
+
+```text
+website/DESIGN.md
+website/src/app/mystable/page.tsx
+website/src/components/purchase/PurchaseJourney.tsx
+website/src/components/purchase/Step5Confirm.tsx
+website/tests/listings.test.ts
+website/tests/purchase-flow.test.ts
+website/tests/purchase-journey-visual.test.ts
+website/tests/purchase-step5-confirm.test.tsx
+```
+
+The three application sources and four tests match the execution bounds. The
+new targeted test is the allowed single Step 5 test. `website/DESIGN.md` was
+updated in `83a6d26` and `6ee7589` to record the Owner-approved Step 5
+composition, but it is not named in the execution source list or a Scope
+amendment. This is a record traceability condition, not a behavioural defect:
+the planner must record the design-authority update before promotion.
+
+### Findings and open gates
+
+| Severity | Finding | Evidence | Required action |
+|---|---|---|---|
+| WARN | The `DESIGN.md` authority update is not named in the Slice 5 execution bounds or Scope amendments. | `83a6d26`, `6ee7589`; `STATE.md` records `DESIGN authority 83a6d26` but no amendment. | Record Owner acceptance of the design-document update before promotion. |
+| OPEN | Owner visual review and sprint acceptance are not yet evidenced. | `STATE.md` and `EVIDENCE.md` both say Owner visual review pending. | Owner reviews the eight Slice 5 captures and accepts or requests changes. |
+| OPEN | Fresh signed-in settling and MyStable browser states were not reproduced in the isolated audit run. | The required screenshots exist; the targeted settling assertion passes at `purchase-step5-confirm.test.tsx:62-72`; the local live quote path was unavailable. | Owner review covers the recorded screenshots; any acceptance claim should name that basis. |
+| INFO | Slice 5 is behind current `main`. | `git rev-list --left-right --count a66b444...main` returned `5 13`; `a66b444` is not an ancestor of `e28f242`. | Rebase or merge onto current `main` and rerun the affected gates before deployment. |
+
+### Verdict
+
+**Implementation verdict: PASS.** The Slice 5 code, targeted tests, full
+verification, design/fence checks, preview measurements and recorded artifacts
+satisfy the implementation contract. The sole boundary issue is documentary
+traceability for `DESIGN.md`; no application behaviour or protected system
+changed.
+
+**Slice completion verdict: NOT COMPLETE.** Owner visual acceptance, the
+signed-in settling/MyStable acceptance evidence, the design-document record,
+and promotion of the rebased branch remain open.
+
+**Overall verdict: PASS with acceptance gate open.**
+
+### Required next action
+
+1. Owner reviews the eight Slice 5 captures and accepts or returns the slice.
+2. Planner records the `DESIGN.md` authority update and this audit's cast
+   override, then propagates the verdict to `STATE.md` and `CONTINUE.md`.
+3. Rebase or merge `a66b444` onto current `main`, rerun the affected gates, and
+   deploy only after Owner acceptance.
+4. Then run the final Sprint 11 token walk and promotion review; Sprint 10
+   remains deferred.
