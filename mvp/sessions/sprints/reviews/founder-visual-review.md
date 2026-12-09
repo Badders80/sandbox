@@ -151,8 +151,8 @@ the eye as the action that must happen.
 **Chosen direction (founder, 2026-12-10):**
 - Row hover: `bg-raised` tint, title warms to `--color-hover`, arrow nudges 2px, all on
   `duration-hover` (200ms), with the same treatment on `focus-visible`.
-- One-time attention cue on `Review` when the row becomes actionable — PDS on entry,
-  SA on unlock — never infinite and zeroed under reduced motion.
+- One-shot shimmer on `Review` when the row becomes actionable — PDS on entry, SA on
+  unlock: a single 2s wave, then stop. Never loops, and zeroed under reduced motion.
 **Authority note:** the row hover and arrow are inside DESIGN.md (`--color-raised` is
 the hover surface, `--color-hover` the warm hover tone, `duration-hover` 200ms; the arrow
 nudge already exists at `MarketplaceBrowser.tsx:89`). The shimmer is **not** in scope:
