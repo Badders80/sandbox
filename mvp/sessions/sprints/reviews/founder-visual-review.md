@@ -74,13 +74,14 @@ as one type voice.
 `Your stake` (`Step1Terms.tsx:79,104`).
 **Outcome:** one label role for category labels across every step.
 
-### T4 — Step 3 metadata loses mono prose
+### T4 — Metadata lines lose mono prose (Steps 2–3)
 
-**Where:** `Step3Documents.tsx:178`, `:186`; step counter `PurchaseJourney.tsx:407`.
-**Now:** “Legal name from identity · …”, “Version 1.0.5 · Read to the end to accept”
-and the step counter are mono.
-**Outcome:** the instruction and legal-name line use sans; a version or machine string
-may keep mono; the step counter uses sans.
+**Where:** `Step3Documents.tsx:178`, `:186`; `Step2Kyc.tsx:68`, `:166`; step counter
+`PurchaseJourney.tsx:407`.
+**Now:** “Legal name from identity · …”, “Version 1.0.5 · Read to the end to accept”,
+the KYC legal-name and privacy lines, and the step counter are mono.
+**Outcome:** prose metadata uses sans; a version or machine string may keep mono; the
+step counter uses sans.
 
 ### T5 — Step 2 stops repeating its number
 
@@ -205,14 +206,17 @@ exception states take the same treatment.
 **Cross-step:** the pane is shared, so this must not change the top-aligned, scrollable
 layout of Steps 1–4.
 
-### T15 — Step 5 secondary exit says Return to marketplace
+### T15 — Exit labels and destinations agree
 
-**Where:** `Step5Confirm.tsx:46-48` renders `Back to horse` with
-`href={/marketplace/${horseSlug}}`; the pinned footer hosts the pair.
-**Now:** the label names the horse page and the destination is the horse page.
-**Outcome (founder-confirmed, 2026-12-10):** the secondary exit reads
-`Return to marketplace`, and its destination changes to `/marketplace` so the label and
-link agree. `View MyStable` stays the primary.
+**Where:** Step 5’s secondary exit (`Step5Confirm.tsx:46-48`) says `Back to horse`;
+the KYC-failed footer exit (`PurchaseJourney.tsx:1228`) and the Step 4 recovery link
+(`Step4Checkout.tsx:104`) say `Return to Marketplace`. All three point at
+`/marketplace/[slug]`, the horse page.
+**Now:** two labels promise the marketplace and land on the horse page; one label is
+accurate.
+**Outcome (founder-confirmed, 2026-12-10):** every exit labelled `Return to marketplace`
+goes to `/marketplace`. Step 5’s secondary exit takes that label and destination. If a
+horse-page exit is wanted, it is labelled `Back to horse`.
 
 ### T16 — One content width per layout mode
 
@@ -227,6 +231,45 @@ and tables. Step 1’s two-up card grid stays full width because two columns nee
 margins without squeezing Step 1’s stepper. The list-to-document width change is a mode
 shift, not a layout jump, because the sheet header stays fixed and the document replaces
 the list.
+
+### T17 — Step 2 presents Stripe like Step 4 does
+
+**Where:** `Step4Checkout.tsx:140-154` renders the official Stripe wordmark,
+“Payments processed by Stripe” and a hosted-checkout explanation in a raised card.
+`Step2Kyc.tsx` names Stripe only in body copy (`:59`, `:115`).
+**Now:** payment gets a provider trust block; identity gets a sentence.
+**Outcome:** Step 2 carries the same provider block — the official unmodified Stripe
+wordmark, “Identity verification powered by Stripe”, and a short statement that Stripe
+checks the document and nothing is charged. No purple styling and no partnership claim.
+
+### T18 — The two provider gates share one composition
+
+**Where:** `Step4Checkout.tsx:58-61` uses `mx-auto max-w-[360px] … justify-center` with a
+centred intro; `Step2Kyc.tsx:41` is a left-aligned card pinned to the top.
+**Now:** payment is a centred gate; identity is a card at the top with a large empty area
+below.
+**Outcome:** Step 2 uses the same centred gate stack as Step 4 — centred intro, 360px
+column, state panel left-aligned within it — and top-aligns only when the content is
+taller than the pane. After T9 the outer card is gone, so this is the remaining
+composition step.
+
+### T19 — Fine print is step-specific
+
+**Where:** `PurchaseJourney.tsx:1357-1383`. Every stage except Terms and Confirm shows
+“Legal pack X · Your acceptance is recorded before payment.”
+**Now:** Step 2 shows an acceptance line although no acceptance happens there.
+**Outcome:** each step’s fine print states only what is true for that step. Step 2 drops
+the acceptance line or replaces it with an identity statement; Steps 3–4 keep it; Terms
+keeps the PDS/SA links.
+
+### T20 — Step 2 heading reflects the state
+
+**Where:** `Step2Kyc.tsx:47-52` always says “Confirm your identity”, even when the panel
+below says it is verified.
+**Now:** a verified buyer reads “Confirm your identity”, `COMPLETED`, then “Your identity
+is verified on this account.”
+**Outcome:** the heading is state-aware — “Confirm your identity” before verification,
+“Identity verified” after. T10 removes the duplicate badge.
 
 ## Cross-step watch-list
 
@@ -244,7 +287,7 @@ the list.
 |---|---|---|---|
 | 0 | Founder screenshot, 2026-12-10 | T2, T3, T6 | Typography only |
 | 1 | Founder screenshot, 2026-12-10 | T2, T3, T8 | A1 accepted; typography and weight |
-| 2 | Founder screenshot, 2026-12-10 | T5, T9, T10 | Numbering, nesting, badge |
+| 2 | Founder screenshot, 2026-12-10 | T5, T9, T10, T17, T18, T19, T20 | Numbering, nesting, provider, copy |
 | 3 | Founder screenshots, 2026-12-10 | T2, T4, T11, T12, T13 | Typography, affordance, scroll, states |
 | 4 | Founder screenshot, 2026-12-10 | T2, T16 | Width comparison |
 | 5 | Founder screenshot, 2026-12-10 | T2, T14, T15 | Complete state |
@@ -258,7 +301,7 @@ the list.
 | T1 | DESIGN.md | Retire the editorial-mono clauses. |
 | T2 | All steps | Figures leave mono; UI face at 300/500 with tabular numerals. |
 | T3 | Steps 0–1 | One sans label role for category labels. |
-| T4 | Step 3 | Mono prose and the step counter move to sans. |
+| T4 | Steps 2–3 | Mono prose and the step counter move to sans. |
 | T5 | Step 2 | Remove the duplicate step label. |
 | T6 | Marketing | Finish the mono walk on marketplace, horse and pedigree. |
 | T7 | Guard | Make the table-only mono exception testable. |
@@ -269,8 +312,12 @@ the list.
 | T12 | Step 3 | An open document owns the pane; one scroller; PDS → SA handoff. |
 | T13 | Step 3 | Rows read Complete after acceptance; gold Review, green Complete. |
 | T14 | Step 5 | Centre the completion between header and footer. |
-| T15 | Step 5 | Return to marketplace, linked to `/marketplace`. |
+| T15 | Exits | Every Return to Marketplace exit points to `/marketplace`. |
 | T16 | Layout | Single-column steps at 360px; document reader and Step 1 two-up at full width. |
+| T17 | Step 2 | Stripe Identity provider block matching Step 4. |
+| T18 | Steps 2 & 4 | Provider gates share one centred composition. |
+| T19 | Footer | Fine print states only what is true for that step. |
+| T20 | Step 2 | Heading reflects the verified state. |
 
 ## Not in this review
 
