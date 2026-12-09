@@ -448,28 +448,67 @@ engine, database or legal-text work.
   Until that pass is accepted, no screen/PDF parity claim may be made and the
   reader must not be described as rendering the executed Investor Pack.
 
-## Slice 4 — Checkout gate
+## Slice 4 — Checkout gate and Stripe trust
 
-- Serves: Step 4 visual composition and declined/cancelled recovery.
-- Entry state: Slice 3 accepted by the Owner and committed with current evidence.
-- Build: `Step4Checkout.tsx` plus the Step 4 footer/action wiring in
-  `PurchaseJourney.tsx`. Use the centered gate, compact commitment card, Stripe
-  trust card, inline Try again on declined/cancelled, and move the primary Pay CTA
-  into the shared pinned footer. Keep stalled-session recovery and existing figures.
-  Update `purchase-journey-visual.test.ts`.
-- Pass condition: Step 4 reads as a commitment gate, not another page card; the
-  pinned footer owns Pay; declined/cancelled expose Try again without losing the
-  other exits; quote totals and checkout initiation remain unchanged.
-- Gates: common gates plus targeted journey tests; captures of ready, declined,
-  cancelled and stalled states at desktop and 390px.
-- Evidence artifact: `EVIDENCE.md` section `11-4` with commit SHA, command output
-  and `evidence/11-4-{desktop,mobile}-{ready,declined,cancelled,stalled}.png`.
+- Serves: Step 4 visual composition, Stripe payment-provider attribution and
+  declined/cancelled recovery.
+- Entry state: Slice 3 accepted by the Owner and committed with current evidence;
+  code `main` contains the approved Step 3 reader and the current checkout contract.
+- Build:
+  - `website/src/components/purchase/Step4Checkout.tsx`: recompose Step 4 as the
+    centered commitment gate. Keep the compact settlement card and engine-quoted
+    figures. Put one Stripe trust block below the commitment card; remove the
+    duplicate “Secure Checkout by Stripe” eyebrow and the second lock/card-detail
+    paragraph. Keep the stalled-session recovery.
+  - `website/src/components/purchase/PurchaseJourney.tsx`: narrow Step 4 wiring so
+    the shared pinned footer owns `Pay <amount>`, declined/cancelled expose inline
+    `Try again`, and Back/Contact exits remain intact.
+  - `website/public/brand/partners/stripe-wordmark.svg` (new): the official,
+    unmodified Stripe wordmark asset. Record its provenance in the implementation
+    evidence. The mark is factual provider attribution, never a partnership or
+    endorsement badge. If adjacent text already names Stripe, expose the image as
+    decorative (`alt=""` / `aria-hidden`); otherwise give it the accessible name
+    `Stripe`.
+  - One trust block, using the official asset and factual copy:
+    - `Payments processed by Stripe`
+    - `Card details are entered on Stripe’s hosted checkout. Evolution Stables
+      does not receive or store them.`
+  - Preserve the official wordmark colour/variant and clear space. Do not recolor
+    it gold or with theme text tokens. Do not add Stripe purple theme tokens, purple
+    surfaces, borders, glows or pills. The only Stripe colour permitted is that
+    contained inside the approved official asset.
+  - Keep the generic lock icon only as a small supporting glyph if it improves
+    scanning. Do not restore the legacy custom shield badge, “256-BIT ENCRYPTED,”
+    “Pay with Stripe” CTA, or any “partner” claim.
+  - Tests: update `website/tests/purchase-journey-visual.test.ts`; add
+    `website/tests/purchase-step4-checkout.test.tsx` for the trust block, payment
+    states and accessible wordmark treatment.
+- Pass condition:
+  - Step 4 reads as a commitment gate, not another page card; the pinned footer owns
+    the primary `Pay <amount>` action.
+  - Exactly one Stripe trust block appears. It contains the official unmodified
+    wordmark, the factual hosted-checkout attribution and no unsupported security
+    or partnership claim.
+  - No Stripe purple token or purple UI treatment is introduced. The asset remains
+    unmodified and does not wrap or crowd the copy at 390px.
+  - Ready, declined, cancelled and stalled states remain visually distinct; Try again
+    is inline without losing the other exits; quote totals and checkout initiation
+    remain unchanged.
+- Gates: common gates plus the targeted Step 4/journey tests; captures of ready,
+  declined, cancelled and stalled states at desktop 1280×900 and mobile 390×844;
+  `21st review` on the changed Step 4 paths; assert the Stripe asset exists and is
+  non-empty; assert no `--color-stripe-*` token is added.
+- Evidence artifact: `EVIDENCE.md` section `11-4` with implementation SHA, asset
+  provenance, command output and
+  `evidence/11-4-{desktop,mobile}-{ready,declined,cancelled,stalled}.png`.
 - Manual or external step: Owner visual review. Do not perform a live charge to
   create evidence; use the existing preview/state fixtures. Any missing fixture is
   reported as a gate gap.
 - Out of bounds: `/api/purchase/checkout`, Stripe configuration, quote/money logic,
-  sale creation, confirmation and MyStable.
-- Hands to next slice: a stable checkout gate with the shared footer contract.
+  sale creation, confirmation, MyStable, Step 2 Identity branding, and any Stripe
+  API or payment-flow change.
+- Hands to next slice: a stable checkout gate with one accurate Stripe trust signal
+  and the shared footer contract.
 
 ## Slice 5 — Confirmation and MyStable exit
 

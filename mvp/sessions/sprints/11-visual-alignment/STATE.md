@@ -154,6 +154,11 @@ review.
   and close independently, with only one document open at a time. The four
   declarations remain inside the expanded SA and are not a separate accordion.
   Collapsed content must not be keyboard-focusable.
+- Owner direction, 2026-12-09: Slice 4 restores a Stripe payment-provider trust
+  signal using the official unmodified Stripe wordmark inside the existing trust
+  block. Do not add Stripe purple as a global token or purple UI styling, do not
+  claim partnership, and do not restore the legacy shield badge or “256-bit”
+  encryption claim.
 - Owner ruling, 2026-12-09: accept the Round 3 WARN for the screen-only Slice 3
   only. F1 (the `00044` backfill and repair record), F2 (the confirmation-path
   test) and F3 (probe-manifest hardening) remain required outside Slice 3.
