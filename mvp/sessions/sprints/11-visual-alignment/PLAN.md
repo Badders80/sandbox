@@ -463,11 +463,13 @@ engine, database or legal-text work.
     duplicate “Secure Checkout by Stripe” eyebrow and the second lock/card-detail
     paragraph. Keep the stalled-session recovery.
   - `website/src/components/purchase/PurchaseJourney.tsx`: narrow Step 4 wiring so
-    the shared pinned footer owns `Pay <amount>`, declined/cancelled expose inline
-    `Try again`, and Back/Contact exits remain intact.
-  - `website/public/brand/partners/stripe-wordmark.svg` (new): the official,
-    unmodified Stripe wordmark asset. Record its provenance in the implementation
-    evidence. The mark is factual provider attribution, never a partnership or
+    the shared pinned footer owns `Pay <amount>` in the ready state and becomes the
+    single primary `Try again` action in recovery states. Contact and Back/Return
+    exits remain secondary/tertiary in the Step 4 pane.
+  - `website/public/brand/providers/stripe-wordmark.svg` (new): the official,
+    unmodified Stripe wordmark asset. Record its source URL, retrieval date,
+    selected variant and SHA-256 in `evidence/11-4-stripe-wordmark-source.txt`.
+    The mark is factual provider attribution, never a partnership or
     endorsement badge. If adjacent text already names Stripe, expose the image as
     decorative (`alt=""` / `aria-hidden`); otherwise give it the accessible name
     `Stripe`.
@@ -521,8 +523,9 @@ engine, database or legal-text work.
     unmodified and does not wrap or crowd the copy at 390px.
   - Ready, opening, checkout-error, cancelled and stalled states remain visually
     distinct; the fixture-only declined treatment is labelled as such in tests and
-    evidence. Try again is inline without losing the contact or Back exits; quote
-    totals and checkout initiation remain unchanged.
+    evidence. The pinned footer owns the single primary `Try again` action without
+    losing the contact or Back/Return exits; quote totals and checkout initiation
+    remain unchanged.
   - The non-completed-payment panel uses the approved amber treatment and exact copy
     above. `Try again` is the only primary action; contact and return remain
     secondary/tertiary.
@@ -530,12 +533,13 @@ engine, database or legal-text work.
     send a founder alert, promise an off-platform payment method, or change the
     money path.
 - Gates: common gates plus the targeted Step 4/journey tests; captures of ready,
-  declined, cancelled and stalled states at desktop 1280×900 and mobile 390×844;
-  `21st review` on the changed Step 4 paths; assert the Stripe asset exists and is
-  non-empty; assert no `--color-stripe-*` token is added.
-- Evidence artifact: `EVIDENCE.md` section `11-4` with implementation SHA, asset
-  provenance, command output and
-  `evidence/11-4-{desktop,mobile}-{ready,declined,cancelled,stalled}.png`.
+  opening, checkout-error, cancelled, stalled and `declined-fixture` states at
+  desktop 1280×900 and mobile 390×844; `21st review` on the changed Step 4 paths;
+  assert the Stripe asset exists and is non-empty; assert no `--color-stripe-*`
+  token is added.
+- Evidence artifact: `EVIDENCE.md` section `11-4` with implementation SHA,
+  `evidence/11-4-stripe-wordmark-source.txt`, command output and
+  `evidence/11-4-{desktop,mobile}-{ready,opening,checkout-error,cancelled,stalled,declined-fixture}.png`.
 - Manual or external step: Owner visual review. Do not perform a live charge to
   create evidence; use the existing preview/state fixtures. Any missing fixture is
   reported as a gate gap.
