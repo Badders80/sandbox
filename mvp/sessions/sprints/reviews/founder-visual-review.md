@@ -41,6 +41,17 @@ belong to the planning session that consumes this list.
 
 This decision supersedes `DESIGN.md`'s “Mono means money” and “editorial voice” clauses.
 
+### D2 — Single-column width (2026-12-10, founder-approved)
+
+**Single-column step content is 360px, centred in the pane.**
+
+- Applies to Steps 2, the Step 3 list and Steps 4–5.
+- Step 1’s two-up grid and the expanded legal reader keep the full 464px pane width.
+- `DESIGN.md:714` and `:731` change from `max-w-[340px]` to `max-w-[360px]`.
+- On a 390px viewport the pane gives 358px, so the 360px cap never narrows mobile.
+- Rationale: 360 matches the accepted Step 4/5 look, sits between the edge-to-edge 464
+  and the written 340, and costs one authority line rather than a code reflow.
+
 ## Accepted
 
 - **A1 — Step 1 composition (2026-12-10, founder).** The two-up `Price` / `Your stake`
@@ -428,7 +439,7 @@ type before step work for the same reason.
 
 ### 4. Decisions planning must make
 
-1. **Width:** amend authority to 360, or shrink Step 4/5 to 340? Recommend 360.
+1. **Width — resolved, D2:** 360px.
    - Desktop: the sheet is 512px with 24px pane gutters, so 464px is usable. A 360px
      column leaves 52px each side; 340px leaves 62px.
    - Mobile: 390px viewport with 16px gutters leaves 358px. A 360px cap never binds;
