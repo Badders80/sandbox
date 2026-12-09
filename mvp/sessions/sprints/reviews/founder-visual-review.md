@@ -172,8 +172,9 @@ block in the pane. The reader caps at 55dvh and scrolls, so the pane scrolls too
 vertical scrollbars.
 **Outcome:** while a document is open it fills the pane from the sheet header to the
 footer; the intro and the other document row are not rendered; the pane never scrolls;
-the reader is the only scroller. Closing or completing the document returns the list.
-The acceptance controls stay reachable inside that single scroller or pinned beneath it.
+the reader is the only scroller. Closing returns the list. Accepting the PDS advances
+directly to the SA; accepting the SA closes the panel and returns the list. The
+acceptance controls stay reachable inside that single scroller or pinned beneath it.
 **Cross-step:** the pane is shared by Steps 1–5, so this needs a deliberate step-level
 scroll mode rather than a global pane change.
 
