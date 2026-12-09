@@ -3,11 +3,12 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Merge the `DESIGN.md` identity-first amendment (`5efbee2` on
-`sprint-11/design-step-order` in `engine_v2/website`) to `main`, then take the
-Owner `go` on the Slice 3 contract and execute the Step 3 document reader.
+**Next action:** Owner ruling needed on the Round 3 verdict — order F1–F3 first, or
+accept the WARN for the visual slice only and amend the Slice 3 entry state. In
+parallel, merge the `DESIGN.md` identity-first amendment (`5efbee2` on
+`sprint-11/design-step-order` in `engine_v2/website`) to `main`.
 
-**Active sprint:** `11-visual-alignment` has Slice 2A live on code `5383028`; the focused name-policy re-audit is run (implementation WARN, three findings carried as Owner-decision items); the Slice 3 contract is written and PLANNED; Sprint 10 is `APPROVED` but deferred.
+**Active sprint:** `11-visual-alignment` has Slice 2A live on code `5383028`; the focused name-policy re-audit is run (implementation WARN, slice completion NOT COMPLETE, three findings carried as Owner-decision items); the Slice 3 contract is written and PLANNED; Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:
 `sessions/archive/2026-12-08-sprints/INDEX.md`).
 
@@ -59,7 +60,8 @@ Sprints 00–09 and the production cutover are complete (archive index:
 - `website/DESIGN.md` identity-first amendment is written and pushed on
   `sprint-11/design-step-order` (`5efbee2`) and must be merged to `main` before
   any Step 3 component is written.
-- Slice 3 starts only on the Owner `go`.
+- Slice 3 does not start until the Owner rules on the Round 3 WARN and gives
+  the `go`.
 - The Step 3 hash shown to the buyer is the preview pack's hash (`DRAFT — NOT
   ASSIGNED`), not the executed hash. Owned and deferred to the execution-record
   work in `PLAN.md` § Deferred beyond Sprint 11.

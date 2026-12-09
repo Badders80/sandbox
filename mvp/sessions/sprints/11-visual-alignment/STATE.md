@@ -5,12 +5,13 @@ Slice 3 contract written and PLANNED.
 
 ## Next action
 
-Merge the `DESIGN.md` identity-first amendment (`5efbee2` on
-`sprint-11/design-step-order` in `engine_v2/website`) to `main`, then take the
-Owner `go` on the Slice 3 contract in `PLAN.md` § Slice 3 and execute it — the
-Step 3 document reader. The focused re-audit of `5383028` is done: implementation
-WARN, slice completion NOT COMPLETE, with three findings (F1–F3 in `REVIEW.md`
-§ Round 3) that are Owner-decision items outside the visual slice.
+Owner ruling needed on the Round 3 verdict (`REVIEW.md` § Round 3): the focused
+re-audit of `5383028` returned implementation WARN, slice completion NOT
+COMPLETE, and `PLAN.md` § Slice 3 requires a PASS before Slice 3 starts. Either
+order F1–F3 first, or accept the WARN for the visual slice only and amend the
+Slice 3 entry state to say so. In parallel, merge the `DESIGN.md` identity-first
+amendment (`5efbee2` on `sprint-11/design-step-order` in `engine_v2/website`) to
+`main` — Slice 3 cannot be written against the current authority either way.
 
 
 ## Position in the build
@@ -237,7 +238,8 @@ WARN, slice completion NOT COMPLETE, with three findings (F1–F3 in `REVIEW.md`
 - The `website/DESIGN.md` identity-first amendment is written and pushed on
   `sprint-11/design-step-order` (`5efbee2`) and must be merged to `main` before
   any Step 3 component is written against it.
-- Slice 3 starts only on the Owner `go`.
+- Slice 3 does not start until the Owner rules on the Round 3 WARN (order F1–F3
+  first, or accept the WARN for the visual slice only) and gives the `go`.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.
 - The Step 3 hash shown to the buyer is the preview pack's hash, whose contract id

@@ -354,9 +354,23 @@ them touches the Step 3 document reader: F1 is schema and data work, F2 is an
 engine test, F3 is gate hardening. None of them is a legal-text or money-path
 change.
 
-**Slice 3 gate: OPEN for the visual slice only.** The Slice 3 contract requires
-the Owner's `go`, and the `DESIGN.md` amendment must be merged to `main` first.
-F1–F3 are carried as separate Owner-decision items, not as Slice 3 scope.
+**Slice 3 gate: PENDING AN OWNER RULING.** `PLAN.md` § Slice 3 requires the
+focused re-audit to record a `PASS` before Slice 3 starts. This round records a
+WARN, not a PASS, so that condition is not met as written. The auditor cannot
+relax it: the entry state was locked to a PASS by the plan, and F1–F3 are
+schema, engine-test and gate work that the Owner's own rule puts outside a
+visual slice. The Owner therefore has one of two calls, and the second is
+almost certainly the practical one:
+
+1. Order F1–F3 first — accept a delay to Slice 3 until the backfill, the
+   confirmation-path test and the probe manifest exist. F1 needs a data decision
+   about pre-correction verified rows; there are none in production today.
+2. Accept the WARN for the visual slice only — the Owner rules that the three
+   findings are out of Slice 3 scope and that Slice 3 may start on the `go`,
+   with F1–F3 carried as separate Owner-decision items. `PLAN.md` § Slice 3
+   entry state is then amended to record that ruling.
+
+Until the Owner rules, Slice 3 does not start.
 
 ### Required next action
 
@@ -367,6 +381,8 @@ F1–F3 are carried as separate Owner-decision items, not as Slice 3 scope.
    hardening). None enters Slice 3.
 3. Merge the `DESIGN.md` identity-first amendment to `website` `main` before
    any Step 3 component is written.
-4. Slice 3 starts on the Owner's `go`.
+4. The Owner rules on the WARN: order F1–F3 first, or accept the WARN for the
+   visual slice only and amend `PLAN.md` § Slice 3 entry state accordingly.
+5. Slice 3 starts on the Owner's `go`.
 
 
