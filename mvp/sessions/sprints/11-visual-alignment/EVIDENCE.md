@@ -839,3 +839,70 @@ claim that Evolution has been notified.
 - Aliases include `https://www.evolutionstables.nz`.
 - Horse route public check: HTTP 200.
 - Stripe wordmark public asset: HTTP 200, `image/svg+xml`.
+
+## 11-5 — Confirmation and MyStable exit
+
+Status: EVIDENCE READY — Owner visual review pending.
+
+- Implementation commit: `1cabb08` on top of `9e640c7`; DESIGN authority `83a6d26`.
+- Branch: `sprint-11/5-confirm-mystable`, based on code `main` `6987be3`.
+- Scope: completion tick, ownership record, pinned footer exits, truthful pre-completion states, MyStable primary action and KYC-attention panel. No webhook, schema, query or settlement change.
+
+### Targeted tests
+
+`pnpm --filter website test -- tests/purchase-step5-confirm.test.tsx tests/purchase-journey-visual.test.ts tests/purchase-flow.test.ts tests/listings.test.ts tests/status.test.ts`
+
+```text
+Test Files  31 passed (31)
+Tests       268 passed (268)
+```
+
+### Full verification
+
+`pnpm verify` exited 0 at final implementation `1cabb08`:
+
+```text
+website: 31 files, 268 tests passed
+engine: 36 files passed, 1 skipped; 493 tests passed, 1 skipped
+typecheck: PASS
+lint: PASS
+design/read/purchase/email/search/legal fences: PASS
+website build: PASS
+engine build: PASS
+```
+
+### Browser and accessibility walk
+
+Complete was a preview fixture. Settling used the signed-in status route with a non-existent session id, creating no payment or sale.
+
+```text
+Desktop complete footer: 831–900px
+Desktop exit pair:        844–888px
+Mobile complete footer:   775–844px
+Mobile exit pair:         788–832px, fully visible at 390×844
+Desktop/mobile scrollWidth: 1280 / 390
+Complete axe: 0 violations, 1 incomplete (decorative back/close glyphs)
+MyStable axe: 0 violations, 0 incomplete
+MyStable mobile scrollWidth: 390
+MyStable frozen documents: role=region, tabIndex=0
+MyStable Investor Pack action: bg-heading text-on-light
+```
+
+`21st review` retains one pre-existing locked-sheet fixed-width warning; no new Step 5 component finding.
+
+### Screenshots
+
+```text
+evidence/11-5-desktop-complete.png       PNG 1280x900
+evidence/11-5-desktop-settling.png       PNG 1280x900
+evidence/11-5-desktop-exception.png      PNG 1280x900
+evidence/11-5-mobile-complete.png        PNG 390x844
+evidence/11-5-mobile-settling.png        PNG 390x844
+evidence/11-5-mobile-exception.png       PNG 390x844
+evidence/11-5-mystable-desktop.png       PNG 1280x900
+evidence/11-5-mystable-mobile.png        PNG 390x844
+```
+
+### Limitation
+
+The local account inventory has no failed-KYC fixture. The MyStable identity-attention panel is covered by source tests but is not captured in the browser walk. No account state was fabricated.

@@ -554,27 +554,52 @@ engine, database or legal-text work.
 
 ## Slice 5 — Confirmation and MyStable exit
 
+- Status: EVIDENCE READY — implementation `1cabb08`; Owner visual review pending.
 - Serves: Step 5 celebration, 390px-safe ownership record and post-purchase surface.
 - Entry state: Slice 4 accepted by the Owner and committed with current evidence.
-- Build: `Step5Confirm.tsx`, Step 5 footer/exit wiring in `PurchaseJourney.tsx`, and
-  `website/src/app/mystable/page.tsx`. Add the centered celebration seal, concise
-  Ownership Record, collapsed SHA-256 details, ranked Back/MyStable exits and a
-  settling state without MyStable. On MyStable, align the Investor Pack action with
-  current tokens and add the KYC-failed/post-purchase presentation using only data
-  already returned by `readMyStable`. Remove duplicate footer exits. Update
-  `purchase-journey-visual.test.ts` and `purchase-flow.test.ts`.
-- Pass condition: complete, settling and exception states are scannable at 390px;
-  hashes do not wrap in primary rows; one ranked exit pair exists; settling cannot
-  link to an unwritten holding; MyStable reflects the same ownership record and one
-  primary action without changing data access.
+- Build:
+  - `website/src/components/purchase/Step5Confirm.tsx`: add a centered `64px`
+    `status-active` completion tick with `shadow-glow-success`; heading `You’re in.`;
+    concise `Ownership Record`; and document hashes collapsed behind a disclosure.
+    Remove all in-body exit pairs. Complete state must not duplicate the footer CTA.
+  - `website/src/components/purchase/PurchaseJourney.tsx`: extend the shared pinned
+    footer for Step 5. Complete state owns the ranked pair there: `View MyStable`
+    primary, `Back to horse` secondary. Confirming/settling states expose only
+    `Refresh status`; exception exposes only `Contact support`. `View MyStable` is
+    impossible until the sale row exists. Ensure both completed exits are fully
+    visible at 390×844 without scrolling.
+  - `website/src/app/mystable/page.tsx`: align the Investor Pack action with the
+    primary white button token; replace the gold CTA. Add a KYC-failed /
+    post-purchase context using only data already returned by `readMyStable`: when
+    the account requires identity attention, show a concise status panel and support
+    route without claiming a sale or ownership. Remove duplicate exits.
+  - Tests: update `website/tests/purchase-journey-visual.test.ts` and
+    `website/tests/purchase-flow.test.ts`; add
+    `website/tests/purchase-step5-confirm.test.tsx` for the completion tick, footer
+    ranking and no-MyStable-before-complete rule. Update `website/tests/listings.test.ts`
+    only for the exact two Step 5 success classes (`border-status-active` and
+    `text-status-active`) required by the tick.
+- Pass condition:
+  - Complete state shows a centered 64px success tick, a concise ownership record and
+    one ranked `View MyStable` / `Back to horse` pair in the pinned footer.
+  - Both exits are visible at 390×844 without scrolling and do not duplicate in the
+    body.
+  - Hashes do not wrap in primary rows; they live behind a disclosure.
+  - Confirming/settling cannot link to an unwritten holding. Exception offers support
+    only.
+  - MyStable reflects the same ownership record and one primary Investor Pack action
+    without changing data access. A KYC-attention account gets truthful status copy
+    but no invented sale.
 - Gates: common gates plus targeted purchase/MyStable tests; captures of complete,
-  settling and exception at desktop and 390px, plus MyStable desktop/mobile.
-- Evidence artifact: `EVIDENCE.md` section `11-5` with commit SHA, command output
-  and `evidence/11-5-{desktop,mobile}-{complete,settling,exception}.png` plus
+  settling and exception at desktop 1280×900 and mobile 390×844, plus MyStable
+  desktop/mobile.
+- Evidence artifact: `EVIDENCE.md` section `11-5` with implementation SHA, command
+  output and
+  `evidence/11-5-{desktop,mobile}-{complete,settling,exception}.png` plus
   `evidence/11-5-mystable-{desktop,mobile}.png`.
-- Manual or external step: Owner visual review and sprint acceptance. If the
-  existing MyStable record lacks the KYC-failure signal or greeting data, stop and
-  report the data dependency; do not add schema or query scope to this sprint.
+- Manual or external step: Owner visual review and sprint acceptance. If the existing
+  MyStable record lacks the KYC-failure signal or greeting data, stop and report the
+  data dependency; do not add schema or query scope to this sprint.
 - Out of bounds: webhook, sale-status API, `readMyStable` query semantics, database,
   settlement logic, legal-pack archive and email delivery.
 - Hands to next: Sprint 11 is ready for final token walk and the promotion decision;

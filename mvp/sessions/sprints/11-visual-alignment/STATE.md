@@ -1,12 +1,12 @@
 # Sprint 11 — Visual alignment
 
-Status: EVIDENCE READY — Slice 4 live on production at `6987be3`; Owner visual review pending.
+Status: EVIDENCE READY — Slice 5 implemented at `1cabb08`; Owner visual review pending.
 
 ## Next action
 
-Owner reviews live Slice 4 at `https://www.evolutionstables.nz` using the
-production deployment and `EVIDENCE.md` § `11-4`. On acceptance, proceed to
-Slice 5. Do not alter the checkout gate or begin Slice 5 before that review.
+Owner reviews Slice 5 at implementation `1cabb08` using `EVIDENCE.md` § `11-5`
+and the desktop/mobile captures. On acceptance, Sprint 11 moves to the final token
+walk and promotion review.
 
 
 ## Position in the build
@@ -171,6 +171,9 @@ Slice 5. Do not alter the checkout gate or begin Slice 5 before that review.
   component allowed to name `border-status-pending/40` and `text-status-pending`;
   the listings fence strips exactly those two values for that file and remains
   closed to every other status key.
+- Owner direction, 2026-12-09: Slice 5 uses the legacy completion tick as its visual
+  reference and puts the ranked Completed exits in the pinned footer. The pair must
+  be visible at 390×844 without scrolling and must not duplicate in the body.
 - Owner ruling, 2026-12-09: accept the Round 3 WARN for the screen-only Slice 3
   only. F1 (the `00044` backfill and repair record), F2 (the confirmation-path
   test) and F3 (probe-manifest hardening) remain required outside Slice 3.
@@ -262,9 +265,13 @@ Slice 5. Do not alter the checkout gate or begin Slice 5 before that review.
   commitment gate, official Stripe provider wordmark, footer-owned Pay/Try again,
   amber non-completed-payment recovery, support and marketplace exits. `pnpm verify`
   and axe pass; all 12 state captures and provenance are in `EVIDENCE.md` § `11-4`.
-  It awaits Owner visual review.
-- Slice 4 is live at `6987be3` and waits for Owner visual review. Slice 5 must
-  not start before that review.
+- Slice 5 is EVIDENCE READY at `1cabb08` and waits for Owner visual review.
+  Sprint 11's remaining acceptance gate is the final token walk and promotion review.
+- Slice 5 is implemented on `sprint-11/5-confirm-mystable` at `1cabb08`: legacy
+  completion tick, `You’re in.`, collapsed hash record, footer-owned ranked exits,
+  no MyStable before settlement, and MyStable identity-attention/primary-action
+  treatment. `pnpm verify` and axe pass; all eight captures are in `EVIDENCE.md`
+  § `11-5`. It awaits Owner visual review.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.
 - The Step 3 hash shown to the buyer is the preview pack's hash, whose contract id
