@@ -429,6 +429,15 @@ type before step work for the same reason.
 ### 4. Decisions planning must make
 
 1. **Width:** amend authority to 360, or shrink Step 4/5 to 340? Recommend 360.
+   - Desktop: the sheet is 512px with 24px pane gutters, so 464px is usable. A 360px
+     column leaves 52px each side; 340px leaves 62px.
+   - Mobile: 390px viewport with 16px gutters leaves 358px. A 360px cap never binds;
+     a 340px cap narrows every mobile step by 18px.
+   - 360 is the accepted Step 4/5 look already on production. 340 is a visual change to
+     approved screens and needs new captures.
+   - 464 everywhere is too wide for a 512px modal at body size. Step 1 stays full width
+     because two cards at 360px would be ~174px each — too tight for the 44px steppers.
+   - Cost: one `DESIGN.md` line versus a code reflow plus fresh evidence.
 2. **T12 SA acceptance:** one scroller containing the document, declarations and
    acceptance, or a pinned acceptance bar? Recommend one scroller for the SA; the
    declarations are too tall to pin at 390px. PDS may keep a pinned checkbox if the two
