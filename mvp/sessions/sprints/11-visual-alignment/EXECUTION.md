@@ -5,7 +5,8 @@ Status: EVIDENCE READY
 ## Baseline
 
 - Code branch: `main` at `e3b34ac`
-- Implementation branch: `sprint-11/4-checkout-trust`
+- Implementation: `main` / `sprint-11/4-checkout-trust` / `6987be3`
+- Production: `dpl_9K5SzEukkmVAdXQJVC9szCNVD7ph`, Ready and aliased to `www.evolutionstables.nz`
 - Implementation commit: `6987be3`
 - Worktree: `/home/evo/evolution/engine_v2/website`
 - Record plan: `PLAN.md` § Slice 4, accepted at record `ad522aa`

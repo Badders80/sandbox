@@ -1,12 +1,12 @@
 # Sprint 11 — Visual alignment
 
-Status: EVIDENCE READY — Slice 4 implemented at `6987be3`; Owner visual review pending.
+Status: EVIDENCE READY — Slice 4 live on production at `6987be3`; Owner visual review pending.
 
 ## Next action
 
-Owner reviews Slice 4 at implementation `6987be3` using `EVIDENCE.md` § `11-4`
-and the desktop/mobile captures. On acceptance, proceed to Slice 5. Do not alter
-the checkout gate or begin Slice 5 before that review.
+Owner reviews live Slice 4 at `https://www.evolutionstables.nz` using the
+production deployment and `EVIDENCE.md` § `11-4`. On acceptance, proceed to
+Slice 5. Do not alter the checkout gate or begin Slice 5 before that review.
 
 
 ## Position in the build
@@ -257,13 +257,14 @@ the checkout gate or begin Slice 5 before that review.
 - Slice 3 is live on production at code `main` `e3b34ac`, Vercel
   `dpl_9Ba8EAUtKFFF8BieiZgSzPQCS5sZ`, aliased to `www.evolutionstables.nz`.
   The Owner accepted Slice 3 on 2026-12-09.
-- Slice 4 is implemented on `sprint-11/4-checkout-trust` at `6987be3`: centered
+- Slice 4 is live on production at code `main` `6987be3`, Vercel
+  `dpl_9K5SzEukkmVAdXQJVC9szCNVD7ph`, aliased to `www.evolutionstables.nz`: centered
   commitment gate, official Stripe provider wordmark, footer-owned Pay/Try again,
   amber non-completed-payment recovery, support and marketplace exits. `pnpm verify`
   and axe pass; all 12 state captures and provenance are in `EVIDENCE.md` § `11-4`.
   It awaits Owner visual review.
-- Slice 4 is EVIDENCE READY at `6987be3` and waits for Owner visual review.
-  Slice 5 must not start before that review.
+- Slice 4 is live at `6987be3` and waits for Owner visual review. Slice 5 must
+  not start before that review.
 - Temporary `0.01% / 0.01%` Mulan settings must be restored to `1.00% / 0.50%`
   after testing.
 - The Step 3 hash shown to the buyer is the preview pack's hash, whose contract id

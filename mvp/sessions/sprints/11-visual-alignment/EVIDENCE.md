@@ -831,3 +831,11 @@ evidence/11-4-mobile-declined-fixture.png    PNG 390x844
 Automatic founder notification for payment trouble and any live declined return
 remain out of this slice. The support action opens an enquiry only and makes no
 claim that Evolution has been notified.
+
+### Slice 4 production promotion
+
+- Code `main` fast-forwarded to `6987be3` and pushed.
+- Vercel production `dpl_9K5SzEukkmVAdXQJVC9szCNVD7ph` is READY.
+- Aliases include `https://www.evolutionstables.nz`.
+- Horse route public check: HTTP 200.
+- Stripe wordmark public asset: HTTP 200, `image/svg+xml`.

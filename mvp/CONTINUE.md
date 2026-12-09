@@ -3,11 +3,11 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Owner visual review of Slice 4 at implementation `6987be3`.
-The checkout gate, Stripe provider trust, honest beats and non-completed-payment
-recovery are implemented and evidenced; Slice 5 does not start until acceptance.
+**Next action:** Owner visual review of live Slice 4 at
+`https://www.evolutionstables.nz`. Code `main` and the production alias are at
+`6987be3`; Slice 5 does not start until acceptance.
 
-**Active sprint:** `11-visual-alignment` has Slice 3 accepted and live at `e3b34ac`; Slice 4 is EVIDENCE READY at `6987be3` awaiting Owner visual review; Slice 2A remains live with Round 3 WARN and F1–F3 carried separately; Sprint 10 is `APPROVED` but deferred.
+**Active sprint:** `11-visual-alignment` has Slice 3 accepted and Slice 4 live on production at `6987be3`, awaiting Owner visual review; Slice 2A remains live with Round 3 WARN and F1–F3 carried separately; Sprint 10 is `APPROVED` but deferred.
 Sprints 00–09 and the production cutover are complete (archive index:
 `sessions/archive/2026-12-08-sprints/INDEX.md`).
 
@@ -28,7 +28,7 @@ Sprints 00–09 and the production cutover are complete (archive index:
   still recorded at checkout. The execution-record work is deferred beyond
   Sprint 11.
 - Site: `https://www.evolutionstables.nz` (Vercel
-  `dpl_9Ba8EAUtKFFF8BieiZgSzPQCS5sZ`, aliased and Ready; functions in `syd1`).
+  `dpl_9K5SzEukkmVAdXQJVC9szCNVD7ph`, aliased and Ready; functions in `syd1`).
 - Engine: `engine-curious-dew-5954` Fly `v35` in `syd` (rollback `v34`).
 - Prod Supabase: `sjzhbssggonojtodcuzb` @ schema `00044` (6 horses, 3 DSLs,
   1 profile-only publication, 2 founder accounts, 1 sale).
@@ -58,9 +58,9 @@ Sprints 00–09 and the production cutover are complete (archive index:
   probes by glob, so a migration can land without one (gate hardening).
 - `website/DESIGN.md` identity-first amendment is merged to code `main` at
   `939188b`; Slice 3 was implemented against it.
-- Slice 3 implementation `e3b34ac` is accepted and live. Slice 4 implementation
-  `6987be3` is EVIDENCE READY and awaits Owner review. F1–F3 remain open required
-  work and do not enter Slice 4.
+- Slice 3 implementation `e3b34ac` is accepted. Slice 4 implementation `6987be3`
+  is live and awaits Owner review. F1–F3 remain open required work and do not enter
+  Slice 4.
 - The Step 3 hash shown to the buyer is the preview pack's hash (`DRAFT — NOT
   ASSIGNED`), not the executed hash. Owned and deferred to the execution-record
   work in `PLAN.md` § Deferred beyond Sprint 11.
