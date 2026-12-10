@@ -1,11 +1,11 @@
 # Sprint 12 — Visual polish and composition
 
-Status: APPROVED — Owner accepted the plan on 2026-12-10; cast confirmation pending
+Status: EXECUTING — Block 1 gate green; Block 2 not started
 
 ## Next action
 
-Owner confirms the execution cast. Then write `CAST.md`, set this state to
-`EXECUTING`, create the `12A` run binding in `EXECUTION.md`, and begin Slice 12A.
+Start Block 2 with Slice 12D: identity gate states, then 12E and 12F. The
+current run binding is in `EXECUTION.md`.
 
 ## Position in the build
 
@@ -18,8 +18,8 @@ Owner confirms the execution cast. Then write `CAST.md`, set this state to
 
 ## Current position
 
-- No product code has changed. Sprint 12 planning is complete and the plan is
-  APPROVED.
+- Block 1 is complete at `bf4da19`: design authority/guard, shared width and
+  typography/mono cleanup are implemented and green. No Block 2 code has started.
 - Seven ordered slices A–G cover authority/guard, shared width, typography,
   Step 2, Step 3, Step 5 and final cross-step acceptance.
 - The plan maps every T1–T21 outcome and keeps A1 as an accepted regression.
@@ -67,4 +67,4 @@ Owner confirms the execution cast. Then write `CAST.md`, set this state to
 
 ## Blockers
 
-- Cast confirmation pending; execution has not started.
+- Block 1 passed its full gate; Block 2 is queued at the boundary.

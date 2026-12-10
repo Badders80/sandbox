@@ -1,0 +1,138 @@
+{
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "results": [
+    {
+      "capture": "landing-desktop",
+      "axe": []
+    },
+    {
+      "capture": "marketplace-desktop",
+      "axe": []
+    },
+    {
+      "capture": "horse-desktop",
+      "axe": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Heading levels should only increase by one"
+        },
+        {
+          "id": "landmark-complementary-is-top-level",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Aside should not be contained in another landmark"
+        }
+      ]
+    },
+    {
+      "capture": "step0-desktop",
+      "axe": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Heading levels should only increase by one"
+        },
+        {
+          "id": "landmark-complementary-is-top-level",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Aside should not be contained in another landmark"
+        }
+      ]
+    },
+    {
+      "capture": "step1-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step2-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step3-list-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step4-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step5-desktop",
+      "axe": []
+    },
+    {
+      "capture": "landing-mobile",
+      "axe": []
+    },
+    {
+      "capture": "marketplace-mobile",
+      "axe": []
+    },
+    {
+      "capture": "horse-mobile",
+      "axe": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Heading levels should only increase by one"
+        },
+        {
+          "id": "landmark-complementary-is-top-level",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Aside should not be contained in another landmark"
+        }
+      ]
+    },
+    {
+      "capture": "step0-mobile",
+      "axe": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Heading levels should only increase by one"
+        },
+        {
+          "id": "landmark-complementary-is-top-level",
+          "impact": "moderate",
+          "nodes": 1,
+          "help": "Aside should not be contained in another landmark"
+        }
+      ]
+    },
+    {
+      "capture": "step1-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step2-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step3-list-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step4-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step5-mobile",
+      "axe": []
+    }
+  ]
+}

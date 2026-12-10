@@ -3,11 +3,11 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Owner confirms the execution cast for Sprint 12. Then write
-`CAST.md`, set `12-visual-polish` to `EXECUTING`, create the Slice 12A run binding
-and begin implementation.
+**Next action:** Start Sprint 12 Block 2 with Slice 12D, then continue through 12E
+and 12F to the Block 2 gate.
 
-**Active sprint:** `12-visual-polish` is `APPROVED`; no product code has changed.
+**Active sprint:** `12-visual-polish` is `EXECUTING`; Block 1 is complete at
+`bf4da19`; Block 2 is not started.
 Sprint 11 is COMPLETE and archived at
 `sessions/archive/2026-12-10-sprints/11-visual-alignment/`. F1–F3, the execution-record
 work and the retired Sprint 10 operator rehearsal are carried in `BACKLOG.md`.
@@ -51,7 +51,7 @@ Sprints 00–09 and the production cutover are complete (archive index:
 
 ## Blockers
 
-- Sprint 12 plan is APPROVED; cast confirmation is the only execution gate.
+- Sprint 12 Block 1 is green; Block 2 starts at 12D.
 - F1–F3 from the name-policy audit remain required follow-up work in `BACKLOG.md`:
   the `00044` backfill/repair record, the multi-token first-name test and probe-gate
   hardening.
