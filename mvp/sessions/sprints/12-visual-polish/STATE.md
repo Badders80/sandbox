@@ -1,12 +1,11 @@
 # Sprint 12 — Visual polish and composition
 
-Status: IN REVIEW — PLAN.md created from the closed founder visual review; awaiting Owner plan review (2026-12-10)
+Status: APPROVED — Owner accepted the plan on 2026-12-10; cast confirmation pending
 
 ## Next action
 
-Owner reviews `/home/evo/sandbox/mvp/sessions/sprints/12-visual-polish/PLAN.md`. On
-acceptance, record the Owner decision here, confirm the execution cast in `CAST.md`
-and set the sprint to `EXECUTING` before Slice 12A.
+Owner confirms the execution cast. Then write `CAST.md`, set this state to
+`EXECUTING`, create the `12A` run binding in `EXECUTION.md`, and begin Slice 12A.
 
 ## Position in the build
 
@@ -19,7 +18,8 @@ and set the sprint to `EXECUTING` before Slice 12A.
 
 ## Current position
 
-- No product code has changed. Sprint 12 is planning-only.
+- No product code has changed. Sprint 12 planning is complete and the plan is
+  APPROVED.
 - Seven ordered slices A–G cover authority/guard, shared width, typography,
   Step 2, Step 3, Step 5 and final cross-step acceptance.
 - The plan maps every T1–T21 outcome and keeps A1 as an accepted regression.
@@ -33,6 +33,8 @@ and set the sprint to `EXECUTING` before Slice 12A.
 
 ## Decisions
 
+- The Owner accepted the Sprint 12 plan on 2026-12-10 after two Claude review
+  rounds; the final reviewed record is `e9fb971`. — Owner acceptance, 2026-12-10.
 - D1–D7 are locked by the Owner in the founder review, 2026-12-10.
 - A1 accepts the Step 1 two-up card and Governance-card composition, 2026-12-10.
 - Planner resolutions for Owner review: T8 extends the `.label-action` role to
@@ -61,4 +63,4 @@ and set the sprint to `EXECUTING` before Slice 12A.
 
 ## Blockers
 
-- Plan review pending; execution has not started.
+- Cast confirmation pending; execution has not started.
