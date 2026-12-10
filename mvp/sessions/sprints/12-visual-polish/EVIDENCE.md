@@ -366,3 +366,34 @@ completion_marketplace_return=true
 completion_back_to_horse=false
 live_sprint12_markers=PASS
 ```
+
+## Live P0 / rhythm remediation
+
+Status: fixed, deployed and verified on production.
+
+- Implementation commit: `7fb3c17`
+- Protected PR: #10
+- Merge commit: `9aad718`
+- Vercel production: `dpl_BAkHTk34sm2PuuECX5D9EicN5U7m`
+
+Measured live at 390×844 with the preview selector hidden:
+
+```text
+pane:      clientHeight 504, scrollHeight 504, overflow hidden
+scroller:  clientHeight 424, scrollHeight 920
+scrollTop: 0 → 400 after scrolling
+```
+
+Live desktop widths:
+
+```text
+terms=416
+kyc=416
+accept=416
+pay=416
+complete=416
+```
+
+Live mobile widths remain 358px. At 1280×1200, Step 2, Step 4 and Step 5 centre
+symmetrically when their content fits. Zero serious/critical axe findings in the
+height/width walk.

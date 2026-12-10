@@ -1,0 +1,86 @@
+{
+  "results": {
+    "desktop-widths": {
+      "terms": 416,
+      "kyc": 416,
+      "accept": 416,
+      "pay": 416,
+      "complete": 416
+    },
+    "desktop-step3-scroll": {
+      "pane": {
+        "clientHeight": 560,
+        "scrollHeight": 560,
+        "overflow": "hidden"
+      },
+      "scroller": {
+        "clientHeight": 480,
+        "scrollHeight": 741,
+        "before": 0,
+        "after": 261
+      }
+    },
+    "mobile-widths": {
+      "terms": 358,
+      "kyc": 358,
+      "accept": 358,
+      "pay": 358,
+      "complete": 358
+    },
+    "mobile-step3-scroll": {
+      "pane": {
+        "clientHeight": 504,
+        "scrollHeight": 504,
+        "overflow": "hidden"
+      },
+      "scroller": {
+        "clientHeight": 424,
+        "scrollHeight": 920,
+        "before": 0,
+        "after": 400
+      }
+    },
+    "tall-centering": {
+      "kyc": {
+        "sectionHeight": 827.875,
+        "contentHeight": 453,
+        "topSpace": 187.4375,
+        "bottomSpace": 187.4375
+      },
+      "pay": {
+        "sectionHeight": 827.875,
+        "contentHeight": 700.875,
+        "topSpace": 63.5,
+        "bottomSpace": 63.5
+      },
+      "complete": {
+        "sectionHeight": 852.125,
+        "contentHeight": 504,
+        "topSpace": 174.0625,
+        "bottomSpace": 174.0625
+      }
+    }
+  },
+  "audits": [
+    {
+      "capture": "step3-open-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step3-open-mobile",
+      "axe": []
+    },
+    {
+      "capture": "centered-kyc-tall",
+      "axe": []
+    },
+    {
+      "capture": "centered-pay-tall",
+      "axe": []
+    },
+    {
+      "capture": "centered-complete-tall",
+      "axe": []
+    }
+  ]
+}

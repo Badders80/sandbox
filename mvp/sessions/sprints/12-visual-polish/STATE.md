@@ -1,6 +1,6 @@
 # Sprint 12 — Visual polish and composition
 
-Status: AUDIT PASS — Owner accepted Codex Kimi Round 3 audit; Impeccable polish and final visual acceptance pending
+Status: AUDIT PASS — live P0 fixed at `9aad718`; polish and final visual acceptance pending
 
 ## Next action
 
@@ -18,10 +18,10 @@ summary, rerun the final gates and hand the result to the Owner for visual accep
 
 ## Current position
 
-- Blocks 1–2, Round 1 remediation and Round 2 remediation are green; code main
-  merged as `36dcbf1` and is live in production `dpl_ZNF47DaZwcxbs12MXqnLdQEiAyC7`.
-  Codex Kimi Round 3 passed every command gate; the Owner accepted the separate
-  Kimi audit as the independent audit. Impeccable polish remains.
+- Blocks 1–2 and both remediation rounds are green. The live Step 3 scroll P0 and
+  purchase-width/height rhythm are fixed by code commit `7fb3c17`, merged as
+  `9aad718`, and deployed as `dpl_BAkHTk34sm2PuuECX5D9EicN5U7m`. Impeccable polish
+  and final visual acceptance remain.
 - Seven ordered slices A–G cover authority/guard, shared width, typography,
   Step 2, Step 3, Step 5 and final cross-step acceptance.
 - The plan maps every T1–T21 outcome and keeps A1 as an accepted regression.
@@ -90,4 +90,6 @@ summary, rerun the final gates and hand the result to the Owner for visual accep
 
 ## Blockers
 
+- Live P0 fixed and verified: Step 3 scrolls, Steps 1–5 share 416px, gates centre
+  when they fit. — Execution evidence, 2026-12-10.
 - Round 2 code fixes passed; Round 3 audit accepted; Impeccable polish is next.
