@@ -1,21 +1,21 @@
-# Sprint execution — Sprint 12 — Round 1 remediation
+# Sprint execution — Sprint 12 — Round 2 remediation
 
-Status: GATE GREEN — fixes for the independent-audit round are committed.
+Status: GATE GREEN — all Round 2 P2 findings are fixed.
 
 ## Baseline
 
 - Branch: `main`
-- Round 1 audited code: `ca70840`
-- Remediation code head: `883308f`
+- Round 2 audited code: `883308f`
+- Remediation code head: `fbe31aa`
 - Executor: Codex; independent auditor: Claude for the next 12G round
 
 ## Fixed findings
 
-- Step 3 version metadata and instructional copy now use separate typography roles.
-- Preview-only compiled pack data enables the required Step 3 visual states.
-- Shared footer fine print uses body ink after axe found a 4.33:1 contrast failure.
-- Four-file label-role scope ripple is recorded in `STATE.md`.
-- `Campaign term` remains `label-spec`; D1 explicitly permits it as machine metadata.
+- Step 5 completion pair stacks at mobile and gives the secondary desktop column
+  enough width for a one-line locked label.
+- Completed Step 3 rows use state-aware `Accepted` copy.
+- Step 2 authority correctly names two bordered surfaces.
+- The preview fixture and listings test ripple are recorded in `STATE.md`.
 
 ## Gates
 
@@ -30,10 +30,9 @@ lint: Done
 all fences: clean
 ```
 
-Step 3 document walk: 10 desktop/mobile captures, single scroller and pane lock
-measured, two complete rows, zero serious/critical axe findings.
+Round 2 walk: four desktop/mobile recaptures, one-line `Return to Marketplace`,
+two accepted document rows, zero serious/critical axe findings.
 
 ## Next boundary
 
-Claude re-audits code `883308f` independently. No further Codex audit is valid under
-the signed cast.
+Claude independently audits `fbe31aa`. No further Codex audit is valid under the cast.

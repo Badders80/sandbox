@@ -305,7 +305,7 @@ edited to satisfy later rules.
 
 | Sprint | Folder | Status |
 |---|---|---|
-| 12 Visual polish | `12-visual-polish/` | EXECUTING — re-audit pending |
+| 12 Visual polish | `12-visual-polish/` | EXECUTING — Round 3 audit pending |
 
 Closed work: `../archive/2026-12-08-sprints/INDEX.md` (Sprints 00–09,
 founder-review, system-review) and `../archive/2026-12-10-sprints/INDEX.md`

@@ -1,11 +1,11 @@
 # Sprint 12 — Visual polish and composition
 
-Status: EXECUTING — Round 1 fixes green at `883308f`; independent re-audit pending
+Status: EXECUTING — Round 2 fixes green at `fbe31aa`; independent Round 3 audit pending
 
 ## Next action
 
-Claude independently re-audits `883308f` against `REVIEW.md` Round 1. Codex does
-not self-audit 12G; findings route to their owning slices.
+Claude independently audits `fbe31aa` against `REVIEW.md` Round 2. Codex does
+not self-audit 12G; any findings route to their owning slices.
 
 ## Position in the build
 
@@ -18,9 +18,8 @@ not self-audit 12G; findings route to their owning slices.
 
 ## Current position
 
-- Blocks 1–2 are green at `ca70840`; Round 1 remediation is green at
-  `883308f`. The Step 3 split and missing document walk are closed. Independent
-  12G audit remains open.
+- Blocks 1–2, Round 1 remediation and Round 2 remediation are green. Current
+  implementation head is `fbe31aa`; independent Round 3 audit remains open.
 - Seven ordered slices A–G cover authority/guard, shared width, typography,
   Step 2, Step 3, Step 5 and final cross-step acceptance.
 - The plan maps every T1–T21 outcome and keeps A1 as an accepted regression.
@@ -47,6 +46,9 @@ not self-audit 12G; findings route to their owning slices.
   explicit keyframe exception and reduced-motion off; T13 uses green `status-active`
   for Complete; T19 uses identity-specific Step 2 fine print; T20 uses `Identity
   verified`; T21 uses the identity support subject.
+- Round 2 P2s are fixed: state-aware completed rows, single-line completion exits,
+  corrected Step 2 authority and the preview-fixture scope record. The P3 intro
+  copy is accepted as-is. — Audit disposition, 2026-12-10.
 - Round 1 `Campaign term` finding is rejected: D1 explicitly allows that one-line
   machine metadata. The Step 3 mixed-role finding is fixed. — Audit disposition,
   2026-12-10.
@@ -66,6 +68,12 @@ not self-audit 12G; findings route to their owning slices.
   `website/src/app/marketplace/[slug]/invest/page.tsx`. These are behaviour-neutral
   `label-spec` → `label-eyebrow` replacements required by D1 and T6. No auth or
   routing logic changed.
+- Owner-approved 2026-12-10 during Round 2 remediation:
+  `website/src/lib/purchasePreview.ts` may carry `MULAN_PURCHASE_DOCUMENTS`, a
+  preview-only fixture used solely to exercise Step 3 visual states. It is not the
+  compiled legal pack and never reaches a live buyer. `website/tests/listings.test.ts`
+  may record the exact Step 2 and Step 3 status-colour class exemptions required by
+  their approved states.
 
 ## Artifacts
 
@@ -77,4 +85,4 @@ not self-audit 12G; findings route to their owning slices.
 
 ## Blockers
 
-- Round 1 code fixes passed; Claude re-audit at `883308f` is the next gate.
+- Round 2 code fixes passed; Claude independent audit at `fbe31aa` is the next gate.

@@ -299,3 +299,50 @@ axe_serious_critical=0
 
 The prior Block 2 limitation about the missing compiled preview pack is superseded by
 this walk.
+
+## Round 2 audit remediation
+
+Status: gate green — independent Claude Round 3 audit pending.
+
+### Implementation boundary
+
+- `fbe31aa` — `fix(purchase): close round 2 audit findings`
+
+### Dispositions
+
+- **Step 5 footer wrap — FIXED.** Mobile uses a stacked pair; desktop uses a wider
+  secondary column. `Return to Marketplace` measures one text-line rect at both
+  viewports.
+- **Completed document copy — FIXED.** Completed rows now say `Accepted`; the stale
+  `Read to the end to accept` instruction is absent from the complete state.
+- **Step 2 authority contradiction — FIXED.** `DESIGN.md` names the provider block and
+  raised state panel as the two bordered surfaces.
+- **Preview fixture scope — RECORDED.** `STATE.md` now names
+  `website/src/lib/purchasePreview.ts` as preview-only and `listings.test.ts` as the
+  exact test-only status-colour ripple.
+- **P3 verified intro copy — accepted as-is.** The state-aware heading and verified
+  legal-name panel already carry the completed state.
+
+### Full gate
+
+```text
+pnpm verify
+website: 34 test files passed; 292 tests passed
+engine: 36 test files passed, 1 skipped; 494 tests passed, 1 skipped
+website build: Done
+engine build: Done
+typecheck: Done
+lint: Done
+all fences: clean
+```
+
+### Round 2 visual walk
+
+`evidence/12-round2-walk.json` records desktop/mobile recaptures:
+
+```text
+Return to Marketplace label line rects = 1 at both viewports
+Completed Step 3 rows = 2
+Read-to-accept text in complete state = 0
+axe serious/critical = 0
+```

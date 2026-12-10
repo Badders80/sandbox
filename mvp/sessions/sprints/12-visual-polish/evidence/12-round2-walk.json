@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "viewport": "desktop",
+      "return_label_line_rects": 1
+    },
+    {
+      "viewport": "desktop",
+      "accepted_rows": 2
+    },
+    {
+      "viewport": "mobile",
+      "return_label_line_rects": 1
+    },
+    {
+      "viewport": "mobile",
+      "accepted_rows": 2
+    }
+  ],
+  "results": [
+    {
+      "capture": "step5-complete-desktop-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step3-complete-desktop-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step5-complete-mobile-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step3-complete-mobile-mobile",
+      "axe": []
+    }
+  ]
+}
