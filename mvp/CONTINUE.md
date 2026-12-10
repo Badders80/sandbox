@@ -3,11 +3,11 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Claude independently audits Sprint 12 at code `fbe31aa` against
-`REVIEW.md` Round 2, then records the Round 3 verdict.
+**Next action:** Run the `impeccable` skill in polish mode against `fbe31aa`, record
+the polish summary, then rerun final gates and request Owner visual acceptance.
 
-**Active sprint:** `12-visual-polish` is `EXECUTING`; Blocks 1–2 and Round 2
-remediation are green at `fbe31aa`; independent re-audit and polish remain.
+**Active sprint:** `12-visual-polish` is `AUDIT PASS` at `fbe31aa`; the Owner
+accepted the Codex Kimi Round 3 audit. Impeccable polish and final visual acceptance remain.
 Sprint 11 is COMPLETE and archived at
 `sessions/archive/2026-12-10-sprints/11-visual-alignment/`. F1–F3, the execution-record
 work and the retired Sprint 10 operator rehearsal are carried in `BACKLOG.md`.
@@ -51,7 +51,7 @@ Sprints 00–09 and the production cutover are complete (archive index:
 
 ## Blockers
 
-- Sprint 12 Round 2 fixes are green; Claude independent Round 3 audit is pending.
+- Sprint 12 audit is accepted; Impeccable polish and final visual acceptance are pending.
 - F1–F3 from the name-policy audit remain required follow-up work in `BACKLOG.md`:
   the `00044` backfill/repair record, the multi-token first-name test and probe-gate
   hardening.

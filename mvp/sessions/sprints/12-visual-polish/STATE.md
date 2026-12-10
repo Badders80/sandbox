@@ -1,11 +1,11 @@
 # Sprint 12 — Visual polish and composition
 
-Status: EXECUTING — Round 2 fixes green at `fbe31aa`; independent Round 3 audit pending
+Status: AUDIT PASS — Owner accepted Codex Kimi Round 3 audit; Impeccable polish and final visual acceptance pending
 
 ## Next action
 
-Claude independently audits `fbe31aa` against `REVIEW.md` Round 2. Codex does
-not self-audit 12G; any findings route to their owning slices.
+Run the `impeccable` skill in polish mode against `fbe31aa`, capture the polish
+summary, rerun the final gates and hand the result to the Owner for visual acceptance.
 
 ## Position in the build
 
@@ -18,8 +18,9 @@ not self-audit 12G; any findings route to their owning slices.
 
 ## Current position
 
-- Blocks 1–2, Round 1 remediation and Round 2 remediation are green. Current
-  implementation head is `fbe31aa`; independent Round 3 audit remains open.
+- Blocks 1–2, Round 1 remediation and Round 2 remediation are green at
+  `fbe31aa`. Codex Kimi Round 3 passed every command gate; the Owner accepted the
+  separate Kimi audit as the independent audit. Impeccable polish remains.
 - Seven ordered slices A–G cover authority/guard, shared width, typography,
   Step 2, Step 3, Step 5 and final cross-step acceptance.
 - The plan maps every T1–T21 outcome and keeps A1 as an accepted regression.
@@ -52,6 +53,9 @@ not self-audit 12G; any findings route to their owning slices.
 - Round 1 `Campaign term` finding is rejected: D1 explicitly allows that one-line
   machine metadata. The Step 3 mixed-role finding is fixed. — Audit disposition,
   2026-12-10.
+- Owner cast override, 2026-12-10: Codex Kimi is the independent Auditor in a
+  separate audit session; the prior Claude assignment is superseded. The Owner
+  accepted Round 3 as the final audit gate. — Owner decision, 2026-12-10.
 - Impeccable is supplementary assurance: optional skill `shape` mode only for a
   material planning gap; independent audit mode → owned fixes → re-run gates →
   executor polish mode → final acceptance. It does not replace `DESIGN.md`, the
@@ -85,4 +89,4 @@ not self-audit 12G; any findings route to their owning slices.
 
 ## Blockers
 
-- Round 2 code fixes passed; Claude independent audit at `fbe31aa` is the next gate.
+- Round 2 code fixes passed; Round 3 audit accepted; Impeccable polish is next.

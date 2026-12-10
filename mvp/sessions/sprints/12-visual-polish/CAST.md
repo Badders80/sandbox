@@ -9,7 +9,7 @@ Chat: 2026-12-10 — visual polish implementation and independent assurance
 | Owner | ChatGPT desktop | Founder | Scope decisions and final gate acceptance |
 | Planner | Claude | Claude separate chat | Plan review and independent audit |
 | Executor | Codex | Codex desktop | Code, tests, evidence and execution records |
-| Auditor | Claude | Claude separate chat | Independent audit; writes review/audit findings |
+| Auditor | Codex Kimi | Separate Codex Kimi audit session | Independent audit; writes review/audit findings |
 
 Rules:
 - Execution may not start until the Owner confirms the cast here, after the plan
@@ -17,6 +17,9 @@ Rules:
 - The executor of a slice may not audit that slice when an independent audit is
   triggered.
 - Independent audit trigger: the 12G Impeccable audit and Owner visual acceptance.
+- Mid-chat cast override, 2026-12-10: the Owner replaced Claude with Codex Kimi
+  as Auditor for Round 3. Codex Kimi is a separate audit session/model from the
+  Codex desktop Executor. The Owner accepted that audit as independent.
 
 ## Owner sign-off
 
@@ -41,5 +44,5 @@ current slice and records only its run binding.
 
 ## Auditor execution mode
 
-- [x] **Manual** — Owner runs Claude in a separate chat/tab for the independent audit.
+- [x] **Manual** — Owner runs Codex Kimi in a separate audit session for the independent audit.
 - [ ] Spawned
