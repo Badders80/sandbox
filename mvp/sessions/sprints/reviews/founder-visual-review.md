@@ -52,6 +52,45 @@ This decision supersedes `DESIGN.md`'s “Mono means money” and “editorial v
 - Rationale: 360 matches the accepted Step 4/5 look, sits between the edge-to-edge 464
   and the written 340, and costs one authority line rather than a code reflow.
 
+### D3 — Step 3 uses one panel-owned scroller (2026-12-10, founder-approved)
+
+- When PDS or SA is open, the open panel is the only scroll container. The white legal
+  paper does not scroll on its own.
+- The document, the declarations block and the acceptance checkbox scroll together
+  inside that panel, on the dark surface below the paper. The checkboxes are **not**
+  inside the white document.
+- The document row header (`Product Disclosure Statement · Close`) stays fixed above
+  the scroller; the sheet header and footer stay fixed.
+- Opening a panel hides the intro and the other document row.
+
+### D4 — Step 3 returns to the list only when everything is signed
+
+- Flow: list → PDS → SA → list.
+- Accepting the PDS advances directly to the SA.
+- After the SA is read, all four declarations are ticked and the acceptance is signed,
+  the panel closes and the list returns.
+- The returned list shows both rows `Complete` and the footer CTA live. If anything is
+  missing, the panel stays open and points at what remains.
+
+### D5 — The Stripe Identity block appears only before verification
+
+- Show the provider block in the required and pending/handoff states.
+- Hide it when verified and when failed.
+- Step 4 keeps its block in every state because payment always involves Stripe.
+
+### D6 — Failed KYC keeps the footer exit and adds contact in the panel
+
+- The footer stays `Return to Marketplace`, destination `/marketplace`.
+- The amber failed panel carries a `Contact support` link using
+  `mailto:support@evolutionstables.nz` with an identity-specific subject.
+- The header `Back` remains the second exit.
+
+### D7 — The mono guard is narrow
+
+- Fail any `font-mono` on `text-section-heading` or `text-card-heading`.
+- Add targeted source-text assertions for category labels and prose metadata.
+- Do not blanket-ban mono: hashes, IDs, session strings and table cells keep it.
+
 ## Accepted
 
 - **A1 — Step 1 composition (2026-12-10, founder).** The two-up `Price` / `Your stake`
@@ -110,8 +149,8 @@ converted to the UI face. No surface keeps mono because it was there before.
 ### T7 — Table exception is enforceable
 
 **Where:** design test or token guard.
-**Outcome:** a check can tell mono numeric styles inside a `<table>` from those outside
-it, so the boundary is a rule rather than a judgement call.
+**Outcome:** a guard fails `font-mono` on figure-scale classes, and targeted source-text
+tests pin the label and prose roles. Table and machine-string uses stay allowed.
 
 ### T8 — Bold category labels and return unit (Step 1)
 
@@ -182,10 +221,11 @@ explicit authority amendment or an in-system cue instead.
 block in the pane. The reader caps at 55dvh and scrolls, so the pane scrolls too — two
 vertical scrollbars.
 **Outcome:** while a document is open it fills the pane from the sheet header to the
-footer; the intro and the other document row are not rendered; the pane never scrolls;
-the reader is the only scroller. Closing returns the list. Accepting the PDS advances
-directly to the SA; accepting the SA closes the panel and returns the list. The
-acceptance controls stay reachable inside that single scroller or pinned beneath it.
+footer; the intro and the other document row are not rendered; the pane never scrolls.
+The open panel is the only scroller: the white paper, declarations and acceptance
+checkbox scroll together, with the row header fixed above. Closing returns the list.
+Accepting the PDS advances directly to the SA; a complete SA closes the panel and returns
+the list.
 **Cross-step:** the pane is shared by Steps 1–5, so this needs a deliberate step-level
 scroll mode rather than a global pane change.
 
@@ -195,8 +235,9 @@ scroll mode rather than a global pane change.
 open.
 **Now:** the label never reflects acceptance.
 **Outcome:** once a document is read and accepted, its row reads `Complete` and stays
-reopenable. When the SA is accepted, the panel closes, the list returns, and both rows
-read `Complete`.
+reopenable. When the SA is read, all four declarations are ticked and the acceptance is
+signed, the panel closes, the list returns, and both rows read `Complete`. If anything
+is missing, the panel stays open.
 **Colour (proposed):** `Review` stays gold because it is the action; `Complete` turns
 `status-active` green because the work is done — the same mapping as the progress track,
 where the active step is gold and completed steps are green. The reverse would make a
@@ -251,6 +292,8 @@ the list.
 **Outcome:** Step 2 carries the same provider block — the official unmodified Stripe
 wordmark, “Identity verification powered by Stripe”, and a short statement that Stripe
 checks the document and nothing is charged. No purple styling and no partnership claim.
+**Visibility:** present in the required and pending/handoff states; hidden when verified
+or failed.
 
 ### T18 — The two provider gates share one composition
 
@@ -288,8 +331,8 @@ requires calm amber (`status-pending`, never `destructive`) with Contact and Bac
 **Now:** the failed state looks like every other panel and offers only
 `Return to Marketplace`.
 **Outcome:** failed identity uses the amber recovery treatment, states that no payment was
-taken, and offers a support contact exit; Back remains the header control. No destructive
-red.
+taken, and carries a `Contact support` link inside the panel; the footer keeps
+`Return to Marketplace`, and Back remains the header control. No destructive red.
 **Evidence:** `../11-visual-alignment/evidence/founder-2026-12-10-step2-failed-desktop.png`.
 
 ## Cross-step watch-list
@@ -345,16 +388,16 @@ The Preview state selector is fixture-only and does not appear in the live flow.
 | T9 | Step 2 | Remove the outer card; keep the state panel. |
 | T10 | Step 2 | Drop the duplicate COMPLETED and AVAILABLE badges. |
 | T11 | Step 3 | Rows respond on hover; arrow; one-shot shimmer on Review. |
-| T12 | Step 3 | An open document owns the pane; one scroller; PDS → SA handoff. |
-| T13 | Step 3 | Rows read Complete after acceptance; gold Review, green Complete. |
+| T12 | Step 3 | Open document owns the pane; panel-owned single scroller; PDS → SA handoff. |
+| T13 | Step 3 | Complete only after all declarations and acceptance; gold Review, green Complete. |
 | T14 | Step 5 | Centre the completion between header and footer. |
 | T15 | Exits | Every Return to Marketplace exit points to `/marketplace`. |
 | T16 | Layout | Single-column steps at 360px; document reader and Step 1 two-up at full width. |
-| T17 | Step 2 | Stripe Identity provider block matching Step 4. |
+| T17 | Step 2 | Stripe Identity block before verification, matching Step 4. |
 | T18 | Steps 2 & 4 | Provider gates share one centred composition. |
 | T19 | Footer | Fine print states only what is true for that step. |
 | T20 | Step 2 | Heading reflects the verified state. |
-| T21 | Step 2 | Failed identity uses the calm amber state and a contact exit. |
+| T21 | Step 2 | Failed identity uses the amber state and a support link. |
 
 ## Execution readiness — pre-flight (2026-12-10)
 
@@ -437,9 +480,9 @@ type before step work for the same reason.
   1280×900 and 390×844; axe; reduced motion; hover verified by rule and the compiled
   `@media (hover:hover)` because the headless browser reports `(hover: none)`.
 
-### 4. Decisions planning must make
+### 4. Decisions — resolved (D2–D7)
 
-1. **Width — resolved, D2:** 360px.
+1. **Width — D2:** 360px.
    - Desktop: the sheet is 512px with 24px pane gutters, so 464px is usable. A 360px
      column leaves 52px each side; 340px leaves 62px.
    - Mobile: 390px viewport with 16px gutters leaves 358px. A 360px cap never binds;
@@ -449,18 +492,17 @@ type before step work for the same reason.
    - 464 everywhere is too wide for a 512px modal at body size. Step 1 stays full width
      because two cards at 360px would be ~174px each — too tight for the 44px steppers.
    - Cost: one `DESIGN.md` line versus a code reflow plus fresh evidence.
-2. **T12 SA acceptance:** one scroller containing the document, declarations and
-   acceptance, or a pinned acceptance bar? Recommend one scroller for the SA; the
-   declarations are too tall to pin at 390px. PDS may keep a pinned checkbox if the two
-   documents are allowed to differ.
-3. **T13 close condition:** close only when the SA is read, every declaration is ticked
-   and the acceptance is signed; otherwise keep the panel open and point at what is
-   missing.
-4. **T17 provider-block visibility:** show it before and during verification, or in every
-   state? Recommend before and during; the verified panel is its own proof.
-5. **T21 contact route:** reuse the Step 4 support href if it can be imported safely;
-   otherwise name the support destination before code.
-6. **T7 guard shape:** figure-scale ban plus a reviewed allowlist, not a blanket mono ban.
+2. **T12 SA acceptance — D3:** the open panel owns the single scroller. The document,
+   declarations and checkbox scroll together; the checkboxes stay on the dark surface,
+   not inside the white paper.
+3. **T13 close condition — D4:** return to the list only when the SA is read, all four
+   declarations are ticked and the acceptance is signed; otherwise stay open.
+4. **T17 provider visibility — D5:** required and pending/handoff only; hidden when
+   verified or failed.
+5. **T21 contact route — D6:** a `Contact support` link in the amber panel using
+   `mailto:support@evolutionstables.nz`; the footer stays `Return to Marketplace`.
+6. **T7 guard shape — D7:** fail `font-mono` on figure-scale classes, plus targeted
+   source-text assertions for labels and prose; no blanket mono ban.
 
 ### 5. Definition of done for execution
 
