@@ -346,3 +346,23 @@ Completed Step 3 rows = 2
 Read-to-accept text in complete state = 0
 axe serious/critical = 0
 ```
+
+## Production promotion
+
+- Code branch: `sprint-12/visual-polish`
+- Protected PR: #9
+- CI: `repo-verify`, `sql-verify`, `verify`, GitGuardian and Vercel checks passed
+- Merge commit: `36dcbf1`
+- Vercel production: `dpl_ZNF47DaZwcxbs12MXqnLdQEiAyC7`
+- Alias: `https://www.evolutionstables.nz`
+
+Live DOM verification:
+
+```text
+identity_provider_block=true
+duplicate_step2_label=false
+identity_available_badge=false
+completion_marketplace_return=true
+completion_back_to_horse=false
+live_sprint12_markers=PASS
+```

@@ -18,9 +18,10 @@ summary, rerun the final gates and hand the result to the Owner for visual accep
 
 ## Current position
 
-- Blocks 1–2, Round 1 remediation and Round 2 remediation are green at
-  `fbe31aa`. Codex Kimi Round 3 passed every command gate; the Owner accepted the
-  separate Kimi audit as the independent audit. Impeccable polish remains.
+- Blocks 1–2, Round 1 remediation and Round 2 remediation are green; code main
+  merged as `36dcbf1` and is live in production `dpl_ZNF47DaZwcxbs12MXqnLdQEiAyC7`.
+  Codex Kimi Round 3 passed every command gate; the Owner accepted the separate
+  Kimi audit as the independent audit. Impeccable polish remains.
 - Seven ordered slices A–G cover authority/guard, shared width, typography,
   Step 2, Step 3, Step 5 and final cross-step acceptance.
 - The plan maps every T1–T21 outcome and keeps A1 as an accepted regression.

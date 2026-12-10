@@ -30,8 +30,8 @@ Sprints 00–09 and the production cutover are complete (archive index:
   name-bound acceptance copy, PDS → SA auto-advance. Visual only; acceptance is
   still recorded at checkout. The execution-record work is deferred beyond
   Sprint 11.
-- Site: `https://www.evolutionstables.nz` (Vercel
-  `dpl_HNCvPhCK7Z3taPpYUnrSDG49Mpie`, aliased and Ready; functions in `syd1`).
+- Site: `https://www.evolutionstables.nz` (Sprint 12 live at code merge `36dcbf1`;
+  Vercel `dpl_ZNF47DaZwcxbs12MXqnLdQEiAyC7`, aliased and Ready; functions in `syd1`).
 - Engine: `engine-curious-dew-5954` Fly `v36` in `syd` (rollback `v35`).
 - Prod Supabase: `sjzhbssggonojtodcuzb` @ schema `00044` (6 horses, 3 DSLs,
   1 profile-only publication, 2 founder accounts, 1 sale).
