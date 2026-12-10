@@ -3,37 +3,35 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Owner performs the final live visual review of Slice 5 at
-`https://www.evolutionstables.nz`, then Sprint 11 closes and moves to the archive.
-The merge, full gate, production deployment and mechanical token walk are complete.
+**Next action:** Plan Sprint 12 in a separate chat using
+`sessions/sprints/reviews/founder-visual-review.md` as the requirements register.
+Translate D1–D7 and T1–T21 into ordered Sprint 12 slices with gates before execution.
 
-**Active sprint:** `11-visual-alignment` is live on `main` `1562681` with Slice 5
-accepted and promoted. Only the Owner's final live visual acceptance and Sprint 11
-archive remain. Slice 2A remains live with Round 3 WARN and F1–F3 carried separately;
-Sprint 10 was retired on 2026-12-10, and its operator rehearsal/runbook scope moved
-to `BACKLOG.md`.
+**Active sprint:** None. Sprint 11 is COMPLETE and archived at
+`sessions/archive/2026-12-10-sprints/11-visual-alignment/`. F1–F3, the execution-record
+work and the retired Sprint 10 operator rehearsal are carried in `BACKLOG.md`.
 Sprints 00–09 and the production cutover are complete (archive index:
 `sessions/archive/2026-12-08-sprints/INDEX.md`).
 
 ## Live state
 
-- Sprint 11 is live on `main` at `1562681`: pinned sheet and Steps 0–5, identity-first
-  KYC/documents, KYC outcomes and the accepted confirmation/MyStable treatment;
-  full gate PASS (website 274 tests, engine 493 passed / 1 skipped). Release PR #5
-  merged through protected CI.
+- Sprint 11 shipped the pinned sheet and Steps 0–5, identity-first KYC/documents,
+  KYC outcomes and confirmation/MyStable treatment. Current `main` is `762b51e`;
+  the final release gate passed with website 275 tests and engine 494 passed /
+  1 skipped, and CI now runs one full PR gate plus a tree-identity main check.
 - Production account after the name-policy correction: `kyc_status = verified`,
   `kyc_identity_name = ALEXANDER RICHARD BADDELEY` (Stripe audit source),
   `kyc_verified_name = ALEXANDER BADDELEY` (contract name on the UI, PDS/SA and
   signature). Migration `00044`.
-- Slice 3 contract written in `sessions/sprints/11-visual-alignment/PLAN.md`:
+- Slice 3 contract written in `sessions/archive/2026-12-10-sprints/11-visual-alignment/PLAN.md`:
   local safe Markdown renderer, one document open at a time, Scroll to read bar,
   four NZTR declarations inside the SA ticked individually with no bulk select,
   name-bound acceptance copy, PDS → SA auto-advance. Visual only; acceptance is
   still recorded at checkout. The execution-record work is deferred beyond
   Sprint 11.
 - Site: `https://www.evolutionstables.nz` (Vercel
-  `dpl_6fvcQwJFAkV5GQruHrSaBABVFKBM`, aliased and Ready; functions in `syd1`).
-- Engine: `engine-curious-dew-5954` Fly `v35` in `syd` (rollback `v34`).
+  `dpl_HNCvPhCK7Z3taPpYUnrSDG49Mpie`, aliased and Ready; functions in `syd1`).
+- Engine: `engine-curious-dew-5954` Fly `v36` in `syd` (rollback `v35`).
 - Prod Supabase: `sjzhbssggonojtodcuzb` @ schema `00044` (6 horses, 3 DSLs,
   1 profile-only publication, 2 founder accounts, 1 sale).
 - Sole live and buyable offer: **Mulan The Brave** (`available`, `4.89%` remaining
@@ -52,25 +50,16 @@ Sprints 00–09 and the production cutover are complete (archive index:
 
 ## Blockers
 
-- The focused re-audit of `5383028` is run (`REVIEW.md` § Round 3): implementation
-  WARN, slice completion NOT COMPLETE. Three findings are open and each needs its
-  own Owner decision, not Slice 3 scope — F1, `00044` has no backfill so a
-  pre-correction verified row would keep the middle name in its contract name
-  (schema and data work); F2, the identity-confirmation write path has no
-  multi-token first-name test (engine test work); F3, `verify-db.sh` discovers
-  probes by glob, so a migration can land without one (gate hardening).
-- `website/DESIGN.md` identity-first amendment is merged to code `main` at
-  `939188b`; Slice 3 was implemented against it.
-- Slice 3 implementation `e3b34ac` is accepted. Slice 4 implementation `6987be3`
-  is live and awaits Owner review. F1–F3 remain open required work and do not enter
-  Slice 4.
-- The Step 3 hash shown to the buyer is the preview pack's hash (`DRAFT — NOT
-  ASSIGNED`), not the executed hash. Owned and deferred to the execution-record
-  work in `PLAN.md` § Deferred beyond Sprint 11.
-- Mulan is live at the Owner-ruled `0.01% / 0.01%`; its first quote is `$4`
-  initial / `$1` monthly.
-- For any new `ES-DSL-2026-900021+` sale (pack `1.0.5`), archive to R2, manually
-  email the executed Investor Pack PDF and record delivery.
+- No active sprint. Sprint 12 planning is pending in a separate chat.
+- F1–F3 from the name-policy audit remain required follow-up work in `BACKLOG.md`:
+  the `00044` backfill/repair record, the multi-token first-name test and probe-gate
+  hardening.
+- The execution-record work — accepted/executed hash parity, immutable acceptance
+  records, executed-PDF signatory evidence and reader/PDF parity — remains deferred in
+  `BACKLOG.md`.
+- Pilot sale `ES-DSL-2026-900020` still needs the manual proof-of-address follow-up.
+- For any new `ES-DSL-2026-900021+` sale, archive to R2, manually email the executed
+  Investor Pack PDF and record delivery.
 - Key rotation stays the absolute last action before public promotion.
 
 ## Pointers
@@ -80,4 +69,5 @@ Sprints 00–09 and the production cutover are complete (archive index:
 - Commercial trust floor: `DOD.md`.
 - Commercial and legal law: `MODEL.md`.
 - History: `sessions/archive/2026-12-08-sprints/INDEX.md`,
+  `sessions/archive/2026-12-10-sprints/INDEX.md`,
   `sessions/archive/2026-12-02-continue-history.md`.

@@ -1,8 +1,8 @@
 # Founder visual review — Sprint 11
 
 **Opened:** 2026-12-10
-**Status:** IN PROGRESS — Step 0–5 walk
-**Sprint:** [11-visual-alignment](../11-visual-alignment)
+**Status:** CLOSED 2026-12-10 — Sprint 11 baseline accepted; D1–D7 and T1–T21 transferred to Sprint 12 planning.
+**Sprint:** [11-visual-alignment](../../archive/2026-12-10-sprints/11-visual-alignment)
 **Context read only:** `website/DESIGN.md`, the sprint `STATE.md` and `PLAN.md` Step 0–5 contracts. No code, backend or money-path change belongs to this pass.
 
 ## Purpose
@@ -10,6 +10,15 @@
 A founder-led walk of the built screens, recorded as desired outcomes. Each row is a
 change we intend to make, phrased as an end-state. Solutions, estimates and sequencing
 belong to the planning session that consumes this list.
+
+## Closure
+
+- On 2026-12-10 the Owner accepted the currently deployed purchase flow as the Sprint
+  11 baseline and closed Sprint 11.
+- D1–D7 and T1–T21 are not waived. They move to Sprint 12 as visual-polish requirements.
+- This file remains the requirements and evidence register. Sprint 12 `PLAN.md` must
+  turn the outcomes into ordered slices with pass conditions and gates; it becomes the
+  execution authority.
 
 ## How to read this file
 
@@ -333,7 +342,7 @@ requires calm amber (`status-pending`, never `destructive`) with Contact and Bac
 **Outcome:** failed identity uses the amber recovery treatment, states that no payment was
 taken, and carries a `Contact support` link inside the panel; the footer keeps
 `Return to Marketplace`, and Back remains the header control. No destructive red.
-**Evidence:** `../11-visual-alignment/evidence/founder-2026-12-10-step2-failed-desktop.png`.
+**Evidence:** `../../archive/2026-12-10-sprints/11-visual-alignment/evidence/founder-2026-12-10-step2-failed-desktop.png`.
 
 ## Cross-step watch-list
 
@@ -360,13 +369,13 @@ taken, and carries a `Contact support` link inside the panel; the footer keeps
 
 Step 2 captured from the public preview fixture (`?preview=1`) on production:
 
-- `../11-visual-alignment/evidence/founder-2026-12-10-step2-unverified-desktop.png` —
+- `../../archive/2026-12-10-sprints/11-visual-alignment/evidence/founder-2026-12-10-step2-unverified-desktop.png` —
   required state, 1280×900.
-- `../11-visual-alignment/evidence/founder-2026-12-10-step2-unverified-mobile.png` —
+- `../../archive/2026-12-10-sprints/11-visual-alignment/evidence/founder-2026-12-10-step2-unverified-mobile.png` —
   required state, 390×844.
-- `../11-visual-alignment/evidence/founder-2026-12-10-step2-pending-desktop.png` —
+- `../../archive/2026-12-10-sprints/11-visual-alignment/evidence/founder-2026-12-10-step2-pending-desktop.png` —
   pending state, 1280×900.
-- `../11-visual-alignment/evidence/founder-2026-12-10-step2-failed-desktop.png` —
+- `../../archive/2026-12-10-sprints/11-visual-alignment/evidence/founder-2026-12-10-step2-failed-desktop.png` —
   failed state, 1280×900.
 
 The Preview state selector is fixture-only and does not appear in the live flow.

@@ -1,18 +1,13 @@
 # Sprint 11 — Visual alignment
 
-Status: AUDIT PASS — Slice 5 and the Sprint 11 promotion are live; Owner final live review pending.
+Status: COMPLETE — Sprint 11 closed by the Owner on 2026-12-10; T1–T21 transferred to Sprint 12.
 
 ## Next action
 
-Owner performs the final live visual review of Slice 5 at
-`https://www.evolutionstables.nz`. The protected PR, full gate, production
-deployment and scripted desktop/mobile token walk are complete. After acceptance,
-archive Sprint 11. F1–F3 remain separate required work.
-
-- Separate workstream: the founder visual review is open at
-  `../reviews/founder-visual-review.md` — D1/A1 locked, T1–T21 recorded, and an
-  execution-readiness brief added 2026-12-10. No code changed. It feeds planning;
-  it does not alter this sprint's promotion gate.
+None — Sprint 11 is complete and archived. The Owner accepted the deployed baseline
+on 2026-12-10. The founder visual review at
+`sessions/sprints/reviews/founder-visual-review.md` is closed and becomes the Sprint 12
+requirements register. F1–F3 remain separate required work carried in `BACKLOG.md`.
 
 
 ## Position in the build
@@ -223,7 +218,10 @@ archive Sprint 11. F1–F3 remain separate required work.
   by recorded captures and component tests rather than a fresh audit run; the
   branch was 5 ahead / 13 behind `main`.
 - The Owner accepted Slice 5 at `a66b444` on 2026-12-09. The design-authority
-  amendment is recorded in § Scope amendments; promotion review remains.
+  amendment is recorded in § Scope amendments.
+- Owner closure, 2026-12-10: Sprint 11 is COMPLETE at the deployed baseline. The
+  founder visual walk and its D1–D7/T1–T21 outcomes close as Sprint 11 planning input
+  and transfer to Sprint 12. They are not waived and do not reopen Sprint 11.
 
 
 ## Scope amendments

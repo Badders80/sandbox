@@ -305,8 +305,8 @@ edited to satisfy later rules.
 
 | Sprint | Folder | Status |
 |---|---|---|
-| 11 Visual alignment | `11-visual-alignment/` | AUDIT PASS — Owner final review pending |
+| — | No active sprint | Sprint 12 planning pending from `reviews/founder-visual-review.md` |
 
 Closed work: `../archive/2026-12-08-sprints/INDEX.md` (Sprints 00–09,
 founder-review, system-review) and `../archive/2026-12-10-sprints/INDEX.md`
-(Sprint 10 retired to `BACKLOG.md`).
+(Sprint 10 retired to `BACKLOG.md`; Sprint 11 complete and archived).
