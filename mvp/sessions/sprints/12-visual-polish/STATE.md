@@ -25,10 +25,11 @@ and set the sprint to `EXECUTING` before Slice 12A.
 - The plan maps every T1–T21 outcome and keeps A1 as an accepted regression.
 - The founder review remains the requirements and evidence register; `PLAN.md`
   becomes execution authority only after Owner approval.
-- Claude's plan review gaps are patched: Step 4 is owned by 12F, the T6 inventory
-  includes landing, horse-detail and gallery `label-spec`, 12A amends the step
-  counter and keyframe rule, T8 uses the named `.label-action` role, and legacy
-  `BuyFlowModal.tsx` is explicitly in 12C for guard compliance.
+- Both Claude plan-review rounds are patched: Step 4 is owned by 12F; the T6
+  inventory includes landing, horse-detail and gallery category labels; 12A amends
+  the step counter and keyframe rule; T8 uses `.label-action`; `BuyFlowModal.tsx` is
+  explicit in 12C; and Impeccable is invoked as skill modes with the correct
+  audit → fix → polish order.
 
 ## Decisions
 
@@ -39,9 +40,10 @@ and set the sprint to `EXECUTING` before Slice 12A.
   explicit keyframe exception and reduced-motion off; T13 uses green `status-active`
   for Complete; T19 uses identity-specific Step 2 fine print; T20 uses `Identity
   verified`; T21 uses the identity support subject.
-- Impeccable is supplementary assurance: optional `shape` only for a material
-  planning gap, then `polish` and `audit` in 12G. It does not replace `DESIGN.md`,
-  the founder decisions or sprint gates.
+- Impeccable is supplementary assurance: optional skill `shape` mode only for a
+  material planning gap; independent audit mode → owned fixes → re-run gates →
+  executor polish mode → final acceptance. It does not replace `DESIGN.md`, the
+  founder decisions or sprint gates.
 - No API, engine, database, migration, provider, legal-content, pricing, checkout
   or settlement change is planned.
 

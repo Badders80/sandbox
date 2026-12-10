@@ -167,16 +167,17 @@ T12 and T13 share the Step 3 state machine and must ship together.
   - Marketing surfaces named by T6: `MarketplaceBrowser.tsx`,
     `HorseDetailsTabs.tsx`, `PedigreeTree.tsx`, `HorseGallery.tsx`,
     `website/src/app/page.tsx` and `website/src/app/marketplace/[slug]/page.tsx`.
-    The page and horse-detail label-spec uses are category metadata; the gallery
-    counter is a figure and moves to the UI face with `tabular-nums`.
+    The page and horse-detail `label-spec` uses are category labels, not machine
+    metadata; move them to the sans role. The gallery counter is a figure and moves
+    to the UI face with `tabular-nums`.
   - Legacy source module `BuyFlowModal.tsx` is included for repository-wide D7
     compliance: align its figures and prose without restoring or mounting the
     component. It remains inactive; existing tests assert that the live pages do not
     import it.
   - Replace figure and numeric UI faces with inherited UI type plus
     `tabular-nums`; remove mono from prose, labels, percentages, steppers and the
-    step counter; use one sans category-label role; apply the T8 role
-    existing `.label-action` role only to its promoted labels. Keep hashes,
+    step counter; use one sans category-label role; apply the existing
+    `.label-action` role only to its T8-promoted labels. Keep hashes,
     session/contract IDs, version strings and legal table numeric cells in mono.
   - Tests: `purchase-journey-visual.test.ts`, `purchase-step4-checkout.test.tsx`,
     `purchase-step5-confirm.test.tsx` and `design-mono.test.ts`; the focused design
@@ -296,41 +297,66 @@ T12 and T13 share the Step 3 state machine and must ship together.
 
 ## Impeccable design assurance
 
-Impeccable is advisory, not a second design authority:
+Impeccable is advisory, not a second design authority. Its modes are invoked through
+the `impeccable` skill, not as CLI verbs.
 
 - Do not replace or regenerate `DESIGN.md`; 12A owns the authority amendment.
-- After 12F, run `impeccable polish` and `impeccable audit` against the rendered
-  purchase path and capture both reports in `EVIDENCE.md` § `12G`.
-- Triage findings by severity. A finding that requires code reopens its owning slice
-  and its evidence; it is not silently patched in 12G.
-- `impeccable shape` is optional before execution only if plan review exposes a
-  material UX ambiguity. The locked founder decisions remain binding.
-- Use targeted `typeset`, `layout` or `animate` advice during their owning slices if
-  useful, but do not run open-ended redesign commands.
+- The agreed assurance order is: independent audit → triage → fix in the owning
+  slice → re-run that slice's gates → Impeccable polish last → final cross-step
+  gates and Owner acceptance.
+- An Owner-designated independent reviewer in a separate session invokes the
+  `impeccable` skill in **audit** mode after 12F. This reviewer reports findings and
+  does not edit.
+- The Owner/planner triages findings. Any required code change reopens the owning
+  slice and its evidence; 12G does not become a catch-all patch.
+- After those fixes pass their gates, the executor invokes the `impeccable` skill in
+  **polish** mode as the final craft pass. Any edit remains within the already
+  approved file boundary of the owning slice.
+- Capture the audit report, finding dispositions and polish change summary in
+  `EVIDENCE.md` § `12G`.
+- The skill in `shape` mode is optional before execution only if plan review exposes
+  a material UX ambiguity. The locked founder decisions remain binding.
+- Targeted `typeset`, `layout` or `animate` modes may advise their owning slices, but
+  open-ended redesign commands are out of scope.
 
-## Slice 12G — Cross-step acceptance and sprint close
+## Slice 12G — Impeccable assurance, cross-step acceptance and close
 
-- Serves: A1 regression and every T1–T21 outcome together.
+- Serves: A1 regression, T1–T21 together, and the final technical/craft assurance
+  pass.
 - Entry state: Slices 12A–12F accepted and committed with current evidence.
-- Build: no product code. Re-walk Steps 0–5 plus marketplace, horse details,
-  pedigree and MyStable. Any defect returns to its owning slice; do not create a
-  catch-all polish patch here. Update `EVIDENCE.md` and `STATE.md` only.
+- Build:
+  1. An independent reviewer in a separate session invokes the `impeccable` skill in
+     **audit** mode on the rendered purchase, marketplace, horse and MyStable paths.
+     The reviewer reports only.
+  2. Owner/planner triages P0–P2 findings and names the owning slice for each.
+  3. The executor fixes findings in those owning slices, updates their evidence and
+     re-runs their named gates. No finding is patched as an unowned 12G change.
+  4. After owned fixes pass, the executor invokes the `impeccable` skill in **polish**
+     mode as the final craft pass. Polish edits are confined to approved slice paths
+     and trigger the same gates.
+  5. Re-walk Steps 0–5 plus marketplace, horse details, pedigree and MyStable. Update
+     `EVIDENCE.md` and `STATE.md` only for final acceptance and archive records.
 - Pass condition: all D1–D7 and T1–T21 are evidenced or explicitly deferred by
   Owner decision; A1 remains unchanged; mono appears only on approved machine/table
   uses; widths, provider gates, document scrolling, completion centring and exits
-  agree across desktop and mobile; every named gate passes at the final commit.
+  agree across desktop and mobile; the audit-to-fix-to-polish order is evidenced;
+  every named gate passes at the post-polish commit.
 - Gates: common gates; the full targeted purchase/marketing matrix; final
   `pnpm verify`; final `check-sprint`; desktop 1280×900 and mobile 390×844 walk;
-  reduced motion; keyboard traversal; axe on every changed state; Impeccable
-  `polish` and `audit` reports with every P0/P1/P2 disposition recorded.
+  reduced motion; keyboard traversal; axe on every changed state; one independent
+  Impeccable audit report, every P0–P2 disposition, and one final polish summary.
 - Evidence artifact: `EVIDENCE.md` § `12G` with final SHA, command output, complete
-  capture set, axe results, overflow/scroller measurements and requirement sign-off
-  table.
-- Manual or external step: Owner performs final visual acceptance. If accepted,
-  update `STATE.md` to COMPLETE, update `CONTINUE.md`, archive the sprint and add the
-  archive-index line.
-- Out of bounds: any source change not already owned by 12A–12F. A late code fix
-  reopens the owning slice and its evidence.
+  capture set, axe results, overflow/scroller measurements, requirement sign-off
+  table, `evidence/12G-impeccable-audit.md`,
+  `evidence/12G-impeccable-dispositions.md` and
+  `evidence/12G-impeccable-polish.md`.
+- Manual or external step: the Owner-designated independent reviewer runs audit mode;
+  the executor runs polish mode after triage; the Owner performs final visual
+  acceptance. If accepted, update `STATE.md` to COMPLETE, update `CONTINUE.md`,
+  archive the sprint and add the archive-index line.
+- Out of bounds: any source change not already owned by 12A–12F. Audit findings and
+  polish edits reopen the owning slice and its evidence; 12G never becomes a generic
+  late patch.
 - Hands to next: Sprint 12 complete and archived; remaining backend/test hardening
   stays in `BACKLOG.md`.
 
