@@ -1,7 +1,7 @@
 # MyStable review — legacy vs v2
 
 **Opened:** 2026-12-10
-**Status:** IN PROGRESS — code comparison complete; founder visual walk pending
+**Status:** IN PROGRESS — direction locked; first-pass code comparison complete; founder visual walk pending
 **Legacy:** `/home/evo/evolution/engine/website/apps/web/src/app/mystable/page.tsx` and
 `components/mystable-dashboard.tsx`
 **V2:** `/home/evo/evolution/engine_v2/website/website/src/app/mystable/page.tsx` and
@@ -10,32 +10,51 @@
 Legacy is a feature reference, not a visual authority. V2's `DESIGN.md` remains the
 visual authority. Items that need data or backend work are marked **needs planning**.
 
-## Short verdict
+## Founder direction — 2026-12-10
 
-The two pages do different jobs:
+**MyStable is the owner's portfolio.**
 
-- **Legacy is an investor dashboard** — portfolio totals, holdings, updates, a legal
-  vault and Stripe billing management.
-- **V2 is a sale receipt** — one card per recorded sale, with the frozen legal pack,
-  hashes, executed PDF and delivery follow-up rows.
+- The top level shows the investor's horses.
+- Selecting a horse opens its sections beneath it — documents, payments and the rest —
+  as the legacy build did.
+- Legacy is the feature and information-architecture reference; V2 tokens and
+  `DESIGN.md` remain the visual authority.
 
-V2 is cleaner, server-rendered and truthful about pending settlement. But it exposes
-internal operations data, renders raw Markdown, and drops the portfolio and payment
-context a buyer may expect. The first decision is what MyStable is for at go-live.
+The current V2 page is a flat sale receipt. It needs a portfolio layer and a per-horse
+detail surface. The receipt content becomes the Documents/Payments detail inside a
+horse, not the top-level page.
+
+## Target information architecture
+
+```text
+/mystable
+  account + identity status
+  portfolio
+    horse card — name / barn name, image, stake, status, monthly if known
+    → horse detail
+        overview
+        documents — executed pack, PDS/SA per purchase, hashes
+        payments  — initial paid, monthly terms, next due if known, manage later
+        updates   — deferred
+```
+
+Whether the horse detail is a route (`/mystable/[horse]`) or an in-page expansion is an
+open decision. A route gives back-button and deep-link behaviour; an expansion is
+cheaper.
 
 ## Feature comparison
 
 | Area | Legacy | V2 | Verdict |
 |---|---|---|---|
 | Entry | Redirects to `/login?next=/mystable` | Shows the page with a Sign in CTA; signed-in users get “Welcome, name” | Keep V2 |
-| Identity status | Always shows a KYC chip; rejected state explains recovery | Shows a notice only when KYC failed | Add the verified/pending context |
+| Identity status | Always shows a KYC chip; rejected state explains recovery | Shows a notice only when KYC failed | Required at portfolio level |
 | Checkout return | Green “Welcome to the syndicate” banner from `?checkout=success` | Gold “pending confirmation” notice from `?session_id=` until the sale row exists | Keep V2; fix the colour |
-| Portfolio summary | Active syndicates, float deposit, monthly payment, prize distribution | None | Decide; monthly/float need planning |
-| Holdings | Image, status, pedigree, barn name, stake, monthly, float, horse link | Sale card with printed name, stake and amount paid | Decide; V2 is receipt-shaped |
+| Portfolio summary | Active syndicates, float deposit, monthly payment, prize distribution | None | Required; data needs planning |
+| Portfolio cards | Image, status, pedigree, barn name, stake, monthly, float, horse link | One flat sale card per purchase | Required as horse cards |
 | Investor updates | Tab exists, empty placeholder | None | Defer |
-| Legal documents | Per-purchase PDS/SA rows, hash and Download | Frozen PDS/SA inline as raw `<pre>`, hashes, executed-pack PDF | Keep V2 data; fix rendering |
-| Billing | Per-purchase Stripe rows, next charge, card, Manage portal | None | Defer until monthly billing ships |
-| Multiple purchases | Grouped by holding, then purchase sequence | One card per sale | Decide; consider grouping by horse |
+| Legal documents | Per-purchase PDS/SA rows, hash and Download | Frozen PDS/SA inline as raw `<pre>`, hashes, executed-pack PDF | Required per horse; fix rendering |
+| Payments | Per-purchase Stripe rows, next charge, card, Manage portal | None | Required per horse; management deferred |
+| Multiple purchases | Grouped by holding, then purchase sequence | One card per sale | Group by horse; purchase history inside |
 | Empty state | Compact “No syndicate holdings” + marketplace CTA | “No recorded syndicate stakes yet” + marketplace link | Keep V2 |
 | Visual language | `max-w-7xl`, `bg-card`, `text-accent`, `font-semibold`, `text-purple-400`, many mono labels | Current `DESIGN.md` tokens, `max-w-6xl` | Keep V2; do not port legacy styles |
 
@@ -63,13 +82,11 @@ context a buyer may expect. The first decision is what MyStable is for at go-liv
 
 ## Findings
 
-### M1 — Decide the page's job before porting features
+### M1 — Page job: **resolved 2026-12-10**
 
-**Where:** both pages.
-**Now:** legacy is a portfolio; V2 is a receipt. Porting legacy sections without that
-decision will rebuild a dashboard on a sales table that cannot feed it.
-**Outcome:** MyStable has one stated job for go-live. Recommendation: receipt-first,
-with a compact portfolio header only where the data already exists.
+**Decision:** MyStable is the owner's portfolio, with a per-horse drill-down into
+documents, payments and the rest. Legacy is the feature reference; V2 tokens remain the
+visual authority.
 
 ### M2 — Internal operations data is visible to the buyer
 
@@ -89,47 +106,48 @@ that omits the internal columns.
 **Outcome:** the frozen documents render through the existing legal Markdown reader, or
 are download-only. The hash stays as the integrity record.
 
-### M4 — No monthly obligation or payment context
+### M4 — A payments section needs data the sale does not carry
 
-**Where:** V2 sale card (`page.tsx:42-65`); legacy shows monthly payment and billing
+**Where:** V2 card (`page.tsx:42-65`); legacy monthly and billing
 (`mystable-dashboard.tsx:600-614`, `:827-829`).
-**Now:** V2 shows the initial amount paid only.
-**Outcome:** decide what a buyer must see at go-live. Recommendation: show the monthly
-amount as a term if the sale can carry it; defer management until monthly billing
-ships.
-**Needs planning:** `sales` has no monthly-payment field; this needs data/backend work.
+**Now:** V2 shows the initial amount paid only. `sales` has no monthly-payment field.
+**Outcome:** the horse detail has a Payments section showing the initial amount paid,
+the monthly term and, if available, the next due date. Billing management follows when
+monthly payments ship.
+**Needs planning:** the monthly amount and schedule need a data source.
 
 ### M5 — The horse is only a printed name
 
 **Where:** V2 card (`page.tsx:37`); legacy holding card (`mystable-dashboard.tsx:677-747`).
-**Now:** the buyer cannot reach the horse page from the sale.
-**Outcome:** the sale card links to the horse profile and shows the barn name; the
-image is optional.
-**Needs planning:** resolve `dsl_id` to the published horse slug under the read
-policies.
+**Now:** the buyer cannot reach the horse page from the holding, and the portfolio card
+has no horse identity beyond the printed name.
+**Outcome:** portfolio cards and the horse detail show the horse's name, barn name and
+image, and link to the horse profile.
+**Needs planning:** resolve `dsl_id` to the published horse slug, name and image under
+the read policies.
 
 ### M6 — Identity status disappears when verified
 
 **Where:** V2 only renders the failed notice (`page.tsx:208-229`); legacy always shows
 the KYC chip.
 **Now:** a verified buyer sees no identity context; a pending buyer sees nothing.
-**Outcome:** a compact verified/pending/failed identity row near the account name,
+**Outcome:** a compact verified/pending/failed identity row at the portfolio level,
 using the same status language as the purchase flow.
 
 ### M7 — Machine strings and raw dates lead the card
 
 **Where:** `page.tsx:39` (session label), `:63` (raw `createdAt`).
 **Now:** the session ID is as prominent as the horse name; the date is unformatted.
-**Outcome:** format the date for en-NZ; keep session/hash strings in the legal block or
-secondary detail, not the card header.
+**Outcome:** format the date for en-NZ; keep session/hash strings inside the documents
+or secondary detail, not the portfolio card header.
 
-### M8 — Multiple purchases are flat cards
+### M8 — Group by horse and drill down
 
-**Where:** `page.tsx:243-245` maps every sale; legacy groups by holding then purchase
-sequence (`mystable-dashboard.tsx:759-825`).
+**Where:** V2 maps every sale flat (`page.tsx:243-245`); legacy groups by holding then
+purchase sequence (`mystable-dashboard.tsx:759-825`).
 **Now:** a buyer with two purchases in one horse sees two near-identical cards.
-**Outcome:** decide whether to group by horse with a purchase history beneath, or keep
-one card per purchase. Grouping is the better receipt-plus-portfolio shape.
+**Outcome:** the portfolio lists one card per horse. Selecting it opens the detail;
+purchase history sits inside Documents and Payments.
 
 ### M9 — Status colours disagree with the purchase flow
 
@@ -140,11 +158,11 @@ uses `border-gold/40` (`:211`); legacy uses destructive red for rejected KYC
 **Outcome:** pending and recoverable identity failure use the calm amber
 `status-pending` treatment established for Step 2 (T21); never destructive red.
 
-### M10 — No route back to the marketplace from a sale
+### M10 — No route back to the marketplace from a holding
 
 **Where:** the page header has a Marketplace link; the sale card has none.
-**Outcome:** the card offers a secondary route to the horse or marketplace, matching
-the exit-label rule in T15.
+**Outcome:** the portfolio card and horse detail offer a secondary route to the horse or
+marketplace, matching the exit-label rule in T15.
 
 ### M11 — Do not port legacy visual debt
 
@@ -155,32 +173,59 @@ labels.
 **Outcome:** legacy contributes features and information architecture only; every
 surface is rebuilt with V2 tokens.
 
+### M12 — The portfolio needs a holdings aggregate
+
+**Where:** V2 reads `sales` only (`lib/mystable.ts:283-347`); legacy reads `holdings`
+and campaigns (`apps/web/src/app/mystable/page.tsx:25-34`).
+**Now:** `sales` can be grouped by `dsl_id`, but it carries no horse name, slug, image,
+float, status or monthly payment.
+**Outcome:** one horse card per `dsl_id`, with the stake aggregated from its sales and
+the horse identity resolved from the published listing.
+**Needs planning:** the join and the aggregate shape.
+
+### M13 — Decide the horse-detail surface
+
+**Where:** new surface.
+**Options:** a route (`/mystable/[horse]`) or an in-page expansion.
+**Outcome:** one choice, with back-button and deep-link behaviour defined. A route is
+the better long-term shape; an expansion is cheaper.
+**Needs planning:** route protection and slug resolution.
+
+### M14 — Payments at go-live: terms, not management
+
+**Where:** new Payments section.
+**Now:** monthly billing is deferred; the initial checkout is live.
+**Outcome:** at go-live the section shows the initial amount paid and the monthly term,
+and says clearly when management will be available. Stripe management follows with
+monthly billing.
+**Needs planning:** the monthly amount source; the billing portal is out of scope.
+
 ## Data and backend implications
 
 - V2 reads `accounts`, `sales` and `sale_followups` (`lib/mystable.ts:283-347`).
   It does not read holdings, campaigns, billing or float balances.
-- Monthly payment, float, billing portal, horse image and prize distribution are not in
-  the V2 data path. Each is **needs planning** before it can appear.
-- The go-live scope is the initial checkout rail only; monthly billing is deferred. That
-  makes full billing management a later surface, not a go-live requirement — but the
-  monthly obligation may still need to be stated.
+- Portfolio grouping can use `sales.dsl_id`; horse name, slug and image need the
+  published listing.
+- Monthly payment, float, billing portal, prize distribution and investor updates are
+  not in the V2 data path. Each is **needs planning** before it can appear.
 - The executed pack PDF is already downloadable (`/api/mystable/pack?session_id=`).
-  Per-document PDS/SA downloads from the legacy vault would be a new route.
+  Per-document PDS/SA downloads would be a new route.
+- The go-live scope is the initial checkout rail only; monthly billing is deferred. That
+  makes full billing management a later surface, not a go-live requirement.
 
 ## Open questions for the founder
 
-1. At go-live, is MyStable a **receipt** or a **portfolio**?
-2. Must it show the monthly obligation before billing management exists?
-3. Should buyers see delivery/email status at all, or only a simple “documents sent”
-   confirmation?
-4. One card per purchase, or grouped by horse with a purchase history?
-5. Is the executed pack PDF the primary artifact, or do buyers need individual PDS/SA
-   downloads?
-6. Do we carry the identity status chip for verified buyers?
+1. Horse detail: a route or an in-page expansion? My pick is a route.
+2. Which sections ship at go-live — Overview, Documents, Payments; Updates deferred?
+3. Payments: show the monthly obligation and next due, or only the initial payment until
+   billing ships?
+4. Documents: executed pack only, or individual PDS/SA downloads too?
+5. Should buyers see delivery/email status, or only a simple “documents sent” line?
+6. Is the identity status chip always visible, or only when it needs attention?
 
 ## Next
 
+- Settle M12–M14 and the horse-detail route.
 - Walk the legacy dashboard and the signed-in V2 MyStable with a real sale.
-- Settle M1; then convert the chosen M items into outcome rows with IDs for the next
-  planning pass.
+- Convert the chosen M items into outcome rows with IDs for the next planning pass.
 - Do not copy legacy visuals; use the feature and information inventory only.
