@@ -134,8 +134,8 @@ Verified in the live DOM:
 
 - Step 5 with the injected chain: section fills the 584px pane (16 + 552 + 16) and
   the content centres.
-- Step 3 open with the chain: pane 504/504, scroller 296/911, `scrollTop = 600`
-  applies.
+- Step 3 open with the chain: pane 504/504, scroller 424/911, `scrollTop = 487`
+  after setting 600 (preview selector removed).
 
 The centring fix must be tested against a taller viewport (e.g. 1280×1200) so Step 4
 centres when it fits and still top-aligns when it does not.

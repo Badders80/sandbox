@@ -514,10 +514,14 @@ disabled. The buyer cannot reach the read-to-end gate.
 **Measurements (Playwright):**
 
 ```text
-pane:     clientHeight 504, scrollHeight 1119, overflow hidden
+pane:     clientHeight 504, scrollHeight 991, overflow hidden (preview selector removed)
 panel:    height 959
 scroller: clientHeight 911, scrollHeight 911, scrollTop 0 after setting 400
 ```
+
+With the preview fixture selector left in the DOM, the pane scrollHeight is 1119.
+Production-like evidence must remove the fixture; the clipped scroller is 911/911 in
+both cases.
 
 **Cause:** the accept-stage wrapper in `PurchaseJourney.tsx:1510-1515` is not
 height-constrained — it carries only `transition duration-step`. The Step 3 section's
@@ -527,8 +531,8 @@ overflow to scroll.
 
 **Verified fix:** add `flex min-h-0 flex-1 flex-col` to the stage wrapper when
 `documentPaneOpen`, and change the open Step 3 section from `min-h-full` to
-`min-h-0 flex-1`. DOM-injected on the live page: pane 504/504, scroller 296/911,
-`scrollTop = 600` applied successfully.
+`min-h-0 flex-1`. DOM-injected on the live page with the preview selector removed:
+pane 504/504, scroller 424/911, `scrollTop = 487` after setting 600.
 
 **Evidence gap:** `12-block2-docwalk.json` records `single_scroller=true` by counting
 containers; it never asserts `scrollHeight > clientHeight` or that a scroll changes
