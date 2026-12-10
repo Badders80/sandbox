@@ -133,3 +133,7 @@ tests and the closed-list capture.
 - The local preview route does not expose the compiled Investor Pack payload at Step 3; this is
   existing preview-fixture behaviour, not a Block 1 defect.
 - The rendered screenshots are evidence artifacts; no design opinion is recorded here.
+- The local horse-page live quote proxy returned 500 because
+  `WEBSITE_ENGINE_ACCESS_CLIENT_ID` is not configured in this shell. Marketing and
+  purchase preview captures remained available; no live quote or money-path result
+  is claimed from this walk.
