@@ -19,7 +19,7 @@ surface, without changing the transaction, provider, legal content or money path
   outcomes; A1 accepts the Step 1 two-up card and Governance-card composition.
 - The founder review is the requirements and evidence register. This `PLAN.md`,
   once approved, is the execution authority.
-- Code baseline: `main` at `762b51e`; record baseline: `ebb4875`.
+- Code baseline: `main` at `762b51e`; record baseline: `fe79305`.
 - `website/DESIGN.md` is the visual authority. Any amendment must be landed and
   tested before the component change that depends on it.
 - No API route, engine, database, migration, Stripe configuration, legal-template,
@@ -33,11 +33,15 @@ These resolve the open choices recorded in the founder review without changing i
 outcomes:
 
 1. **T8 — promoted labels:** weight 500 extends from “click this” to “click this or
-   read this as a promoted quantitative label”. It applies to `PRICE`, `YOUR STAKE`
-   and the `75% Gross Stakes` group. No new weight is added.
+   read this as a promoted quantitative label”. Use the existing `.label-action`
+   role for `PRICE`, `YOUR STAKE` and the `75% Gross Stakes` group, and amend its
+   documented job to include promoted category/quantitative labels. No fifth label
+   role and no new weight are added.
 2. **T11 — Review cue:** the authority permits one 2s, one-shot document-row shimmer
    when a row becomes actionable. It never loops, never runs on a disabled row and is
    zeroed under reduced motion. Existing `duration-shimmer` is the duration authority.
+   The motion contract explicitly permits this narrow user-triggered keyframe as an
+   exception to the general transitions-only rule.
 3. **T13 — completion colour:** `Review` remains gold; `Complete` uses
    `status-active`; `Locked` stays muted.
 4. **T19 — Step 2 fine print:** replace the payment-acceptance sentence with
@@ -101,8 +105,10 @@ T12 and T13 share the Step 3 state machine and must ship together.
     as the sole numeric exception; record the 360px single-column rule; record the
     one-panel scroller, Step 2 outcome contract, `Review`/`Complete` states,
     per-step fine print, Stripe Identity attribution, provider-gate composition,
-    one-shot document shimmer, marketplace-return destinations and the T8 weight
-    extension.
+    marketplace-return destinations, the T8 weight extension and the explicit
+    one-shot document-row keyframe exception to the transitions-only motion rule.
+  - The step-counter eyebrow is a sans label role, not `label-spec`; this must
+    change in the same authority pass as the rest of T4.
   - `scripts/assert-design-tokens.sh`: add D7's narrow guard for `font-mono` on
     `text-section-heading` or `text-card-heading`; do not blanket-ban `font-mono`.
   - `website/tests/purchase-journey-visual.test.ts` and new
@@ -159,17 +165,19 @@ T12 and T13 share the Step 3 state machine and must ship together.
     `Step5Confirm.tsx`, `PurchaseJourney.tsx` and
     `website/src/app/mystable/page.tsx`.
   - Marketing surfaces named by T6: `MarketplaceBrowser.tsx`,
-    `HorseDetailsTabs.tsx` and `PedigreeTree.tsx`.
-  - Legacy source module `BuyFlowModal.tsx` is included only if the repo-wide D7
-    guard scans it: align its figures and prose to the same rules without restoring
-    or mounting the component. It remains inactive; existing tests assert that the
-    live pages do not import it.
+    `HorseDetailsTabs.tsx`, `PedigreeTree.tsx`, `HorseGallery.tsx`,
+    `website/src/app/page.tsx` and `website/src/app/marketplace/[slug]/page.tsx`.
+    The page and horse-detail label-spec uses are category metadata; the gallery
+    counter is a figure and moves to the UI face with `tabular-nums`.
+  - Legacy source module `BuyFlowModal.tsx` is included for repository-wide D7
+    compliance: align its figures and prose without restoring or mounting the
+    component. It remains inactive; existing tests assert that the live pages do not
+    import it.
   - Replace figure and numeric UI faces with inherited UI type plus
     `tabular-nums`; remove mono from prose, labels, percentages, steppers and the
     step counter; use one sans category-label role; apply the T8 role
-    (`label-eyebrow`, `font-medium`, `uppercase`) only to its promoted labels. Keep
-    hashes, session/contract IDs, version strings and legal table numeric cells in
-    mono.
+    existing `.label-action` role only to its promoted labels. Keep hashes,
+    session/contract IDs, version strings and legal table numeric cells in mono.
   - Tests: `purchase-journey-visual.test.ts`, `purchase-step4-checkout.test.tsx`,
     `purchase-step5-confirm.test.tsx` and `design-mono.test.ts`; the focused design
     test carries horse, marketplace and pedigree source assertions.
@@ -181,7 +189,7 @@ T12 and T13 share the Step 3 state machine and must ship together.
 - Gates: common gates plus targeted purchase, marketplace, horse-detail and pedigree
   tests; a mono inventory before and after.
 - Evidence artifact: `EVIDENCE.md` § `12C` with mono inventory, commit SHA and
-  `evidence/12C-{desktop,mobile}-{step0,step1,step4,step5,marketplace,horse,pedigree}.png`.
+  `evidence/12C-{desktop,mobile}-{step0,step1,step4,step5,landing,marketplace,horse,gallery,pedigree}.png`.
 - Manual or external step: Owner visual review of purchase and marketing specimens.
 - Out of bounds: layout dimensions from 12B, provider composition, document scroll
   behavior and backend/data access.
@@ -257,7 +265,7 @@ T12 and T13 share the Step 3 state machine and must ship together.
 
 ## Slice 12F — Completion centring and exits
 
-- Serves: T14 and T15.
+- Serves: T14 and T15 across Steps 4 and 5.
 - Entry state: Slice 12E accepted and committed with current evidence.
 - Build:
   - `website/src/components/purchase/PurchaseJourney.tsx`: give Step 5's pane
@@ -265,22 +273,40 @@ T12 and T13 share the Step 3 state machine and must ship together.
     top-aligned scrolling for taller states and Steps 1–4; update the completion
     footer pair to `View MyStable` primary and `Return to Marketplace` secondary,
     with destination `/marketplace`.
+  - `website/src/components/purchase/Step4Checkout.tsx`: change the recovery exit
+    labelled `Return to Marketplace` from `/marketplace/[slug]` to `/marketplace`, so
+    the label and destination agree.
   - `website/src/components/purchase/Step5Confirm.tsx`: only the exit copy or
     structure needed to support the new shared footer contract; retain the 64px tick,
     ownership record, collapsed hashes and no pre-settlement MyStable link.
-  - Tests: `purchase-step5-confirm.test.tsx`,
-    `purchase-journey-visual.test.ts`, `purchase-flow.test.ts`.
+  - Tests: `purchase-step4-checkout.test.tsx`, `purchase-step5-confirm.test.tsx`,
+    `purchase-journey-visual.test.ts` and `purchase-flow.test.ts`.
 - Pass condition: complete, confirming, settling and exception states are centred
   when they fit and top-align when they overflow; the footer pair is fully visible at
-  390×844; `Return to Marketplace` goes to `/marketplace`; `Back to horse` is used
-  only for a horse-page destination; no exit duplicates in the body.
+  390×844; every `Return to Marketplace` exit in Steps 4 and 5 goes to `/marketplace`;
+  `Back to horse` is used only for a horse-page destination; no exit duplicates in
+  the body.
 - Gates: common gates plus targeted height, destination and 390px visibility tests.
 - Evidence artifact: `EVIDENCE.md` § `12F` plus
-  `evidence/12F-{desktop,mobile}-{complete,settling,exception}.png`.
+  `evidence/12F-{desktop,mobile}-{step4-recovery,complete,settling,exception}.png`.
 - Manual or external step: Owner visual review of all three states and both exits.
 - Out of bounds: settlement, webhook, MyStable query semantics and any Step 1–4
   vertical re-composition.
 - Hands to next: the final step and all exits ready for cross-step acceptance.
+
+## Impeccable design assurance
+
+Impeccable is advisory, not a second design authority:
+
+- Do not replace or regenerate `DESIGN.md`; 12A owns the authority amendment.
+- After 12F, run `impeccable polish` and `impeccable audit` against the rendered
+  purchase path and capture both reports in `EVIDENCE.md` § `12G`.
+- Triage findings by severity. A finding that requires code reopens its owning slice
+  and its evidence; it is not silently patched in 12G.
+- `impeccable shape` is optional before execution only if plan review exposes a
+  material UX ambiguity. The locked founder decisions remain binding.
+- Use targeted `typeset`, `layout` or `animate` advice during their owning slices if
+  useful, but do not run open-ended redesign commands.
 
 ## Slice 12G — Cross-step acceptance and sprint close
 
@@ -295,7 +321,8 @@ T12 and T13 share the Step 3 state machine and must ship together.
   agree across desktop and mobile; every named gate passes at the final commit.
 - Gates: common gates; the full targeted purchase/marketing matrix; final
   `pnpm verify`; final `check-sprint`; desktop 1280×900 and mobile 390×844 walk;
-  reduced motion; keyboard traversal; axe on every changed state.
+  reduced motion; keyboard traversal; axe on every changed state; Impeccable
+  `polish` and `audit` reports with every P0/P1/P2 disposition recorded.
 - Evidence artifact: `EVIDENCE.md` § `12G` with final SHA, command output, complete
   capture set, axe results, overflow/scroller measurements and requirement sign-off
   table.

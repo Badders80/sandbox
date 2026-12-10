@@ -25,16 +25,23 @@ and set the sprint to `EXECUTING` before Slice 12A.
 - The plan maps every T1–T21 outcome and keeps A1 as an accepted regression.
 - The founder review remains the requirements and evidence register; `PLAN.md`
   becomes execution authority only after Owner approval.
+- Claude's plan review gaps are patched: Step 4 is owned by 12F, the T6 inventory
+  includes landing, horse-detail and gallery `label-spec`, 12A amends the step
+  counter and keyframe rule, T8 uses the named `.label-action` role, and legacy
+  `BuyFlowModal.tsx` is explicitly in 12C for guard compliance.
 
 ## Decisions
 
 - D1–D7 are locked by the Owner in the founder review, 2026-12-10.
 - A1 accepts the Step 1 two-up card and Governance-card composition, 2026-12-10.
-- Planner resolutions for Owner review: T8 extends weight 500 to promoted
-  quantitative labels; T11 permits one-shot document shimmer with reduced-motion
-  off; T13 uses green `status-active` for Complete; T19 uses identity-specific
-  Step 2 fine print; T20 uses `Identity verified`; T21 uses the identity support
-  subject.
+- Planner resolutions for Owner review: T8 extends the `.label-action` role to
+  promoted quantitative labels; T11 permits one-shot document shimmer with an
+  explicit keyframe exception and reduced-motion off; T13 uses green `status-active`
+  for Complete; T19 uses identity-specific Step 2 fine print; T20 uses `Identity
+  verified`; T21 uses the identity support subject.
+- Impeccable is supplementary assurance: optional `shape` only for a material
+  planning gap, then `polish` and `audit` in 12G. It does not replace `DESIGN.md`,
+  the founder decisions or sprint gates.
 - No API, engine, database, migration, provider, legal-content, pricing, checkout
   or settlement change is planned.
 
