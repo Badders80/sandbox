@@ -171,3 +171,165 @@ Once the Owner decides how to handle independence (Claude re-audit or cast overr
 ## Next action
 
 Owner decision required: re-run this audit in a separate Claude session for true independence, or override the cast and accept a Codex self-audit. If overriding, route the two 12C `label-spec` findings back to 12C for fix and re-gate before final 12G acceptance.
+
+---
+
+# Sprint 12 — Visual polish and composition — Audit Round 2
+
+## Audit metadata
+
+- **Sprint:** `12-visual-polish`
+- **Slice under review:** 12G (cross-step acceptance and final assurance), plus the
+  Round 1 remediation.
+- **Code commit audited:** `883308f` (`fix(purchase): close audit typography and preview gaps`)
+- **Record commit audited:** `8017f77` (`docs(sprint-12): record round 1 remediation`)
+- **Auditor:** Claude, separate chat — independent of the Codex executor.
+- **Independence note:** This session did not execute any Sprint 12 slice. It re-ran
+  the gates and inspected the code and evidence at `883308f`. The Round 1 P1
+  governance finding is therefore closed by this audit.
+
+## Freshness gate
+
+Command: `just -f sessions/sprints/justfile check-sprint 12-visual-polish` from
+`/home/evo/sandbox/mvp`.
+
+Result: `freshness gate PASS`; `check-sprint PASS`. Evidence artifacts
+`12-block1-walk.json`, `12-block2-walk.json` and `12-block2-docwalk.json` are present
+and non-empty.
+
+## Scope and boundary check
+
+Diff range: `762b51e..883308f` in `/home/evo/evolution/engine_v2/website`.
+
+| Area | Changed? | Verdict |
+|---|---|---|
+| `website/DESIGN.md`, `scripts/assert-design-tokens.sh` | Yes | 12A — in bounds |
+| Purchase, marketing and auth label-role surfaces | Yes | 12B–12F — in bounds |
+| `website/src/app/globals.css` shimmer | Yes | 12E — in bounds |
+| `website/src/lib/purchasePreview.ts` preview fixture | Yes | **Unrecorded boundary** — P2 |
+| Tests | Yes | In bounds; `listings.test.ts` is an unlisted test ripple |
+| `engine/`, `supabase/`, `website/src/app/api/` | No | Out of bounds respected |
+
+- The four-file auth/invest label-role ripple is now recorded in `STATE.md`.
+- **New P2:** `purchasePreview.ts` gained `MULAN_PURCHASE_DOCUMENTS` (49 lines) to
+  supply the Step 3 preview states. It is gated by `previewMode` and does not touch
+  live compilation, but it is not named in the 12E contract or the `STATE.md` scope
+  amendment. Add a scope amendment naming the file and stating that it is a visual
+  fixture only.
+- `website/tests/listings.test.ts` adds status-colour exemptions for Step 2 and
+  Step 3. It is test-only and required by the new state colours, but the plan's test
+  list does not name it. Record it in the same amendment or the test list.
+
+## Gate re-run results
+
+- `pnpm verify` at `883308f`: **PASS**. Website 34 files / 292 tests; engine 36 files
+  passed, 1 skipped / 494 tests passed, 1 skipped; typecheck, lint, website and engine
+  boots complete; design, purchase, search, legal and email fences clean.
+- `pnpm run test:design`: clean, 161 files scanned.
+- Mono guard negative proof: a temporary `website/src/__audit_mono_fixture.tsx`
+  containing `font-mono text-card-heading` made the guard exit **1** with
+  `font-mono on figure-scale type`; the fixture was removed and the gate re-ran clean.
+- Step 3 document walk: `12-block2-docwalk.json` records 10 captures at 1280×900 and
+  390×844 with `single_scroller=true`, `pane_locked=true`, `complete_rows=2`, and zero
+  serious/critical axe findings.
+
+## Round 1 dispositions
+
+- **P1 independence** — closed by this independent Claude audit.
+- **P2 `Campaign term`** — the Round 1 finding is **rejected correctly**. D1
+  explicitly allows one-line machine metadata such as `Campaign term · Jun 2027`
+  (`founder-visual-review.md:37-38`). The implementation is correct.
+- **P2 Step 3 mixed mono role** — **fixed** at `883308f`. `Version {pack.version}`
+  remains `label-spec`; the instructional copy is now a separate UI-face micro line
+  (`Step3Documents.tsx:261-265`, `:294-299`).
+- **P2 auth scope ripple** — recorded in `STATE.md`; the four files are behaviour-neutral
+  label-role replacements.
+
+## New findings
+
+### [P2] Step 5 secondary label wraps in the pinned footer
+
+**File:** `website/src/components/purchase/Step5Confirm.tsx:43-52`
+**Evidence:** `evidence/12-block2-step5-complete-desktop.png` and `-mobile.png`.
+**Impact:** `RETURN TO MARKETPLACE` wraps onto two lines inside the half-width secondary
+button at both viewports, growing the footer and breaking the single-line label
+treatment. The pair is visible, but it is not clean.
+**Owning slice:** 12F.
+**Disposition:** adjust the footer pair so the secondary label fits on one line — for
+example a wider secondary column, reduced horizontal padding, or a stacked pair below a
+breakpoint. The label itself is locked by T15, so do not shorten it without an Owner
+decision.
+
+### [P2] Completed document rows still say “Read to the end to accept”
+
+**File:** `website/src/components/purchase/Step3Documents.tsx:261-265`, `:294-299`
+**Evidence:** `evidence/12-block2-step3-complete-desktop.png` — both rows read
+`COMPLETE` while the line below still says `Read to the end to accept`.
+**Impact:** the completed state contradicts its own instruction. The secondary line
+also wraps to two lines at 360px.
+**Owning slice:** 12E.
+**Disposition:** make the secondary line state-aware: read-to-accept when actionable,
+the locked reason when locked, and `Accepted` or `View document` when complete. The copy
+change also resolves the wrap.
+
+### [P2] Step 2 authority says one bordered block but the rendered state has two
+
+**Files:** `website/DESIGN.md:720-721` and
+`website/src/components/purchase/Step2Kyc.tsx:58-84`.
+**Evidence:** `evidence/12-block2-step2-required-desktop.png` — the Stripe provider block
+and the “Ready when you are” state panel are two bordered raised blocks. The same is true
+in pending/handoff.
+**Impact:** the authority says “the raised state panel is the only bordered block”
+(`:721`) while also requiring the provider block (`:725`). The code follows T17; the
+authority sentence is stale.
+**Owning slice:** 12A for the authority wording, or 12D if the provider block is merged
+into the state panel.
+**Disposition:** amend the sentence to name the provider block as the one additional
+bordered surface, or merge the block. Do not leave the contradiction.
+
+### [P2] Preview fixture changed without a scope amendment
+
+**File:** `website/src/lib/purchasePreview.ts` (`MULAN_PURCHASE_DOCUMENTS`, 49 lines).
+**Impact:** the preview states are now testable, which is good, but the file is not in
+the 12E contract or the `STATE.md` scope amendment. The change is preview-only and does
+not touch live compilation.
+**Owning slice:** 12E / record.
+**Disposition:** add a one-line scope amendment naming the file and stating that it is a
+visual fixture, not the compiled legal pack. Add `listings.test.ts` to the test ripple if
+strict boundary hygiene is wanted.
+
+### [P3] Verified identity intro remains in the present tense
+
+**File:** `website/src/components/purchase/Step2Kyc.tsx:53-56`
+**Evidence:** `evidence/12-block2-step2-verified-desktop.png`.
+**Impact:** the heading is correctly `Identity verified`, but the intro still says
+“Stripe Identity verifies…”, describing the process rather than the completed state.
+**Disposition:** optional copy tweak; the heading and panel already carry the state.
+
+## Per-slice verdicts
+
+| Slice | Verdict | Notes |
+|---|---|---|
+| 12A — Authority/guard | PASS | DESIGN amendments and guard present; negative proof reproduced. |
+| 12B — Shared width | PASS | 360px rhythm evidenced; no overflow. |
+| 12C — Figures/labels/mono | PASS | Round 1 mixed-role finding fixed; `Campaign term` correctly retained. |
+| 12D — Identity gate | WARN | State behaviour correct; DESIGN “only bordered block” wording contradicts the provider block. |
+| 12E — Document flow | WARN | One-scroller, complete flow and shimmer correct; completed-row copy is stale; preview fixture needs a scope amendment. |
+| 12F — Completion/exits | WARN | Centring works; secondary footer label wraps. |
+| 12G — Cross-step acceptance | WARN | Gate-green, but the three P2 visual/copy findings and the scope amendment must be dispositioned. |
+
+## Verdict
+
+**WARN / implementation PASS with P2 findings.** The Round 1 code findings are fixed,
+the governance P1 is closed, and every command gate passes at `883308f`. 12G cannot be
+marked full PASS until the Step 5 footer wrap, the Step 3 completed-row copy, the Step 2
+authority contradiction and the preview-fixture scope amendment are dispositioned.
+
+## Next action
+
+1. 12E — state-aware document-row secondary line; add the `purchasePreview.ts` scope
+   amendment.
+2. 12F — make the footer pair fit `Return to Marketplace` on one line.
+3. 12A or 12D — resolve the “only bordered block” sentence.
+4. Re-run the owning slice gates, then the final 12G walk and `pnpm verify`.
+5. Owner visual acceptance after the re-run. The P3 intro copy may be accepted as-is.
