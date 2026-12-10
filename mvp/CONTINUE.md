@@ -10,7 +10,8 @@ The merge, full gate, production deployment and mechanical token walk are comple
 **Active sprint:** `11-visual-alignment` is live on `main` `1562681` with Slice 5
 accepted and promoted. Only the Owner's final live visual acceptance and Sprint 11
 archive remain. Slice 2A remains live with Round 3 WARN and F1–F3 carried separately;
-Sprint 10 is `APPROVED` but deferred.
+Sprint 10 was retired on 2026-12-10, and its operator rehearsal/runbook scope moved
+to `BACKLOG.md`.
 Sprints 00–09 and the production cutover are complete (archive index:
 `sessions/archive/2026-12-08-sprints/INDEX.md`).
 
