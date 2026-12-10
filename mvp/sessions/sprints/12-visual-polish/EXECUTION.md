@@ -1,26 +1,27 @@
-# Sprint execution — Sprint 12 — Block 2
+# Sprint execution — Sprint 12 — Round 1 remediation
 
-Status: GATE GREEN — 12D–12F passed testing, build, fences and rendered walk.
+Status: GATE GREEN — fixes for the independent-audit round are committed.
 
 ## Baseline
 
 - Branch: `main`
-- Code baseline before Sprint 12: `762b51e`
-- Block 1 head: `bf4da19`
-- Block 2 head: `ca70840`
-- Executor: Codex; independent auditor: Claude for 12G
+- Round 1 audited code: `ca70840`
+- Remediation code head: `883308f`
+- Executor: Codex; independent auditor: Claude for the next 12G round
 
-## Completed slices
+## Fixed findings
 
-- 12D: identity state matrix, centred provider gate and amber recovery.
-- 12E: list → PDS → SA → list, one panel-owned scroller, row completion and shimmer.
-- 12F: Step 4 marketplace return, Step 5 centring and ranked Marketplace/MyStable exits.
+- Step 3 version metadata and instructional copy now use separate typography roles.
+- Preview-only compiled pack data enables the required Step 3 visual states.
+- Shared footer fine print uses body ink after axe found a 4.33:1 contrast failure.
+- Four-file label-role scope ripple is recorded in `STATE.md`.
+- `Campaign term` remains `label-spec`; D1 explicitly permits it as machine metadata.
 
 ## Gates
 
 ```text
 pnpm verify
-website: 34 files / 291 tests passed
+website: 34 files / 292 tests passed
 engine: 36 files passed, 1 skipped / 494 tests passed, 1 skipped
 website build: Done
 engine build: Done
@@ -29,10 +30,10 @@ lint: Done
 all fences: clean
 ```
 
-Rendered walk: 20 desktop/mobile captures, zero serious/critical axe findings,
-no horizontal overflow. See `EVIDENCE.md` § Block 2.
+Step 3 document walk: 10 desktop/mobile captures, single scroller and pane lock
+measured, two complete rows, zero serious/critical axe findings.
 
 ## Next boundary
 
-Run the independent 12G Impeccable audit against `ca70840`. Do not edit code until
-findings are triaged to the owning slice.
+Claude re-audits code `883308f` independently. No further Codex audit is valid under
+the signed cast.

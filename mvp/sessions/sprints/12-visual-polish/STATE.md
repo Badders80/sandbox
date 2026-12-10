@@ -1,11 +1,11 @@
 # Sprint 12 — Visual polish and composition
 
-Status: EXECUTING — Block 2 gate green; independent 12G audit pending
+Status: EXECUTING — Round 1 fixes green at `883308f`; independent re-audit pending
 
 ## Next action
 
-Hand the mergeable diff at `ca70840` and this sprint folder to Claude for the
-independent 12G audit. The auditor reports; Codex routes findings to owning slices.
+Claude independently re-audits `883308f` against `REVIEW.md` Round 1. Codex does
+not self-audit 12G; findings route to their owning slices.
 
 ## Position in the build
 
@@ -18,8 +18,9 @@ independent 12G audit. The auditor reports; Codex routes findings to owning slic
 
 ## Current position
 
-- Block 1 is green at `bf4da19`; Block 2 is green at `ca70840`. The full test,
-  build, fence and rendered walk gates pass. No 12G audit has run yet.
+- Blocks 1–2 are green at `ca70840`; Round 1 remediation is green at
+  `883308f`. The Step 3 split and missing document walk are closed. Independent
+  12G audit remains open.
 - Seven ordered slices A–G cover authority/guard, shared width, typography,
   Step 2, Step 3, Step 5 and final cross-step acceptance.
 - The plan maps every T1–T21 outcome and keeps A1 as an accepted regression.
@@ -46,6 +47,9 @@ independent 12G audit. The auditor reports; Codex routes findings to owning slic
   explicit keyframe exception and reduced-motion off; T13 uses green `status-active`
   for Complete; T19 uses identity-specific Step 2 fine print; T20 uses `Identity
   verified`; T21 uses the identity support subject.
+- Round 1 `Campaign term` finding is rejected: D1 explicitly allows that one-line
+  machine metadata. The Step 3 mixed-role finding is fixed. — Audit disposition,
+  2026-12-10.
 - Impeccable is supplementary assurance: optional skill `shape` mode only for a
   material planning gap; independent audit mode → owned fixes → re-run gates →
   executor polish mode → final acceptance. It does not replace `DESIGN.md`, the
@@ -55,7 +59,13 @@ independent 12G audit. The auditor reports; Codex routes findings to owning slic
 
 ## Scope amendments
 
-- None. Any Owner-approved file addition must be recorded here before audit.
+- Owner-approved 2026-12-10 during Round 1 remediation: 12C's label-role cleanup
+  also touches `website/src/app/login/authFormStyles.ts`,
+  `website/src/app/login/confirm-name/ConfirmLegalNameForm.tsx`,
+  `website/src/components/auth/EntryGateModal.tsx` and
+  `website/src/app/marketplace/[slug]/invest/page.tsx`. These are behaviour-neutral
+  `label-spec` → `label-eyebrow` replacements required by D1 and T6. No auth or
+  routing logic changed.
 
 ## Artifacts
 
@@ -67,4 +77,4 @@ independent 12G audit. The auditor reports; Codex routes findings to owning slic
 
 ## Blockers
 
-- Block 2 passed its full gate; the independent 12G audit is the next gate.
+- Round 1 code fixes passed; Claude re-audit at `883308f` is the next gate.

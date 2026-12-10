@@ -244,3 +244,58 @@ No audited state had horizontal overflow.
 - Stripe handoff and verified-without-name states are covered by component tests rather
   than live preview captures because the fixture has no provider URL and carries a
   verified name.
+
+## Round 1 audit remediation
+
+Status: gate green — independent Claude re-audit pending.
+
+### Implementation boundary
+
+- `883308f` — `fix(purchase): close audit typography and preview gaps`
+
+### Dispositions
+
+- **Step 3 mixed mono role — FIXED.** Version metadata remains `label-spec`; the
+  instructional copy is now a separate UI-face micro line.
+- **Campaign term label — REJECTED as a finding.** D1 explicitly allows one-line
+  machine metadata such as `Campaign term · Jun 2027`; `label-spec` remains correct.
+- **Auth/invest scope ripple — RECORDED.** `STATE.md` now contains the Owner-approved
+  four-file scope amendment for the behaviour-neutral label-role replacements.
+- **Step 3 visual evidence — CLOSED.** The preview fixture now supplies a representative
+  compiled pack so all required states can be exercised without touching live
+  compilation.
+
+### Fixed gate
+
+```text
+pnpm verify
+website: 34 test files passed; 292 tests passed
+engine: 36 test files passed, 1 skipped; 494 tests passed, 1 skipped
+website build: Done
+engine build: Done
+typecheck: Done
+lint: Done
+all fences: clean
+```
+
+### Step 3 document walk
+
+`evidence/12-block2-docwalk.json` records 10 desktop/mobile captures:
+
+- list
+- PDS open
+- SA declarations
+- both rows complete
+- PDS reopened
+
+Measured checks at both viewports:
+
+```text
+single_scroller=true
+pane_locked=true
+complete_rows=2
+axe_serious_critical=0
+```
+
+The prior Block 2 limitation about the missing compiled preview pack is superseded by
+this walk.

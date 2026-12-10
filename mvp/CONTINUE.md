@@ -3,11 +3,11 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Run the independent 12G Impeccable audit against code `ca70840`,
-triage findings to owning slices, then run polish and final gates.
+**Next action:** Claude independently re-audits Sprint 12 at code `883308f` against
+`REVIEW.md` Round 1, then records the verdict.
 
-**Active sprint:** `12-visual-polish` is `EXECUTING`; Blocks 1–2 are green at
-`ca70840`; independent 12G audit and polish remain.
+**Active sprint:** `12-visual-polish` is `EXECUTING`; Blocks 1–2 and Round 1
+remediation are green at `883308f`; independent re-audit and polish remain.
 Sprint 11 is COMPLETE and archived at
 `sessions/archive/2026-12-10-sprints/11-visual-alignment/`. F1–F3, the execution-record
 work and the retired Sprint 10 operator rehearsal are carried in `BACKLOG.md`.
@@ -51,7 +51,7 @@ Sprints 00–09 and the production cutover are complete (archive index:
 
 ## Blockers
 
-- Sprint 12 Blocks 1–2 are green; 12G independent audit is pending.
+- Sprint 12 Round 1 fixes are green; Claude independent re-audit is pending.
 - F1–F3 from the name-policy audit remain required follow-up work in `BACKLOG.md`:
   the `00044` backfill/repair record, the multi-token first-name test and probe-gate
   hardening.

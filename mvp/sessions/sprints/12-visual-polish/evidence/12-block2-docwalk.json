@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "viewport": "desktop",
+      "single_scroller": true,
+      "pane_locked": true,
+      "complete_rows": 2
+    },
+    {
+      "viewport": "mobile",
+      "single_scroller": true,
+      "pane_locked": true,
+      "complete_rows": 2
+    }
+  ],
+  "results": [
+    {
+      "capture": "step3-list-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step3-pds-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step3-sa-declarations-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step3-complete-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step3-reopened-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step3-list-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step3-pds-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step3-sa-declarations-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step3-complete-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step3-reopened-mobile",
+      "axe": []
+    }
+  ]
+}
