@@ -333,3 +333,166 @@ authority contradiction and the preview-fixture scope amendment are dispositione
 3. 12A or 12D — resolve the “only bordered block” sentence.
 4. Re-run the owning slice gates, then the final 12G walk and `pnpm verify`.
 5. Owner visual acceptance after the re-run. The P3 intro copy may be accepted as-is.
+
+---
+
+# Sprint 12 — Visual polish and composition — Audit Round 3
+
+## Audit metadata
+
+- **Sprint:** `12-visual-polish`
+- **Slice under review:** 12G (cross-step acceptance and final assurance), plus the Round 2 remediation.
+- **Code commit audited:** `fbe31aa8187ebd45fa2499176c3c23db7cfd7e13`
+- **Record commit audited:** `62a873ed69e4252e93259eb4c0f860cba48588de`
+- **Auditor harness/model:** Codex desktop (GPT-5)
+- **Independence note:** This audit was performed by Codex. The execution cast in `CAST.md` names Codex as Executor and Claude as the independent auditor for 12G. The Owner explicitly directed Codex to run the audit in this chat, so the audit proceeded, but it is a self-audit and not the independent audit the sprint cast requires. The Round 2 audit by Claude closed the prior P1 governance finding; this Round 3 reintroduces the same governance concern because the Owner chose Codex over Claude for this round.
+
+## Freshness gate
+
+Command: `just -f sessions/sprints/justfile check-sprint 12-visual-polish` run from `/home/evo/sandbox/mvp`.
+
+Result: `freshness gate PASS (12-visual-polish)`
+
+- `STATE.md` status: `EXECUTING — Round 2 fixes green at fbe31aa; independent Round 3 audit pending`
+- `CAST.md`: exists, executor present, auditor present, cast signed off
+- `CONTINUE.md`: names `12-visual-polish` as active
+- Evidence artifacts: `evidence/12-block1-walk.json`, `evidence/12-block2-walk.json`, `evidence/12-block2-docwalk.json`, `evidence/12-round2-walk.json` present and non-empty
+
+## Scope / boundary check
+
+Diff range: `762b51e..fbe31aa` in `/home/evo/evolution/engine_v2/website`.
+
+| Area | Changed? | Verdict |
+|---|---|---|
+| `website/DESIGN.md`, `scripts/assert-design-tokens.sh` | Yes | 12A — in bounds |
+| Purchase and marketing label-role surfaces | Yes | 12B–12F — in bounds |
+| `website/src/app/globals.css` shimmer | Yes | 12E — in bounds |
+| `website/src/lib/purchasePreview.ts` preview fixture | Yes | Owner-approved scope amendment — in bounds |
+| `website/tests/listings.test.ts` status-colour ripple | Yes | Owner-approved scope amendment — in bounds |
+| Auth/invest label-role ripple (4 files) | Yes | Owner-approved Round 1 scope amendment — in bounds |
+| `engine/`, `supabase/`, `website/src/app/api/`, checkout/stripe/legal/email modules | No | Out of bounds respected |
+
+The `STATE.md` scope amendments now record both the Round 1 auth/invest ripple and the Round 2 `purchasePreview.ts` / `listings.test.ts` ripple. No unrecorded out-of-bounds change was found.
+
+## Gate re-run results
+
+### Full sprint gate: `pnpm verify`
+
+Run from `/home/evo/evolution/engine_v2/website` at commit `fbe31aa`.
+
+Result: PASS
+
+```text
+website: 34 test files passed; 292 tests passed
+engine: 36 test files passed, 1 skipped; 494 tests passed, 1 skipped
+typecheck: Done
+lint: Done
+website build: Done
+engine build: Done
+design enforcement: clean
+purchase fences: clean
+all fences: clean
+```
+
+### Targeted test matrix
+
+Command: `pnpm --filter website test -- tests/design-mono.test.ts tests/purchase-journey-visual.test.ts tests/purchase-step2-kyc.test.tsx tests/purchase-step3-documents.test.tsx tests/purchase-step4-checkout.test.tsx tests/purchase-step5-confirm.test.tsx`
+
+Result: PASS — 34 test files / 292 tests passed.
+
+### Design fence
+
+Command: `pnpm run test:design` (via `scripts/assert-design-tokens.sh`)
+
+Result: `design enforcement: clean (161 files scanned, theme file exempt)`
+
+### Purchase fences
+
+Command: `pnpm run test:purchase-fences` (via `scripts/assert-purchase-fences.sh`)
+
+Result: `purchase fences: clean (7 rule groups)`
+
+### Round 2 finding verification
+
+#### 1. Step 5 secondary footer label wrap
+
+**File:** `website/src/components/purchase/Step5Confirm.tsx:37`
+**Code:**
+```tsx
+<div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+```
+**Evidence:** `evidence/12-round2-walk.json` records `return_label_line_rects = 1` at both desktop and mobile.
+**Verdict:** FIXED. The secondary column is now wider on desktop and the pair stacks on mobile, keeping `Return to Marketplace` on one line.
+
+#### 2. Completed Step 3 rows still said “Read to the end to accept”
+
+**File:** `website/src/components/purchase/Step3Documents.tsx:261-265` and `:294-299`
+**Code:**
+```tsx
+<span>{pdsComplete ? 'Accepted' : 'Read to the end to accept'}</span>
+```
+```tsx
+{saComplete ? 'Accepted' : saLocked ? 'Locked until the PDS is read and accepted' : 'Read to the end to accept'}
+```
+**Evidence:** `website/tests/purchase-step3-documents.test.tsx:195-196` asserts two `Accepted` matches and zero `Read to the end to accept` in the complete state; `evidence/12-round2-walk.json` records `accepted_rows = 2` at both viewports.
+**Verdict:** FIXED. The secondary line is state-aware and completed rows read `Accepted`.
+
+#### 3. Step 2 authority contradiction
+
+**File:** `website/DESIGN.md:721`
+**Code:** `provider block and raised state panel are the only two bordered surfaces.`
+**Evidence:** `website/tests/design-mono.test.ts:30` asserts this sentence is present.
+**Verdict:** FIXED. The authority now correctly names the provider block and the raised state panel as the two bordered surfaces.
+
+#### 4. Preview fixture scope amendment
+
+**File:** `website/src/lib/purchasePreview.ts`
+**Evidence:** `STATE.md` § Scope amendments now names `website/src/lib/purchasePreview.ts` as a preview-only fixture and `website/tests/listings.test.ts` as the test-only status-colour ripple.
+**Verdict:** RECORDED. The boundary is now explicit.
+
+#### 5. Verified identity intro copy (P3)
+
+**File:** `website/src/components/purchase/Step2Kyc.tsx:53-56`
+**Code:** `Stripe Identity verifies your live driver licence or passport photo and biometric selfie before payment.`
+**Verdict:** ACCEPTED AS-IS. The state-aware heading (`Identity verified`) and verified legal-name panel already carry the completed state; the intro sentence is descriptive and was accepted by the Owner in the Round 2 disposition.
+
+## Per-slice verdict table
+
+| Slice | Verdict | Notes |
+|---|---|---|
+| 12A — Authority/guard | PASS | DESIGN.md corrected; guard clean; negative proof remains reproducible. |
+| 12B — Shared width | PASS | 360px rhythm evidenced; no overflow. |
+| 12C — Figures/labels/mono | PASS | `Campaign term` correctly retained as machine metadata; mixed-role finding fixed. |
+| 12D — Identity gate | PASS | Six states covered; provider block present only on required/pending; failed state amber with support link; authority contradiction resolved. |
+| 12E — Document flow | PASS | One-scroller contract, PDS→SA→list state machine, state-aware row copy, one-shot shimmer with reduced-motion zeroing; preview fixture scope recorded. |
+| 12F — Completion/exits | PASS | Marketplace returns, MyStable primary, centred completion, single-line footer labels at both viewports. |
+| 12G — Cross-step acceptance | N/A | This is the audit slice itself. |
+
+## Findings
+
+### [P0] None
+
+### [P1] Governance — audit independence compromised
+
+**File:** `CAST.md`
+**Evidence:** `CAST.md` lists Executor = Codex and Auditor = Claude. This Round 3 audit was run by Codex at the Owner's direct request, after the Owner had previously stated "Next: Claude independently audits fbe31aa for Round 3. Codex does not self-audit 12G."
+**Impact:** The 12G slice contract and `AUDITOR-PROMPT.md` require an independent auditor. A self-audit cannot satisfy that requirement, even when all command gates pass.
+**Disposition:** Record-only. The Owner must either (a) have Claude run a separate Round 3 (or Round 4) independent audit and treat this round as preliminary, or (b) formally override the cast in `CAST.md` and accept a non-independent Codex audit.
+
+### [P2] None
+
+### [P3] None
+
+## Implementation verdict
+
+**PASS / all command gates green.**
+
+The implementation at `fbe31aa` satisfies every re-run command gate: `pnpm verify`, design fence, purchase fences, targeted tests, and the Round 2 remediation evidence all pass. Every Round 2 finding is either fixed, recorded, or accepted as-is.
+
+## Slice completion verdict
+
+**12G cannot be marked full PASS in this round because the audit is not independent.** The P1 governance finding remains open. If the Owner overrides the cast and accepts a Codex self-audit, the implementation is ready for final cross-step walk, `check-sprint`, and Owner visual acceptance. Otherwise, a Claude independent audit is the required next gate.
+
+## Next action
+
+Owner decision required: confirm this Codex self-audit as the final 12G audit (cast override), or run Claude's independent Round 3/4 audit before final acceptance.
