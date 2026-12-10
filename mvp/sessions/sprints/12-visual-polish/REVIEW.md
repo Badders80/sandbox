@@ -496,3 +496,45 @@ The implementation at `fbe31aa` satisfies every re-run command gate: `pnpm verif
 ## Next action
 
 Owner decision required: confirm this Codex self-audit as the final 12G audit (cast override), or run Claude's independent Round 3/4 audit before final acceptance.
+
+---
+
+# Post-merge live finding — 2026-12-10 (P0)
+
+**Status:** OPEN — blocks Step 3 acceptance and contradicts the Round 3 PASS.
+
+**Surface:** production `/marketplace/mulan-the-brave?buy=1&view=accept&stake=0.01`,
+Step 3 with the PDS open. Reproduced on the public preview
+`/marketplace/mulan-the-brave/invest?preview=1&view=accept` at 390×844.
+
+**Symptom:** the legal document cannot be scrolled. The pane clips at 504px, the inner
+scroller is 911px tall with `scrollHeight === clientHeight`, and the Accept footer stays
+disabled. The buyer cannot reach the read-to-end gate.
+
+**Measurements (Playwright):**
+
+```text
+pane:     clientHeight 504, scrollHeight 1119, overflow hidden
+panel:    height 959
+scroller: clientHeight 911, scrollHeight 911, scrollTop 0 after setting 400
+```
+
+**Cause:** the accept-stage wrapper in `PurchaseJourney.tsx:1510-1515` is not
+height-constrained — it carries only `transition duration-step`. The Step 3 section's
+`min-h-full` (`Step3Documents.tsx:217`) therefore resolves to content height, so the panel
+and scroller expand to 911px while the pane clips at 504px. The inner scroller has no
+overflow to scroll.
+
+**Verified fix:** add `flex min-h-0 flex-1 flex-col` to the stage wrapper when
+`documentPaneOpen`, and change the open Step 3 section from `min-h-full` to
+`min-h-0 flex-1`. DOM-injected on the live page: pane 504/504, scroller 296/911,
+`scrollTop = 600` applied successfully.
+
+**Evidence gap:** `12-block2-docwalk.json` records `single_scroller=true` by counting
+containers; it never asserts `scrollHeight > clientHeight` or that a scroll changes
+`scrollTop`. The final walk must add both.
+
+**Evidence artifact:** `evidence/12-live-step3-scroll-bug-mobile.png`.
+
+**Verdict:** **P0**. The Round 3 PASS cannot stand for the live flow. Fix, deploy and
+re-run the document walk before acceptance.
