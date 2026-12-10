@@ -1,11 +1,11 @@
 # Sprint 12 — Visual polish and composition
 
-Status: EXECUTING — Block 1 gate green; Block 2 not started
+Status: EXECUTING — Block 2 gate green; independent 12G audit pending
 
 ## Next action
 
-Start Block 2 with Slice 12D: identity gate states, then 12E and 12F. The
-current run binding is in `EXECUTION.md`.
+Hand the mergeable diff at `ca70840` and this sprint folder to Claude for the
+independent 12G audit. The auditor reports; Codex routes findings to owning slices.
 
 ## Position in the build
 
@@ -18,8 +18,8 @@ current run binding is in `EXECUTION.md`.
 
 ## Current position
 
-- Block 1 is complete at `bf4da19`: design authority/guard, shared width and
-  typography/mono cleanup are implemented and green. No Block 2 code has started.
+- Block 1 is green at `bf4da19`; Block 2 is green at `ca70840`. The full test,
+  build, fence and rendered walk gates pass. No 12G audit has run yet.
 - Seven ordered slices A–G cover authority/guard, shared width, typography,
   Step 2, Step 3, Step 5 and final cross-step acceptance.
 - The plan maps every T1–T21 outcome and keeps A1 as an accepted regression.
@@ -67,4 +67,4 @@ current run binding is in `EXECUTION.md`.
 
 ## Blockers
 
-- Block 1 passed its full gate; Block 2 is queued at the boundary.
+- Block 2 passed its full gate; the independent 12G audit is the next gate.

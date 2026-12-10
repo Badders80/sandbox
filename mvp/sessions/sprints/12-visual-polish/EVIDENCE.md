@@ -137,3 +137,110 @@ tests and the closed-list capture.
   `WEBSITE_ENGINE_ACCESS_CLIENT_ID` is not configured in this shell. Marketing and
   purchase preview captures remained available; no live quote or money-path result
   is claimed from this walk.
+
+## Block 2 — 12D–12F
+
+Status: gate green — independent 12G audit pending.
+
+### Implementation boundaries
+
+- 12D: `c67933c` — `feat(purchase): complete identity gate states`
+- 12E: `c07401b` — `feat(purchase): make documents own the pane`
+- 12F: `ca70840` — `feat(purchase): align completion centring and exits`
+
+### 12D — identity gate
+
+Focused result:
+
+```text
+purchase-step2-kyc.test.tsx: 5 passed
+website suite: 34 files passed; 291 tests passed
+```
+
+The rendered walk covers required, pending, verified and failed at both viewports.
+Required/pending show the official Stripe wordmark; verified/failed do not. Failed
+identity is amber with an identity-specific support link. Step 2 measures 360px at
+desktop and 358px at mobile.
+
+### 12E — document flow
+
+Focused result:
+
+```text
+purchase-step3-documents.test.tsx: 10 passed
+purchase-journey-visual.test.ts: 40 passed
+website suite: 34 files passed; 291 tests passed
+```
+
+Source assertions prove one panel-owned scroller, no `max-h-[55dvh]`, PDS → SA
+advance, complete-SA return to list, complete labels, disabled-row guard and the
+one-shot `document-review-shimmer` with reduced-motion zeroing.
+
+### 12F — completion and exits
+
+Focused result:
+
+```text
+purchase-step4-checkout.test.tsx: 6 passed
+purchase-step5-confirm.test.tsx: 4 passed
+purchase-journey-visual.test.ts: 40 passed
+```
+
+Rendered checks:
+
+```text
+Step 4 Return to Marketplace href = /marketplace
+Step 5 View MyStable = /mystable
+Step 5 Return to Marketplace = /marketplace
+Both Step 5 exits visible without scrolling at 390×844
+```
+
+### Block 2 full gate
+
+Command:
+
+```text
+pnpm verify
+```
+
+Result:
+
+```text
+website: 34 test files passed; 291 tests passed
+engine: 36 test files passed, 1 skipped; 494 tests passed, 1 skipped
+website build: Done
+engine build: Done
+typecheck: Done
+lint: Done
+all fences: clean
+```
+
+### Rendered walk
+
+`evidence/12-block2-walk.json` records 20 desktop/mobile capture audits at
+1280×900 and 390×844:
+
+- Step 2 required, pending, verified and failed
+- Step 3 list
+- Step 4 ready and cancelled
+- Step 5 confirming, complete and exception
+
+Result:
+
+```text
+axe_serious_critical=0
+captures=20
+walk=PASS
+```
+
+No audited state had horizontal overflow.
+
+### Evidence limitations
+
+- The local preview route still does not expose the compiled Investor Pack payload.
+  The Step 3 open/list state machine is covered by component/source tests; the browser
+  capture records the existing compiling state. This remains the same preview-fixture
+  limitation recorded in Block 1.
+- Stripe handoff and verified-without-name states are covered by component tests rather
+  than live preview captures because the fixture has no provider URL and carries a
+  verified name.

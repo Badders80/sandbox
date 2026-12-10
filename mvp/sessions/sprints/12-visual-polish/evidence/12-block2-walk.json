@@ -1,0 +1,120 @@
+{
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "results": [
+    {
+      "capture": "step2-required-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step2-pending-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step2-verified-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step2-failed-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step3-list-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step4-ready-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step4-cancelled-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step5-confirming-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step5-complete-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step5-exception-desktop",
+      "axe": []
+    },
+    {
+      "capture": "step2-required-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step2-pending-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step2-verified-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step2-failed-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step3-list-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step4-ready-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step4-cancelled-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step5-confirming-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step5-complete-mobile",
+      "axe": []
+    },
+    {
+      "capture": "step5-exception-mobile",
+      "axe": []
+    }
+  ],
+  "checks": [
+    {
+      "capture": "step2-width-desktop",
+      "width": 360
+    },
+    {
+      "capture": "step4-return-desktop",
+      "href": "/marketplace"
+    },
+    {
+      "capture": "step5-exits-desktop",
+      "visible_without_scroll": true
+    },
+    {
+      "capture": "step2-width-mobile",
+      "width": 358
+    },
+    {
+      "capture": "step4-return-mobile",
+      "href": "/marketplace"
+    },
+    {
+      "capture": "step5-exits-mobile",
+      "visible_without_scroll": true
+    }
+  ]
+}
