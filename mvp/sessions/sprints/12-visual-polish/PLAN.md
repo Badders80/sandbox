@@ -55,9 +55,19 @@ outcomes:
 
 ## Delivery model
 
-Execute one slice at a time in this order: A → B → C → D → E → F → G. Each slice
-stops for Owner visual review before the next starts. A slice may not carry a
-backend, API, legal-content or money-path change.
+Run the sprint in two internal blocks, without per-slice Owner check-ins:
+
+- **Block 1 — foundation:** 12A → 12B → 12C.
+- **Block 2 — purchase states:** 12D → 12E → 12F.
+- **Final assurance:** 12G audit → triage → owned fixes → polish → final gates and
+  Owner acceptance.
+
+Each slice still produces its targeted tests, changed-state captures, evidence and
+an implementation commit. At the end of each execution block, run the full
+`pnpm verify`, design and purchase fences, axe, desktop/mobile walk and
+`check-sprint`. Stop only for a blocker, a required external decision, or three
+failed fixes against the same gate. The prior per-slice Owner-review stop is
+superseded by the Owner's two-block instruction on 2026-12-10.
 
 ## Common gates
 
@@ -66,18 +76,23 @@ Run in `/home/evo/evolution/engine_v2/website` for every slice:
 - the slice's named targeted tests with `pnpm --filter website test -- <paths>` → exit 0;
 - `pnpm run test:design` → clean;
 - `pnpm run test:purchase-fences` → PASS;
-- `pnpm verify` before handoff → exit 0;
 - no horizontal overflow at 390×844; no page-level scroll where the slice contract
   requires a single panel or sheet scroller;
 - axe scan on the changed states → no serious or critical violations;
 - captures from the implementation commit at 1280×900 and 390×844, stored under
   `sessions/sprints/12-visual-polish/evidence/`;
-- reduced-motion and keyboard checks for any interaction touched by the slice;
-- `just -f sessions/sprints/justfile check-sprint 12-visual-polish` in
-  `/home/evo/sandbox/mvp` → PASS.
+- reduced-motion and keyboard checks for any interaction touched by the slice.
 
-`pnpm verify` runs the full repository fence and test matrix. It is a handoff gate,
-not an optional final-only check.
+At the end of each block and after final polish:
+
+- `pnpm verify` → exit 0;
+- `just -f sessions/sprints/justfile check-sprint 12-visual-polish` in
+  `/home/evo/sandbox/mvp` → PASS;
+- a fresh desktop/mobile walk of every state changed in that block.
+
+`pnpm verify` is the block/final full gate. Targeted tests and fences remain
+mandatory for every slice; verification is deferred only to the named block
+boundary, never waived.
 
 ## Requirement traceability
 

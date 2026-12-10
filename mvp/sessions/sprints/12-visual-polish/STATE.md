@@ -35,6 +35,10 @@ Owner confirms the execution cast. Then write `CAST.md`, set this state to
 
 - The Owner accepted the Sprint 12 plan on 2026-12-10 after two Claude review
   rounds; the final reviewed record is `e9fb971`. — Owner acceptance, 2026-12-10.
+- Execution is split into two internal blocks without per-slice Owner check-ins:
+  12A–C, then 12D–F; 12G runs the independent audit, owned fixes, polish and final
+  acceptance. Full gates run at each block boundary and after polish. — Owner
+  direction, 2026-12-10.
 - D1–D7 are locked by the Owner in the founder review, 2026-12-10.
 - A1 accepts the Step 1 two-up card and Governance-card composition, 2026-12-10.
 - Planner resolutions for Owner review: T8 extends the `.label-action` role to
