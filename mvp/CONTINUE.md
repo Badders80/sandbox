@@ -3,11 +3,12 @@
 > Next action · Active sprint · Live state · Blockers · Pointers.
 > This file is a pointer. The resume point is the active sprint's `STATE.md`.
 
-**Next action:** Plan Sprint 12 in a separate chat using
-`sessions/sprints/reviews/founder-visual-review.md` as the requirements register.
-Translate D1–D7 and T1–T21 into ordered Sprint 12 slices with gates before execution.
+**Next action:** Owner reviews
+`sessions/sprints/12-visual-polish/PLAN.md`. On acceptance, record the decision,
+confirm the execution cast and set Sprint 12 to `EXECUTING` before Slice 12A.
 
-**Active sprint:** None. Sprint 11 is COMPLETE and archived at
+**Active sprint:** `12-visual-polish` is `IN REVIEW`; no product code has changed.
+Sprint 11 is COMPLETE and archived at
 `sessions/archive/2026-12-10-sprints/11-visual-alignment/`. F1–F3, the execution-record
 work and the retired Sprint 10 operator rehearsal are carried in `BACKLOG.md`.
 Sprints 00–09 and the production cutover are complete (archive index:
@@ -50,7 +51,7 @@ Sprints 00–09 and the production cutover are complete (archive index:
 
 ## Blockers
 
-- No active sprint. Sprint 12 planning is pending in a separate chat.
+- Sprint 12 plan is IN REVIEW; execution has not started.
 - F1–F3 from the name-policy audit remain required follow-up work in `BACKLOG.md`:
   the `00044` backfill/repair record, the multi-token first-name test and probe-gate
   hardening.
